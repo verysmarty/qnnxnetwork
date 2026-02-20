@@ -1,0 +1,34 @@
+services:
+  # ─── Web Service ───────────────────────────────────────────────────────────
+  - type: web
+    name: qnnex-network
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true          # Render auto-generates a secure random value
+
+      - key: JWT_SECRET_KEY
+        generateValue: true
+
+      - key: DATABASE_URL
+        fromDatabase:
+          name: qnnex-db             # Links to the database defined below
+          property: connectionString
+
+      - key: PORT
+        value: "10000"               # Render always routes to 10000 on free tier
+
+      - key: PYTHON_ENV
+        value: production
+
+    healthCheckPath: /health         # Uses the /health route already in app.py
+
+  # ─── PostgreSQL Database ───────────────────────────────────────────────────
+databases:
+  - name: qnnex-db
+    plan: free                       # Free 1GB PostgreSQL on Render
+    databaseName: qnnex
+    user: qnnex_user

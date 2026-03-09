@@ -1,0 +1,215 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/integration/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Documentation</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization API Documentation</h1>
+            <p class="lead">Complete reference for integrating with Business Digitization capabilities</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h2>API Overview</h2>
+                    <p>The Business Digitization API allows you to integrate various business digitization capabilities into your applications. Our API follows RESTful principles and supports both REST and GraphQL interfaces, as well as webhook integrations for event-driven architectures.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="code" class="me-2 text-primary"></i>REST API</h3>
+                    <p class="card-text">Our RESTful API provides straightforward access to business digitization capabilities through standard HTTP methods.</p>
+                    <a href="/business-digitization/documentation/api/rest" class="btn btn-primary">View REST Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="database" class="me-2 text-success"></i>GraphQL</h3>
+                    <p class="card-text">Our GraphQL API allows flexible querying and mutation of business digitization data with precise control over the response structure.</p>
+                    <a href="/business-digitization/documentation/api/graphql" class="btn btn-success">View GraphQL Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="bell" class="me-2 text-warning"></i>Webhooks</h3>
+                    <p class="card-text">Our webhook system enables real-time notifications for events and updates across the business digitization platform.</p>
+                    <a href="/business-digitization/documentation/api/webhooks" class="btn btn-warning">View Webhooks Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Authentication</h3>
+                </div>
+                <div class="card-body">
+                    <p>All API requests require authentication. We support the following authentication methods:</p>
+                    <ul>
+                        <li><strong>API Key Authentication</strong> - Simple authentication using API keys in the request header</li>
+                        <li><strong>OAuth 2.0</strong> - Secure delegated access with token-based authentication</li>
+                        <li><strong>JWT (JSON Web Tokens)</strong> - Compact, self-contained tokens for secure information transmission</li>
+                    </ul>
+                    <p>For detailed information on authentication, see our <a href="/business-digitization/documentation/authentication">Authentication Guide</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">API Reference</h3>
+                </div>
+                <div class="card-body">
+                    <p>Browse our complete API reference documentation, including all endpoints, parameters, request/response formats, and error codes.</p>
+                    <a href="/business-digitization/documentation/api-reference" class="btn btn-primary">View API Reference</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">SDK Documentation</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our SDKs provide easy integration of Business Digitization capabilities into your applications across multiple programming languages and frameworks.</p>
+                    <a href="/business-digitization/documentation/sdk" class="btn btn-primary">View SDK Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Rate Limits & Quotas</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our API implements rate limiting to ensure fair usage and maintain platform stability:</p>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Plan</th>
+                                <th>Rate Limit</th>
+                                <th>Daily Quota</th>
+                                <th>Monthly Quota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Developer</td>
+                                <td>10 requests/second</td>
+                                <td>10,000 requests</td>
+                                <td>200,000 requests</td>
+                            </tr>
+                            <tr>
+                                <td>Professional</td>
+                                <td>50 requests/second</td>
+                                <td>100,000 requests</td>
+                                <td>2,000,000 requests</td>
+                            </tr>
+                            <tr>
+                                <td>Enterprise</td>
+                                <td>200 requests/second</td>
+                                <td>500,000 requests</td>
+                                <td>10,000,000 requests</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>If you need higher limits, please <a href="/business-digitization/contact">contact us</a> for custom pricing.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">API Versioning</h3>
+                </div>
+                <div class="card-body">
+                    <p>We use semantic versioning for our API. The current stable version is <strong>v1.0</strong>.</p>
+                    <p>When making API requests, you can specify the version in the URL:</p>
+                    <pre><code>https://api.business-digitization.qnnex.com/v1/resources</code></pre>
+                    <p>We maintain backward compatibility within major versions. We will provide at least 6 months notice before deprecating any API version.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Getting Help</h3>
+                </div>
+                <div class="card-body">
+                    <p>If you need assistance with our API, there are several ways to get help:</p>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i data-feather="message-square" class="me-3 text-primary" style="width: 24px; height: 24px;"></i>
+                                <div>
+                                    <h5 class="mb-0">Developer Community</h5>
+                                    <p class="mb-0">Join our <a href="/business-digitization/community">developer community</a> to connect with other developers.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i data-feather="mail" class="me-3 text-primary" style="width: 24px; height: 24px;"></i>
+                                <div>
+                                    <h5 class="mb-0">Support</h5>
+                                    <p class="mb-0">Contact our <a href="/business-digitization/support">technical support team</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="d-flex align-items-center mb-3">
+                                <i data-feather="github" class="me-3 text-primary" style="width: 24px; height: 24px;"></i>
+                                <div>
+                                    <h5 class="mb-0">GitHub</h5>
+                                    <p class="mb-0">Check our <a href="https://github.com/qnnex/business-digitization" target="_blank">GitHub repository</a> for examples.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Feather icons
+        feather.replace();
+    });
+</script>
+{% endblock %}

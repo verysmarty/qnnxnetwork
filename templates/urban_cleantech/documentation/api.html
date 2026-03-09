@@ -1,0 +1,271 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/integration/urban-cleantech">Urban & Cleantech</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Documentation</li>
+                </ol>
+            </nav>
+            <h1>Urban & Cleantech API Documentation</h1>
+            <p class="lead">Complete reference for integrating with Urban & Cleantech capabilities</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h2>API Overview</h2>
+                    <p>The Urban & Cleantech API allows you to integrate smart city and cleantech capabilities into your applications. Our API follows RESTful principles and supports both REST and GraphQL interfaces, as well as webhook integrations for event-driven architectures.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="code" class="me-2 text-primary"></i>REST API</h3>
+                    <p class="card-text">Our RESTful API provides straightforward access to urban and cleantech capabilities through standard HTTP methods.</p>
+                    <a href="/urban-cleantech/documentation/api/rest" class="btn btn-primary">View REST Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="database" class="me-2 text-success"></i>GraphQL</h3>
+                    <p class="card-text">Our GraphQL API allows flexible querying and mutation of urban and cleantech data with precise control over the response structure.</p>
+                    <a href="/urban-cleantech/documentation/api/graphql" class="btn btn-success">View GraphQL Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="bell" class="me-2 text-warning"></i>Webhooks</h3>
+                    <p class="card-text">Our webhook system enables real-time notifications for events and updates across the urban and cleantech platform.</p>
+                    <a href="/urban-cleantech/documentation/api/webhooks" class="btn btn-warning">View Webhooks Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">Domain Capabilities</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">Smart City</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Integrated urban data management and smart city infrastructure control capabilities.</p>
+                            <ul>
+                                <li>Traffic management systems</li>
+                                <li>Public transportation optimization</li>
+                                <li>Smart lighting control</li>
+                                <li>Waste management systems</li>
+                                <li>Urban security and surveillance</li>
+                            </ul>
+                            <a href="/urban-cleantech/capabilities/smart-city" class="btn btn-primary mt-3">View Smart City Capabilities</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h4 class="mb-0">Cleantech</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Clean technology solutions for sustainable urban development and environmental monitoring.</p>
+                            <ul>
+                                <li>Air quality monitoring</li>
+                                <li>Water quality management</li>
+                                <li>Renewable energy integration</li>
+                                <li>Carbon footprint tracking</li>
+                                <li>Sustainable infrastructure management</li>
+                            </ul>
+                            <a href="/urban-cleantech/capabilities/cleantech" class="btn btn-success mt-3">View Cleantech Capabilities</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-header bg-warning text-white">
+                            <h4 class="mb-0">Energy</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>Energy management and optimization capabilities for smart grids and demand response systems.</p>
+                            <ul>
+                                <li>Smart grid management</li>
+                                <li>Peer-to-peer energy trading</li>
+                                <li>Demand response systems</li>
+                                <li>Energy consumption analytics</li>
+                                <li>Renewable energy forecasting</li>
+                            </ul>
+                            <a href="/urban-cleantech/capabilities/energy" class="btn btn-warning mt-3">View Energy Capabilities</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">API Reference</h3>
+                </div>
+                <div class="card-body">
+                    <p>Browse our complete API reference documentation, including all endpoints, parameters, request/response formats, and error codes.</p>
+                    <a href="/urban-cleantech/documentation/api-reference" class="btn btn-primary">View API Reference</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">SDK Documentation</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our SDKs provide easy integration of Urban & Cleantech capabilities into your applications across multiple programming languages and frameworks.</p>
+                    <a href="/urban-cleantech/documentation/sdk" class="btn btn-primary">View SDK Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Data Standards</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our API implements the following standards for urban and environmental data:</p>
+                    <div class="row">
+                        <div class="col-md-3 mb-3 text-center">
+                            <div class="border rounded p-3 h-100">
+                                <h5>ETSI CityKeys</h5>
+                                <p class="mb-0 small">Smart city performance indicators and standardized data models</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 text-center">
+                            <div class="border rounded p-3 h-100">
+                                <h5>ISO 37120</h5>
+                                <p class="mb-0 small">Sustainable cities and communities indicators</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 text-center">
+                            <div class="border rounded p-3 h-100">
+                                <h5>FIWARE NGSI</h5>
+                                <p class="mb-0 small">Context information management for smart solutions</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3 text-center">
+                            <div class="border rounded p-3 h-100">
+                                <h5>OGC SensorThings</h5>
+                                <p class="mb-0 small">IoT sensing devices and their observations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Use Cases</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="map" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4>Smart Urban Mobility</h4>
+                                    <p>Integrate real-time traffic data, public transportation information, and mobility services to create comprehensive urban transportation applications.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="zap" class="text-warning" style="width: 48px; height: 48px;"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4>Energy Marketplaces</h4>
+                                    <p>Build peer-to-peer energy trading platforms that allow users to buy and sell excess renewable energy within their communities.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="droplet" class="text-info" style="width: 48px; height: 48px;"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4>Environmental Monitoring</h4>
+                                    <p>Create applications that monitor and visualize air and water quality data, providing citizens with real-time environmental information.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <i data-feather="home" class="text-success" style="width: 48px; height: 48px;"></i>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4>Smart Building Management</h4>
+                                    <p>Develop building management systems that optimize energy usage, monitor occupancy, and enhance comfort in commercial and residential buildings.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-secondary bg-opacity-10">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <h3>Need Additional Support?</h3>
+                            <p class="mb-0">Our team of urban technology and cleantech experts is ready to assist you with any questions or implementation challenges.</p>
+                        </div>
+                        <div class="col-md-3 text-center text-md-end">
+                            <a href="/urban-cleantech/support" class="btn btn-primary">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Feather icons
+        feather.replace();
+    });
+</script>
+{% endblock %}

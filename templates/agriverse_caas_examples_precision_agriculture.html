@@ -1,0 +1,244 @@
+{% extends "layout.html" %}
+
+{% block title %}Precision Agriculture Example - Agriverse CaaS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Precision Agriculture Example</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-5">
+        <div class="col-lg-8 mb-4">
+            <h1 class="display-5 mb-4">Precision Agriculture Solutions</h1>
+            <p class="lead">Optimize agricultural inputs with variable-rate technology and field-specific data analysis.</p>
+            
+            <div class="card mb-4">
+                <div class="card-body bg-light">
+                    <h5 class="card-title">Example Implementation</h5>
+                    <p>This precision agriculture example demonstrates how to:</p>
+                    <ul>
+                        <li>Generate variable-rate application maps</li>
+                        <li>Interface with farm equipment for automated application</li>
+                        <li>Optimize seed, fertilizer, water, and pesticide usage</li>
+                        <li>Integrate soil sampling and sensor data</li>
+                        <li>Track application history and resource usage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="mt-5 mb-3">System Architecture</h3>
+            <p>This precision agriculture solution integrates field analysis with equipment control:</p>
+            
+            <div class="alert alert-primary">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                This example utilizes <strong>Satellite Imagery Analysis</strong>, <strong>Precision Irrigation</strong>, and <strong>Weather Forecasting</strong> capabilities.
+            </div>
+            
+            <div class="my-4">
+                <pre class="bg-dark text-light p-3 rounded"><code>// Example integration code using Python SDK
+from agriverse.sdk import AgriverseClient
+from agriverse.capabilities import SatelliteImagery, PrecisionIrrigation, WeatherForecast
+import numpy as np
+import json
+
+# Initialize the client with your API key
+client = AgriverseClient(api_key=os.environ.get("AGRIVERSE_API_KEY"))
+
+class PrecisionAgSystem:
+    def __init__(self, field_id):
+        self.field_id = field_id
+        self.imagery = client.capabilities.get(SatelliteImagery)
+        self.irrigation = client.capabilities.get(PrecisionIrrigation)
+        self.weather = client.capabilities.get(WeatherForecast)
+        
+    def generate_prescription_map(self, application_type):
+        """Generate variable-rate application maps for different inputs"""
+        # Get field variability data
+        ndvi_map = self.imagery.get_ndvi_map(self.field_id)
+        soil_data = self.get_soil_sampling_data(self.field_id)
+        
+        # Calculate application rates based on field data
+        if application_type == "fertilizer":
+            rate_map = self.calculate_fertilizer_rates(ndvi_map, soil_data)
+        elif application_type == "irrigation":
+            soil_moisture = self.irrigation.get_soil_moisture(self.field_id)
+            weather_forecast = self.weather.get_precipitation_forecast(self.field_id, days=7)
+            rate_map = self.calculate_irrigation_rates(soil_moisture, weather_forecast)
+        elif application_type == "seeding":
+            rate_map = self.calculate_seeding_rates(ndvi_map, soil_data)
+        else:
+            raise ValueError(f"Unknown application type: {application_type}")
+            
+        # Convert to equipment-compatible format
+        equipment_map = self.format_for_equipment(rate_map, application_type)
+        
+        # Save prescription to database
+        self.save_prescription(self.field_id, application_type, equipment_map)
+        
+        return equipment_map
+        
+    def export_to_equipment(self, prescription_id, equipment_type):
+        """Export prescription map to farm equipment"""
+        prescription = self.get_prescription(prescription_id)
+        
+        if equipment_type == "john_deere":
+            return self.format_for_john_deere(prescription)
+        elif equipment_type == "case_ih":
+            return self.format_for_case_ih(prescription)
+        else:
+            return self.format_generic_shapefile(prescription)
+</code></pre>
+            </div>
+            
+            <h3 class="mt-5 mb-3">Key Benefits</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Resource Optimization</h5>
+                            <p class="card-text">Reduce input costs by applying materials only where needed at variable rates.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Environmental Impact</h5>
+                            <p class="card-text">Minimize chemical runoff and groundwater contamination through precise application.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Yield Improvement</h5>
+                            <p class="card-text">Optimize growing conditions field-wide by addressing specific needs of each zone.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Equipment Integration</h5>
+                            <p class="card-text">Seamless connection with major agricultural equipment brands and standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Required Capabilities</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/1">Satellite Imagery Analysis</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/3">Precision Irrigation</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/5">Weather Forecasting</a>
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/2">Crop Disease Detection</a>
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Supported Equipment</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">John Deere Operations Center</li>
+                        <li class="list-group-item">Case IH AFS Connect</li>
+                        <li class="list-group-item">Trimble Ag Software</li>
+                        <li class="list-group-item">AGCO Fuse Technologies</li>
+                        <li class="list-group-item">Generic ISOXML format</li>
+                        <li class="list-group-item">Shapefile export for all systems</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Implementation Resources</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="/download/code/agriverse-precision-ag-sample.zip" class="d-flex justify-content-between align-items-center">
+                                Complete Source Code
+                                <i class="bi bi-download"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/docs/precision-agriculture-guide.pdf" class="d-flex justify-content-between align-items-center">
+                                Integration Guide (PDF)
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/agriverse-caas/documentation" class="d-flex justify-content-between align-items-center">
+                                API Documentation
+                                <i class="bi bi-file-code"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-success mb-4">
+                <div class="card-header bg-success text-white">Ready to implement?</div>
+                <div class="card-body">
+                    <p class="card-text">Get started with Precision Agriculture today.</p>
+                    <a href="/agriverse-caas/signup" class="btn btn-success">Create Account</a>
+                    <a href="/agriverse-caas/contact" class="btn btn-outline-secondary mt-2">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12 mb-4">
+            <h3>More Example Solutions</h3>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Farm Management</h5>
+                    <p class="card-text">Comprehensive farm management system for all operations.</p>
+                    <a href="/agriverse-caas/examples/farm-management" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Crop Monitoring</h5>
+                    <p class="card-text">Real-time monitoring and alerts for crop health and growth stages.</p>
+                    <a href="/agriverse-caas/examples/crop-monitoring" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Supply Chain Tracking</h5>
+                    <p class="card-text">End-to-end visibility and traceability of agricultural products.</p>
+                    <a href="/agriverse-caas/examples/supply-chain" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

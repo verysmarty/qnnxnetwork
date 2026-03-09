@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h2>{{ title }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="markdown-content">
+                        {{ content | markdown }}
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="mb-2">
+                        <a href="#" onclick="history.back(); return false;" class="btn btn-secondary">
+                            <i class="fa fa-arrow-left"></i> Back
+                        </a>
+                        <a href="/documentation" class="btn btn-info">
+                            <i class="fa fa-book"></i> All Documentation
+                        </a>
+                        <a href="/presentations" class="btn btn-success">
+                            <i class="fa fa-presentation"></i> Presentations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Add syntax highlighting for code blocks
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('pre code').forEach((block) => {
+            hljs.highlightBlock(block);
+        });
+        
+        // Enhance tables with Bootstrap styling
+        document.querySelectorAll('table').forEach((table) => {
+            table.classList.add('table', 'table-striped', 'table-bordered');
+        });
+    });
+</script>
+{% endblock %}

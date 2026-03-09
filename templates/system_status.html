@@ -1,0 +1,256 @@
+{% extends 'layout.html' %}
+
+{% block title %}System Status{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">System Status</h1>
+            <p class="lead">Current operational status of Qnnex platform services and components.</p>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Overall System Status</h5>
+                        <span class="badge bg-success">Operational</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p>Last updated: <span id="lastUpdated">{{ current_time }}</span></p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 99.7%" aria-valuenow="99.7" aria-valuemin="0" aria-valuemax="100">99.7% Uptime</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Core Services Status -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Core Services</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Response Time</th>
+                                    <th>Last Incident</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>API Gateway</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">45ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>Authentication Service</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">62ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>Registry Service</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">78ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>QAP Platform</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">87ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>QPP Platform</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">91ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Domain Services Status -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Domain Services</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Response Time</th>
+                                    <th>Last Incident</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Agriverse CaaS</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">94ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>Health Tech CaaS</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">103ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>Business Digitization CaaS</td>
+                                    <td><span class="badge bg-warning">Degraded</span></td>
+                                    <td><span class="text-warning">245ms</span></td>
+                                    <td>23 hours ago</td>
+                                </tr>
+                                <tr>
+                                    <td>Urban & Cleantech CaaS</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td><span class="text-success">118ms</span></td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Infrastructure Status -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Infrastructure</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Status</th>
+                                    <th>Load</th>
+                                    <th>Last Incident</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Database Cluster</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 35%" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small>35%</small>
+                                    </td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>Message Queue</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 42%" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small>42%</small>
+                                    </td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>CDN</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 28%" aria-valuenow="28" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small>28%</small>
+                                    </td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>API Gateway</td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>
+                                        <div class="progress" style="height: 5px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 51%" aria-valuenow="51" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small>51%</small>
+                                    </td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Incident History -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Incidents</h5>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="incidentAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="incident1Header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#incident1Collapse" aria-expanded="true" aria-controls="incident1Collapse">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <span>Business Digitization CaaS Performance Degradation</span>
+                                        <span class="badge bg-warning ms-2">Resolving</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="incident1Collapse" class="accordion-collapse collapse show" aria-labelledby="incident1Header" data-bs-parent="#incidentAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Started:</strong> May 4, 2025 at 10:15 UTC</p>
+                                    <p><strong>Status:</strong> Our team has identified the root cause as increased load from a surge in transaction volume. We've scaled up additional resources and are continuing to monitor performance metrics. Expected resolution within 2 hours.</p>
+                                    <p><strong>Impact:</strong> Users may experience slightly longer response times when using Business Digitization services. No data loss has occurred.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="incident2Header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#incident2Collapse" aria-expanded="false" aria-controls="incident2Collapse">
+                                    <div class="d-flex w-100 justify-content-between align-items-center">
+                                        <span>Authentication Service Intermittent Issues</span>
+                                        <span class="badge bg-success ms-2">Resolved</span>
+                                    </div>
+                                </button>
+                            </h2>
+                            <div id="incident2Collapse" class="accordion-collapse collapse" aria-labelledby="incident2Header" data-bs-parent="#incidentAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Started:</strong> April 28, 2025 at 14:30 UTC</p>
+                                    <p><strong>Resolved:</strong> April 28, 2025 at 16:45 UTC</p>
+                                    <p><strong>Root Cause:</strong> A configuration change in our authentication service caused intermittent token validation failures. The change was rolled back and a permanent fix was deployed.</p>
+                                    <p><strong>Impact:</strong> Approximately 5% of authentication requests failed during the incident period. No data was compromised.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Update the last updated time every minute
+    function updateTime() {
+        const now = new Date();
+        document.getElementById('lastUpdated').textContent = now.toLocaleString();
+    }
+    
+    // Initial update
+    updateTime();
+    
+    // Update every minute
+    setInterval(updateTime, 60000);
+</script>
+{% endblock %}

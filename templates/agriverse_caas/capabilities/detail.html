@@ -1,0 +1,700 @@
+{% extends "layout.html" %}
+
+{% block title %}Agriverse CaaS Capability | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Capability Details</li>
+                </ol>
+            </nav>
+            
+            {% if capability_id == 1 %}
+            <h1 class="display-5 mb-3">Soil Health Monitoring</h1>
+            <p class="lead text-muted">Real-time soil quality analysis and recommendations</p>
+            {% elif capability_id == 2 %}
+            <h1 class="display-5 mb-3">Crop Disease Detection</h1>
+            <p class="lead text-muted">AI-powered identification and treatment of crop diseases</p>
+            {% elif capability_id == 3 %}
+            <h1 class="display-5 mb-3">Precision Irrigation</h1>
+            <p class="lead text-muted">Smart water management for optimal crop growth</p>
+            {% elif capability_id == 4 %}
+            <h1 class="display-5 mb-3">Yield Prediction</h1>
+            <p class="lead text-muted">Advanced analytics for forecasting harvest outcomes</p>
+            {% elif capability_id == 5 %}
+            <h1 class="display-5 mb-3">Weather Forecasting</h1>
+            <p class="lead text-muted">Agricultural-specific weather predictions and climate analysis</p>
+            {% elif capability_id == 6 %}
+            <h1 class="display-5 mb-3">Supply Chain Traceability</h1>
+            <p class="lead text-muted">End-to-end tracking of agricultural products</p>
+            {% else %}
+            <h1 class="display-5 mb-3">Agriverse Capability</h1>
+            <p class="lead text-muted">Digitizing agriculture through innovative technology</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    {% if capability_id == 1 %}
+                    <h2 class="h3 mb-4">Soil Health Monitoring Capability</h2>
+                    <p>The Soil Health Monitoring capability provides comprehensive analysis of soil conditions through a network of IoT sensors and advanced laboratory testing. This service enables farmers to monitor key soil parameters in real-time and receive actionable recommendations to improve soil quality and crop yields.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Real-time Monitoring</h4>
+                                    <p class="card-text">Continuous tracking of soil moisture, temperature, pH, and nutrient levels through wireless sensors.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Nutrient Analysis</h4>
+                                    <p class="card-text">Detailed assessment of macro and micronutrients with recommendations for optimal amendments.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Soil Microbiology</h4>
+                                    <p class="card-text">Analysis of beneficial microorganisms and organic matter content for soil health evaluation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Custom Alerts</h4>
+                                    <p class="card-text">Configurable notifications when soil parameters fall outside optimal ranges for your specific crops.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">How It Works</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body p-4">
+                                    <h4 class="h5 mb-3">Sensor Deployment</h4>
+                                    <p class="mb-0">IoT sensors are strategically placed throughout your fields to monitor soil conditions continuously. These sensors transmit data wirelessly to the Agriverse platform.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body p-4">
+                                    <h4 class="h5 mb-3">Data Analysis</h4>
+                                    <p class="mb-0">Advanced algorithms analyze sensor data along with lab test results to create a comprehensive picture of your soil health across different field zones.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body p-4">
+                                    <h4 class="h5 mb-3">Recommendation Engine</h4>
+                                    <p class="mb-0">AI-powered systems generate customized recommendations for soil amendments, irrigation adjustments, and cultivation practices.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light mb-3">
+                                <div class="card-body p-4">
+                                    <h4 class="h5 mb-3">Continuous Improvement</h4>
+                                    <p class="mb-0">The system learns from historical data and outcomes to refine recommendations and improve soil health management strategies over time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Benefits</h3>
+                    <ul class="list-group mb-4">
+                        <li class="list-group-item d-flex">
+                            <div class="me-3 text-success"><i data-feather="check-circle"></i></div>
+                            <div>
+                                <h4 class="h6 mb-1">Increased Crop Yields</h4>
+                                <p class="mb-0 text-muted small">Optimize soil conditions for up to 20% higher yields through precise management.</p>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <div class="me-3 text-success"><i data-feather="check-circle"></i></div>
+                            <div>
+                                <h4 class="h6 mb-1">Resource Efficiency</h4>
+                                <p class="mb-0 text-muted small">Reduce fertilizer use by 15-30% through targeted application based on actual soil needs.</p>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <div class="me-3 text-success"><i data-feather="check-circle"></i></div>
+                            <div>
+                                <h4 class="h6 mb-1">Sustainable Farming</h4>
+                                <p class="mb-0 text-muted small">Improve long-term soil health while reducing environmental impact of farming operations.</p>
+                            </div>
+                        </li>
+                        <li class="list-group-item d-flex">
+                            <div class="me-3 text-success"><i data-feather="check-circle"></i></div>
+                            <div>
+                                <h4 class="h6 mb-1">Data-Driven Decisions</h4>
+                                <p class="mb-0 text-muted small">Make informed farming decisions based on accurate, real-time soil data rather than guesswork.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    
+                    {% elif capability_id == 2 %}
+                    <h2 class="h3 mb-4">Crop Disease Detection Capability</h2>
+                    <p>The Crop Disease Detection capability leverages artificial intelligence and computer vision technology to identify plant diseases, pests, and nutritional deficiencies at their earliest stages. Early detection allows for prompt intervention, minimizing crop damage and reducing the need for broad-spectrum pesticide applications.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">AI-Powered Detection</h4>
+                                    <p class="card-text">Neural network models trained on millions of plant disease images for high-accuracy identification.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Multi-Platform Access</h4>
+                                    <p class="card-text">Use smartphone apps, drone imagery, or fixed cameras to capture and analyze plant conditions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Treatment Recommendations</h4>
+                                    <p class="card-text">Customized intervention strategies based on disease identification, crop type, and local conditions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Outbreak Prediction</h4>
+                                    <p class="card-text">Predictive analytics that forecast potential disease outbreaks based on environmental conditions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% elif capability_id == 3 %}
+                    <h2 class="h3 mb-4">Precision Irrigation Capability</h2>
+                    <p>The Precision Irrigation capability delivers intelligent water management solutions that optimize irrigation based on real-time crop needs, soil conditions, and weather forecasts. This system helps farmers conserve water while ensuring crops receive optimal moisture for growth and development.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Smart Scheduling</h4>
+                                    <p class="card-text">AI-driven irrigation schedules based on crop water requirements, soil moisture levels, and weather patterns.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Zone Management</h4>
+                                    <p class="card-text">Variable rate irrigation that adjusts water application by field zone to address varying soil types and topography.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Remote Control</h4>
+                                    <p class="card-text">Mobile app control of irrigation systems with manual override options and automation capabilities.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Water Usage Analytics</h4>
+                                    <p class="card-text">Comprehensive reporting on water usage efficiency, savings, and irrigation performance metrics.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% elif capability_id == 4 %}
+                    <h2 class="h3 mb-4">Yield Prediction Capability</h2>
+                    <p>The Yield Prediction capability employs advanced machine learning algorithms to forecast harvest outcomes with unprecedented accuracy. By analyzing multiple data sources including historical yields, current growing conditions, and satellite imagery, this service provides farmers with valuable insights for planning, resource allocation, and marketing decisions.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Multi-Factor Analysis</h4>
+                                    <p class="card-text">Comprehensive assessment using soil data, weather patterns, crop genetics, and management practices.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Satellite Monitoring</h4>
+                                    <p class="card-text">Regular satellite imagery analysis to track crop development and health throughout the growing season.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Scenario Planning</h4>
+                                    <p class="card-text">What-if analysis tools to evaluate how different interventions might affect final yield outcomes.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Yield Mapping</h4>
+                                    <p class="card-text">Field-level visualization of predicted yields with identification of high and low-performing zones.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% elif capability_id == 5 %}
+                    <h2 class="h3 mb-4">Weather Forecasting Capability</h2>
+                    <p>The Weather Forecasting capability provides agricultural-specific weather predictions and climate analysis designed for farm planning and risk management. Using hyperlocal data, machine learning models, and agricultural science, the system offers precise forecasts tailored to crop production needs.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Hyperlocal Forecasting</h4>
+                                    <p class="card-text">Field-level weather predictions with accuracy down to 1 square kilometer resolution.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Growing Degree Days</h4>
+                                    <p class="card-text">Calculation and tracking of GDD accumulation for crop growth stage predictions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Frost & Heat Alerts</h4>
+                                    <p class="card-text">Advanced warning system for temperature extremes that could damage crops.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Climate Analytics</h4>
+                                    <p class="card-text">Long-term climate trend analysis for seasonal planning and crop selection.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% elif capability_id == 6 %}
+                    <h2 class="h3 mb-4">Supply Chain Traceability Capability</h2>
+                    <p>The Supply Chain Traceability capability provides end-to-end tracking of agricultural products from farm to consumer using blockchain technology. This system ensures transparency, food safety, and compliance while helping producers demonstrate product quality and sustainable practices to buyers.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Blockchain Ledger</h4>
+                                    <p class="card-text">Immutable record-keeping that documents each step of the product journey with timestamps and verification.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Smart Contracts</h4>
+                                    <p class="card-text">Automated transaction processing and compliance verification for seamless supply chain operations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">QR Code Integration</h4>
+                                    <p class="card-text">Consumer-facing product authentication through scannable codes that reveal product history and origin.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Compliance Management</h4>
+                                    <p class="card-text">Automated verification of regulatory requirements and certifications across the supply chain.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% else %}
+                    <h2 class="h3 mb-4">Agriverse CaaS Capability</h2>
+                    <p>This Agriverse Capability-as-a-Service (CaaS) offering provides advanced agricultural technology solutions to enhance farming operations. Our platform integrates with existing farm management systems to deliver specialized functionality through standardized APIs and interfaces.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Key Features</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Data Integration</h4>
+                                    <p class="card-text">Seamless connection with your existing farm management software and hardware systems.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Scalable Architecture</h4>
+                                    <p class="card-text">Solution that grows with your operation from small farms to large agricultural enterprises.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Modular Design</h4>
+                                    <p class="card-text">Select only the capabilities you need, with the flexibility to add more as requirements evolve.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h4 class="h5 card-title">Analytics Dashboard</h4>
+                                    <p class="card-text">Comprehensive visualization of agricultural data with actionable insights for decision-making.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="mt-4 text-center">
+                        <a href="/agriverse-caas/capabilities/{{ capability_id }}/integrate" class="btn btn-primary">Integrate This Capability</a>
+                        <a href="/agriverse-caas/contact" class="btn btn-outline-primary ms-2">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">Integration Options</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="code" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">API Integration</h3>
+                                    <p class="card-text">Connect directly to our RESTful APIs for maximum flexibility and customization.</p>
+                                    <a href="/agriverse-caas/capabilities/{{ capability_id }}/api-docs" class="btn btn-sm btn-outline-primary">View API Docs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="package" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">SDK Integration</h3>
+                                    <p class="card-text">Use our software development kits for rapid integration in popular languages.</p>
+                                    <a href="/agriverse-caas/capabilities/{{ capability_id }}/sdk" class="btn btn-sm btn-outline-primary">View SDKs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="layers" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Platform Integration</h3>
+                                    <p class="card-text">Pre-built integrations with popular farm management platforms.</p>
+                                    <a href="/agriverse-caas/capabilities/{{ capability_id }}/platforms" class="btn btn-sm btn-outline-primary">View Platforms</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">Specifications</h2>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush mb-0">
+                        {% if capability_id == 1 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Supported Sensors</span>
+                            <span class="text-muted">12+ sensor types</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Measurement Frequency</span>
+                            <span class="text-muted">15 min - 24 hrs</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Connectivity</span>
+                            <span class="text-muted">Cellular, LoRaWAN, WiFi</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Battery Life</span>
+                            <span class="text-muted">Up to 2 years</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Data Retention</span>
+                            <span class="text-muted">5 years</span>
+                        </li>
+                        {% elif capability_id == 2 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Supported Crops</span>
+                            <span class="text-muted">50+ crop types</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Identification Accuracy</span>
+                            <span class="text-muted">94-98%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Processing Time</span>
+                            <span class="text-muted">1-3 seconds</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Detectable Conditions</span>
+                            <span class="text-muted">200+ diseases & deficiencies</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Integration</span>
+                            <span class="text-muted">Mobile, Web, API</span>
+                        </li>
+                        {% elif capability_id == 3 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Compatible Systems</span>
+                            <span class="text-muted">Drip, Pivot, Sprinkler</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Weather Integration</span>
+                            <span class="text-muted">7-day forecast</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Water Savings</span>
+                            <span class="text-muted">20-40%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Control Options</span>
+                            <span class="text-muted">Auto, Manual, Scheduled</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Field Management</span>
+                            <span class="text-muted">Unlimited zones</span>
+                        </li>
+                        {% elif capability_id == 4 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Prediction Accuracy</span>
+                            <span class="text-muted">±7-10%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Forecast Horizon</span>
+                            <span class="text-muted">Up to 4 months</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Satellite Imagery</span>
+                            <span class="text-muted">1-5 days interval</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Data Sources</span>
+                            <span class="text-muted">25+ integrated sources</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Update Frequency</span>
+                            <span class="text-muted">Weekly</span>
+                        </li>
+                        {% elif capability_id == 5 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Forecast Accuracy</span>
+                            <span class="text-muted">85-95%</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Forecast Range</span>
+                            <span class="text-muted">10 days detailed, 30 days extended</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Resolution</span>
+                            <span class="text-muted">1km² grid</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Weather Parameters</span>
+                            <span class="text-muted">20+ parameters monitored</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Update Frequency</span>
+                            <span class="text-muted">Hourly</span>
+                        </li>
+                        {% elif capability_id == 6 %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Blockchain Type</span>
+                            <span class="text-muted">Hyperledger, Ethereum</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Integration Options</span>
+                            <span class="text-muted">API, SDK, QR, RFID</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Supply Chain Nodes</span>
+                            <span class="text-muted">Unlimited</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Compliance Standards</span>
+                            <span class="text-muted">FSMA, GDPR, HACCP</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Transaction Capacity</span>
+                            <span class="text-muted">10,000+ TPS</span>
+                        </li>
+                        {% else %}
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>API Format</span>
+                            <span class="text-muted">REST / JSON</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Authentication</span>
+                            <span class="text-muted">OAuth 2.0, API Key</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>Data Storage</span>
+                            <span class="text-muted">Cloud-based</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>SDK Support</span>
+                            <span class="text-muted">JavaScript, Python, Java</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between px-0">
+                            <span>SLA Uptime</span>
+                            <span class="text-muted">99.9%</span>
+                        </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">Pricing</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="pricingOption" id="pricingBasic" checked>
+                            <label class="form-check-label" for="pricingBasic">
+                                <span class="d-block h5 mb-0">Basic</span>
+                                <span class="d-block text-muted small">For small farms</span>
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="pricingOption" id="pricingPro">
+                            <label class="form-check-label" for="pricingPro">
+                                <span class="d-block h5 mb-0">Professional</span>
+                                <span class="d-block text-muted small">For medium operations</span>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="pricingOption" id="pricingEnterprise">
+                            <label class="form-check-label" for="pricingEnterprise">
+                                <span class="d-block h5 mb-0">Enterprise</span>
+                                <span class="d-block text-muted small">For large agribusinesses</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-light rounded">
+                        <div class="h3 mb-0">$499<span class="text-muted small">/month</span></div>
+                        <div class="text-muted small mb-3">billed annually</div>
+                        <ul class="list-unstyled mb-4 text-start">
+                            <li class="mb-2 d-flex align-items-center">
+                                <i data-feather="check" class="text-success me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Up to 500 acres</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i data-feather="check" class="text-success me-2" style="width: 16px; height: 16px;"></i>
+                                <span>5 user accounts</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i data-feather="check" class="text-success me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Standard support</span>
+                            </li>
+                            <li class="mb-2 d-flex align-items-center">
+                                <i data-feather="check" class="text-success me-2" style="width: 16px; height: 16px;"></i>
+                                <span>API access</span>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <i data-feather="check" class="text-success me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Weekly data updates</span>
+                            </li>
+                        </ul>
+                        <a href="/agriverse-caas/capabilities/{{ capability_id }}/pricing" class="btn btn-primary w-100">View All Plans</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">Case Studies</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="list-group list-group-flush mb-0">
+                        <a href="/agriverse-caas/case-studies/1" class="list-group-item list-group-item-action px-0">
+                            <h3 class="h6 mb-1">Robertson Farms</h3>
+                            <p class="text-muted small mb-0">30% yield increase in wheat production through precision agriculture</p>
+                        </a>
+                        <a href="/agriverse-caas/case-studies/2" class="list-group-item list-group-item-action px-0">
+                            <h3 class="h6 mb-1">Green Valley Cooperative</h3>
+                            <p class="text-muted small mb-0">Reduced water consumption by 40% while maintaining productivity</p>
+                        </a>
+                        <a href="/agriverse-caas/case-studies/3" class="list-group-item list-group-item-action px-0">
+                            <h3 class="h6 mb-1">Harvest Solutions Inc.</h3>
+                            <p class="text-muted small mb-0">Implemented complete supply chain traceability for premium pricing</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

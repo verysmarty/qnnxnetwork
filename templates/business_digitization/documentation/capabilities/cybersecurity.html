@@ -1,0 +1,1144 @@
+{% extends "layout.html" %}
+
+{% block title %}Cybersecurity Documentation | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Cybersecurity</li>
+                </ol>
+            </nav>
+            <h1>Cybersecurity</h1>
+            <p class="lead">Enterprise-grade security monitoring and protection for your digital business ecosystem</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top pt-3">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#features" class="list-group-item list-group-item-action">Key Features</a>
+                <a href="#security-layers" class="list-group-item list-group-item-action">Security Layers</a>
+                <a href="#compliance" class="list-group-item list-group-item-action">Compliance & Standards</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Options</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/user-guide">User Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api-reference">API Reference</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/capabilities/cybersecurity">Cybersecurity Capability</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Overview</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Cybersecurity capability within the Business Digitization domain provides comprehensive security monitoring, protection, and compliance management for your digital business ecosystem. Built on the Qnnex protocol framework, this capability ensures the security and integrity of your data and systems while enabling secure business operations.</p>
+                    
+                    <p>As digital threats evolve and regulatory requirements increase, our Cybersecurity capability delivers proactive protection through multi-layered security controls, continuous monitoring, and automated threat response capabilities.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Benefits:</strong>
+                        <ul class="mb-0">
+                            <li>Protect critical business data and systems from evolving cyber threats</li>
+                            <li>Maintain compliance with industry regulations and security standards</li>
+                            <li>Detect and respond to security incidents in real-time</li>
+                            <li>Minimize business disruption from security events</li>
+                            <li>Gain visibility into your security posture across your digital ecosystem</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="features">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Key Features</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="shield" class="me-2"></i>Threat Protection</h5>
+                                    <ul>
+                                        <li>Advanced firewall capabilities</li>
+                                        <li>Intrusion detection and prevention</li>
+                                        <li>Malware and virus protection</li>
+                                        <li>DDoS attack mitigation</li>
+                                        <li>Web application firewall (WAF)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="eye" class="me-2"></i>Security Monitoring</h5>
+                                    <ul>
+                                        <li>Real-time security event monitoring</li>
+                                        <li>Behavioral analytics and anomaly detection</li>
+                                        <li>Log collection and analysis</li>
+                                        <li>Security information and event management (SIEM)</li>
+                                        <li>Continuous vulnerability scanning</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="lock" class="me-2"></i>Identity & Access Control</h5>
+                                    <ul>
+                                        <li>Multi-factor authentication (MFA)</li>
+                                        <li>Single sign-on (SSO) integration</li>
+                                        <li>Role-based access control (RBAC)</li>
+                                        <li>Privileged access management</li>
+                                        <li>User activity monitoring</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="activity" class="me-2"></i>Incident Response</h5>
+                                    <ul>
+                                        <li>Automated threat response workflows</li>
+                                        <li>Security incident management</li>
+                                        <li>Forensic analysis capabilities</li>
+                                        <li>Breach notification templates</li>
+                                        <li>Post-incident reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="file-text" class="me-2"></i>Compliance Management</h5>
+                                    <ul>
+                                        <li>Regulatory compliance frameworks</li>
+                                        <li>Policy enforcement and monitoring</li>
+                                        <li>Compliance reporting dashboards</li>
+                                        <li>Audit trail and evidence collection</li>
+                                        <li>Risk assessment and management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="database" class="me-2"></i>Data Protection</h5>
+                                    <ul>
+                                        <li>Data encryption (at rest and in transit)</li>
+                                        <li>Data loss prevention (DLP)</li>
+                                        <li>Sensitive data discovery</li>
+                                        <li>Privacy controls and management</li>
+                                        <li>Secure data sharing capabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="security-layers">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Security Layers</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Cybersecurity capability implements a multi-layered defense approach to provide comprehensive protection:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">1. Network Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Protects the boundaries of your digital infrastructure and controls data flow between networks.</p>
+                                    <ul>
+                                        <li>Advanced firewall protection</li>
+                                        <li>Network segmentation</li>
+                                        <li>Traffic filtering and inspection</li>
+                                        <li>VPN and secure remote access</li>
+                                        <li>Network monitoring and analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">2. Endpoint Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Secures individual devices that connect to your network and access business systems.</p>
+                                    <ul>
+                                        <li>Endpoint detection and response (EDR)</li>
+                                        <li>Device encryption</li>
+                                        <li>Application control</li>
+                                        <li>Patch management</li>
+                                        <li>Mobile device management (MDM)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">3. Application Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Ensures that applications are developed, deployed, and operated securely.</p>
+                                    <ul>
+                                        <li>Secure software development lifecycle</li>
+                                        <li>Application vulnerability scanning</li>
+                                        <li>API security</li>
+                                        <li>Runtime application self-protection (RASP)</li>
+                                        <li>Container and microservices security</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">4. Data Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Protects the confidentiality, integrity, and availability of sensitive information.</p>
+                                    <ul>
+                                        <li>Encryption key management</li>
+                                        <li>Data classification and tagging</li>
+                                        <li>Database activity monitoring</li>
+                                        <li>Data access controls</li>
+                                        <li>Data backup and recovery</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">5. Identity Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Manages and protects user identities and access privileges.</p>
+                                    <ul>
+                                        <li>Identity governance and administration</li>
+                                        <li>Privileged account management</li>
+                                        <li>Authentication mechanisms</li>
+                                        <li>Directory services security</li>
+                                        <li>Identity threat detection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-dark">
+                                    <h5 class="card-title mb-0 text-white">6. Security Operations</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Monitors, detects, investigates, and responds to security threats and incidents.</p>
+                                    <ul>
+                                        <li>Security operations center (SOC)</li>
+                                        <li>Threat intelligence integration</li>
+                                        <li>Incident response automation</li>
+                                        <li>Digital forensics capabilities</li>
+                                        <li>Security metrics and reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="fs-5">Defense-in-Depth Strategy</h3>
+                    <p>Our layered security approach follows the defense-in-depth principle, ensuring that if one security control fails, others remain in place to protect your assets:</p>
+                    
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/business_digitization/security_layers.svg') }}" alt="Defense-in-Depth Security Model" class="img-fluid" style="max-width: 800px;">
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Best Practice:</strong> While the Cybersecurity capability provides robust protection, we recommend implementing a comprehensive security program that also includes physical security measures, security awareness training, and regular security assessments.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="compliance">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Compliance & Standards</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Cybersecurity capability helps organizations meet regulatory requirements and industry standards through built-in compliance frameworks and controls:</p>
+                    
+                    <h3 class="fs-5">Supported Compliance Frameworks</h3>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Framework</th>
+                                    <th>Description</th>
+                                    <th>Key Controls</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>ISO 27001</td>
+                                    <td>International standard for information security management</td>
+                                    <td>Risk assessment, security policy, access control, cryptography</td>
+                                </tr>
+                                <tr>
+                                    <td>NIST Cybersecurity Framework</td>
+                                    <td>Risk management framework developed by the US National Institute of Standards and Technology</td>
+                                    <td>Identify, Protect, Detect, Respond, Recover functions</td>
+                                </tr>
+                                <tr>
+                                    <td>PCI DSS</td>
+                                    <td>Payment Card Industry Data Security Standard</td>
+                                    <td>Cardholder data protection, network security, vulnerability management</td>
+                                </tr>
+                                <tr>
+                                    <td>GDPR</td>
+                                    <td>General Data Protection Regulation for personal data protection in the EU</td>
+                                    <td>Data subject rights, consent management, breach notification</td>
+                                </tr>
+                                <tr>
+                                    <td>CCPA/CPRA</td>
+                                    <td>California Privacy laws for consumer data protection</td>
+                                    <td>Consumer rights, data inventories, opt-out mechanisms</td>
+                                </tr>
+                                <tr>
+                                    <td>SOC 2</td>
+                                    <td>Service Organization Control report focused on security, availability, and confidentiality</td>
+                                    <td>Access controls, system operations, risk management, monitoring</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5">Compliance Management Features</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Compliance Monitoring</h5>
+                                    <ul>
+                                        <li>Continuous control monitoring</li>
+                                        <li>Compliance dashboards and scorecards</li>
+                                        <li>Automated control testing</li>
+                                        <li>Compliance gap analysis</li>
+                                        <li>Remediation tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Policy Management</h5>
+                                    <ul>
+                                        <li>Policy library and templates</li>
+                                        <li>Policy distribution and acknowledgment</li>
+                                        <li>Exceptions management</li>
+                                        <li>Policy compliance reporting</li>
+                                        <li>Version control and history</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Audit Management</h5>
+                                    <ul>
+                                        <li>Audit planning and scheduling</li>
+                                        <li>Evidence collection automation</li>
+                                        <li>Audit workflow management</li>
+                                        <li>Findings and recommendations tracking</li>
+                                        <li>Audit report generation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Risk Management</h5>
+                                    <ul>
+                                        <li>Risk assessment frameworks</li>
+                                        <li>Risk register and prioritization</li>
+                                        <li>Control mapping to risks</li>
+                                        <li>Risk treatment planning</li>
+                                        <li>Key risk indicators (KRIs)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Integration Options</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Cybersecurity capability integrates seamlessly with your existing security infrastructure and other Qnnex platform capabilities:</p>
+                    
+                    <h3 class="fs-5">Built-in Qnnex Platform Integrations</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Business Intelligence</h5>
+                                    <p class="card-text">Incorporate security metrics and KPIs into your business analytics dashboards</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/business-intelligence" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">E-Commerce Security</h5>
+                                    <p class="card-text">Protect online transactions and customer data with specialized security controls</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Process Automation</h5>
+                                    <p class="card-text">Automate security workflows and responses to detected threats</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/process-automation" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">Security Tool Integrations</h3>
+                    <p>Connect with popular security tools and platforms:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Supported Tools</th>
+                                    <th>Integration Capabilities</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>SIEM Systems</td>
+                                    <td>Splunk, IBM QRadar, Microsoft Sentinel, Elastic Security</td>
+                                    <td>Log forwarding, alert integration, incident synchronization</td>
+                                </tr>
+                                <tr>
+                                    <td>Endpoint Security</td>
+                                    <td>CrowdStrike, SentinelOne, Microsoft Defender, Carbon Black</td>
+                                    <td>Threat intelligence sharing, endpoint status, response actions</td>
+                                </tr>
+                                <tr>
+                                    <td>Vulnerability Management</td>
+                                    <td>Tenable, Qualys, Rapid7, OpenVAS</td>
+                                    <td>Scan results, vulnerability metrics, remediation tracking</td>
+                                </tr>
+                                <tr>
+                                    <td>Identity Providers</td>
+                                    <td>Okta, Azure AD, Ping Identity, ForgeRock</td>
+                                    <td>SSO, user provisioning, authentication events</td>
+                                </tr>
+                                <tr>
+                                    <td>Threat Intelligence</td>
+                                    <td>Recorded Future, ThreatConnect, AlienVault OTX</td>
+                                    <td>Indicator import, threat feeds, intelligence enrichment</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Custom Integration Options</h3>
+                    <p>Extend the Cybersecurity capability with custom integrations:</p>
+                    <ul>
+                        <li><strong>REST API:</strong> Comprehensive API for custom security tool integration</li>
+                        <li><strong>Webhooks:</strong> Event-based integration for real-time security notifications</li>
+                        <li><strong>SIEM Connectors:</strong> Custom log formats and forwarding for specialized SIEM systems</li>
+                        <li><strong>SOAR Integration:</strong> Security orchestration, automation and response platform connectors</li>
+                        <li><strong>Custom Security Controls:</strong> Develop and implement organization-specific security measures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="implementation">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Implementation Guide</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Implementation Process</h3>
+                    
+                    <div class="accordion" id="implementationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Phase 1: Assessment & Planning
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Conduct security risk assessment</li>
+                                        <li>Identify compliance requirements</li>
+                                        <li>Evaluate existing security controls</li>
+                                        <li>Define security objectives and policies</li>
+                                        <li>Develop implementation roadmap</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Security assessment report and implementation plan
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Phase 2: Core Security Implementation
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Configure network security controls</li>
+                                        <li>Implement identity and access management</li>
+                                        <li>Set up data protection capabilities</li>
+                                        <li>Deploy endpoint security controls</li>
+                                        <li>Establish security monitoring infrastructure</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Functional security infrastructure with baseline controls
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Phase 3: Advanced Security Capabilities
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Configure threat detection and response</li>
+                                        <li>Implement security analytics</li>
+                                        <li>Set up compliance frameworks</li>
+                                        <li>Develop incident response procedures</li>
+                                        <li>Configure security dashboards and reporting</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Advanced security capabilities and monitoring system
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Phase 4: Integration & Testing
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Integrate with existing security tools</li>
+                                        <li>Connect to other Qnnex platform capabilities</li>
+                                        <li>Conduct security testing and validation</li>
+                                        <li>Perform simulated attack exercises</li>
+                                        <li>Validate compliance controls</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Integrated and tested security ecosystem
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Phase 5: Operationalization & Maintenance
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Develop security operations procedures</li>
+                                        <li>Train security team and stakeholders</li>
+                                        <li>Establish continuous improvement process</li>
+                                        <li>Implement security metrics and KPIs</li>
+                                        <li>Create security governance structure</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Operational security program with governance framework
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Implementation Timeline</h3>
+                    <p>Typical implementation timeframes vary based on complexity:</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Implementation Type</th>
+                                    <th>Estimated Timeline</th>
+                                    <th>Key Considerations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic Security Implementation</td>
+                                    <td>4-8 weeks</td>
+                                    <td>Core security controls with limited customization</td>
+                                </tr>
+                                <tr>
+                                    <td>Standard Security Implementation</td>
+                                    <td>8-12 weeks</td>
+                                    <td>Comprehensive security with moderate customization</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise Security Implementation</td>
+                                    <td>12-24 weeks</td>
+                                    <td>Advanced security program with extensive integration and compliance requirements</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="case-studies">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Case Studies</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Financial Services Security Transformation</h5>
+                                    <p class="card-text">A mid-sized financial institution implemented our Cybersecurity capability to strengthen their security posture and meet regulatory requirements.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Growing threat landscape targeting financial sector</li>
+                                        <li>Complex compliance requirements (PCI-DSS, SOX)</li>
+                                        <li>Limited visibility into security events</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Comprehensive security controls implementation</li>
+                                        <li>Advanced threat detection and response</li>
+                                        <li>Automated compliance management</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>89% reduction in security incidents</li>
+                                        <li>42% decrease in compliance management effort</li>
+                                        <li>60% improvement in threat detection time</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/financial-security" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Healthcare Data Protection</h5>
+                                    <p class="card-text">A healthcare provider enhanced their data security and privacy controls using our Cybersecurity capability.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Protecting sensitive patient information</li>
+                                        <li>Meeting HIPAA compliance requirements</li>
+                                        <li>Securing diverse healthcare systems</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Data-centric security architecture</li>
+                                        <li>Healthcare-specific compliance framework</li>
+                                        <li>Integrated security monitoring across systems</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>100% compliance with HIPAA requirements</li>
+                                        <li>75% reduction in data security risks</li>
+                                        <li>53% improvement in security incident response time</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/healthcare-security" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/case-studies?capability=cybersecurity" class="btn btn-primary">View All Cybersecurity Case Studies</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-reference">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">API Reference</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Cybersecurity capability exposes the following API endpoints:</p>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Security Management APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/security/v1/threats</code></td>
+                                        <td>GET</td>
+                                        <td>List detected security threats</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/threats/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed threat information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/incidents</code></td>
+                                        <td>GET</td>
+                                        <td>List security incidents</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/incidents/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update incident status and details</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/threats/{id}/mitigate</code></td>
+                                        <td>POST</td>
+                                        <td>Apply threat mitigation action</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Compliance APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/security/v1/compliance/frameworks</code></td>
+                                        <td>GET</td>
+                                        <td>List available compliance frameworks</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/compliance/controls</code></td>
+                                        <td>GET</td>
+                                        <td>List security controls</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/compliance/assessments</code></td>
+                                        <td>GET</td>
+                                        <td>List compliance assessments</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/compliance/assessments</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new compliance assessment</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/compliance/reports</code></td>
+                                        <td>GET</td>
+                                        <td>Generate compliance reports</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Security Analytics APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/security/v1/analytics/metrics</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve security metrics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/analytics/trends</code></td>
+                                        <td>GET</td>
+                                        <td>Get security trend analysis</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/analytics/dashboard</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve security dashboard data</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/security/v1/analytics/risks</code></td>
+                                        <td>GET</td>
+                                        <td>Get risk assessment data</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <p><strong>Full API Documentation:</strong> For complete API details including request/response schemas, authentication, and additional endpoints, visit the <a href="/business-digitization/documentation/api-reference#security">Cybersecurity API Reference</a>.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3 class="fs-5">API Implementation Example</h3>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                            <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                                <pre><code>import requests
+import datetime
+
+# Configuration
+base_url = "https://api.qnnex.io/business-digitization/security"
+api_key = "YOUR_API_KEY"
+
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": f"Bearer {api_key}"
+}
+
+# Example: Get recent security threats
+def get_threats(severity=None, days=7, limit=20):
+    params = {
+        "limit": limit,
+        "start_date": (datetime.datetime.now() - datetime.timedelta(days=days)).isoformat()
+    }
+    
+    if severity:
+        params["severity"] = severity
+        
+    response = requests.get(
+        f"{base_url}/v1/threats",
+        headers=headers,
+        params=params
+    )
+    
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example: Mitigate a security threat
+def mitigate_threat(threat_id, action, notes=None):
+    payload = {
+        "action": action,
+        "notes": notes
+    }
+    
+    response = requests.post(
+        f"{base_url}/v1/threats/{threat_id}/mitigate",
+        headers=headers,
+        json=payload
+    )
+    
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example: Get security compliance status
+def get_compliance_status(framework='iso27001'):
+    response = requests.get(
+        f"{base_url}/v1/compliance/frameworks/{framework}/status",
+        headers=headers
+    )
+    
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example usage
+high_severity_threats = get_threats(severity='high', days=30)
+
+if high_severity_threats and len(high_severity_threats['items']) > 0:
+    # Mitigate the first high severity threat
+    threat_id = high_severity_threats['items'][0]['id']
+    mitigation_result = mitigate_threat(
+        threat_id, 
+        action='isolate',
+        notes='Automated isolation of suspected compromised system'
+    )
+
+# Get ISO 27001 compliance status
+iso_compliance = get_compliance_status('iso27001')</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                                <pre><code>// Configuration
+const baseUrl = 'https://api.qnnex.io/business-digitization/security';
+const apiKey = 'YOUR_API_KEY';
+
+const headers = {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${apiKey}`
+};
+
+// Example: Get recent security threats
+async function getThreats(severity = null, days = 7, limit = 20) {
+  const startDate = new Date();
+  startDate.setDate(startDate.getDate() - days);
+  
+  const params = new URLSearchParams({
+    limit: limit.toString(),
+    start_date: startDate.toISOString()
+  });
+  
+  if (severity) {
+    params.append('severity', severity);
+  }
+  
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/threats?${params.toString()}`,
+      { headers }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example: Mitigate a security threat
+async function mitigateThreat(threatId, action, notes = null) {
+  const payload = {
+    action: action
+  };
+  
+  if (notes) {
+    payload.notes = notes;
+  }
+  
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/threats/${threatId}/mitigate`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example: Get security compliance status
+async function getComplianceStatus(framework = 'iso27001') {
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/compliance/frameworks/${framework}/status`,
+      { headers }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example usage
+getThreats('high', 30).then(highSeverityThreats => {
+  if (highSeverityThreats && highSeverityThreats.items.length > 0) {
+    // Mitigate the first high severity threat
+    const threatId = highSeverityThreats.items[0].id;
+    return mitigateThreat(
+      threatId, 
+      'isolate',
+      'Automated isolation of suspected compromised system'
+    );
+  }
+}).then(mitigationResult => {
+  console.log('Mitigation result:', mitigationResult);
+});
+
+// Get ISO 27001 compliance status
+getComplianceStatus('iso27001').then(isoCompliance => {
+  console.log('ISO 27001 compliance status:', isoCompliance);
+});</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('.list-group-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Update active state
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Add active class to current section based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.card');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

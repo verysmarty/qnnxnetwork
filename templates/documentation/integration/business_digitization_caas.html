@@ -1,0 +1,738 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization CaaS Technical Specification | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>Business Digitization CaaS Technical Specification</h1>
+            <p class="lead">Comprehensive technical specifications for the Business Digitization Capability as a Service (CaaS) platform.</p>
+            <div class="badge bg-info text-white mb-2">NEW</div> <span class="small text-light">Version 1.0.0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4 sticky-top" style="top: 20px;">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">System Architecture</a>
+                <a href="#tech-stack" class="list-group-item list-group-item-action">Technology Stack</a>
+                <a href="#api" class="list-group-item list-group-item-action">API Design</a>
+                <a href="#data-models" class="list-group-item list-group-item-action">Data Models</a>
+                <a href="#security" class="list-group-item list-group-item-action">Security Architecture</a>
+                <a href="#scaling" class="list-group-item list-group-item-action">Scaling & Performance</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Methods</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-body">
+                    <h2>Overview</h2>
+                    <p>The Business Digitization CaaS is an enterprise-grade platform that provides modular, API-first business capabilities to accelerate digital transformation initiatives. It is designed to enable organizations to rapidly integrate advanced business functionality into their applications without building complex infrastructure.</p>
+                    
+                    <div class="alert alert-info">
+                        <h5>Key Technical Characteristics</h5>
+                        <ul class="mb-0">
+                            <li>Microservices architecture with loosely-coupled components</li>
+                            <li>Container-based deployment using Kubernetes orchestration</li>
+                            <li>Event-driven messaging for asynchronous communication</li>
+                            <li>RESTful and GraphQL API interfaces for flexibility</li>
+                            <li>Multi-tenant data architecture with strict isolation</li>
+                            <li>Horizontally scalable to support enterprise workloads</li>
+                            <li>Comprehensive observability with distributed tracing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="architecture">
+                <div class="card-body">
+                    <h2>System Architecture</h2>
+                    <p>The Business Digitization CaaS uses a layered architecture pattern to promote separation of concerns and modularity:</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Layer</th>
+                                    <th>Components</th>
+                                    <th>Responsibilities</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Client Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>API SDKs</li>
+                                            <li>Client Libraries</li>
+                                            <li>Developer Portal</li>
+                                        </ul>
+                                    </td>
+                                    <td>Provides tools and interfaces for developers to interact with the Business Digitization capabilities</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>API Gateway Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>API Gateway</li>
+                                            <li>Authentication Service</li>
+                                            <li>Rate Limiter</li>
+                                            <li>Request Router</li>
+                                        </ul>
+                                    </td>
+                                    <td>Handles authentication, authorization, request routing, rate limiting, and client communication</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Capability Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>Business Intelligence</li>
+                                            <li>Process Automation</li>
+                                            <li>E-commerce</li>
+                                            <li>CRM</li>
+                                            <li>Digital Marketing</li>
+                                            <li>Cybersecurity</li>
+                                        </ul>
+                                    </td>
+                                    <td>Domain-specific business capabilities, implemented as independent microservices with their own internal logic</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Integration Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>Integration Hub</li>
+                                            <li>Connector Framework</li>
+                                            <li>Transformation Service</li>
+                                            <li>Event Bus</li>
+                                        </ul>
+                                    </td>
+                                    <td>Handles integration with external systems, data transformation, and event propagation</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Data Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>Transactional Databases</li>
+                                            <li>OLAP Databases</li>
+                                            <li>Data Lake</li>
+                                            <li>Caching Services</li>
+                                            <li>Data Access Services</li>
+                                        </ul>
+                                    </td>
+                                    <td>Manages all data operations, storage, and retrieval with multi-tenancy support</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Infrastructure Layer</strong></td>
+                                    <td>
+                                        <ul>
+                                            <li>Container Orchestration</li>
+                                            <li>Service Mesh</li>
+                                            <li>Monitoring</li>
+                                            <li>Logging</li>
+                                            <li>Security Controls</li>
+                                        </ul>
+                                    </td>
+                                    <td>Provides the foundation for running and managing the platform services</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h5>Architecture Diagram</h5>
+                    <div class="text-center mb-3">
+                        <img src="/static/images/business_digitization_architecture.svg" alt="Business Digitization CaaS Architecture" class="img-fluid">
+                    </div>
+                    <p class="small text-muted text-center">Business Digitization CaaS System Architecture Diagram</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="tech-stack">
+                <div class="card-body">
+                    <h2>Technology Stack</h2>
+                    <p>The Business Digitization CaaS platform is built using the following technologies:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-primary text-white">
+                                    <h5 class="mb-0">Backend Services</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Languages:</strong> Go, Python, Node.js</li>
+                                        <li><strong>Frameworks:</strong> FastAPI, Express.js, Echo</li>
+                                        <li><strong>Messaging:</strong> Kafka, RabbitMQ</li>
+                                        <li><strong>API:</strong> REST, GraphQL, gRPC</li>
+                                        <li><strong>Process Management:</strong> Temporal, Prefect</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-success text-white">
+                                    <h5 class="mb-0">Data Management</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Transactional:</strong> PostgreSQL, MongoDB</li>
+                                        <li><strong>Analytics:</strong> Snowflake, ClickHouse</li>
+                                        <li><strong>Cache:</strong> Redis, Memcached</li>
+                                        <li><strong>ETL:</strong> Apache Airflow, dbt</li>
+                                        <li><strong>Search:</strong> Elasticsearch, Algolia</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-warning text-dark">
+                                    <h5 class="mb-0">Infrastructure</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Containerization:</strong> Docker, Kubernetes</li>
+                                        <li><strong>Service Mesh:</strong> Istio, Linkerd</li>
+                                        <li><strong>Cloud Providers:</strong> AWS, GCP, Azure</li>
+                                        <li><strong>IaC:</strong> Terraform, Pulumi</li>
+                                        <li><strong>CI/CD:</strong> GitHub Actions, ArgoCD</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-info text-white">
+                                    <h5 class="mb-0">Observability</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Monitoring:</strong> Prometheus, Grafana</li>
+                                        <li><strong>Logging:</strong> Loki, Elastic Stack</li>
+                                        <li><strong>Tracing:</strong> Jaeger, Zipkin</li>
+                                        <li><strong>Alerting:</strong> AlertManager, PagerDuty</li>
+                                        <li><strong>Profiling:</strong> Pyroscope, pprof</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api">
+                <div class="card-body">
+                    <h2>API Design</h2>
+                    <p>The Business Digitization CaaS platform provides a consistent API design across all capabilities:</p>
+                    
+                    <div class="alert alert-secondary mb-4">
+                        <h5>API Principles</h5>
+                        <ul>
+                            <li><strong>Resource-Oriented:</strong> APIs follow REST principles with resources as nouns</li>
+                            <li><strong>Versioned:</strong> All APIs are versioned in the URL path</li>
+                            <li><strong>Consistent:</strong> Common patterns for pagination, filtering, and error handling</li>
+                            <li><strong>Documented:</strong> OpenAPI/Swagger specification for all endpoints</li>
+                            <li><strong>Secure:</strong> OAuth2/JWT authentication and fine-grained authorization</li>
+                        </ul>
+                    </div>
+                    
+                    <h5>API Standards</h5>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Aspect</th>
+                                    <th>Standard</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Base URL</td>
+                                    <td><code>https://api.qnnex.io/business-digitization/v1</code></td>
+                                    <td>All endpoints are under this base URL</td>
+                                </tr>
+                                <tr>
+                                    <td>Resource Path</td>
+                                    <td>Plural nouns for collections</td>
+                                    <td><code>/capabilities</code>, <code>/integrations</code></td>
+                                </tr>
+                                <tr>
+                                    <td>HTTP Methods</td>
+                                    <td>Standard HTTP verbs</td>
+                                    <td>GET, POST, PUT, DELETE</td>
+                                </tr>
+                                <tr>
+                                    <td>Status Codes</td>
+                                    <td>Standard HTTP status codes</td>
+                                    <td>200, 201, 400, 401, 403, 404, 500</td>
+                                </tr>
+                                <tr>
+                                    <td>Query Parameters</td>
+                                    <td>For filtering, sorting, pagination</td>
+                                    <td><code>?limit=10&offset=20&sort=name</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Response Format</td>
+                                    <td>JSON with consistent structure</td>
+                                    <td><code>{"data": [...], "meta": {...}}</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Error Format</td>
+                                    <td>Standard error object</td>
+                                    <td><code>{"error": {"code": "...", "message": "..."}}</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Authentication</td>
+                                    <td>Bearer token in Authorization header</td>
+                                    <td><code>Authorization: Bearer &lt;token&gt;</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h5>API Gateway Features</h5>
+                    <ul>
+                        <li><strong>Rate Limiting:</strong> Configurable rate limits per client</li>
+                        <li><strong>Request Validation:</strong> Schema validation before processing</li>
+                        <li><strong>Response Transformation:</strong> Data mapping and formatting</li>
+                        <li><strong>Caching:</strong> Response caching for improved performance</li>
+                        <li><strong>Analytics:</strong> Detailed usage metrics and logging</li>
+                        <li><strong>Circuit Breaking:</strong> Prevent cascading failures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="data-models">
+                <div class="card-body">
+                    <h2>Data Models</h2>
+                    <p>The Business Digitization CaaS platform uses a multi-tenant data architecture with the following key models:</p>
+                    
+                    <div class="accordion mb-4" id="dataModelAccordion">
+                        <div class="accordion-item">
+                            <h5 class="accordion-header" id="headingCapability">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCapability" aria-expanded="true" aria-controls="collapseCapability">
+                                    Capability Model
+                                </button>
+                            </h5>
+                            <div id="collapseCapability" class="accordion-collapse collapse show" aria-labelledby="headingCapability" data-bs-parent="#dataModelAccordion">
+                                <div class="accordion-body">
+                                    <pre class="bg-light p-3">
+{
+  "id": "uuid",
+  "name": "string",
+  "description": "string",
+  "category": "string",
+  "version": "string",
+  "status": "enum(active, deprecated, draft)",
+  "pricing_tier": "string",
+  "rate_limits": {
+    "requests_per_minute": "integer",
+    "requests_per_day": "integer"
+  },
+  "endpoints": [
+    {
+      "path": "string",
+      "method": "string",
+      "description": "string",
+      "parameters": [...]
+    }
+  ],
+  "metadata": {
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "created_by": "string"
+  }
+}
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h5 class="accordion-header" id="headingIntegration">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIntegration" aria-expanded="false" aria-controls="collapseIntegration">
+                                    Integration Model
+                                </button>
+                            </h5>
+                            <div id="collapseIntegration" class="accordion-collapse collapse" aria-labelledby="headingIntegration" data-bs-parent="#dataModelAccordion">
+                                <div class="accordion-body">
+                                    <pre class="bg-light p-3">
+{
+  "id": "uuid",
+  "name": "string",
+  "description": "string",
+  "tenant_id": "uuid",
+  "capabilities": ["capability_id", ...],
+  "configuration": {
+    "webhook_url": "string",
+    "notification_settings": {...},
+    "custom_parameters": {...}
+  },
+  "status": "enum(active, inactive, suspended)",
+  "usage_statistics": {
+    "total_requests": "integer",
+    "last_active": "timestamp",
+    "average_response_time": "float"
+  },
+  "security": {
+    "api_key_id": "uuid",
+    "allowed_origins": ["string", ...],
+    "ip_allowlist": ["string", ...]
+  },
+  "metadata": {
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "created_by": "string"
+  }
+}
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h5 class="accordion-header" id="headingTenant">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTenant" aria-expanded="false" aria-controls="collapseTenant">
+                                    Tenant Model
+                                </button>
+                            </h5>
+                            <div id="collapseTenant" class="accordion-collapse collapse" aria-labelledby="headingTenant" data-bs-parent="#dataModelAccordion">
+                                <div class="accordion-body">
+                                    <pre class="bg-light p-3">
+{
+  "id": "uuid",
+  "name": "string",
+  "organization_id": "uuid",
+  "subscription_plan": "string",
+  "contact_information": {
+    "admin_email": "string",
+    "technical_contact": "string",
+    "phone": "string"
+  },
+  "billing_information": {
+    "billing_id": "string",
+    "payment_method": "string",
+    "billing_address": {...}
+  },
+  "settings": {
+    "data_retention_days": "integer",
+    "timezone": "string",
+    "default_language": "string",
+    "notification_preferences": {...}
+  },
+  "status": "enum(active, suspended, trial)",
+  "metadata": {
+    "created_at": "timestamp",
+    "updated_at": "timestamp",
+    "trial_expires_at": "timestamp"
+  }
+}
+                                    </pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5>Multi-Tenancy Approach</h5>
+                    <p>The platform implements a hybrid multi-tenancy approach:</p>
+                    <ul>
+                        <li><strong>Database-per-tenant:</strong> For customers with strict isolation requirements</li>
+                        <li><strong>Schema-based isolation:</strong> For standard enterprise customers</li>
+                        <li><strong>Row-level security:</strong> For SMB customers sharing resources</li>
+                    </ul>
+                    
+                    <p>Each approach provides different levels of isolation, performance, and cost efficiency, allowing the platform to serve various customer segments with appropriate security and resource allocation.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="security">
+                <div class="card-body">
+                    <h2>Security Architecture</h2>
+                    <p>Security is designed into every layer of the Business Digitization CaaS platform:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h5 class="mb-0">Identity & Access Management</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>OAuth2 and OpenID Connect</li>
+                                        <li>Role-Based Access Control (RBAC)</li>
+                                        <li>Fine-grained permissions</li>
+                                        <li>Multi-factor authentication</li>
+                                        <li>API key management</li>
+                                        <li>JWT with short expiration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h5 class="mb-0">Data Protection</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>Encryption at rest (AES-256)</li>
+                                        <li>Encryption in transit (TLS 1.3)</li>
+                                        <li>Field-level encryption for sensitive data</li>
+                                        <li>Data masking and tokenization</li>
+                                        <li>Key management service</li>
+                                        <li>Secure backup and recovery</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h5 class="mb-0">Network Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>DDoS protection</li>
+                                        <li>Web Application Firewall</li>
+                                        <li>IP allowlisting</li>
+                                        <li>Network segmentation</li>
+                                        <li>Private service connections</li>
+                                        <li>Intrusion detection systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-danger text-white">
+                                    <h5 class="mb-0">Operational Security</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li>Continuous vulnerability scanning</li>
+                                        <li>Penetration testing program</li>
+                                        <li>Security incident response</li>
+                                        <li>Audit logging and monitoring</li>
+                                        <li>Secure CI/CD pipeline</li>
+                                        <li>Security Information and Event Management (SIEM)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5>Compliance Frameworks</h5>
+                    <p>The Business Digitization CaaS platform is designed to comply with the following standards and regulations:</p>
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <span class="badge bg-secondary p-2">ISO 27001</span>
+                        <span class="badge bg-secondary p-2">SOC 2 Type II</span>
+                        <span class="badge bg-secondary p-2">GDPR</span>
+                        <span class="badge bg-secondary p-2">CCPA</span>
+                        <span class="badge bg-secondary p-2">PCI DSS</span>
+                        <span class="badge bg-secondary p-2">NIST 800-53</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="scaling">
+                <div class="card-body">
+                    <h2>Scaling & Performance</h2>
+                    <p>The Business Digitization CaaS platform is designed for high performance and horizontal scalability:</p>
+                    
+                    <h5>Performance Targets</h5>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Metric</th>
+                                    <th>Target</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Request Latency (p95)</td>
+                                    <td>&lt; 300ms</td>
+                                    <td>For standard API calls</td>
+                                </tr>
+                                <tr>
+                                    <td>Request Latency (p99)</td>
+                                    <td>&lt; 800ms</td>
+                                    <td>For standard API calls</td>
+                                </tr>
+                                <tr>
+                                    <td>Throughput</td>
+                                    <td>30,000+ TPS</td>
+                                    <td>Per region deployment</td>
+                                </tr>
+                                <tr>
+                                    <td>Availability</td>
+                                    <td>99.99%</td>
+                                    <td>Enterprise SLA tier</td>
+                                </tr>
+                                <tr>
+                                    <td>Recovery Point Objective</td>
+                                    <td>&lt; 5 minutes</td>
+                                    <td>Data loss tolerance in disaster</td>
+                                </tr>
+                                <tr>
+                                    <td>Recovery Time Objective</td>
+                                    <td>&lt; 30 minutes</td>
+                                    <td>Time to restore service in disaster</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h5>Scaling Strategies</h5>
+                    <ul>
+                        <li><strong>Horizontal Scaling:</strong> All services are designed to scale horizontally</li>
+                        <li><strong>Auto-scaling:</strong> Kubernetes HPA based on CPU, memory, and custom metrics</li>
+                        <li><strong>Database Scaling:</strong> Read replicas, sharding, and connection pooling</li>
+                        <li><strong>Caching Strategy:</strong> Multi-level caching with Redis and CDN</li>
+                        <li><strong>Global Distribution:</strong> Multi-region deployment with traffic routing</li>
+                        <li><strong>Load Shedding:</strong> Graceful degradation during peak loads</li>
+                    </ul>
+                    
+                    <h5>Performance Optimization Techniques</h5>
+                    <ul>
+                        <li><strong>Asynchronous Processing:</strong> Non-blocking operations for I/O-bound tasks</li>
+                        <li><strong>Database Query Optimization:</strong> Indexing, query tuning, and data denormalization</li>
+                        <li><strong>Connection Pooling:</strong> Reuse database connections for efficiency</li>
+                        <li><strong>Bulk Operations:</strong> Batch processing for high-volume data</li>
+                        <li><strong>Compression:</strong> Response compression for reduced bandwidth</li>
+                        <li><strong>Content Delivery Network:</strong> Edge caching for static resources</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-body">
+                    <h2>Integration Methods</h2>
+                    <p>The Business Digitization CaaS platform provides multiple methods for integration with client applications and external systems:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">REST API</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Primary integration method with standard HTTP methods and JSON payloads.</p>
+                                    <h6>Features:</h6>
+                                    <ul>
+                                        <li>OpenAPI/Swagger documentation</li>
+                                        <li>Versioned endpoints</li>
+                                        <li>Authentication via API keys or OAuth2</li>
+                                        <li>Rate limiting and throttling</li>
+                                        <li>CORS support for browser applications</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer text-end">
+                                    <a href="/business-digitization/documentation/api/rest" class="btn btn-sm btn-outline-primary">API Reference</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">GraphQL API</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Query-based API for flexible data retrieval with reduced overhead.</p>
+                                    <h6>Features:</h6>
+                                    <ul>
+                                        <li>Schema-based type system</li>
+                                        <li>Client-specified queries</li>
+                                        <li>Reduced network requests</li>
+                                        <li>Introspection for documentation</li>
+                                        <li>Subscriptions for real-time updates</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer text-end">
+                                    <a href="/business-digitization/documentation/api/graphql" class="btn btn-sm btn-outline-primary">API Reference</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Webhooks</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Event-driven integration for real-time notifications and updates.</p>
+                                    <h6>Features:</h6>
+                                    <ul>
+                                        <li>HTTP callbacks for events</li>
+                                        <li>Event filtering and customization</li>
+                                        <li>Signature verification for security</li>
+                                        <li>Automatic retry with exponential backoff</li>
+                                        <li>Event history and replay capability</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer text-end">
+                                    <a href="/business-digitization/documentation/api/webhooks" class="btn btn-sm btn-outline-primary">Webhook Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">SDK Libraries</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Official client libraries for popular programming languages.</p>
+                                    <h6>Supported Languages:</h6>
+                                    <ul>
+                                        <li>JavaScript/TypeScript (Node.js & Browser)</li>
+                                        <li>Python</li>
+                                        <li>Java</li>
+                                        <li>Go</li>
+                                        <li>PHP</li>
+                                        <li>Ruby</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer text-end">
+                                    <a href="/business-digitization/documentation/sdk" class="btn btn-sm btn-outline-primary">SDK Reference</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5>Integration Patterns</h5>
+                    <p>The platform supports several integration patterns to accommodate different use cases:</p>
+                    <ul>
+                        <li><strong>Direct API Calls:</strong> Synchronous request-response pattern</li>
+                        <li><strong>Event-Driven:</strong> Asynchronous communication via webhooks and message queues</li>
+                        <li><strong>Batch Processing:</strong> Bulk operations for large datasets</li>
+                        <li><strong>Data Sync:</strong> Bi-directional synchronization with external systems</li>
+                        <li><strong>Microservice Composition:</strong> Building composite services across capabilities</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('.list-group-item').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            window.scrollTo({
+                top: targetElement.offsetTop - 20,
+                behavior: 'smooth'
+            });
+        });
+    });
+</script>
+{% endblock %}

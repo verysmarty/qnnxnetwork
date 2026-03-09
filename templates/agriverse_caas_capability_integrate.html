@@ -1,0 +1,426 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ capability.name }} Integration | Agriverse CaaS | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-integration">Agriverse Integration</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas/capabilities/{{ capability.id }}">{{ capability.name }}</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Integrate</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h1 class="card-title">{{ capability.name }}</h1>
+                    <p class="text-muted">{{ capability.category }} by {{ capability.provider_name }}</p>
+                    <p class="lead">{{ capability.description }}</p>
+                    
+                    {% if tier %}
+                    <div class="alert alert-info">
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <strong>Selected Plan: {{ tier.name }}</strong>
+                                <div>{{ tier.price }} {{ tier.billing_period }}</div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <h2 class="h4 mt-4 mb-3">Integration Steps</h2>
+                    
+                    <div class="accordion" id="integrationSteps">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1" aria-expanded="true" aria-controls="collapse1">
+                                    1. Register for API Access
+                                </button>
+                            </h2>
+                            <div id="collapse1" class="accordion-collapse collapse show" aria-labelledby="heading1" data-bs-parent="#integrationSteps">
+                                <div class="accordion-body">
+                                    <p>To begin using the {{ capability.name }} capability, you first need to register for API access.</p>
+                                    <ol>
+                                        <li>Create a developer account on the <a href="/agriverse-caas/developer-portal">Agriverse Developer Portal</a></li>
+                                        <li>Navigate to "My Applications" and click "Create New Application"</li>
+                                        <li>Enter your application details and select "{{ capability.name }}" from the capabilities list</li>
+                                        <li>Submit your application for review</li>
+                                    </ol>
+                                    <p>Once approved, you'll receive your API credentials within 1-2 business days.</p>
+                                    <a href="/agriverse-caas/developer-portal" class="btn btn-primary">Go to Developer Portal</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2" aria-expanded="false" aria-controls="collapse2">
+                                    2. Set Up Authentication
+                                </button>
+                            </h2>
+                            <div id="collapse2" class="accordion-collapse collapse" aria-labelledby="heading2" data-bs-parent="#integrationSteps">
+                                <div class="accordion-body">
+                                    <p>The {{ capability.name }} API uses OAuth 2.0 for authentication. Here's how to set it up:</p>
+                                    <ol>
+                                        <li>Retrieve your client ID and client secret from the developer portal</li>
+                                        <li>Generate an access token using the client credentials flow</li>
+                                        <li>Include the access token in your API requests</li>
+                                    </ol>
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-header">Example Authentication Request</div>
+                                        <div class="card-body">
+                                            <pre><code>curl -X POST https://api.agriverse.io/oauth2/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=client_credentials&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET"</code></pre>
+                                        </div>
+                                    </div>
+                                    <p>For more details, see the <a href="/docs/agriverse/authentication">Authentication Documentation</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3" aria-expanded="false" aria-controls="collapse3">
+                                    3. Make Your First API Call
+                                </button>
+                            </h2>
+                            <div id="collapse3" class="accordion-collapse collapse" aria-labelledby="heading3" data-bs-parent="#integrationSteps">
+                                <div class="accordion-body">
+                                    <p>Let's make a test API call to ensure your integration is working:</p>
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-header">Example API Request</div>
+                                        <div class="card-body">
+                                            <pre><code>curl -X GET https://api.agriverse.io/{{ capability.name | lower | replace(" ", "-") }}/v1/status \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN"</code></pre>
+                                        </div>
+                                    </div>
+                                    <p>You should receive a response confirming that the API is operational.</p>
+                                    <p>For a list of all available endpoints, see the <a href="/docs/agriverse/{{ capability.name | lower | replace(" ", "-") }}">{{ capability.name }} API Reference</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4" aria-expanded="false" aria-controls="collapse4">
+                                    4. Integrate with Your Application
+                                </button>
+                            </h2>
+                            <div id="collapse4" class="accordion-collapse collapse" aria-labelledby="heading4" data-bs-parent="#integrationSteps">
+                                <div class="accordion-body">
+                                    <p>Now that you've established connectivity, you can integrate the {{ capability.name }} capability into your application:</p>
+                                    <h5>Using our SDKs</h5>
+                                    <p>We provide SDKs for several programming languages to simplify integration:</p>
+                                    <div class="row mb-3">
+                                        <div class="col">
+                                            <a href="/download/sdk/agriverse-python" class="btn btn-outline-secondary w-100">Python SDK</a>
+                                        </div>
+                                        <div class="col">
+                                            <a href="/download/sdk/agriverse-javascript" class="btn btn-outline-secondary w-100">JavaScript SDK</a>
+                                        </div>
+                                        <div class="col">
+                                            <a href="/download/sdk/agriverse-java" class="btn btn-outline-secondary w-100">Java SDK</a>
+                                        </div>
+                                    </div>
+                                    <h5>Direct API Integration</h5>
+                                    <p>If you prefer to work directly with our REST API, refer to the integration examples in our <a href="/docs/agriverse/integration-examples">integration guide</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="heading5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5" aria-expanded="false" aria-controls="collapse5">
+                                    5. Monitor and Optimize
+                                </button>
+                            </h2>
+                            <div id="collapse5" class="accordion-collapse collapse" aria-labelledby="heading5" data-bs-parent="#integrationSteps">
+                                <div class="accordion-body">
+                                    <p>Once your integration is complete, you can monitor its performance and usage:</p>
+                                    <ol>
+                                        <li>Use the <a href="/agriverse-caas/analytics-dashboard">Analytics Dashboard</a> to track API usage, performance metrics, and errors</li>
+                                        <li>Set up <a href="/agriverse-caas/alerts">alerts</a> for important events or unusual activity</li>
+                                        <li>Optimize your integration based on performance data and user feedback</li>
+                                    </ol>
+                                    <p>Remember to check for API updates and new features regularly on our <a href="/agriverse-caas/changelog">changelog</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Code Samples</h2>
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="java-tab" data-bs-toggle="tab" data-bs-target="#java" type="button" role="tab" aria-controls="java" aria-selected="false">Java</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border border-top-0" id="myTabContent">
+                        <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                            <pre><code># Install the SDK
+# pip install agriverse-sdk
+
+from agriverse.client import AgriverseClient
+from agriverse.auth import ClientCredentials
+
+# Initialize the client with your credentials
+auth = ClientCredentials(
+    client_id="YOUR_CLIENT_ID",
+    client_secret="YOUR_CLIENT_SECRET"
+)
+client = AgriverseClient(auth=auth)
+
+# Access the {{ capability.name }} capability
+{{ capability.name | lower | replace(" ", "_") }} = client.get_capability("{{ capability.name | lower | replace(" ", "-") }}")
+
+# Make an API call
+result = {{ capability.name | lower | replace(" ", "_") }}.process_data({
+    "field_id": "field_12345",
+    "start_date": "2025-01-01",
+    "end_date": "2025-04-30"
+})
+
+print(f"Result: {result}")</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                            <pre><code>// Install the SDK
+// npm install agriverse-sdk
+
+const { AgriverseClient, ClientCredentials } = require('agriverse-sdk');
+
+// Initialize the client with your credentials
+const auth = new ClientCredentials({
+  clientId: 'YOUR_CLIENT_ID',
+  clientSecret: 'YOUR_CLIENT_SECRET'
+});
+
+const client = new AgriverseClient({ auth });
+
+// Access the {{ capability.name }} capability
+async function main() {
+  try {
+    const {{ capability.name | lower | replace(" ", "_") }} = client.getCapability('{{ capability.name | lower | replace(" ", "-") }}');
+    
+    // Make an API call
+    const result = await {{ capability.name | lower | replace(" ", "_") }}.processData({
+      fieldId: 'field_12345',
+      startDate: '2025-01-01',
+      endDate: '2025-04-30'
+    });
+    
+    console.log('Result:', result);
+  } catch (error) {
+    console.error('Error:', error);
+  }
+}
+
+main();</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="java" role="tabpanel" aria-labelledby="java-tab">
+                            <pre><code>// Add the SDK to your project
+// Maven: com.agriverse:agriverse-sdk:1.0.0
+
+import com.agriverse.client.AgriverseClient;
+import com.agriverse.auth.ClientCredentials;
+import com.agriverse.capability.Capability;
+import java.util.HashMap;
+import java.util.Map;
+
+public class Example {
+    public static void main(String[] args) {
+        // Initialize the client with your credentials
+        ClientCredentials auth = new ClientCredentials(
+            "YOUR_CLIENT_ID",
+            "YOUR_CLIENT_SECRET"
+        );
+        
+        AgriverseClient client = new AgriverseClient(auth);
+        
+        try {
+            // Access the {{ capability.name }} capability
+            Capability {{ capability.name | lower | replace(" ", "_") }} = client.getCapability("{{ capability.name | lower | replace(" ", "-") }}");
+            
+            // Make an API call
+            Map<String, String> params = new HashMap<>();
+            params.put("fieldId", "field_12345");
+            params.put("startDate", "2025-01-01");
+            params.put("endDate", "2025-04-30");
+            
+            Map<String, Object> result = {{ capability.name | lower | replace(" ", "_") }}.processData(params);
+            
+            System.out.println("Result: " + result);
+        } catch (Exception e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Support Resources</h2>
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">Documentation</h5>
+                                    <p class="card-text flex-grow-1">Comprehensive guides, API references, and examples for {{ capability.name }}.</p>
+                                    <a href="/docs/agriverse/{{ capability.name | lower | replace(" ", "-") }}" class="btn btn-outline-primary mt-auto">View Docs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">Developer Community</h5>
+                                    <p class="card-text flex-grow-1">Join discussions, ask questions, and share your integration experiences.</p>
+                                    <a href="/agriverse-caas/community" class="btn btn-outline-primary mt-auto">Visit Community</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body d-flex flex-column">
+                                    <h5 class="card-title">Technical Support</h5>
+                                    <p class="card-text flex-grow-1">Get help from our technical support team for integration issues.</p>
+                                    <a href="/agriverse-caas/support" class="btn btn-outline-primary mt-auto">Contact Support</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">Selected Plan</h3>
+                    {% if tier %}
+                    <div class="card mb-3 border-primary">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="h5 mb-0">{{ tier.name }}</h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="display-6 mb-3 text-center">{{ tier.price }}</div>
+                            <p class="text-center text-muted mb-4">{{ tier.billing_period }}</p>
+                            <hr>
+                            <h5 class="h6 mb-3">Features:</h5>
+                            <ul class="mb-0">
+                                {% for feature in tier.features %}
+                                <li>{{ feature }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        <div class="card-footer text-center">
+                            <a href="/agriverse-caas/checkout?capability={{ capability.id }}&tier={{ tier.id }}" class="btn btn-primary">Subscribe Now</a>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <p class="text-center mb-0">No plan selected. <a href="/agriverse-caas/capabilities/{{ capability.id }}">View pricing options</a>.</p>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">Integration Checklist</h3>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="" id="check1">
+                        <label class="form-check-label" for="check1">
+                            Register for API access
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="" id="check2">
+                        <label class="form-check-label" for="check2">
+                            Set up authentication
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="" id="check3">
+                        <label class="form-check-label" for="check3">
+                            Make a test API call
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="" id="check4">
+                        <label class="form-check-label" for="check4">
+                            Integrate with your application
+                        </label>
+                    </div>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="checkbox" value="" id="check5">
+                        <label class="form-check-label" for="check5">
+                            Set up monitoring
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-body">
+                    <h3 class="h5 mb-3">Need Help?</h3>
+                    <p>Our integration specialists are ready to assist you with your implementation.</p>
+                    <a href="/agriverse-caas/schedule-consultation" class="btn btn-outline-primary w-100 mb-2">Schedule Consultation</a>
+                    <a href="mailto:support@agriverse.io" class="btn btn-outline-secondary w-100">Email Support</a>
+                </div>
+            </div>
+            
+            <div class="card mb-4 border-0 shadow-sm">
+                <div class="card-header">
+                    <h3 class="h5 mb-0">Related Capabilities</h3>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for related in related_capabilities %}
+                    <a href="/agriverse-caas/capabilities/{{ related.id }}" class="list-group-item list-group-item-action">
+                        <div class="d-flex w-100 justify-content-between">
+                            <h5 class="mb-1">{{ related.name }}</h5>
+                        </div>
+                        <p class="mb-1 text-muted small">{{ related.description }}</p>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Integration steps tracking (just for demo functionality)
+        const checkboxes = document.querySelectorAll('.form-check-input');
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // In a real app, this would save progress to the user's profile
+                console.log('Checkbox updated:', this.id, this.checked);
+            });
+        });
+    });
+</script>
+{% endblock %}

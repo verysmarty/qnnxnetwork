@@ -1,0 +1,541 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex API Documentation{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h1 class="mb-0">API <span class="text-primary">Documentation</span></h1>
+                    </div>
+                    <p class="lead">Comprehensive documentation for the Qnnex Platform API.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Documentation Navigation -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary bg-opacity-25">
+                    <h5 class="mb-0">API Categories</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                        <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                        <a href="#core-api" class="list-group-item list-group-item-action">Core API</a>
+                        {% if api_id %}
+                        <a href="#{{ api_id }}" class="list-group-item list-group-item-action active">{{ api_id|capitalize }} API</a>
+                        {% endif %}
+                        <a href="#rate-limiting" class="list-group-item list-group-item-action">Rate Limiting</a>
+                        <a href="#error-handling" class="list-group-item list-group-item-action">Error Handling</a>
+                        <a href="#webhooks" class="list-group-item list-group-item-action">Webhooks</a>
+                        <a href="#sdk" class="list-group-item list-group-item-action">SDKs</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-secondary bg-opacity-25">
+                    <h5 class="mb-0">Domain APIs</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="/api/docs/analytics" class="list-group-item list-group-item-action {% if api_id == 'analytics' %}active{% endif %}">Business Intelligence</a>
+                        <a href="/api/docs/ml" class="list-group-item list-group-item-action {% if api_id == 'ml' %}active{% endif %}">Machine Learning</a>
+                        <a href="/api/docs/nlp" class="list-group-item list-group-item-action {% if api_id == 'nlp' %}active{% endif %}">NLP Engine</a>
+                        <a href="/api/docs/blockchain" class="list-group-item list-group-item-action {% if api_id == 'blockchain' %}active{% endif %}">Blockchain</a>
+                        <a href="/api/docs/ecommerce" class="list-group-item list-group-item-action {% if api_id == 'ecommerce' %}active{% endif %}">E-Commerce</a>
+                        <a href="/api/docs/payments" class="list-group-item list-group-item-action {% if api_id == 'payments' %}active{% endif %}">Payments</a>
+                        <a href="/api/docs/credit" class="list-group-item list-group-item-action {% if api_id == 'credit' %}active{% endif %}">Credit Scoring</a>
+                        <a href="/api/docs/lending" class="list-group-item list-group-item-action {% if api_id == 'lending' %}active{% endif %}">Lending</a>
+                        <a href="/api/docs/insurance" class="list-group-item list-group-item-action {% if api_id == 'insurance' %}active{% endif %}">Insurance</a>
+                        <a href="/api/docs/gateway" class="list-group-item list-group-item-action {% if api_id == 'gateway' %}active{% endif %}">API Gateway</a>
+                        <a href="/api/docs/supply-chain" class="list-group-item list-group-item-action {% if api_id == 'supply-chain' %}active{% endif %}">Supply Chain</a>
+                        <a href="/api/docs/health-tech" class="list-group-item list-group-item-action {% if api_id == 'health-tech' %}active{% endif %}">Health Tech</a>
+                        <a href="/api/docs/business-digitization" class="list-group-item list-group-item-action {% if api_id == 'business-digitization' %}active{% endif %}">Business Digitization</a>
+                        <a href="/api/docs/urban-cleantech" class="list-group-item list-group-item-action {% if api_id == 'urban-cleantech' %}active{% endif %}">Urban & Cleantech</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="overview" class="border-bottom pb-2 mb-3">Overview</h2>
+                    <p>The Qnnex Platform API allows developers to integrate and interact with the Qnnex network and its capabilities. This API provides access to the entire suite of Qnnex features, including domain-specific functionalities, core network services, and administrative operations.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Base URL:</strong> <code>https://api.qnnex.io/v1</code>
+                    </div>
+                    
+                    <p>All API requests must use HTTPS. Requests made over plain HTTP will be rejected. API requests without authentication will fail unless accessing public endpoints.</p>
+                </div>
+            </div>
+            
+            {% if api_id %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="{{ api_id }}" class="border-bottom pb-2 mb-3">{{ api_id|capitalize }} API</h2>
+                    
+                    <!-- Dynamic content based on the API ID -->
+                    {% if api_id == 'analytics' %}
+                        <p>The Analytics API provides access to business intelligence and data analytics capabilities of the Qnnex platform. Use this API to retrieve transaction data, generate reports, and access dashboards.</p>
+                        
+                        <h4 class="mt-4">Key Endpoints</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/api/analytics/transactions</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve transaction analytics with filtering capabilities</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/analytics/participants</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve participant activity metrics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/analytics/domains</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve domain-specific metrics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/analytics/performance</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve system performance metrics</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/reports/generate</code></td>
+                                        <td>POST</td>
+                                        <td>Generate custom reports based on provided parameters</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    {% elif api_id == 'ml' %}
+                        <p>The Machine Learning API provides access to predictive modeling, clustering, classification, and other ML capabilities of the Qnnex platform.</p>
+                        
+                        <h4 class="mt-4">Key Endpoints</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/api/ml/predict</code></td>
+                                        <td>POST</td>
+                                        <td>Generate predictions using trained models</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/ml/train</code></td>
+                                        <td>POST</td>
+                                        <td>Train a new machine learning model</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/ml/models</code></td>
+                                        <td>GET</td>
+                                        <td>List available machine learning models</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/api/ml/models/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get details of a specific model</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <p>Documentation for the {{ api_id|capitalize }} API is currently being updated. Please check back soon for comprehensive documentation.</p>
+                        
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i> This section is under construction. For immediate assistance, please contact our developer support.
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="authentication" class="border-bottom pb-2 mb-3">Authentication</h2>
+                    <p>The Qnnex API uses API keys for authentication. You can obtain an API key from your Qnnex dashboard.</p>
+                    
+                    <h4>API Key Authentication</h4>
+                    <p>Include your API key in the request header:</p>
+                    <div class="bg-dark text-light p-3 rounded mb-3">
+                        <code>Authorization: Bearer YOUR_API_KEY</code>
+                    </div>
+                    
+                    <h4>Example Request</h4>
+                    <div class="bg-dark text-light p-3 rounded">
+<pre><code>curl -X GET \
+  https://api.qnnex.io/v1/api/analytics/transactions \
+  -H 'Authorization: Bearer YOUR_API_KEY' \
+  -H 'Content-Type: application/json'</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="core-api" class="border-bottom pb-2 mb-3">Core API</h2>
+                    <p>The Core API provides access to fundamental Qnnex platform capabilities that span across all domains.</p>
+                    
+                    <h4 class="mt-4">Key Endpoints</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/v1/registry/participants</code></td>
+                                    <td>GET</td>
+                                    <td>List all participants in the network</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/registry/participants/{id}</code></td>
+                                    <td>GET</td>
+                                    <td>Retrieve details of a specific participant</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/transactions</code></td>
+                                    <td>GET</td>
+                                    <td>List transactions with filtering capabilities</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/transactions/{id}</code></td>
+                                    <td>GET</td>
+                                    <td>Retrieve details of a specific transaction</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/transactions/initiate</code></td>
+                                    <td>POST</td>
+                                    <td>Initiate a new cross-app transaction</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/domains</code></td>
+                                    <td>GET</td>
+                                    <td>List all available domains</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/cross-app/discovery</code></td>
+                                    <td>GET</td>
+                                    <td>Discover services across different apps</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/v1/cross-app/verify</code></td>
+                                    <td>POST</td>
+                                    <td>Verify compatibility between apps for transactions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h4 class="mt-4">Cross-App Transaction Capabilities</h4>
+                    <p>One of the core capabilities of the Qnnex platform is enabling transactions between users of different third-party applications across all domains (Agriverse, Health Tech, Business Digitization, and Urban & Cleantech).</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Feature:</strong> Qnnex allows a third-party app in one domain to interact with users of another third-party app in any domain and execute transactions seamlessly across applications.
+                    </div>
+                    
+                    <h5>Example Cross-App Transaction Flow</h5>
+                    <div class="bg-dark text-light p-3 rounded mb-3">
+<pre><code>// 1. Discover services in another app
+GET /v1/cross-app/discovery?domain=health_tech&service_type=diagnostic
+
+// 2. Verify compatibility
+POST /v1/cross-app/verify
+{
+  "source_app_id": "app_farm_management_123",
+  "target_app_id": "app_telemedicine_456",
+  "transaction_type": "service_booking"
+}
+
+// 3. Initiate the cross-app transaction
+POST /v1/transactions/initiate
+{
+  "source_app_id": "app_farm_management_123",
+  "source_user_id": "user_987",
+  "target_app_id": "app_telemedicine_456",
+  "target_service_id": "service_789",
+  "transaction_details": {
+    "type": "service_booking",
+    "amount": 125.00,
+    "currency": "USD",
+    "metadata": {
+      "appointment_time": "2025-05-10T14:30:00Z",
+      "service_name": "Diagnostic Test"
+    }
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h5>Cross-App Capabilities by Domain</h5>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Domain</th>
+                                    <th>Cross-App Transaction Types</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Agriverse</td>
+                                    <td>Product purchases, service bookings, data sharing, equipment rental</td>
+                                </tr>
+                                <tr>
+                                    <td>Health Tech</td>
+                                    <td>Patient data exchange, healthcare service bookings, medical supply purchases, insurance verification</td>
+                                </tr>
+                                <tr>
+                                    <td>Business Digitization</td>
+                                    <td>E-commerce transactions, B2B services, digital marketing, business verification</td>
+                                </tr>
+                                <tr>
+                                    <td>Urban & Cleantech</td>
+                                    <td>Energy trading, service requests, city service integrations, mobility coordination</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="rate-limiting" class="border-bottom pb-2 mb-3">Rate Limiting</h2>
+                    <p>The Qnnex API implements rate limiting to ensure fair usage and system stability. Rate limits vary based on your subscription tier.</p>
+                    
+                    <div class="table-responsive mt-3">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Rate Limit</th>
+                                    <th>Burst Limit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic</td>
+                                    <td>100 requests/minute</td>
+                                    <td>150 requests/minute</td>
+                                </tr>
+                                <tr>
+                                    <td>Professional</td>
+                                    <td>500 requests/minute</td>
+                                    <td>750 requests/minute</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise</td>
+                                    <td>2,000 requests/minute</td>
+                                    <td>3,000 requests/minute</td>
+                                </tr>
+                                <tr>
+                                    <td>Custom</td>
+                                    <td>Varies</td>
+                                    <td>Varies</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p>Rate limit information is included in the response headers:</p>
+                    <ul>
+                        <li><code>X-Rate-Limit-Limit</code>: The maximum number of requests allowed in the current period</li>
+                        <li><code>X-Rate-Limit-Remaining</code>: The number of requests remaining in the current period</li>
+                        <li><code>X-Rate-Limit-Reset</code>: The time at which the current rate limit period resets (UTC epoch seconds)</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="error-handling" class="border-bottom pb-2 mb-3">Error Handling</h2>
+                    <p>The Qnnex API uses conventional HTTP response codes to indicate the success or failure of an API request.</p>
+                    
+                    <h4>HTTP Status Codes</h4>
+                    <div class="table-responsive mt-3">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Status Code</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>200 - OK</td>
+                                    <td>Request was successful</td>
+                                </tr>
+                                <tr>
+                                    <td>201 - Created</td>
+                                    <td>Resource was successfully created</td>
+                                </tr>
+                                <tr>
+                                    <td>400 - Bad Request</td>
+                                    <td>Request was invalid or cannot be served</td>
+                                </tr>
+                                <tr>
+                                    <td>401 - Unauthorized</td>
+                                    <td>Authentication failed or user doesn't have permissions</td>
+                                </tr>
+                                <tr>
+                                    <td>403 - Forbidden</td>
+                                    <td>The request is understood but it has been refused</td>
+                                </tr>
+                                <tr>
+                                    <td>404 - Not Found</td>
+                                    <td>The requested resource could not be found</td>
+                                </tr>
+                                <tr>
+                                    <td>429 - Too Many Requests</td>
+                                    <td>Rate limit has been exceeded</td>
+                                </tr>
+                                <tr>
+                                    <td>500 - Internal Server Error</td>
+                                    <td>An error occurred on the server</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h4 class="mt-4">Error Response Format</h4>
+                    <p>Error responses include a JSON object with the following structure:</p>
+                    <div class="bg-dark text-light p-3 rounded">
+<pre><code>{
+  "error": {
+    "code": "error_code",
+    "message": "A human-readable error message",
+    "details": [
+      {
+        "field": "specific_field",
+        "message": "Field-specific error message"
+      }
+    ]
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 id="webhooks" class="border-bottom pb-2 mb-3">Webhooks</h2>
+                    <p>Qnnex provides webhooks to notify your application when an event happens in your account. Use webhooks to asynchronously receive notifications about events.</p>
+                    
+                    <h4>Setting Up Webhooks</h4>
+                    <p>To set up a webhook:</p>
+                    <ol>
+                        <li>Go to the API section of your Qnnex Dashboard</li>
+                        <li>Navigate to Webhooks</li>
+                        <li>Click "Add Endpoint"</li>
+                        <li>Enter the URL of your endpoint</li>
+                        <li>Select the events you wish to subscribe to</li>
+                        <li>Save your webhook configuration</li>
+                    </ol>
+                    
+                    <h4 class="mt-4">Webhook Payload Format</h4>
+                    <div class="bg-dark text-light p-3 rounded">
+<pre><code>{
+  "id": "webhook_event_id",
+  "created": "timestamp",
+  "type": "event.type",
+  "data": {
+    // Event-specific data
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 id="sdk" class="border-bottom pb-2 mb-3">SDKs</h2>
+                    <p>Qnnex provides official client libraries for several programming languages to simplify API integration.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-0 bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5><i class="fab fa-js me-2"></i> JavaScript</h5>
+                                    <p>For browser and Node.js applications</p>
+                                    <div class="bg-dark text-light p-2 rounded">
+                                        <code>npm install qnnex-js-sdk</code>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-0 bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5><i class="fab fa-python me-2"></i> Python</h5>
+                                    <p>For Python applications</p>
+                                    <div class="bg-dark text-light p-2 rounded">
+                                        <code>pip install qnnex-python</code>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-0 bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5><i class="fab fa-java me-2"></i> Java</h5>
+                                    <p>For Java applications</p>
+                                    <div class="bg-dark text-light p-2 rounded">
+                                        <code>implementation 'io.qnnex:qnnex-java:1.0.0'</code>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100 border-0 bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5><i class="fab fa-php me-2"></i> PHP</h5>
+                                    <p>For PHP applications</p>
+                                    <div class="bg-dark text-light p-2 rounded">
+                                        <code>composer require qnnex/qnnex-php</code>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary mt-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

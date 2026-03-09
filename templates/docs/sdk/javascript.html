@@ -1,0 +1,114 @@
+{% extends "layout.html" %}
+
+{% block title %}JavaScript SDK | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/sdk">SDK</a></li>
+                    <li class="breadcrumb-item active">JavaScript</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">JavaScript SDK</h1>
+            <p class="lead text-muted">Complete guide to the Qnnex JavaScript SDK for browser and Node.js</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light"><h2 class="h5 mb-0">SDK Languages</h2></div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/sdk/javascript" class="list-group-item list-group-item-action active">JavaScript</a>
+                            <a href="/docs/sdk/python" class="list-group-item list-group-item-action">Python</a>
+                            <a href="/docs/sdk/java" class="list-group-item list-group-item-action">Java</a>
+                            <a href="/docs/sdk/php" class="list-group-item list-group-item-action">PHP</a>
+                            <a href="/docs/sdk/go" class="list-group-item list-group-item-action">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Installation</h2>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code># Using npm
+npm install @qnnex/sdk
+
+# Using yarn
+yarn add @qnnex/sdk
+
+# Using pnpm
+pnpm add @qnnex/sdk</code></pre>
+                    </div>
+                    
+                    <h2 class="h3 mt-5 mb-4">Quick Start</h2>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>import { QnnexClient } from '@qnnex/sdk';
+
+// Initialize the client
+const client = new QnnexClient({
+  apiKey: process.env.QNNEX_API_KEY,
+  environment: 'production'
+});
+
+// Search for products
+const products = await client.qap.products.search({
+  query: 'organic rice',
+  location: { city: 'Lahore' },
+  limit: 10
+});
+
+// Create an order
+const order = await client.qap.orders.create({
+  sellerId: 'seller_123',
+  items: [{ productId: 'prod_456', quantity: 2 }],
+  deliveryAddress: { ... }
+});</code></pre>
+                    </div>
+                    
+                    <h2 class="h3 mt-5 mb-4">Configuration Options</h2>
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr><th>Option</th><th>Type</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>apiKey</code></td><td>string</td><td>Your Qnnex API key (required)</td></tr>
+                            <tr><td><code>environment</code></td><td>string</td><td>'production' or 'sandbox'</td></tr>
+                            <tr><td><code>timeout</code></td><td>number</td><td>Request timeout in milliseconds</td></tr>
+                            <tr><td><code>retries</code></td><td>number</td><td>Number of retry attempts</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h2 class="h3 mt-5 mb-4">TypeScript Support</h2>
+                    <p>The SDK includes TypeScript definitions out of the box:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>import { QnnexClient, Product, Order } from '@qnnex/sdk';
+
+const client = new QnnexClient({ apiKey: 'xxx' });
+
+// Full type safety
+const product: Product = await client.qap.products.get('prod_123');
+const orders: Order[] = await client.qap.orders.list();</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h4 class="h5">Need Help?</h4>
+                        <p class="mb-0">Check out the <a href="/docs/examples">examples</a> or contact <a href="mailto:support@qnnex.io">support@qnnex.io</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

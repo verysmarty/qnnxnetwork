@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block title %}Multi-Seller Marketplace Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Multi-Seller Marketplace</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Multi-Seller Marketplace</h1>
+            <p class="lead text-muted">Build a complete e-commerce marketplace connecting buyers with multiple sellers</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">JavaScript</span>
+                <span class="badge bg-secondary">React</span>
+                <span class="badge bg-secondary">Node.js</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>This example demonstrates how to build a multi-seller marketplace using the Qnnex platform. The marketplace allows multiple sellers to list products, and buyers can search, compare, and purchase from any seller through a unified interface.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Product listing and catalog management</li>
+                        <li>Search with filters (category, price, location)</li>
+                        <li>Shopping cart and checkout flow</li>
+                        <li>Order management for buyers and sellers</li>
+                        <li>Payment processing integration</li>
+                        <li>Review and rating system</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Architecture</h2>
+                    <div class="bg-light p-4 rounded mb-4">
+                        <pre class="mb-0"><code>┌─────────────────┐     ┌─────────────────┐
+│   React App     │────▶│   Node.js API   │
+│   (Frontend)    │     │   (Backend)     │
+└─────────────────┘     └────────┬────────┘
+                                 │
+                    ┌────────────▼────────────┐
+                    │    Qnnex API Gateway    │
+                    └────────────┬────────────┘
+                                 │
+        ┌───────────┬────────────┼────────────┬───────────┐
+        ▼           ▼            ▼            ▼           ▼
+    Products    Orders      Payments     Sellers     Reviews</code></pre>
+                    </div>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">Product Search</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>const searchProducts = async (query, filters) => {
+  const products = await qnnex.qap.products.search({
+    query,
+    category: filters.category,
+    priceRange: filters.priceRange,
+    location: filters.location,
+    sort: filters.sortBy
+  });
+  return products;
+};</code></pre>
+                    </div>
+                    
+                    <h4 class="h5">Create Order</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>const createOrder = async (cart, deliveryAddress) => {
+  const order = await qnnex.qap.orders.create({
+    items: cart.items.map(item => ({
+      productId: item.product.id,
+      sellerId: item.product.sellerId,
+      quantity: item.quantity
+    })),
+    deliveryAddress,
+    paymentMethod: 'card'
+  });
+  return order;
+};</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-marketplace.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-marketplace" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/sdk/javascript" class="btn btn-outline-primary w-100 mb-2">JavaScript SDK</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

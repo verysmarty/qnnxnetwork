@@ -1,0 +1,658 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex - Pakistan's Digital Commerce Revolution{% endblock %}
+
+{% block head %}
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 0;
+    }
+    
+    .section-divider {
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        margin: 60px 0;
+    }
+    
+    .interactive-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: 2px solid transparent;
+    }
+    
+    .interactive-card:hover {
+        transform: translateY(-5px);
+        border-color: #667eea;
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+    }
+    
+    .layer-section {
+        background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 20px 0;
+    }
+    
+    .metric-card {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 15px;
+        padding: 30px;
+        text-align: center;
+    }
+    
+    .metric-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .architecture-layer {
+        background: #ffffff;
+        border: 2px solid #667eea;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 15px 0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        color: #212529;
+    }
+    
+    .architecture-layer h5,
+    .architecture-layer p,
+    .architecture-layer strong,
+    .architecture-layer ul,
+    .architecture-layer li {
+        color: #212529;
+    }
+    
+    .architecture-layer:hover {
+        background: #f8f9fa;
+        border-color: #764ba2;
+        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.2);
+    }
+    
+    .collapsible-content {
+        display: none;
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #dee2e6;
+        color: #212529;
+    }
+    
+    .pakistan-impact {
+        background: linear-gradient(135deg, #00b894, #00a085);
+        color: white;
+        padding: 60px 0;
+    }
+    
+    .challenge-card {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 10px 0;
+        border: 1px solid #dee2e6;
+        color: #212529;
+    }
+    
+    .challenge-card h5,
+    .challenge-card h6,
+    .challenge-card p {
+        color: #212529;
+    }
+    
+    .progress-bar-custom {
+        height: 25px;
+        border-radius: 15px;
+        background: #e9ecef;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        transition: width 1s ease;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-3 fw-bold mb-4">Pakistan's Digital Commerce Revolution</h1>
+                <p class="lead mb-4">An interactive exploration of Qnnex, the transformative open network protocol that will level Pakistan's e-commerce playing field and empower millions of small businesses.</p>
+                <button class="btn btn-light btn-lg" onclick="document.getElementById('context').scrollIntoView({behavior: 'smooth'})">
+                    <i data-feather="arrow-down" class="me-2"></i>Start Exploring
+                </button>
+            </div>
+            <div class="col-lg-6">
+                <div class="text-center">
+                    <i data-feather="globe" style="width: 200px; height: 200px; color: rgba(255,255,255,0.8);"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <!-- Section 1: The Current Battle -->
+    <section id="context" class="mb-5">
+        <h2 class="display-4 text-center mb-5">1. The Current Battlefield: E-commerce Models in Pakistan</h2>
+        
+        <p class="lead text-center mb-5">To understand why Pakistan needs Qnnex Open Network for Digital Commerce, we first need to understand the two dominant models of e-commerce and how they have shaped our digital marketplace.</p>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card interactive-card h-100" onclick="toggleDetails('inventory-details')">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="p-3 bg-primary rounded-circle me-3">
+                                <i data-feather="package" class="text-white"></i>
+                            </div>
+                            <h4 class="mb-0">Inventory Model</h4>
+                        </div>
+                        <p class="card-text">The platform owns the products, warehouses them, and sells them directly to customers. Think of it as a single, giant online store.</p>
+                        
+                        <div id="inventory-details" class="collapsible-content">
+                            <strong>Control:</strong> Full control over pricing, inventory, and customer experience.<br><br>
+                            <strong>Responsibility:</strong> Manages the entire supply chain from procurement to delivery.<br><br>
+                            <strong>In Pakistan:</strong> Daraz operates primarily on this model, maintaining control over product quality and customer experience.
+                        </div>
+                        
+                        <div class="mt-3">
+                            <span class="badge bg-primary">Click to learn more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="card interactive-card h-100" onclick="toggleDetails('marketplace-details')">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="p-3 bg-success rounded-circle me-3">
+                                <i data-feather="shopping-bag" class="text-white"></i>
+                            </div>
+                            <h4 class="mb-0">Marketplace Model</h4>
+                        </div>
+                        <p class="card-text">The platform is a digital mall, connecting many independent sellers with customers. It doesn't own the goods but facilitates transactions.</p>
+                        
+                        <div id="marketplace-details" class="collapsible-content">
+                            <strong>Control:</strong> Indirect influence via platform policies, algorithms, and seller services.<br><br>
+                            <strong>Responsibility:</strong> Facilitates transactions, but sellers handle their own inventory and fulfillment.<br><br>
+                            <strong>The Challenge:</strong> Dominant platforms often favor specific large sellers, creating barriers for small businesses.
+                        </div>
+                        
+                        <div class="mt-3">
+                            <span class="badge bg-success">Click to learn more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Section 2: The Unfair Fight -->
+    <section class="mb-5">
+        <h2 class="display-4 text-center mb-5">2. The Unfair Fight: Challenges for Pakistani SMEs</h2>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="challenge-card">
+                    <h5><i data-feather="eye-off" class="me-2"></i>Invisible Sellers</h5>
+                    <p>Local Pakistani sellers get lost in a sea of listings, unable to afford the marketing or algorithmic boosts needed for visibility on major platforms.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h5><i data-feather="dollar-sign" class="me-2"></i>Price Wars & Predatory Pricing</h5>
+                    <p>Large platforms sustain deep discounts to eliminate smaller competitors, eventually leading to market dominance where they can set any price.</p>
+                </div>
+                
+                <div class="challenge-card">
+                    <h5><i data-feather="truck" class="me-2"></i>Logistical Nightmares</h5>
+                    <p>High costs for warehousing and delivery, especially outside Karachi, Lahore, and Islamabad, make it hard for small sellers to compete.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Market Power Imbalance in Pakistan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Dominant Platforms Market Control</span>
+                                <span class="fw-bold">85%</span>
+                            </div>
+                            <div class="progress-bar-custom">
+                                <div class="progress-fill bg-danger" style="width: 85%;">85%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Local Sellers Effective Market Access</span>
+                                <span class="fw-bold">20%</span>
+                            </div>
+                            <div class="progress-bar-custom">
+                                <div class="progress-fill bg-warning" style="width: 20%;">20%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Commission Burden on Small Sellers</span>
+                                <span class="fw-bold">25-35%</span>
+                            </div>
+                            <div class="progress-bar-custom">
+                                <div class="progress-fill bg-info" style="width: 30%;">25-35%</div>
+                            </div>
+                        </div>
+                        
+                        <ul class="list-unstyled mt-3">
+                            <li><i data-feather="alert-circle" class="me-2 text-danger"></i>Algorithm Bias: Search results favor platforms' preferred sellers</li>
+                            <li><i data-feather="database" class="me-2 text-warning"></i>Data Monopoly: Customer data locked within platform ecosystems</li>
+                            <li><i data-feather="map-pin" class="me-2 text-info"></i>Limited Rural Reach: Poor service in smaller cities and rural areas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Section 3: The Qnnex Solution -->
+    <section class="mb-5">
+        <h2 class="display-4 text-center mb-5">3. A New Alliance: The Qnnex Solution</h2>
+        
+        <p class="lead text-center mb-5">Qnnex isn't another app or platform, but a revolutionary open network—a set of rules and protocols that allows any buyer and seller application to communicate seamlessly.</p>
+        
+        <div class="row mb-5">
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div class="metric-number">65%</div>
+                    <div>Lower Commissions</div>
+                    <small>Reduced fees for sellers</small>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div class="metric-number">40%</div>
+                    <div>Wider Market Reach</div>
+                    <small>Access to entire network ecosystem</small>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="metric-card">
+                    <div class="metric-number">30%</div>
+                    <div>Better Prices</div>
+                    <small>Increased competition benefits consumers</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Architecture -->
+        <div class="layer-section">
+            <h3 class="text-center mb-4">Qnnex Network Architecture</h3>
+            <p class="text-center mb-4">The network operates as a 'network of networks', facilitating seamless communication between various participants. Click on each layer to explore the components.</p>
+            
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="architecture-layer" onclick="toggleDetails('buyer-layer')">
+                        <h5><i data-feather="smartphone" class="me-2"></i>Buyer Side (Consumer Interface)</h5>
+                        <p class="mb-2"><strong>Buyer Apps:</strong> JazzCash, EasyPaisa, Careem, Foodpanda</p>
+                        <p class="mb-0"><strong>Function:</strong> Consumer-facing applications for browsing and purchasing</p>
+                        
+                        <div id="buyer-layer" class="collapsible-content">
+                            <p>Consumer-facing applications where users browse, search, and purchase products. These apps connect to the Qnnex network to discover products from any seller across Pakistan.</p>
+                            <ul>
+                                <li>Mobile wallets integration (JazzCash, EasyPaisa)</li>
+                                <li>Existing delivery apps expansion</li>
+                                <li>Bank-backed shopping applications</li>
+                                <li>Social commerce platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="architecture-layer" onclick="toggleDetails('network-layer')">
+                        <h5><i data-feather="globe" class="me-2"></i>Network Core Infrastructure</h5>
+                        <p class="mb-2"><strong>Gateway:</strong> Discovery & Routing Hub</p>
+                        <p class="mb-0"><strong>Protocol:</strong> Open APIs & Standards</p>
+                        
+                        <div id="network-layer" class="collapsible-content">
+                            <p>The heart of the Qnnex network - enables any buyer app to discover products from any seller app through standardized protocols and APIs.</p>
+                            <ul>
+                                <li>Beckn protocol implementation</li>
+                                <li>Government-backed digital infrastructure</li>
+                                <li>Integration with Raast payment system</li>
+                                <li>Multi-language support (Urdu, English, regional languages)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="architecture-layer" onclick="toggleDetails('seller-layer')">
+                        <h5><i data-feather="shopping-bag" class="me-2"></i>Seller Side (Business Interface)</h5>
+                        <p class="mb-2"><strong>Seller Apps:</strong> Shopify Pakistan, Local POS systems</p>
+                        <p class="mb-0"><strong>Businesses:</strong> Kirana stores, restaurants, services</p>
+                        
+                        <div id="seller-layer" class="collapsible-content">
+                            <p>Business-facing applications where sellers list products, manage inventory, and fulfill orders. Connects local Pakistani businesses to the entire network.</p>
+                            <ul>
+                                <li>Urdu-language business interfaces</li>
+                                <li>Integration with existing POS systems</li>
+                                <li>Support for cash-on-delivery preferences</li>
+                                <li>Simplified onboarding for small businesses</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-3">
+                    <div class="architecture-layer" onclick="toggleDetails('support-layer')">
+                        <h5><i data-feather="truck" class="me-2"></i>Support Ecosystem</h5>
+                        <p class="mb-2"><strong>Logistics:</strong> TCS, Leopards, PostEx, Local delivery</p>
+                        <p class="mb-0"><strong>Payments:</strong> Raast, JazzCash, EasyPaisa</p>
+                        
+                        <div id="support-layer" class="collapsible-content">
+                            <p>Essential services that enable transactions - from payment processing to last-mile delivery. These operate independently but integrate seamlessly through Qnnex protocols.</p>
+                            <ul>
+                                <li>Local logistics network integration</li>
+                                <li>Raast instant payment system</li>
+                                <li>Multi-currency support (PKR, USD, GBP)</li>
+                                <li>Rural area delivery solutions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- Pakistan Impact Section -->
+    <section class="pakistan-impact">
+        <div class="container">
+            <h2 class="display-4 text-center mb-5">How Qnnex Will Transform Pakistan</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h3><i data-feather="trending-up" class="me-2"></i>Economic Impact</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="users" class="text-primary"></i>
+                                </div>
+                                <div>
+                                    <strong>SME Empowerment:</strong> Enable 3.5 million Pakistani SMEs to access digital markets with reduced barriers
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="dollar-sign" class="text-success"></i>
+                                </div>
+                                <div>
+                                    <strong>Cost Reduction:</strong> Lower transaction costs by 60-80% compared to current dominant platforms
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="globe" class="text-info"></i>
+                                </div>
+                                <div>
+                                    <strong>Export Growth:</strong> Connect Pakistani artisans and manufacturers directly to global markets
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-6 mb-4">
+                    <h3><i data-feather="map-pin" class="me-2"></i>Regional Development</h3>
+                    <ul class="list-unstyled">
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="home" class="text-warning"></i>
+                                </div>
+                                <div>
+                                    <strong>Rural Integration:</strong> Connect rural businesses from Gilgit to Gwadar with urban markets
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="briefcase" class="text-danger"></i>
+                                </div>
+                                <div>
+                                    <strong>Job Creation:</strong> Generate 500,000+ new digital economy jobs across Pakistan
+                                </div>
+                            </div>
+                        </li>
+                        <li class="mb-3">
+                            <div class="d-flex align-items-center">
+                                <div class="p-2 bg-light rounded-circle me-3">
+                                    <i data-feather="wifi" class="text-primary"></i>
+                                </div>
+                                <div>
+                                    <strong>Digital Inclusion:</strong> Leverage Pakistan's 87% mobile penetration for commerce access
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <div class="display-5 fw-bold">3.5M</div>
+                        <div>SMEs to be empowered</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <div class="display-5 fw-bold">$15B</div>
+                        <div>Potential GDP contribution</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <div class="display-5 fw-bold">160+</div>
+                        <div>Cities and districts to connect</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="text-center">
+                        <div class="display-5 fw-bold">80%</div>
+                        <div>Reduction in transaction costs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress & Challenges -->
+    <section class="mb-5 mt-5">
+        <h2 class="display-4 text-center mb-5">4. Implementation Progress & Challenges</h2>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Implementation Roadmap for Pakistan</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Digital Payment Infrastructure (Raast Integration)</span>
+                                <span class="fw-bold">75%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 75%;">75%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Seller Onboarding Systems</span>
+                                <span class="fw-bold">45%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 45%;">45%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Logistics Network Integration</span>
+                                <span class="fw-bold">60%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 60%;">60%</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <span>Rural Area Coverage</span>
+                                <span class="fw-bold">25%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" style="width: 25%;">25%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Key Challenges & Solutions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="challenge-card">
+                            <h6><i data-feather="smartphone" class="me-2"></i>Digital Literacy</h6>
+                            <p class="small mb-0">Solution: Urdu/local language interfaces and simplified onboarding processes</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <h6><i data-feather="wifi" class="me-2"></i>Internet Connectivity</h6>
+                            <p class="small mb-0">Solution: Offline-capable apps and partnership with telecom providers</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <h6><i data-feather="shield" class="me-2"></i>Trust & Security</h6>
+                            <p class="small mb-0">Solution: Government backing, secure escrow systems, and fraud protection</p>
+                        </div>
+                        
+                        <div class="challenge-card">
+                            <h6><i data-feather="truck" class="me-2"></i>Last-Mile Delivery</h6>
+                            <p class="small mb-0">Solution: Integration with local logistics networks and alternative delivery models</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="text-center mb-5">
+        <div class="card bg-primary text-white">
+            <div class="card-body p-5">
+                <h2>Ready to Join Pakistan's Digital Commerce Revolution?</h2>
+                <p class="lead">Be part of the Qnnex network that will transform how business is done in Pakistan</p>
+                <div class="row justify-content-center mt-4">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <a href="/documentation" class="btn btn-light btn-lg w-100">
+                                    <i data-feather="book-open" class="me-2"></i>Documentation
+                                </a>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="/qap-ui" class="btn btn-outline-light btn-lg w-100">
+                                    <i data-feather="users" class="me-2"></i>For Buyers
+                                </a>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <a href="/qpp-ui" class="btn btn-outline-light btn-lg w-100">
+                                    <i data-feather="shopping-bag" class="me-2"></i>For Sellers
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script>
+function toggleDetails(elementId) {
+    const element = document.getElementById(elementId);
+    if (element.style.display === 'none' || element.style.display === '') {
+        element.style.display = 'block';
+    } else {
+        element.style.display = 'none';
+    }
+}
+
+// Track animated progress bars to prevent re-animation
+const animatedBars = new Set();
+
+// Animate progress bars on scroll (only once per bar)
+function animateProgressBars() {
+    const progressBars = document.querySelectorAll('.progress-bar, .progress-fill');
+    progressBars.forEach((bar, index) => {
+        if (animatedBars.has(index)) return;
+        
+        const rect = bar.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            animatedBars.add(index);
+            const targetWidth = bar.getAttribute('data-width') || bar.style.width;
+            bar.style.width = '0%';
+            bar.style.transition = 'width 1s ease-out';
+            setTimeout(() => {
+                bar.style.width = targetWidth;
+            }, 100);
+        }
+    });
+}
+
+// Store original widths and trigger animation
+document.addEventListener('DOMContentLoaded', function() {
+    const progressBars = document.querySelectorAll('.progress-bar, .progress-fill');
+    progressBars.forEach(bar => {
+        bar.setAttribute('data-width', bar.style.width);
+    });
+    animateProgressBars();
+});
+
+window.addEventListener('scroll', animateProgressBars);
+</script>
+{% endblock %}

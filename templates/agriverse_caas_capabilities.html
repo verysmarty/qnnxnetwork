@@ -1,0 +1,178 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Capabilities</li>
+                </ol>
+            </nav>
+            <h1>Agriverse CaaS Capabilities</h1>
+            <p class="lead">Browse our comprehensive catalog of agricultural capabilities available through API</p>
+        </div>
+    </div>
+
+    <!-- Filters Section -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <form class="row g-3" action="/agriverse-caas/capabilities" method="get">
+                        <div class="col-md-4">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category">
+                                <option value="" {% if not category %}selected{% endif %}>All Categories</option>
+                                <option value="satellite_imagery" {% if category == "satellite_imagery" %}selected{% endif %}>Satellite Imagery</option>
+                                <option value="ai" {% if category == "ai" %}selected{% endif %}>Agricultural AI</option>
+                                <option value="geospatial" {% if category == "geospatial" %}selected{% endif %}>Geospatial Services</option>
+                                <option value="weather" {% if category == "weather" %}selected{% endif %}>Weather Intelligence</option>
+                                <option value="farm_data" {% if category == "farm_data" %}selected{% endif %}>Farm Data Management</option>
+                                <option value="analytics" {% if category == "analytics" %}selected{% endif %}>Analytics & Visualization</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="certification" class="form-label">Certification Status</label>
+                            <select class="form-select" id="certification" name="certification">
+                                <option value="" {% if not certification %}selected{% endif %}>All Statuses</option>
+                                <option value="certified" {% if certification == "certified" %}selected{% endif %}>Certified</option>
+                                <option value="provisional" {% if certification == "provisional" %}selected{% endif %}>Provisional</option>
+                                <option value="experimental" {% if certification == "experimental" %}selected{% endif %}>Experimental</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="search" class="form-label">Search</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="search" name="search" placeholder="Search capabilities..." value="{{ search|default('') }}">
+                                <button class="btn btn-outline-success" type="submit">Search</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Capabilities List -->
+    <div class="row mb-5">
+        {% if capabilities|length > 0 %}
+            {% for capability in capabilities %}
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">{{ capability.name }}</h5>
+                        <span class="badge {% if capability.certification_status == 'CERTIFIED' %}bg-success{% elif capability.certification_status == 'PROVISIONAL' %}bg-warning{% else %}bg-info{% endif %}">
+                            {{ capability.certification_status }}
+                        </span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <span class="badge bg-secondary me-2">v{{ capability.version }}</span>
+                            <span class="badge bg-light text-dark">{{ capability.category }}</span>
+                        </div>
+                        <p>{{ capability.description }}</p>
+                        
+                        {% if capability.tags %}
+                        <div class="mb-3">
+                            {% for tag in capability.tags %}
+                            <span class="badge bg-light text-dark me-1">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i data-feather="clock" class="me-2 text-muted" style="width: 16px; height: 16px;"></i>
+                                    <small class="text-muted">Avg latency: {{ capability.average_latency_ms }} ms</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i data-feather="shield" class="me-2 text-muted" style="width: 16px; height: 16px;"></i>
+                                    <small class="text-muted">SLA: {{ capability.sla_percentage }}%</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i data-feather="zap" class="me-2 text-muted" style="width: 16px; height: 16px;"></i>
+                                    <small class="text-muted">{{ capability.max_requests_per_minute }} req/min</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i data-feather="dollar-sign" class="me-2 text-muted" style="width: 16px; height: 16px;"></i>
+                                    <small class="text-muted">{{ capability.pricing_model }}</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div>
+                                <small class="text-muted">Provider: {{ capability.provider_name }}</small>
+                            </div>
+                            <div>
+                                <a href="/agriverse-caas/capabilities/{{ capability.id }}" class="btn btn-sm btn-primary">View Details</a>
+                                <a href="/agriverse-caas/capabilities/{{ capability.id }}/integrate" class="btn btn-sm btn-success">Integrate</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-md-12">
+                <div class="alert alert-info">
+                    <i data-feather="info" class="me-2"></i> No capabilities found matching your criteria. Try adjusting your filters.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Pagination -->
+    {% if total_pages > 1 %}
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item {% if current_page == 1 %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ current_page - 1 }}{% if category %}&category={{ category }}{% endif %}{% if certification %}&certification={{ certification }}{% endif %}{% if search %}&search={{ search }}{% endif %}" tabindex="-1" aria-disabled="{% if current_page == 1 %}true{% else %}false{% endif %}">Previous</a>
+                    </li>
+                    
+                    {% for i in range(1, total_pages + 1) %}
+                        <li class="page-item {% if current_page == i %}active{% endif %}">
+                            <a class="page-link" href="?page={{ i }}{% if category %}&category={{ category }}{% endif %}{% if certification %}&certification={{ certification }}{% endif %}{% if search %}&search={{ search }}{% endif %}">{{ i }}</a>
+                        </li>
+                    {% endfor %}
+                    
+                    <li class="page-item {% if current_page == total_pages %}disabled{% endif %}">
+                        <a class="page-link" href="?page={{ current_page + 1 }}{% if category %}&category={{ category }}{% endif %}{% if certification %}&certification={{ certification }}{% endif %}{% if search %}&search={{ search }}{% endif %}">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Become a Provider -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h4>Become a Capability Provider</h4>
+                            <p>Have agricultural technology capabilities you want to offer through Agriverse? Join our provider network to monetize your technology and reach a wider audience.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                            <a href="/agriverse-caas/become-provider" class="btn btn-outline-success">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Medication Delivery Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Medication Delivery</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Medication Delivery Service</h1>
+            <p class="lead text-muted">Deliver medications to patients with prescription verification</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">Python</span>
+                <span class="badge bg-secondary">Flask</span>
+                <span class="badge bg-secondary">SQLite</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>This example shows how to build a medication delivery service that verifies prescriptions, coordinates with pharmacies, and delivers medications to patients' homes.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Prescription verification</li>
+                        <li>Pharmacy network integration</li>
+                        <li>Real-time delivery tracking</li>
+                        <li>Refill reminders</li>
+                        <li>Drug interaction warnings</li>
+                        <li>Insurance integration</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">Verify Prescription</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>from qnnex import QnnexClient
+
+client = QnnexClient(api_key=os.environ['QNNEX_API_KEY'])
+
+def verify_prescription(prescription_id):
+    """Verify prescription with healthcare provider"""
+    result = client.health_tech.prescriptions.verify(
+        prescription_id=prescription_id,
+        check_expiry=True,
+        check_refills=True
+    )
+    return result.is_valid
+
+def find_pharmacy(medication_id, location):
+    """Find nearest pharmacy with medication in stock"""
+    return client.health_tech.pharmacies.search(
+        medication_id=medication_id,
+        location=location,
+        in_stock=True,
+        sort_by='distance'
+    )</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-medication-delivery.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-medication-delivery" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/sdk/python" class="btn btn-outline-primary w-100 mb-2">Python SDK</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

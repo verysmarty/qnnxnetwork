@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+
+{% block title %}API Gateway Monitoring | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/api-gateway">API Gateway</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Monitoring</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">API Gateway Monitoring</h1>
+            <p class="lead text-muted">Monitor API health, performance, and usage metrics</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">API Gateway</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/api-gateway" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/docs/api-gateway/rate-limiting" class="list-group-item list-group-item-action">Rate Limiting</a>
+                            <a href="/docs/api-gateway/monitoring" class="list-group-item list-group-item-action active">Monitoring</a>
+                            <a href="/docs/api-gateway/security" class="list-group-item list-group-item-action">Security</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Monitoring Dashboard</h2>
+                    <p>The Qnnex API Gateway provides comprehensive monitoring tools to help you track the health and performance of your integrations.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Available Metrics</h3>
+                    <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body text-center">
+                                    <i data-feather="activity" class="text-primary mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h4 class="h5">Request Volume</h4>
+                                    <p class="small text-muted">Total API calls, success/error rates</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-success">
+                                <div class="card-body text-center">
+                                    <i data-feather="clock" class="text-success mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h4 class="h5">Latency</h4>
+                                    <p class="small text-muted">Response times, percentile breakdowns</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-warning">
+                                <div class="card-body text-center">
+                                    <i data-feather="alert-triangle" class="text-warning mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h4 class="h5">Errors</h4>
+                                    <p class="small text-muted">Error codes, failure patterns</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Health Check Endpoint</h3>
+                    <p>Use the health check endpoint to monitor API availability:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>GET https://api.qnnex.io/health
+
+Response:
+{
+  "status": "healthy",
+  "timestamp": "2024-01-15T10:30:00Z",
+  "services": {
+    "api_gateway": "operational",
+    "database": "operational",
+    "cache": "operational"
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Alerting</h3>
+                    <p>Configure alerts to be notified when issues occur:</p>
+                    <ul>
+                        <li><strong>Error Rate Alerts</strong> - Triggered when error rate exceeds threshold</li>
+                        <li><strong>Latency Alerts</strong> - Triggered when response times exceed threshold</li>
+                        <li><strong>Rate Limit Alerts</strong> - Triggered when approaching rate limits</li>
+                        <li><strong>Availability Alerts</strong> - Triggered when services become unavailable</li>
+                    </ul>
+                    
+                    <h3 class="h4 mt-5 mb-3">Integration with External Tools</h3>
+                    <p>Export metrics to your preferred monitoring platform:</p>
+                    <div class="row row-cols-2 row-cols-md-4 g-3">
+                        <div class="col"><div class="card bg-light text-center p-3"><strong>Prometheus</strong></div></div>
+                        <div class="col"><div class="card bg-light text-center p-3"><strong>Grafana</strong></div></div>
+                        <div class="col"><div class="card bg-light text-center p-3"><strong>Datadog</strong></div></div>
+                        <div class="col"><div class="card bg-light text-center p-3"><strong>New Relic</strong></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

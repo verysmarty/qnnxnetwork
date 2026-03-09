@@ -1,0 +1,121 @@
+{% extends "layout.html" %}
+
+{% block title %}API Gateway - Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+                    <li class="breadcrumb-item active">API Gateway</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i data-feather="layers" class="me-3" style="width: 48px; height: 48px;"></i>
+                API Gateway & Management
+            </h1>
+            <p class="lead text-muted">Centralized API management, authentication, rate limiting, and analytics for your Qnnex integrations</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-primary">
+                <div class="card-body text-center">
+                    <i data-feather="shield" class="mb-3" style="width: 48px; height: 48px; color: #3498db;"></i>
+                    <h5 class="card-title">Authentication</h5>
+                    <p class="card-text text-muted">Secure API access with OAuth 2.0, API keys, and JWT tokens</p>
+                    <a href="/docs/api-gateway/authentication" class="btn btn-outline-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-success">
+                <div class="card-body text-center">
+                    <i data-feather="activity" class="mb-3" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                    <h5 class="card-title">Rate Limiting</h5>
+                    <p class="card-text text-muted">Protect your APIs with configurable rate limits and quotas</p>
+                    <a href="/integration/api-gateway" class="btn btn-outline-success">Configure</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-warning">
+                <div class="card-body text-center">
+                    <i data-feather="bar-chart-2" class="mb-3" style="width: 48px; height: 48px; color: #f39c12;"></i>
+                    <h5 class="card-title">Analytics</h5>
+                    <p class="card-text text-muted">Real-time API usage analytics and performance monitoring</p>
+                    <a href="/integration/api-gateway" class="btn btn-outline-warning">View Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="code" class="me-2"></i>Quick Start</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>1. Get Your API Key</h6>
+                            <pre class="bg-secondary p-3 rounded"><code>curl -X POST https://api.qnnex.io/v1/keys \
+  -H "Authorization: Bearer YOUR_TOKEN"</code></pre>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>2. Make API Requests</h6>
+                            <pre class="bg-secondary p-3 rounded"><code>curl https://api.qnnex.io/v1/search \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -d '{"query": "products"}'</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="book" class="me-2"></i>Documentation</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/docs/api-gateway/authentication" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>Authentication Guide</a></li>
+                        <li class="mb-2"><a href="/docs/api-gateway/security" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>Security Best Practices</a></li>
+                        <li class="mb-2"><a href="/api/docs" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>API Reference</a></li>
+                        <li class="mb-2"><a href="/docs/examples" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>Code Examples</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="zap" class="me-2"></i>Features</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i>Request/Response Transformation</li>
+                        <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i>Load Balancing</li>
+                        <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i>Caching Layer</li>
+                        <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i>Circuit Breaker Pattern</li>
+                        <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i>Request Logging & Audit Trail</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

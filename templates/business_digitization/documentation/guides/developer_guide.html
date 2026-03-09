@@ -1,0 +1,496 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization Developer Guide | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="mb-3">Business Digitization <span class="text-primary">Developer Guide</span></h1>
+                    <p class="lead">Welcome to the comprehensive developer guide for the Business Digitization Capability as a Service (CaaS) platform. This guide will help you integrate and extend our platform capabilities.</p>
+                    <div class="d-flex">
+                        <a href="#" class="btn btn-primary me-2">
+                            <i class="fas fa-download me-2"></i> Download PDF
+                        </a>
+                        <a href="/business-digitization/documentation/guides/user-guide" class="btn btn-outline-secondary">
+                            <i class="fas fa-user me-2"></i> View User Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <!-- Table of Contents -->
+            <div class="card shadow-sm sticky-top" style="top: 20px; z-index: 1000;">
+                <div class="card-header">
+                    <h5 class="mb-0">Contents</h5>
+                </div>
+                <div class="card-body">
+                    <nav id="table-of-contents">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#introduction">1. Introduction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#getting-started">2. Getting Started</a>
+                                <ul class="nav flex-column ms-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#api-keys">2.1 API Keys & Authentication</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#sdks">2.2 SDKs & Libraries</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#api-reference">3. API Reference</a>
+                                <ul class="nav flex-column ms-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#rest-api">3.1 REST API</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#graphql-api">3.2 GraphQL API</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#webhooks">3.3 Webhooks</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#integration-patterns">4. Integration Patterns</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#customization">5. Customization & Extension</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#security">6. Security Best Practices</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#performance">7. Performance Optimization</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#troubleshooting">8. Troubleshooting</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <!-- Main Content -->
+            <div class="card shadow-sm mb-4" id="introduction">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">1. Introduction</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization Capability as a Service (CaaS) platform provides powerful APIs and integration points that allow developers to extend and customize the platform to meet specific business needs. This developer guide provides technical details, code samples, and best practices for working with the platform.</p>
+                    
+                    <h5 class="mt-4">Key Developer Features</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-code text-primary me-2"></i> Comprehensive APIs</h6>
+                                    <p class="card-text small">Access all platform capabilities through well-documented REST and GraphQL APIs.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-puzzle-piece text-success me-2"></i> Extensible Architecture</h6>
+                                    <p class="card-text small">Build custom capabilities and extensions that seamlessly integrate with the platform.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-tools text-info me-2"></i> Developer Tools</h6>
+                                    <p class="card-text small">Access SDKs, libraries, and developer tools that accelerate integration and development.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-key text-danger me-2"></i> Secure Authentication</h6>
+                                    <p class="card-text small">Implement JWT-based authentication with fine-grained access controls and permissions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="getting-started">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">2. Getting Started</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section covers the essential steps and resources needed to start developing with the Business Digitization CaaS platform.</p>
+                    
+                    <h5 class="mt-4" id="api-keys">2.1 API Keys & Authentication</h5>
+                    <p>To access the Business Digitization APIs, you need to obtain API keys and understand the authentication process:</p>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <h6 class="mb-3">Obtaining API Keys</h6>
+                            <ol>
+                                <li class="mb-2">
+                                    Navigate to the <a href="/business-digitization/api-keys">API Keys section</a> in your dashboard.
+                                </li>
+                                <li class="mb-2">
+                                    Click "Create New API Key" and provide a name and description for the key.
+                                </li>
+                                <li class="mb-2">
+                                    Select the appropriate scopes and permissions for the key.
+                                </li>
+                                <li class="mb-2">
+                                    Generate the key and securely store the secret (it will only be displayed once).
+                                </li>
+                            </ol>
+                            
+                            <h6 class="mt-4 mb-3">Authentication Flow</h6>
+                            <p>The platform uses JWT (JSON Web Tokens) for authentication:</p>
+                            <div class="bg-dark text-light p-3 rounded mb-3">
+<pre><code>// Request an access token
+POST https://api.qnnex.io/business-digitization/v1/auth/token
+Content-Type: application/json
+
+{
+  "api_key": "YOUR_API_KEY",
+  "api_secret": "YOUR_API_SECRET"
+}
+
+// Response
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600
+}
+
+// Using the token in subsequent requests
+GET https://api.qnnex.io/business-digitization/v1/resource
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4" id="sdks">2.2 SDKs & Libraries</h5>
+                    <p>The Business Digitization platform provides SDKs and libraries for various programming languages to simplify integration:</p>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fab fa-js text-warning me-2"></i> JavaScript</h6>
+                                    <p class="card-text small">Client and server-side SDK for JavaScript and TypeScript applications.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>npm install @qnnex/business-digitization-sdk</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/javascript" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fab fa-python text-primary me-2"></i> Python</h6>
+                                    <p class="card-text small">Python SDK for backend applications and data processing.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>pip install qnnex-business-digitization</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/python" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fab fa-java text-danger me-2"></i> Java</h6>
+                                    <p class="card-text small">Java SDK for enterprise applications and Android development.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>implementation 'io.qnnex:business-digitization:1.2.0'</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/java" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fab fa-php text-info me-2"></i> PHP</h6>
+                                    <p class="card-text small">PHP SDK for web applications and CMS integrations.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>composer require qnnex/business-digitization</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/php" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-cubes text-success me-2"></i> .NET</h6>
+                                    <p class="card-text small">.NET SDK for Microsoft ecosystem and desktop applications.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>dotnet add package Qnnex.BusinessDigitization</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/dotnet" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-terminal text-dark me-2"></i> CLI Tool</h6>
+                                    <p class="card-text small">Command-line interface for automation and scripting.</p>
+                                    <div class="bg-dark text-light p-2 rounded mt-2 small">
+<pre><code>npm install -g @qnnex/business-digitization-cli</code></pre>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="/business-digitization/documentation/sdk/cli" class="btn btn-sm btn-outline-primary w-100">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="api-reference">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">3. API Reference</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization platform provides multiple API options to suit different integration requirements:</p>
+
+                    <div id="rest-api" class="mt-4">
+                        <h5>3.1 REST API</h5>
+                        <p>Our RESTful API follows standard HTTP conventions and provides a straightforward way to interact with the platform.</p>
+                        
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6 class="mb-3">Base URL</h6>
+                                <div class="bg-dark text-light p-2 rounded mb-3">
+                                    <code>https://api.qnnex.io/business-digitization/v1</code>
+                                </div>
+                                
+                                <h6 class="mb-3">Common Endpoints</h6>
+                                <table class="table table-bordered table-sm">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Resource</th>
+                                            <th>Endpoint</th>
+                                            <th>Methods</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Authentication</td>
+                                            <td><code>/auth</code></td>
+                                            <td>POST</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Business Intelligence</td>
+                                            <td><code>/capabilities/business-intelligence</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Process Automation</td>
+                                            <td><code>/capabilities/process-automation</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>E-commerce Solutions</td>
+                                            <td><code>/capabilities/ecommerce</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>CRM Integration</td>
+                                            <td><code>/capabilities/crm</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Digital Marketing</td>
+                                            <td><code>/capabilities/digital-marketing</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cybersecurity</td>
+                                            <td><code>/capabilities/cybersecurity</code></td>
+                                            <td>GET, POST, PUT, DELETE</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                
+                                <h6 class="mt-4 mb-3">Example Request</h6>
+                                <div class="bg-dark text-light p-3 rounded">
+<pre><code>// Get business intelligence reports
+GET https://api.qnnex.io/business-digitization/v1/capabilities/business-intelligence/reports
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Accept: application/json
+
+// Response
+{
+  "reports": [
+    {
+      "id": "rep_12345",
+      "name": "Q2 Sales Analysis",
+      "type": "sales",
+      "created_at": "2025-04-15T14:22:36Z",
+      "updated_at": "2025-04-15T14:22:36Z",
+      "status": "completed",
+      "download_url": "https://api.qnnex.io/business-digitization/v1/reports/rep_12345/download"
+    },
+    // ... more reports
+  ],
+  "meta": {
+    "total": 35,
+    "page": 1,
+    "per_page": 10
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent text-end">
+                                <a href="/business-digitization/documentation/api/rest" class="btn btn-sm btn-outline-primary">Complete REST API Documentation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="graphql-api" class="mt-4">
+                        <h5>3.2 GraphQL API</h5>
+                        <p>Our GraphQL API provides a flexible way to request exactly the data you need in a single request.</p>
+                        
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6 class="mb-3">Endpoint</h6>
+                                <div class="bg-dark text-light p-2 rounded mb-3">
+                                    <code>https://api.qnnex.io/business-digitization/graphql</code>
+                                </div>
+                                
+                                <h6 class="mb-3">Example Query</h6>
+                                <div class="bg-dark text-light p-3 rounded">
+<pre><code>// Query for business intelligence reports with specific fields
+POST https://api.qnnex.io/business-digitization/graphql
+Authorization: Bearer YOUR_ACCESS_TOKEN
+Content-Type: application/json
+
+{
+  "query": `
+    query {
+      businessIntelligence {
+        reports(first: 5, type: "sales") {
+          edges {
+            node {
+              id
+              name
+              type
+              createdAt
+              status
+              metrics {
+                totalSales
+                conversion
+                growth
+              }
+            }
+          }
+          pageInfo {
+            hasNextPage
+            endCursor
+          }
+        }
+      }
+    }
+  `
+}
+
+// Response
+{
+  "data": {
+    "businessIntelligence": {
+      "reports": {
+        "edges": [
+          {
+            "node": {
+              "id": "rep_12345",
+              "name": "Q2 Sales Analysis",
+              "type": "sales",
+              "createdAt": "2025-04-15T14:22:36Z",
+              "status": "completed",
+              "metrics": {
+                "totalSales": 1250000,
+                "conversion": 3.8,
+                "growth": 12.5
+              }
+            }
+          },
+          // ... more reports
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "cursor_abc123"
+        }
+      }
+    }
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent text-end">
+                                <a href="/business-digitization/documentation/api/graphql" class="btn btn-sm btn-outline-primary">Complete GraphQL API Documentation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="webhooks" class="mt-4">
+                        <h5>3.3 Webhooks</h5>
+                        <p>Webhooks allow you to receive real-time notifications when specific events occur in the platform.</p>
+                        
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <h6 class="mb-3">Setting Up Webhooks</h6>
+                                <ol>
+                                    <li class="mb-2">Navigate to the <a href="/business-digitization/webhooks">Webhooks section</a> in your dashboard.</li>
+                                    <li class="mb-2">Click "Create Webhook" and provide a name and endpoint URL.</li>
+                                    <li class="mb-2">Select the events you want to receive notifications for.</li>
+                                    <li class="mb-2">Save the webhook configuration.</li>
+                                </ol>
+                                
+                                <h6 class="mt-4 mb-3">Example Webhook Payload</h6>
+                                <div class="bg-dark text-light p-3 rounded">
+<pre><code>// Webhook payload for a report.completed event
+POST https://your-endpoint.com/webhooks/qnnex
+Content-Type: application/json
+X-Qnnex-Signature: sha256=5257a869e7bdf3ecf7f4322dae129e6ee1b722006a1007f</code></pre>
+                                </div>
+                            </div>
+                            <div class="card-footer bg-transparent text-end">
+                                <a href="/business-digitization/documentation/api/webhooks" class="btn btn-sm btn-outline-primary">Complete Webhooks Documentation</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

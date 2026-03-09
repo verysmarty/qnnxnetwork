@@ -1,0 +1,279 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization Documentation | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Documentation</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Business Digitization Documentation</h1>
+            <p class="lead text-muted">Comprehensive guides, tutorials, and API reference for the Business Digitization CaaS</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation" class="list-group-item list-group-item-action active">Overview</a>
+                            <a href="/business-digitization/documentation/api/overview" class="list-group-item list-group-item-action">API Reference</a>
+                            <a href="/business-digitization/documentation/api/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/business-digitization/documentation/api/rate-limits" class="list-group-item list-group-item-action">Rate Limits</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Categories</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                            <a href="#user-guides" class="list-group-item list-group-item-action">User Guides</a>
+                            <a href="#integrations" class="list-group-item list-group-item-action">Integrations</a>
+                            <a href="#solutions" class="list-group-item list-group-item-action">Solutions</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Business Digitization Platform</h2>
+                    <p>The Business Digitization platform provides comprehensive tools and APIs to help businesses digitize their operations, automate workflows, and enhance customer experiences. Our suite of solutions covers everything from document processing to payment integration, all through standardized interfaces based on the Qnnex protocol.</p>
+                    
+                    <div id="getting-started" class="mt-5 pt-2">
+                        <h3 class="h4 mb-3">Getting Started</h3>
+                        <p>Begin your journey with Business Digitization by following these guides:</p>
+                        
+                        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Account Setup</h4>
+                                        <p class="card-text">Learn how to create and configure your Business Digitization account, set up users, and manage permissions.</p>
+                                        <a href="/business-digitization/documentation/getting-started/account-setup" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">API Keys</h4>
+                                        <p class="card-text">Generate and manage API keys for secure access to Business Digitization services from your applications.</p>
+                                        <a href="/business-digitization/documentation/getting-started/api-keys" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">First Integration</h4>
+                                        <p class="card-text">Step-by-step tutorial for implementing your first Business Digitization integration in any application.</p>
+                                        <a href="/business-digitization/documentation/getting-started/first-integration" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Sandbox Environment</h4>
+                                        <p class="card-text">Use our sandbox environment to test your integrations without affecting production data.</p>
+                                        <a href="/business-digitization/documentation/getting-started/sandbox" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="user-guides" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">User Guides</h3>
+                        <p>Detailed guides for using Business Digitization components:</p>
+                        
+                        <div class="list-group mb-4">
+                            <a href="/business-digitization/documentation/guides/document-processing" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="h5 mb-1">Document Processing</h4>
+                                    <p class="mb-0 text-muted small">Extract, analyze, and process data from documents using OCR and AI</p>
+                                </div>
+                                <span><i data-feather="chevron-right"></i></span>
+                            </a>
+                            <a href="/business-digitization/documentation/guides/workflow-automation" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="h5 mb-1">Workflow Automation</h4>
+                                    <p class="mb-0 text-muted small">Create and manage business processes with visual workflow designer</p>
+                                </div>
+                                <span><i data-feather="chevron-right"></i></span>
+                            </a>
+                            <a href="/business-digitization/documentation/guides/data-exchange" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="h5 mb-1">Data Exchange</h4>
+                                    <p class="mb-0 text-muted small">Share and sync data between applications and business partners</p>
+                                </div>
+                                <span><i data-feather="chevron-right"></i></span>
+                            </a>
+                            <a href="/business-digitization/documentation/guides/analytics-dashboard" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="h5 mb-1">Analytics Dashboard</h4>
+                                    <p class="mb-0 text-muted small">Monitor performance and gain insights with customizable dashboards</p>
+                                </div>
+                                <span><i data-feather="chevron-right"></i></span>
+                            </a>
+                            <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h4 class="h5 mb-1">E-Commerce Solutions</h4>
+                                    <p class="mb-0 text-muted small">Set up and manage online stores, catalogs, and inventory</p>
+                                </div>
+                                <span><i data-feather="chevron-right"></i></span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div id="integrations" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Integrations</h3>
+                        <p>Connect Business Digitization with popular tools and platforms:</p>
+                        
+                        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">ERP Systems</h4>
+                                        <p class="card-text">Integrate with SAP, Oracle, Microsoft Dynamics, and other ERP systems.</p>
+                                        <a href="/business-digitization/documentation/integrations/erp" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">CRM Platforms</h4>
+                                        <p class="card-text">Connect with Salesforce, HubSpot, Zoho, and other CRM platforms.</p>
+                                        <a href="/business-digitization/documentation/integrations/crm" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Payment Gateways</h4>
+                                        <p class="card-text">Integrate with Stripe, PayPal, Square, and other payment providers.</p>
+                                        <a href="/business-digitization/documentation/integrations/payment-gateways" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Accounting Software</h4>
+                                        <p class="card-text">Connect with QuickBooks, Xero, FreshBooks, and other accounting systems.</p>
+                                        <a href="/business-digitization/documentation/integrations/accounting" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">E-commerce Platforms</h4>
+                                        <p class="card-text">Integrate with Shopify, WooCommerce, Magento, and other e-commerce platforms.</p>
+                                        <a href="/business-digitization/documentation/integrations/ecommerce" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Communication Tools</h4>
+                                        <p class="card-text">Connect with Slack, Microsoft Teams, email systems, and SMS gateways.</p>
+                                        <a href="/business-digitization/documentation/integrations/communication" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="solutions" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Industry Solutions</h3>
+                        <p>Pre-built templates and configurations for specific industries:</p>
+                        
+                        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Retail & E-commerce</h4>
+                                        <p class="card-text">Solutions for inventory management, omnichannel sales, and customer loyalty programs.</p>
+                                        <a href="/business-digitization/documentation/solutions/retail" class="btn btn-sm btn-outline-primary">View Solutions</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Manufacturing</h4>
+                                        <p class="card-text">Solutions for production planning, quality control, and supply chain management.</p>
+                                        <a href="/business-digitization/documentation/solutions/manufacturing" class="btn btn-sm btn-outline-primary">View Solutions</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Financial Services</h4>
+                                        <p class="card-text">Solutions for loan processing, compliance management, and customer onboarding.</p>
+                                        <a href="/business-digitization/documentation/solutions/financial" class="btn btn-sm btn-outline-primary">View Solutions</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h4 class="h5 card-title">Professional Services</h4>
+                                        <p class="card-text">Solutions for time tracking, project management, and client collaboration.</p>
+                                        <a href="/business-digitization/documentation/solutions/professional-services" class="btn btn-sm btn-outline-primary">View Solutions</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="h4 mb-3">Need Help?</h2>
+                            <p class="mb-md-0">Our support team is available to assist you with any questions or issues you may encounter.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/support" class="btn btn-primary">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

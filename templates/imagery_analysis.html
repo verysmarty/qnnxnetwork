@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriverse - Satellite Image Analysis</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <style>
+        .analysis-panel {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        .preview-container {
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .preview-container img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+        .loading-spinner {
+            display: none;
+        }
+        .band-composite-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .enhancer-control {
+            margin-bottom: 15px;
+        }
+        .header-banner {
+            background-color: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark">
+    <div class="container py-4">
+        <div class="header-banner">
+            <h1 class="mb-3">Satellite Image Analysis</h1>
+            <p class="lead">Analyze and visualize satellite imagery for agricultural monitoring and decision support.</p>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-lg-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h4 class="mb-0">Image Selection</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="jwtToken" class="form-label">JWT Token</label>
+                            <input type="text" class="form-control" id="jwtToken" placeholder="Enter your JWT token">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-primary w-100" id="loadImagesBtn">Load Images</button>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="imageSelector" class="form-label">Select Image</label>
+                            <select class="form-select" id="imageSelector" disabled>
+                                <option value="">Select an image</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-success" id="analyzeBtn" disabled>Analyze Image</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Image Preview</h4>
+                        <div>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="downloadBtn" disabled>Download</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="preview-container">
+                            <div class="text-center" id="previewPlaceholder">
+                                <p class="text-muted">Select an image to preview</p>
+                            </div>
+                            <div class="spinner-border text-primary loading-spinner" id="previewSpinner" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                            <img id="previewImage" class="d-none" alt="Image Preview">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs card-header-tabs" id="analysisTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic" type="button" role="tab" aria-controls="basic" aria-selected="true">Basic Analysis</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="ndvi-tab" data-bs-toggle="tab" data-bs-target="#ndvi" type="button" role="tab" aria-controls="ndvi" aria-selected="false">NDVI</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="composite-tab" data-bs-toggle="tab" data-bs-target="#composite" type="button" role="tab" aria-controls="composite" aria-selected="false">Band Composite</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="enhancement-tab" data-bs-toggle="tab" data-bs-target="#enhancement" type="button" role="tab" aria-controls="enhancement" aria-selected="false">Enhancement</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#dashboard" type="button" role="tab" aria-controls="dashboard" aria-selected="false">Dashboard</button>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card-body">
+                        <div class="tab-content" id="analysisTabContent">
+                            <!-- Basic Analysis Tab -->
+                            <div class="tab-pane fade show active" id="basic" role="tabpanel" aria-labelledby="basic-tab">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Basic Information</h5>
+                                            </div>
+                                            <div class="card-body analysis-panel" id="basicInfoPanel">
+                                                <p class="text-muted">No data available. Analyze an image first.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Statistics</h5>
+                                            </div>
+                                            <div class="card-body analysis-panel" id="statisticsPanel">
+                                                <p class="text-muted">No data available. Analyze an image first.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="d-grid">
+                                            <button type="button" class="btn btn-primary" id="histogramBtn" disabled>Show Histogram</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- NDVI Tab -->
+                            <div class="tab-pane fade" id="ndvi" role="tabpanel" aria-labelledby="ndvi-tab">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">NDVI Settings</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3">
+                                                    <label for="redBandSelect" class="form-label">Red Band</label>
+                                                    <select class="form-select" id="redBandSelect">
+                                                        <option value="0">Band 0</option>
+                                                        <option value="1">Band 1</option>
+                                                        <option value="2">Band 2</option>
+                                                        <option value="3">Band 3</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="mb-3">
+                                                    <label for="nirBandSelect" class="form-label">NIR Band</label>
+                                                    <select class="form-select" id="nirBandSelect">
+                                                        <option value="0">Band 0</option>
+                                                        <option value="1">Band 1</option>
+                                                        <option value="2">Band 2</option>
+                                                        <option value="3" selected>Band 3</option>
+                                                    </select>
+                                                </div>
+                                                
+                                                <div class="d-grid">
+                                                    <button type="button" class="btn btn-primary" id="ndviBtn" disabled>Generate NDVI</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">NDVI Visualization</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="preview-container">
+                                                    <div class="text-center" id="ndviPlaceholder">
+                                                        <p class="text-muted">Generate NDVI visualization first.</p>
+                                                    </div>
+                                                    <div class="spinner-border text-primary loading-spinner" id="ndviSpinner" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                    <img id="ndviImage" class="d-none" alt="NDVI Visualization">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Band Composite Tab -->
+                            <div class="tab-pane fade" id="composite" role="tabpanel" aria-labelledby="composite-tab">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Band Composite Settings</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="band-composite-selector">
+                                                    <div>
+                                                        <label class="form-label">R</label>
+                                                        <select class="form-select" id="redChannelSelect">
+                                                            <option value="0" selected>0</option>
+                                                            <option value="1">1</option>
+                                                            <option value="2">2</option>
+                                                            <option value="3">3</option>
+                                                        </select>
+                                                    </div>
+                                                    <div>
+                                                        <label class="form-label">G</label>
+                                                        <select class="form-select" id="greenChannelSelect">
+                                                            <option value="0">0</option>
+                                                            <option value="1" selected>1</option>
+                                                            <option value="2">2</option>
+                                                            <option value="3">3</option>
+                                                        </select>
+                                                    </div>
+                                                    <div>
+                                                        <label class="form-label">B</label>
+                                                        <select class="form-select" id="blueChannelSelect">
+                                                            <option value="0">0</option>
+                                                            <option value="1">1</option>
+                                                            <option value="2" selected>2</option>
+                                                            <option value="3">3</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="mb-3">
+                                                    <div class="d-grid">
+                                                        <button type="button" class="btn btn-primary" id="compositeBtn" disabled>Generate Composite</button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="mb-3">
+                                                    <h6>Preset Combinations</h6>
+                                                    <div class="d-grid gap-2">
+                                                        <button type="button" class="btn btn-sm btn-outline-primary preset-btn" data-r="0" data-g="1" data-b="2">Natural Color (RGB)</button>
+                                                        <button type="button" class="btn btn-sm btn-outline-primary preset-btn" data-r="3" data-g="0" data-b="1">False Color (NIR-R-G)</button>
+                                                        <button type="button" class="btn btn-sm btn-outline-primary preset-btn" data-r="3" data-g="2" data-b="1">False Color (NIR-B-G)</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Band Composite Visualization</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="preview-container">
+                                                    <div class="text-center" id="compositePlaceholder">
+                                                        <p class="text-muted">Generate band composite first.</p>
+                                                    </div>
+                                                    <div class="spinner-border text-primary loading-spinner" id="compositeSpinner" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                    <img id="compositeImage" class="d-none" alt="Band Composite">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Enhancement Tab -->
+                            <div class="tab-pane fade" id="enhancement" role="tabpanel" aria-labelledby="enhancement-tab">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Enhancement Settings</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="enhancer-control">
+                                                    <label for="enhancementFactor" class="form-label">Enhancement Factor: <span id="enhancementFactorValue">1.5</span></label>
+                                                    <input type="range" class="form-range" min="1.0" max="3.0" step="0.1" value="1.5" id="enhancementFactor">
+                                                </div>
+                                                
+                                                <div class="d-grid">
+                                                    <button type="button" class="btn btn-primary" id="enhanceBtn" disabled>Apply Enhancement</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Enhanced Visualization</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="preview-container">
+                                                    <div class="text-center" id="enhancedPlaceholder">
+                                                        <p class="text-muted">Apply enhancement first.</p>
+                                                    </div>
+                                                    <div class="spinner-border text-primary loading-spinner" id="enhancedSpinner" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                    <img id="enhancedImage" class="d-none" alt="Enhanced Image">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Dashboard Tab -->
+                            <div class="tab-pane fade" id="dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Dashboard Settings</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="mb-3 form-check">
+                                                    <input type="checkbox" class="form-check-input" id="includeNdvi" checked>
+                                                    <label class="form-check-label" for="includeNdvi">Include NDVI</label>
+                                                </div>
+                                                
+                                                <div class="mb-3 form-check">
+                                                    <input type="checkbox" class="form-check-input" id="includeEnhanced" checked>
+                                                    <label class="form-check-label" for="includeEnhanced">Include Enhanced</label>
+                                                </div>
+                                                
+                                                <div class="d-grid">
+                                                    <button type="button" class="btn btn-primary" id="dashboardBtn" disabled>Generate Dashboard</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-8">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h5 class="mb-0">Dashboard Visualization</h5>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="preview-container">
+                                                    <div class="text-center" id="dashboardPlaceholder">
+                                                        <p class="text-muted">Generate dashboard first.</p>
+                                                    </div>
+                                                    <div class="spinner-border text-primary loading-spinner" id="dashboardSpinner" role="status">
+                                                        <span class="visually-hidden">Loading...</span>
+                                                    </div>
+                                                    <img id="dashboardImage" class="d-none" alt="Visualization Dashboard">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for Histogram -->
+    <div class="modal fade" id="histogramModal" tabindex="-1" aria-labelledby="histogramModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="histogramModalLabel">Image Histogram</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center" id="histogramContainer">
+                        <img id="histogramImage" alt="Histogram" style="max-width: 100%;">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reference for libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const jwtTokenInput = document.getElementById('jwtToken');
+            const loadImagesBtn = document.getElementById('loadImagesBtn');
+            const imageSelector = document.getElementById('imageSelector');
+            const analyzeBtn = document.getElementById('analyzeBtn');
+            const downloadBtn = document.getElementById('downloadBtn');
+            
+            const previewImage = document.getElementById('previewImage');
+            const previewPlaceholder = document.getElementById('previewPlaceholder');
+            const previewSpinner = document.getElementById('previewSpinner');
+            
+            const basicInfoPanel = document.getElementById('basicInfoPanel');
+            const statisticsPanel = document.getElementById('statisticsPanel');
+            const histogramBtn = document.getElementById('histogramBtn');
+            const histogramImage = document.getElementById('histogramImage');
+            const histogramModal = new bootstrap.Modal(document.getElementById('histogramModal'));
+            
+            const ndviBtn = document.getElementById('ndviBtn');
+            const redBandSelect = document.getElementById('redBandSelect');
+            const nirBandSelect = document.getElementById('nirBandSelect');
+            const ndviImage = document.getElementById('ndviImage');
+            const ndviPlaceholder = document.getElementById('ndviPlaceholder');
+            const ndviSpinner = document.getElementById('ndviSpinner');
+            
+            const compositeBtn = document.getElementById('compositeBtn');
+            const redChannelSelect = document.getElementById('redChannelSelect');
+            const greenChannelSelect = document.getElementById('greenChannelSelect');
+            const blueChannelSelect = document.getElementById('blueChannelSelect');
+            const compositeImage = document.getElementById('compositeImage');
+            const compositePlaceholder = document.getElementById('compositePlaceholder');
+            const compositeSpinner = document.getElementById('compositeSpinner');
+            const presetButtons = document.querySelectorAll('.preset-btn');
+            
+            const enhanceBtn = document.getElementById('enhanceBtn');
+            const enhancementFactor = document.getElementById('enhancementFactor');
+            const enhancementFactorValue = document.getElementById('enhancementFactorValue');
+            const enhancedImage = document.getElementById('enhancedImage');
+            const enhancedPlaceholder = document.getElementById('enhancedPlaceholder');
+            const enhancedSpinner = document.getElementById('enhancedSpinner');
+            
+            const dashboardBtn = document.getElementById('dashboardBtn');
+            const includeNdvi = document.getElementById('includeNdvi');
+            const includeEnhanced = document.getElementById('includeEnhanced');
+            const dashboardImage = document.getElementById('dashboardImage');
+            const dashboardPlaceholder = document.getElementById('dashboardPlaceholder');
+            const dashboardSpinner = document.getElementById('dashboardSpinner');
+            
+            // State
+            let currentImageId = null;
+            let jwtToken = '';
+            let currentImageData = null;
+            
+            // Event Listeners
+            loadImagesBtn.addEventListener('click', loadImages);
+            imageSelector.addEventListener('change', loadImagePreview);
+            analyzeBtn.addEventListener('click', analyzeImage);
+            histogramBtn.addEventListener('click', loadHistogram);
+            ndviBtn.addEventListener('click', generateNdvi);
+            compositeBtn.addEventListener('click', generateComposite);
+            enhanceBtn.addEventListener('click', applyEnhancement);
+            dashboardBtn.addEventListener('click', generateDashboard);
+            downloadBtn.addEventListener('click', downloadCurrentImage);
+            
+            // Enhancement factor slider
+            enhancementFactor.addEventListener('input', function() {
+                enhancementFactorValue.textContent = this.value;
+            });
+            
+            // Preset band composite buttons
+            presetButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const r = this.getAttribute('data-r');
+                    const g = this.getAttribute('data-g');
+                    const b = this.getAttribute('data-b');
+                    
+                    redChannelSelect.value = r;
+                    greenChannelSelect.value = g;
+                    blueChannelSelect.value = b;
+                    
+                    if (currentImageId) {
+                        generateComposite();
+                    }
+                });
+            });
+            
+            // Functions
+            function loadImages() {
+                jwtToken = jwtTokenInput.value.trim();
+                
+                if (!jwtToken) {
+                    alert('Please enter a JWT token');
+                    return;
+                }
+                
+                // Fetch images from API
+                fetch('/imagery/satellite-images', {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Clear existing options
+                    while (imageSelector.options.length > 1) {
+                        imageSelector.remove(1);
+                    }
+                    
+                    // Add new options
+                    data.satellite_images.forEach(image => {
+                        const option = document.createElement('option');
+                        option.value = image.id;
+                        option.textContent = image.name;
+                        imageSelector.appendChild(option);
+                    });
+                    
+                    imageSelector.disabled = false;
+                    analyzeBtn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error loading images:', error);
+                    alert('Error loading images. Please check your JWT token and try again.');
+                });
+            }
+            
+            function loadImagePreview() {
+                const imageId = imageSelector.value;
+                if (!imageId) {
+                    previewImage.classList.add('d-none');
+                    previewPlaceholder.classList.remove('d-none');
+                    return;
+                }
+                
+                currentImageId = imageId;
+                
+                // Show loading spinner
+                previewPlaceholder.classList.add('d-none');
+                previewImage.classList.add('d-none');
+                previewSpinner.style.display = 'block';
+                
+                // Load the thumbnail
+                fetch(`/imagery/satellite-images/${imageId}/thumbnail?width=800&height=600`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    previewImage.src = url;
+                    previewImage.classList.remove('d-none');
+                    previewSpinner.style.display = 'none';
+                    
+                    // Enable analysis tools
+                    histogramBtn.disabled = false;
+                    ndviBtn.disabled = false;
+                    compositeBtn.disabled = false;
+                    enhanceBtn.disabled = false;
+                    dashboardBtn.disabled = false;
+                    downloadBtn.disabled = false;
+                })
+                .catch(error => {
+                    console.error('Error loading image preview:', error);
+                    previewPlaceholder.classList.remove('d-none');
+                    previewSpinner.style.display = 'none';
+                    previewPlaceholder.innerHTML = `<p class="text-danger">Error loading image preview: ${error.message}</p>`;
+                });
+            }
+            
+            function analyzeImage() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                // Clear previous data
+                basicInfoPanel.innerHTML = '<p class="text-muted">Loading...</p>';
+                statisticsPanel.innerHTML = '<p class="text-muted">Loading...</p>';
+                
+                // Fetch analysis data
+                fetch(`/imagery/satellite-images/${imageId}/analyze`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Store image data for later use
+                    currentImageData = data;
+                    
+                    // Display basic info
+                    const basicInfo = data.basic_info;
+                    let basicInfoHtml = `
+                        <dl class="row">
+                            <dt class="col-sm-4">Name</dt>
+                            <dd class="col-sm-8">${data.name}</dd>
+                            
+                            <dt class="col-sm-4">Dimensions</dt>
+                            <dd class="col-sm-8">${basicInfo.width} × ${basicInfo.height} pixels</dd>
+                            
+                            <dt class="col-sm-4">Format</dt>
+                            <dd class="col-sm-8">${basicInfo.format || 'Unknown'}</dd>
+                            
+                            <dt class="col-sm-4">Mode</dt>
+                            <dd class="col-sm-8">${basicInfo.mode}</dd>
+                            
+                            <dt class="col-sm-4">Bands</dt>
+                            <dd class="col-sm-8">${basicInfo.bands.join(', ')}</dd>
+                        </dl>
+                    `;
+                    basicInfoPanel.innerHTML = basicInfoHtml;
+                    
+                    // Display statistics
+                    const statistics = data.statistics;
+                    let statsHtml = '';
+                    
+                    for (const [band, stats] of Object.entries(statistics)) {
+                        statsHtml += `
+                            <div class="mb-3">
+                                <h6>Band ${band}</h6>
+                                <table class="table table-sm table-bordered">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Min</th>
+                                            <td>${stats.min.toFixed(2)}</td>
+                                            <th scope="row">Max</th>
+                                            <td>${stats.max.toFixed(2)}</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Mean</th>
+                                            <td>${stats.mean.toFixed(2)}</td>
+                                            <th scope="row">Median</th>
+                                            <td>${stats.median.toFixed(2)}</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Std Dev</th>
+                                            <td colspan="3">${stats.std.toFixed(2)}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                    }
+                    
+                    statisticsPanel.innerHTML = statsHtml || '<p class="text-muted">No statistics available</p>';
+                    
+                    // Update band selectors with available bands
+                    const numBands = basicInfo.bands.length;
+                    updateBandSelectors(numBands);
+                })
+                .catch(error => {
+                    console.error('Error analyzing image:', error);
+                    basicInfoPanel.innerHTML = `<p class="text-danger">Error: ${error.message}</p>`;
+                    statisticsPanel.innerHTML = `<p class="text-danger">Error: ${error.message}</p>`;
+                });
+            }
+            
+            function updateBandSelectors(numBands) {
+                // Clear existing options
+                redBandSelect.innerHTML = '';
+                nirBandSelect.innerHTML = '';
+                redChannelSelect.innerHTML = '';
+                greenChannelSelect.innerHTML = '';
+                blueChannelSelect.innerHTML = '';
+                
+                // Add new options
+                for (let i = 0; i < numBands; i++) {
+                    // NDVI selectors
+                    const redOption = document.createElement('option');
+                    redOption.value = i;
+                    redOption.textContent = `Band ${i}`;
+                    redBandSelect.appendChild(redOption);
+                    
+                    const nirOption = document.createElement('option');
+                    nirOption.value = i;
+                    nirOption.textContent = `Band ${i}`;
+                    if (i === Math.min(3, numBands - 1)) {
+                        nirOption.selected = true;
+                    }
+                    nirBandSelect.appendChild(nirOption);
+                    
+                    // Composite selectors
+                    const rOption = document.createElement('option');
+                    rOption.value = i;
+                    rOption.textContent = i;
+                    if (i === 0) rOption.selected = true;
+                    redChannelSelect.appendChild(rOption);
+                    
+                    const gOption = document.createElement('option');
+                    gOption.value = i;
+                    gOption.textContent = i;
+                    if (i === 1 && numBands > 1) gOption.selected = true;
+                    greenChannelSelect.appendChild(gOption);
+                    
+                    const bOption = document.createElement('option');
+                    bOption.value = i;
+                    bOption.textContent = i;
+                    if (i === 2 && numBands > 2) bOption.selected = true;
+                    blueChannelSelect.appendChild(bOption);
+                }
+                
+                // Disable preset buttons if we don't have enough bands
+                presetButtons.forEach(button => {
+                    const maxIndex = Math.max(
+                        parseInt(button.getAttribute('data-r')), 
+                        parseInt(button.getAttribute('data-g')), 
+                        parseInt(button.getAttribute('data-b'))
+                    );
+                    button.disabled = maxIndex >= numBands;
+                });
+            }
+            
+            function loadHistogram() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                // Show spinner
+                histogramImage.src = '';
+                histogramImage.classList.add('d-none');
+                
+                // Load histogram
+                fetch(`/imagery/satellite-images/${imageId}/histogram?format=image`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    histogramImage.src = url;
+                    histogramImage.classList.remove('d-none');
+                    histogramModal.show();
+                })
+                .catch(error => {
+                    console.error('Error loading histogram:', error);
+                    alert(`Error loading histogram: ${error.message}`);
+                });
+            }
+            
+            function generateNdvi() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                const redBand = redBandSelect.value;
+                const nirBand = nirBandSelect.value;
+                
+                // Show loading spinner
+                ndviPlaceholder.classList.add('d-none');
+                ndviImage.classList.add('d-none');
+                ndviSpinner.style.display = 'block';
+                
+                // Fetch NDVI visualization
+                fetch(`/imagery/satellite-images/${imageId}/ndvi?red_band=${redBand}&nir_band=${nirBand}&format=image`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    ndviImage.src = url;
+                    ndviImage.classList.remove('d-none');
+                    ndviSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error generating NDVI:', error);
+                    ndviPlaceholder.innerHTML = `<p class="text-danger">Error generating NDVI: ${error.message}</p>`;
+                    ndviPlaceholder.classList.remove('d-none');
+                    ndviSpinner.style.display = 'none';
+                });
+            }
+            
+            function generateComposite() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                const r = redChannelSelect.value;
+                const g = greenChannelSelect.value;
+                const b = blueChannelSelect.value;
+                
+                // Show loading spinner
+                compositePlaceholder.classList.add('d-none');
+                compositeImage.classList.add('d-none');
+                compositeSpinner.style.display = 'block';
+                
+                // Fetch band composite
+                fetch(`/imagery/satellite-images/${imageId}/composite?bands=${r},${g},${b}`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    compositeImage.src = url;
+                    compositeImage.classList.remove('d-none');
+                    compositeSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error generating composite:', error);
+                    compositePlaceholder.innerHTML = `<p class="text-danger">Error generating composite: ${error.message}</p>`;
+                    compositePlaceholder.classList.remove('d-none');
+                    compositeSpinner.style.display = 'none';
+                });
+            }
+            
+            function applyEnhancement() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                const factor = enhancementFactor.value;
+                
+                // Show loading spinner
+                enhancedPlaceholder.classList.add('d-none');
+                enhancedImage.classList.add('d-none');
+                enhancedSpinner.style.display = 'block';
+                
+                // Fetch enhanced visualization
+                fetch(`/imagery/satellite-images/${imageId}/enhanced?factor=${factor}`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    enhancedImage.src = url;
+                    enhancedImage.classList.remove('d-none');
+                    enhancedSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error generating enhanced visualization:', error);
+                    enhancedPlaceholder.innerHTML = `<p class="text-danger">Error generating enhanced visualization: ${error.message}</p>`;
+                    enhancedPlaceholder.classList.remove('d-none');
+                    enhancedSpinner.style.display = 'none';
+                });
+            }
+            
+            function generateDashboard() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                const ndviParam = includeNdvi.checked;
+                const enhancedParam = includeEnhanced.checked;
+                
+                // Show loading spinner
+                dashboardPlaceholder.classList.add('d-none');
+                dashboardImage.classList.add('d-none');
+                dashboardSpinner.style.display = 'block';
+                
+                // Fetch dashboard visualization
+                fetch(`/imagery/satellite-images/${imageId}/dashboard?ndvi=${ndviParam}&enhanced=${enhancedParam}`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    const url = URL.createObjectURL(blob);
+                    dashboardImage.src = url;
+                    dashboardImage.classList.remove('d-none');
+                    dashboardSpinner.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('Error generating dashboard:', error);
+                    dashboardPlaceholder.innerHTML = `<p class="text-danger">Error generating dashboard: ${error.message}</p>`;
+                    dashboardPlaceholder.classList.remove('d-none');
+                    dashboardSpinner.style.display = 'none';
+                });
+            }
+            
+            function downloadCurrentImage() {
+                const imageId = currentImageId;
+                if (!imageId) return;
+                
+                // Open download link in new tab
+                window.open(`/imagery/satellite-images/download/${imageId}?token=${encodeURIComponent(jwtToken)}`, '_blank');
+            }
+        });
+    </script>
+</body>
+</html>

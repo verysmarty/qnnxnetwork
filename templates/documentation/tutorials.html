@@ -1,0 +1,459 @@
+{% extends 'layout.html' %}
+
+{% block title %}Tutorials{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Documentation Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('docs_home') }}" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="{{ url_for('docs_getting_started') }}" class="list-group-item list-group-item-action">Getting Started</a>
+                    <a href="{{ url_for('docs_api_gateway') }}" class="list-group-item list-group-item-action">API Gateway</a>
+                    <a href="{{ url_for('docs_sdk') }}" class="list-group-item list-group-item-action">SDK</a>
+                    <a href="{{ url_for('docs_security') }}" class="list-group-item list-group-item-action">Security</a>
+                    <a href="{{ url_for('docs_integration_index') }}" class="list-group-item list-group-item-action">Integrations</a>
+                    <a href="{{ url_for('docs_tutorials') }}" class="list-group-item list-group-item-action active">Tutorials</a>
+                    <a href="{{ url_for('docs_faq') }}" class="list-group-item list-group-item-action">FAQ</a>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Tutorial Topics</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                    <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                    <a href="#integration" class="list-group-item list-group-item-action">Integration</a>
+                    <a href="#domain-specific" class="list-group-item list-group-item-action">Domain-Specific</a>
+                    <a href="#advanced" class="list-group-item list-group-item-action">Advanced Topics</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Tutorials</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Step-by-step guides to help you understand and integrate with the Qnnex platform.</p>
+                    
+                    <!-- Search Box -->
+                    <div class="mb-4">
+                        <div class="input-group">
+                            <input type="text" class="form-control" placeholder="Search tutorials..." id="tutorialSearch">
+                            <button class="btn btn-primary" type="button" id="searchButton">
+                                <i class="bi bi-search"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Getting Started Tutorials -->
+                    <section id="getting-started" class="mb-5">
+                        <h3>Getting Started Tutorials</h3>
+                        <p>These tutorials will help you understand the basics of the Qnnex platform and get up and running quickly.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Qnnex Platform Overview</h5>
+                                        <p class="card-text">Learn about the core components of the Qnnex platform and how they work together.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-primary">Beginner</span>
+                                            <small class="text-muted">15 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Setting Up Your Developer Environment</h5>
+                                        <p class="card-text">Configure your development environment to work with Qnnex APIs and SDKs.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-primary">Beginner</span>
+                                            <small class="text-muted">20 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Creating Your First Application</h5>
+                                        <p class="card-text">Build a simple application that connects to the Qnnex platform and performs basic operations.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-primary">Beginner</span>
+                                            <small class="text-muted">30 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Understanding Qnnex Architecture</h5>
+                                        <p class="card-text">Dive deeper into the architecture of Qnnex, including QAP, QPP, and Registry components.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">45 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Authentication Tutorials -->
+                    <section id="authentication" class="mb-5">
+                        <h3>Authentication Tutorials</h3>
+                        <p>Learn how to implement authentication in your applications using the Qnnex platform.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">API Key Authentication</h5>
+                                        <p class="card-text">Learn how to generate and use API keys for authenticating with Qnnex APIs.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-primary">Beginner</span>
+                                            <small class="text-muted">20 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">OAuth 2.0 Integration</h5>
+                                        <p class="card-text">Implement OAuth 2.0 authentication for your applications using the Qnnex identity services.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">40 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">JWT Token Handling</h5>
+                                        <p class="card-text">Learn how to work with JWT tokens for authentication and session management.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">35 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Multi-factor Authentication</h5>
+                                        <p class="card-text">Implement MFA in your applications using Qnnex security services.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">60 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Integration Tutorials -->
+                    <section id="integration" class="mb-5">
+                        <h3>Integration Tutorials</h3>
+                        <p>Learn how to integrate various components and services with the Qnnex platform.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Integrating with QAP Platform</h5>
+                                        <p class="card-text">Learn how to connect your application with the QAP (Qnnex Application Platform).</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">45 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Working with the Registry</h5>
+                                        <p class="card-text">Understand how to interact with the Qnnex Registry for service discovery and metadata management.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">40 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Webhook Implementation</h5>
+                                        <p class="card-text">Learn how to implement and handle webhooks for real-time event notifications.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">50 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Custom Protocol Integration</h5>
+                                        <p class="card-text">Develop and integrate custom protocols with the Qnnex platform for specialized use cases.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">90 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Domain-Specific Tutorials -->
+                    <section id="domain-specific" class="mb-5">
+                        <h3>Domain-Specific Tutorials</h3>
+                        <p>Learn how to work with specific domains within the Qnnex platform.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Agriverse CaaS Integration</h5>
+                                        <p class="card-text">Learn how to integrate with Agriverse capabilities for agricultural applications.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">60 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Health Tech CaaS Implementation</h5>
+                                        <p class="card-text">Implement healthcare solutions using Health Tech capabilities.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">65 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Business Digitization Solutions</h5>
+                                        <p class="card-text">Build business digitization applications using the Qnnex platform.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">55 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Urban & Cleantech Applications</h5>
+                                        <p class="card-text">Develop urban and cleantech solutions using Qnnex capabilities.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-secondary">Intermediate</span>
+                                            <small class="text-muted">70 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <!-- Advanced Topics -->
+                    <section id="advanced">
+                        <h3>Advanced Topics</h3>
+                        <p>Explore advanced topics and techniques for working with the Qnnex platform.</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">High-Performance Architecture</h5>
+                                        <p class="card-text">Design high-performance applications that can scale to handle thousands of transactions per second.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">90 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Advanced Security Patterns</h5>
+                                        <p class="card-text">Implement advanced security patterns for highly sensitive applications.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">100 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Cross-Domain Integration</h5>
+                                        <p class="card-text">Build applications that integrate capabilities across multiple domains.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">85 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-4">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Platform Extensibility</h5>
+                                        <p class="card-text">Learn how to extend the Qnnex platform with custom capabilities and services.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="badge bg-danger">Advanced</span>
+                                            <small class="text-muted">120 min</small>
+                                        </div>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Simple search functionality
+        document.getElementById('searchButton').addEventListener('click', function() {
+            const searchTerm = document.getElementById('tutorialSearch').value.toLowerCase();
+            const tutorialCards = document.querySelectorAll('.card-title');
+            
+            tutorialCards.forEach(card => {
+                const cardText = card.textContent.toLowerCase();
+                const cardContainer = card.closest('.col-md-6');
+                
+                if (cardText.includes(searchTerm)) {
+                    cardContainer.style.display = 'block';
+                } else {
+                    cardContainer.style.display = 'none';
+                }
+            });
+            
+            // If search term is empty, show all
+            if (searchTerm === '') {
+                tutorialCards.forEach(card => {
+                    const cardContainer = card.closest('.col-md-6');
+                    cardContainer.style.display = 'block';
+                });
+            }
+        });
+        
+        // Handle Enter key on search input
+        document.getElementById('tutorialSearch').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('searchButton').click();
+            }
+        });
+    });
+</script>
+{% endblock %}

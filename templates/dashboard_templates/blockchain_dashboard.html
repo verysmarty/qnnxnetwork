@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Blockchain{% endblock %}
+{% block dashboard_header %}Blockchain Smart Contracts Dashboard{% endblock %}
+{% block dashboard_description %}Blockchain-based transaction monitoring and smart contract management{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#transactions" class="list-group-item list-group-item-action">Transactions</a>
+<a href="#contracts" class="list-group-item list-group-item-action">Smart Contracts</a>
+<a href="#nodes" class="list-group-item list-group-item-action">Network Nodes</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Deploy Contract</button>
+  <button class="btn btn-outline-success btn-sm">Verify Transaction</button>
+  <button class="btn btn-outline-info btn-sm">Generate Keys</button>
+</div>
+{% endblock %}

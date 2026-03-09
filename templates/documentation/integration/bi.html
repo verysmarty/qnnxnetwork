@@ -1,0 +1,391 @@
+{% extends 'layout.html' %}
+
+{% block title %}Business Intelligence Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Documentation Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('docs_integration_index') }}" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="{{ url_for('docs_integration_agriverse') }}" class="list-group-item list-group-item-action">Agriverse</a>
+                    <a href="{{ url_for('docs_integration_health_tech') }}" class="list-group-item list-group-item-action">Health Tech</a>
+                    <a href="{{ url_for('docs_integration_business_digitization') }}" class="list-group-item list-group-item-action">Business Digitization</a>
+                    <a href="{{ url_for('docs_bi_integration') }}" class="list-group-item list-group-item-action active">Business Intelligence</a>
+                    <a href="{{ url_for('docs_blockchain_integration') }}" class="list-group-item list-group-item-action">Blockchain</a>
+                    <a href="{{ url_for('docs_ml_integration') }}" class="list-group-item list-group-item-action">Machine Learning</a>
+                    <a href="{{ url_for('docs_nlp_integration') }}" class="list-group-item list-group-item-action">NLP</a>
+                    <a href="{{ url_for('docs_payments_integration') }}" class="list-group-item list-group-item-action">Payments</a>
+                    <a href="{{ url_for('docs_credit_integration') }}" class="list-group-item list-group-item-action">Credit</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Business Intelligence Integration</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Integrate your Business Intelligence (BI) tools and platforms with the Qnnex ecosystem to unlock powerful data-driven insights.</p>
+                    
+                    <div class="alert alert-primary">
+                        <i class="bi bi-info-circle me-2"></i> The Qnnex platform provides comprehensive APIs and connectors for major BI platforms, enabling real-time data integration and advanced analytics capabilities.
+                    </div>
+                    
+                    <h3 class="mt-4">Overview</h3>
+                    <p>The Qnnex Business Intelligence integration allows you to:</p>
+                    <ul>
+                        <li>Connect data sources from various Qnnex domains (Agriverse, Health Tech, etc.)</li>
+                        <li>Create unified data models across different data sources</li>
+                        <li>Generate real-time dashboards and visualizations</li>
+                        <li>Perform advanced analytics with built-in modeling capabilities</li>
+                        <li>Implement role-based data access controls</li>
+                        <li>Schedule automated reporting and insights delivery</li>
+                    </ul>
+                    
+                    <h3 class="mt-4">Supported BI Platforms</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Power BI</h5>
+                                    <p class="card-text">Connect Microsoft Power BI to Qnnex data sources using our custom connectors.</p>
+                                    <a href="#powerbi" class="btn btn-sm btn-outline-primary">Power BI Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Tableau</h5>
+                                    <p class="card-text">Integrate Tableau with Qnnex for powerful visual analytics and data exploration.</p>
+                                    <a href="#tableau" class="btn btn-sm btn-outline-primary">Tableau Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Looker</h5>
+                                    <p class="card-text">Connect Google Looker to Qnnex for enterprise-grade business intelligence.</p>
+                                    <a href="#looker" class="btn btn-sm btn-outline-primary">Looker Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Qlik</h5>
+                                    <p class="card-text">Leverage Qlik's associative analytics engine with Qnnex data sources.</p>
+                                    <a href="#qlik" class="btn btn-sm btn-outline-primary">Qlik Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Architecture</h3>
+                    <p>The Qnnex BI integration architecture consists of the following components:</p>
+                    
+                    <div class="card mb-4 mt-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Data Connectors</h5>
+                            <p>Qnnex provides native connectors for major BI platforms, enabling direct connection to Qnnex data sources. These connectors handle authentication, data transformation, and schema mapping.</p>
+                            
+                            <h5 class="card-title mt-4">Data Gateway</h5>
+                            <p>The Qnnex Data Gateway acts as an intermediary between your BI tools and Qnnex data sources, providing:</p>
+                            <ul>
+                                <li>Data security and access control</li>
+                                <li>Query optimization and caching</li>
+                                <li>Data transformation and enrichment</li>
+                                <li>Cross-domain data integration</li>
+                            </ul>
+                            
+                            <h5 class="card-title mt-4">Data Models</h5>
+                            <p>Qnnex provides pre-built data models for common analytics scenarios across different domains:</p>
+                            <ul>
+                                <li>Agriverse: Crop yield analysis, supply chain efficiency, resource utilization</li>
+                                <li>Health Tech: Patient outcomes, treatment efficacy, resource allocation</li>
+                                <li>Business Digitization: Process efficiency, digital adoption, cost optimization</li>
+                                <li>Urban & Cleantech: Energy consumption, sustainability metrics, infrastructure utilization</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4" id="powerbi">Power BI Integration</h3>
+                    <p>Follow these steps to integrate Microsoft Power BI with Qnnex:</p>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3">Step 1: Install the Qnnex Connector</h5>
+                            <ol>
+                                <li>Download the Qnnex Power BI connector from the <a href="#">Qnnex Developer Portal</a></li>
+                                <li>Install the connector by copying the .mez file to your Power BI Custom Connectors folder</li>
+                                <li>Enable custom connectors in Power BI Desktop (File > Options and settings > Options > Security > Data Extensions)</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 2: Connect to Qnnex Data</h5>
+                            <ol>
+                                <li>In Power BI Desktop, click "Get Data" and search for "Qnnex"</li>
+                                <li>Enter your Qnnex API credentials</li>
+                                <li>Select the domains and data sources you want to include</li>
+                                <li>Choose between Direct Query or Import data modes</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 3: Create Your Data Model</h5>
+                            <ol>
+                                <li>Establish relationships between tables from different domains</li>
+                                <li>Create calculated columns and measures as needed</li>
+                                <li>Define hierarchies for drill-down capabilities</li>
+                                <li>Create custom data categories and classifications</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 4: Build Visualizations</h5>
+                            <ol>
+                                <li>Create dashboards and reports using the Qnnex data</li>
+                                <li>Leverage Power BI's visualization capabilities</li>
+                                <li>Implement slicers and filters for interactive analysis</li>
+                                <li>Set up data refresh schedules for live data</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h4 class="mb-0">Sample Code: Power BI Custom Connector</h4>
+                        </div>
+                        <div class="card-body">
+                            <pre class="bg-light p-3 rounded"><code>[Version = "1.0.0"]
+section Qnnex;
+
+[DataSource.Kind="Qnnex", Publish="Qnnex.Publish"]
+shared Qnnex.Contents = (apiKey as text, domain as text, optional options as record) =>
+    let
+        apiUrl = "https://api.qnnex.io/v1/data/" & domain,
+        headers = [
+            #"Content-Type" = "application/json",
+            #"Authorization" = "Bearer " & apiKey
+        ],
+        queryParameters = [
+            format = "powerbi",
+            version = "1.0"
+        ],
+        response = Web.Contents(apiUrl, [
+            Headers = headers,
+            Query = queryParameters,
+            ManualStatusHandling = {400, 401, 404, 500}
+        ]),
+        responseMetadata = Value.Metadata(response),
+        status = responseMetadata[Response.Status],
+        result = if status = 200 then
+                    try Json.Document(response) otherwise error "Invalid JSON response"
+                 else
+                    error "API error: " & Number.ToText(status)
+    in
+        result;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4" id="tableau">Tableau Integration</h3>
+                    <p>Follow these steps to integrate Tableau with Qnnex:</p>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3">Step 1: Install the Qnnex Web Data Connector</h5>
+                            <ol>
+                                <li>In Tableau Desktop, select "Connect" > "To a Server" > "Web Data Connector"</li>
+                                <li>Enter the URL: <code>https://connectors.qnnex.io/tableau/</code></li>
+                                <li>Sign in with your Qnnex API credentials</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 2: Configure Data Source</h5>
+                            <ol>
+                                <li>Select the domains and data tables you want to include</li>
+                                <li>Configure data refresh settings (incremental or full)</li>
+                                <li>Set up data filters to limit the dataset size if needed</li>
+                                <li>Click "Connect" to import the data</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 3: Build Visualizations</h5>
+                            <ol>
+                                <li>Create worksheets, dashboards, and stories using the Qnnex data</li>
+                                <li>Set up calculated fields for custom metrics</li>
+                                <li>Implement parameters for interactive filtering</li>
+                                <li>Create cross-domain visualizations</li>
+                            </ol>
+                            
+                            <h5 class="mb-3 mt-4">Step 4: Publish and Share</h5>
+                            <ol>
+                                <li>Publish your dashboards to Tableau Server or Tableau Online</li>
+                                <li>Configure scheduled refreshes to keep data current</li>
+                                <li>Set up row-level security using Qnnex authentication</li>
+                                <li>Share dashboards with stakeholders</li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Data Security</h3>
+                    <p>When integrating BI tools with Qnnex, security is paramount. The following measures are implemented:</p>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Authentication</h5>
+                                    <ul>
+                                        <li>API key-based authentication</li>
+                                        <li>OAuth 2.0 for user-based access</li>
+                                        <li>Multi-factor authentication support</li>
+                                        <li>Session management and token expiration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Authorization</h5>
+                                    <ul>
+                                        <li>Role-based access control</li>
+                                        <li>Row-level security</li>
+                                        <li>Column-level security</li>
+                                        <li>Data masking for sensitive information</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Data Protection</h5>
+                                    <ul>
+                                        <li>TLS encryption for data in transit</li>
+                                        <li>Encrypted connection strings</li>
+                                        <li>Audit logging for data access</li>
+                                        <li>Data residency controls</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Compliance</h5>
+                                    <ul>
+                                        <li>GDPR compliance</li>
+                                        <li>HIPAA compliance for health data</li>
+                                        <li>SOC 2 certification</li>
+                                        <li>Industry-specific compliance frameworks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Performance Optimization</h3>
+                    <p>To ensure optimal performance when working with large datasets, consider the following best practices:</p>
+                    
+                    <div class="accordion mt-3" id="performanceAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Data Source Optimization
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#performanceAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Use incremental refreshes instead of full refreshes</li>
+                                        <li>Apply filters at the data source level to limit data volume</li>
+                                        <li>Use aggregated views for high-level dashboards</li>
+                                        <li>Implement data partitioning for large historical datasets</li>
+                                        <li>Leverage the Qnnex Data Gateway's caching capabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Query Optimization
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#performanceAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Use the Qnnex Query Optimizer for complex cross-domain queries</li>
+                                        <li>Limit the number of calculated fields in your data model</li>
+                                        <li>Use parameters to make queries more efficient</li>
+                                        <li>Implement query folding wherever possible</li>
+                                        <li>Use direct query mode for very large datasets</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Visualization Optimization
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#performanceAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Limit the number of visualizations per dashboard</li>
+                                        <li>Use lightweight chart types for large datasets</li>
+                                        <li>Implement progressive loading for complex visualizations</li>
+                                        <li>Create separate dashboards for different levels of detail</li>
+                                        <li>Use action filters instead of visual filters</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Resources</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Documentation</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#">BI Integration Guide (PDF)</a></li>
+                                        <li class="list-group-item"><a href="#">Data Model Reference</a></li>
+                                        <li class="list-group-item"><a href="#">API Reference for BI Integration</a></li>
+                                        <li class="list-group-item"><a href="#">Security Guidelines</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Downloads</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#">Power BI Connector</a></li>
+                                        <li class="list-group-item"><a href="#">Tableau Web Data Connector</a></li>
+                                        <li class="list-group-item"><a href="#">Looker Connector Block</a></li>
+                                        <li class="list-group-item"><a href="#">Sample Dashboards</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

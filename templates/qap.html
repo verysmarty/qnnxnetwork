@@ -1,0 +1,706 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h1>QAP (Qnnex Application Platform)</h1>
+        <p class="lead">The consumer-facing component that initiates transactions in the Qnnex ecosystem</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Search for Products/Services</h5>
+            </div>
+            <div class="card-body">
+                <form id="search-form">
+                    <div class="mb-3">
+                        <label for="domain" class="form-label">Domain</label>
+                        <select class="form-select" id="domain" name="domain" required>
+                            <option value="">Select domain</option>
+                            <option value="retail">Retail</option>
+                            <option value="mobility">Mobility</option>
+                            <option value="food">Food</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="local-retail">Local Retail</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="intent" class="form-label">Search Intent (JSON)</label>
+                        <textarea class="form-control" id="intent" name="intent" rows="6" required>{
+    "item": {
+        "descriptor": {
+            "name": "Product name"
+        },
+        "category": {
+            "descriptor": {
+                "name": "Category"
+            }
+        }
+    }
+}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="search-btn">Search</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Transaction Status</h5>
+            </div>
+            <div class="card-body">
+                <div id="transaction-status">
+                    <div class="mb-3">
+                        <label for="transaction-id" class="form-label">Transaction ID</label>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="transaction-id" placeholder="No active transaction">
+                            <button class="btn btn-outline-secondary" type="button" id="check-status-btn" disabled>Check Status</button>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Current Status</label>
+                        <div class="alert alert-secondary" id="current-status">No active transaction</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Search Results</h5>
+                <span class="badge bg-secondary" id="results-count">0 results</span>
+            </div>
+            <div class="card-body">
+                <div id="search-results" class="results-container">
+                    <div class="text-center py-5 text-muted">
+                        <i data-feather="search" style="width: 48px; height: 48px;"></i>
+                        <p class="mt-3">No search results yet. Search for products or services to see results here.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Order Details</h5>
+            </div>
+            <div class="card-body">
+                <div id="order-details">
+                    <div class="text-center py-5 text-muted">
+                        <i data-feather="shopping-cart" style="width: 48px; height: 48px;"></i>
+                        <p class="mt-3">No order selected. Select items from search results to create an order.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Order Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary" id="select-btn" disabled>Select Items</button>
+                    <button class="btn btn-outline-primary" id="init-btn" disabled>Initialize Order</button>
+                    <button class="btn btn-primary" id="confirm-btn" disabled>Confirm Order</button>
+                </div>
+                
+                <div class="mt-4">
+                    <h6>Billing Information</h6>
+                    <form id="billing-form" class="row g-3">
+                        <div class="col-md-6">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Your name">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="phone" class="form-label">Phone</label>
+                            <input type="text" class="form-control" id="phone" placeholder="Your phone number">
+                        </div>
+                        <div class="col-12">
+                            <label for="address" class="form-label">Address</label>
+                            <input type="text" class="form-control" id="address" placeholder="1234 Main St">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="city" placeholder="City">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="postal-code" class="form-label">Postal Code</label>
+                            <input type="text" class="form-control" id="postal-code" placeholder="Postal Code">
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Transaction Log</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Action</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-log">
+                            <tr>
+                                <td colspan="4" class="text-center">No transaction logs yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // QAP specific JavaScript
+    const searchForm = document.getElementById('search-form');
+    const searchBtn = document.getElementById('search-btn');
+    const searchResults = document.getElementById('search-results');
+    const resultsCount = document.getElementById('results-count');
+    const transactionIdField = document.getElementById('transaction-id');
+    const currentStatus = document.getElementById('current-status');
+    const checkStatusBtn = document.getElementById('check-status-btn');
+    const selectBtn = document.getElementById('select-btn');
+    const initBtn = document.getElementById('init-btn');
+    const confirmBtn = document.getElementById('confirm-btn');
+    const transactionLog = document.getElementById('transaction-log');
+    const orderDetails = document.getElementById('order-details');
+    
+    let currentTransaction = null;
+    let selectedItems = [];
+    let selectedProvider = null;
+    
+    // Handle search form submission
+    searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const domain = document.getElementById('domain').value;
+        const intentText = document.getElementById('intent').value;
+        
+        try {
+            const intent = JSON.parse(intentText);
+            
+            // Show loading state
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Searching...';
+            
+            // Call the QAP search API
+            fetch('/qap/trigger_search', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    domain: domain,
+                    intent: intent
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Restore button state
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = 'Search';
+                
+                if (data.transaction_id) {
+                    // Store the transaction ID
+                    currentTransaction = data.transaction_id;
+                    transactionIdField.value = currentTransaction;
+                    checkStatusBtn.disabled = false;
+                    
+                    // Update status
+                    currentStatus.innerText = 'Search request sent';
+                    currentStatus.className = 'alert alert-info';
+                    
+                    // Add to transaction log
+                    const now = new Date().toLocaleTimeString();
+                    if (transactionLog.querySelector('td[colspan="4"]')) {
+                        transactionLog.innerHTML = '';
+                    }
+                    transactionLog.insertAdjacentHTML('afterbegin', `
+                        <tr>
+                            <td>${now}</td>
+                            <td>search</td>
+                            <td><span class="badge bg-info">Sent</span></td>
+                            <td>Transaction ID: ${currentTransaction}</td>
+                        </tr>
+                    `);
+                    
+                    // Poll for search results
+                    pollForSearchResults();
+                } else {
+                    // Show error
+                    alert('Error: ' + (data.error ? data.error.message : 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                searchBtn.disabled = false;
+                searchBtn.innerHTML = 'Search';
+                alert('Error: ' + error.message);
+            });
+            
+        } catch (error) {
+            alert('Invalid intent JSON: ' + error.message);
+        }
+    });
+    
+    // Poll for search results
+    function pollForSearchResults() {
+        // In a real implementation, this would poll the server for results
+        // For this demo, we'll simulate receiving results after 3 seconds
+        setTimeout(() => {
+            // Simulate search results
+            currentStatus.innerText = 'Search results received';
+            currentStatus.className = 'alert alert-success';
+            
+            // Update transaction log
+            const now = new Date().toLocaleTimeString();
+            transactionLog.insertAdjacentHTML('afterbegin', `
+                <tr>
+                    <td>${now}</td>
+                    <td>on_search</td>
+                    <td><span class="badge bg-success">Received</span></td>
+                    <td>Results received from providers</td>
+                </tr>
+            `);
+            
+            // Display mock results
+            displaySearchResults();
+        }, 3000);
+    }
+    
+    // Display search results
+    function displaySearchResults() {
+        // In a real implementation, this would fetch actual results from the server
+        // For this demo, we'll display sample results
+        const domain = document.getElementById('domain').value;
+        
+        // Clear previous results
+        searchResults.innerHTML = '';
+        
+        // Sample results based on domain
+        let results = [];
+        if (domain === 'retail') {
+            results = [
+                { provider_id: 'provider1', item_id: 'item1', name: 'T-Shirt', price: '599.00', description: 'Cotton T-Shirt, size M' },
+                { provider_id: 'provider1', item_id: 'item2', name: 'Jeans', price: '1299.00', description: 'Slim Fit Jeans, size 32' },
+                { provider_id: 'provider2', item_id: 'item3', name: 'Sneakers', price: '1999.00', description: 'Running shoes, size 9' }
+            ];
+        } else if (domain === 'food') {
+            results = [
+                { provider_id: 'restaurant1', item_id: 'dish1', name: 'Pizza Margherita', price: '399.00', description: 'Classic cheese pizza' },
+                { provider_id: 'restaurant1', item_id: 'dish2', name: 'Pasta Arrabiata', price: '349.00', description: 'Spicy tomato pasta' },
+                { provider_id: 'restaurant2', item_id: 'dish3', name: 'Chicken Burger', price: '249.00', description: 'With cheese and fries' }
+            ];
+        } else if (domain === 'mobility') {
+            results = [
+                { provider_id: 'cab1', item_id: 'ride1', name: 'Economy Cab', price: '199.00', description: 'Affordable ride for 4 people' },
+                { provider_id: 'cab1', item_id: 'ride2', name: 'Premium Sedan', price: '399.00', description: 'Luxury ride for 4 people' },
+                { provider_id: 'cab2', item_id: 'ride3', name: 'SUV', price: '599.00', description: 'Spacious ride for 6 people' }
+            ];
+        } else {
+            results = [
+                { provider_id: 'provider1', item_id: 'generic1', name: 'Service 1', price: '299.00', description: 'Generic service 1' },
+                { provider_id: 'provider1', item_id: 'generic2', name: 'Service 2', price: '399.00', description: 'Generic service 2' },
+                { provider_id: 'provider2', item_id: 'generic3', name: 'Service 3', price: '499.00', description: 'Generic service 3' }
+            ];
+        }
+        
+        // Update results count
+        resultsCount.innerText = `${results.length} results`;
+        
+        // Group by provider
+        const providers = {};
+        results.forEach(item => {
+            if (!providers[item.provider_id]) {
+                providers[item.provider_id] = {
+                    id: item.provider_id,
+                    name: `Provider ${item.provider_id}`,
+                    items: []
+                };
+            }
+            providers[item.provider_id].items.push(item);
+        });
+        
+        // Display results grouped by provider
+        Object.values(providers).forEach(provider => {
+            const providerElement = document.createElement('div');
+            providerElement.className = 'provider-card mb-4';
+            providerElement.innerHTML = `
+                <div class="provider-header d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="mb-0">${provider.name}</h6>
+                    <button class="btn btn-sm btn-outline-primary select-provider-btn" data-provider-id="${provider.id}">
+                        Select Provider
+                    </button>
+                </div>
+                <div class="provider-items">
+                    <div class="row">
+                        ${provider.items.map(item => `
+                            <div class="col-md-6 mb-3">
+                                <div class="card item-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <h6 class="card-title">${item.name}</h6>
+                                            <div class="form-check">
+                                                <input class="form-check-input item-checkbox" type="checkbox" 
+                                                    data-item-id="${item.item_id}" 
+                                                    data-provider-id="${item.provider_id}"
+                                                    data-item-name="${item.name}"
+                                                    data-item-price="${item.price}"
+                                                    id="check-${item.item_id}">
+                                            </div>
+                                        </div>
+                                        <p class="card-text text-muted small">${item.description}</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold">₹${item.price}</span>
+                                            <div class="input-group input-group-sm quantity-control" style="width: 100px;">
+                                                <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="decrease">-</button>
+                                                <input type="number" class="form-control text-center quantity-input" value="1" min="1" max="10">
+                                                <button class="btn btn-outline-secondary quantity-btn" type="button" data-action="increase">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            searchResults.appendChild(providerElement);
+        });
+        
+        // Add event listeners to checkboxes
+        document.querySelectorAll('.item-checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                updateSelectedItems();
+            });
+        });
+        
+        // Add event listeners to quantity controls
+        document.querySelectorAll('.quantity-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('.quantity-input');
+                const currentValue = parseInt(input.value);
+                if (this.dataset.action === 'decrease' && currentValue > 1) {
+                    input.value = currentValue - 1;
+                } else if (this.dataset.action === 'increase' && currentValue < 10) {
+                    input.value = currentValue + 1;
+                }
+                
+                // If parent item is checked, update the selection
+                const itemCard = this.closest('.item-card');
+                const checkbox = itemCard.querySelector('.item-checkbox');
+                if (checkbox.checked) {
+                    updateSelectedItems();
+                }
+            });
+        });
+        
+        // Add event listeners to provider selection
+        document.querySelectorAll('.select-provider-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const providerId = this.dataset.providerId;
+                
+                // Uncheck all items from other providers
+                document.querySelectorAll('.item-checkbox').forEach(checkbox => {
+                    if (checkbox.dataset.providerId !== providerId) {
+                        checkbox.checked = false;
+                    }
+                });
+                
+                // Disable other provider buttons
+                document.querySelectorAll('.select-provider-btn').forEach(providerBtn => {
+                    if (providerBtn.dataset.providerId !== providerId) {
+                        providerBtn.disabled = true;
+                    } else {
+                        providerBtn.textContent = 'Selected';
+                        providerBtn.classList.remove('btn-outline-primary');
+                        providerBtn.classList.add('btn-success');
+                    }
+                });
+                
+                // Set selected provider
+                selectedProvider = providerId;
+                
+                // Update selected items
+                updateSelectedItems();
+            });
+        });
+        
+        // Enable select button
+        selectBtn.disabled = false;
+    }
+    
+    // Update selected items
+    function updateSelectedItems() {
+        selectedItems = [];
+        
+        document.querySelectorAll('.item-checkbox:checked').forEach(checkbox => {
+            const quantityInput = checkbox.closest('.item-card').querySelector('.quantity-input');
+            const quantity = parseInt(quantityInput.value) || 1;
+            
+            selectedItems.push({
+                id: checkbox.dataset.itemId,
+                name: checkbox.dataset.itemName,
+                price: checkbox.dataset.itemPrice,
+                provider_id: checkbox.dataset.providerId,
+                quantity: quantity
+            });
+        });
+        
+        // Update order details
+        updateOrderDetails();
+    }
+    
+    // Update order details
+    function updateOrderDetails() {
+        if (selectedItems.length > 0) {
+            let totalPrice = 0;
+            const itemsList = selectedItems.map(item => {
+                const itemTotal = parseFloat(item.price) * item.quantity;
+                totalPrice += itemTotal;
+                return `
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <span class="fw-bold">${item.name}</span>
+                            <small class="text-muted d-block">Quantity: ${item.quantity}</small>
+                        </div>
+                        <span>₹${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            orderDetails.innerHTML = `
+                <div class="selected-items mb-4">
+                    ${itemsList}
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center fw-bold">
+                    <span>Total</span>
+                    <span>₹${totalPrice.toFixed(2)}</span>
+                </div>
+            `;
+            
+            // Enable order actions
+            selectBtn.disabled = false;
+        } else {
+            orderDetails.innerHTML = `
+                <div class="text-center py-5 text-muted">
+                    <i data-feather="shopping-cart" style="width: 48px; height: 48px;"></i>
+                    <p class="mt-3">No items selected. Select items from search results to create an order.</p>
+                </div>
+            `;
+            
+            // Disable order actions
+            selectBtn.disabled = true;
+            initBtn.disabled = true;
+            confirmBtn.disabled = true;
+        }
+        
+        // Re-run feather icons
+        feather.replace();
+    }
+    
+    // Handle select button
+    selectBtn.addEventListener('click', function() {
+        if (selectedItems.length === 0) {
+            alert('Please select at least one item');
+            return;
+        }
+        
+        // Update status
+        currentStatus.innerText = 'Order selection in progress';
+        currentStatus.className = 'alert alert-info';
+        
+        // Add to transaction log
+        const now = new Date().toLocaleTimeString();
+        transactionLog.insertAdjacentHTML('afterbegin', `
+            <tr>
+                <td>${now}</td>
+                <td>select</td>
+                <td><span class="badge bg-info">Sent</span></td>
+                <td>Selected ${selectedItems.length} items</td>
+            </tr>
+        `);
+        
+        // Simulate select response
+        setTimeout(() => {
+            // Update status
+            currentStatus.innerText = 'Order selection confirmed';
+            currentStatus.className = 'alert alert-success';
+            
+            // Add to transaction log
+            const now = new Date().toLocaleTimeString();
+            transactionLog.insertAdjacentHTML('afterbegin', `
+                <tr>
+                    <td>${now}</td>
+                    <td>on_select</td>
+                    <td><span class="badge bg-success">Received</span></td>
+                    <td>Quote received for selected items</td>
+                </tr>
+            `);
+            
+            // Enable init button
+            initBtn.disabled = false;
+        }, 2000);
+    });
+    
+    // Handle init button
+    initBtn.addEventListener('click', function() {
+        // Validate billing information
+        const name = document.getElementById('name').value;
+        const phone = document.getElementById('phone').value;
+        const address = document.getElementById('address').value;
+        
+        if (!name || !phone || !address) {
+            alert('Please fill in the required billing information');
+            return;
+        }
+        
+        // Update status
+        currentStatus.innerText = 'Order initialization in progress';
+        currentStatus.className = 'alert alert-info';
+        
+        // Add to transaction log
+        const now = new Date().toLocaleTimeString();
+        transactionLog.insertAdjacentHTML('afterbegin', `
+            <tr>
+                <td>${now}</td>
+                <td>init</td>
+                <td><span class="badge bg-info">Sent</span></td>
+                <td>Initializing order with billing information</td>
+            </tr>
+        `);
+        
+        // Simulate init response
+        setTimeout(() => {
+            // Update status
+            currentStatus.innerText = 'Order initialized';
+            currentStatus.className = 'alert alert-success';
+            
+            // Add to transaction log
+            const responseTime = new Date().toLocaleTimeString();
+            transactionLog.insertAdjacentHTML('afterbegin', `
+                <tr>
+                    <td>${responseTime}</td>
+                    <td>on_init</td>
+                    <td><span class="badge bg-success">Received</span></td>
+                    <td>Order initialized with payment information</td>
+                </tr>
+            `);
+            
+            // Enable confirm button
+            confirmBtn.disabled = false;
+        }, 2000);
+    });
+    
+    // Handle confirm button
+    confirmBtn.addEventListener('click', function() {
+        // Update status
+        currentStatus.innerText = 'Order confirmation in progress';
+        currentStatus.className = 'alert alert-info';
+        
+        // Add to transaction log
+        const now = new Date().toLocaleTimeString();
+        transactionLog.insertAdjacentHTML('afterbegin', `
+            <tr>
+                <td>${now}</td>
+                <td>confirm</td>
+                <td><span class="badge bg-info">Sent</span></td>
+                <td>Confirming final order</td>
+            </tr>
+        `);
+        
+        // Simulate confirm response
+        setTimeout(() => {
+            // Update status
+            currentStatus.innerText = 'Order confirmed';
+            currentStatus.className = 'alert alert-success';
+            
+            // Add to transaction log
+            const responseTime = new Date().toLocaleTimeString();
+            transactionLog.insertAdjacentHTML('afterbegin', `
+                <tr>
+                    <td>${responseTime}</td>
+                    <td>on_confirm</td>
+                    <td><span class="badge bg-success">Received</span></td>
+                    <td>Order successfully confirmed! Order ID: ORD-${Math.floor(Math.random() * 1000000)}</td>
+                </tr>
+            `);
+            
+            // Show order confirmation
+            alert('Order successfully placed! Thank you for your order.');
+            
+            // Reset UI for new order
+            resetOrderUI();
+        }, 2000);
+    });
+    
+    // Reset order UI
+    function resetOrderUI() {
+        // Reset selected items
+        selectedItems = [];
+        selectedProvider = null;
+        
+        // Reset order details
+        updateOrderDetails();
+        
+        // Disable buttons
+        selectBtn.disabled = true;
+        initBtn.disabled = true;
+        confirmBtn.disabled = true;
+        
+        // Reset search results UI
+        document.querySelectorAll('.item-checkbox').forEach(checkbox => {
+            checkbox.checked = false;
+        });
+        
+        document.querySelectorAll('.select-provider-btn').forEach(btn => {
+            btn.disabled = false;
+            btn.textContent = 'Select Provider';
+            btn.classList.add('btn-outline-primary');
+            btn.classList.remove('btn-success');
+        });
+        
+        // Reset billing form
+        document.getElementById('billing-form').reset();
+    }
+    
+    // Handle check status button
+    checkStatusBtn.addEventListener('click', function() {
+        // In a real implementation, this would check the transaction status
+        alert(`Checking status for transaction: ${transactionIdField.value}`);
+    });
+});
+</script>
+{% endblock %}

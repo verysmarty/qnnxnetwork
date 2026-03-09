@@ -1,0 +1,572 @@
+{% extends "layout.html" %}
+
+{% block title %}Webinars | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Webinars</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Qnnex Business Digitization Webinars</h1>
+            <p class="lead text-muted">Join our live and on-demand webinars to learn best practices, implementation strategies, and the latest features</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Filter Webinars</h2>
+                    </div>
+                    <div class="card-body">
+                        <h3 class="h6 mb-2">Topics</h3>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="topic1" checked>
+                            <label class="form-check-label" for="topic1">
+                                Implementation
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="topic2" checked>
+                            <label class="form-check-label" for="topic2">
+                                E-Commerce
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="topic3" checked>
+                            <label class="form-check-label" for="topic3">
+                                Integration
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="topic4" checked>
+                            <label class="form-check-label" for="topic4">
+                                Best Practices
+                            </label>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="topic5" checked>
+                            <label class="form-check-label" for="topic5">
+                                Case Studies
+                            </label>
+                        </div>
+                        
+                        <h3 class="h6 mb-2">Type</h3>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="type1" checked>
+                            <label class="form-check-label" for="type1">
+                                Upcoming Live
+                            </label>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="type2" checked>
+                            <label class="form-check-label" for="type2">
+                                On-Demand
+                            </label>
+                        </div>
+                        
+                        <h3 class="h6 mb-2">Experience Level</h3>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="level1" checked>
+                            <label class="form-check-label" for="level1">
+                                Beginner
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="level2" checked>
+                            <label class="form-check-label" for="level2">
+                                Intermediate
+                            </label>
+                        </div>
+                        <div class="form-check mb-4">
+                            <input class="form-check-input" type="checkbox" id="level3" checked>
+                            <label class="form-check-label" for="level3">
+                                Advanced
+                            </label>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-outline-primary btn-sm">Apply Filters</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Subscribe</h2>
+                    </div>
+                    <div class="card-body">
+                        <p class="small">Stay updated with our latest webinars and events by subscribing to our newsletter.</p>
+                        <form>
+                            <div class="mb-3">
+                                <label for="emailSubscribe" class="form-label small">Email address</label>
+                                <input type="email" class="form-control form-control-sm" id="emailSubscribe" placeholder="name@example.com">
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="agreedTerms">
+                                    <label class="form-check-label small" for="agreedTerms">
+                                        I agree to receive communications from Qnnex
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <!-- Upcoming Webinars Section -->
+            <section class="mb-5">
+                <h2 class="h3 mb-4">Upcoming Live Webinars</h2>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="ratio ratio-16x9 h-100">
+                                    <div class="bg-light d-flex align-items-center justify-content-center">
+                                        <div class="text-center p-3">
+                                            <i data-feather="calendar" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                            <p class="h5 mb-0">May 15, 2025</p>
+                                            <p class="mb-0">2:00 PM EST</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="badge bg-success">Live Webinar</span>
+                                        <span class="badge bg-info">Intermediate</span>
+                                    </div>
+                                    <h3 class="h4">E-Commerce Integration Best Practices</h3>
+                                    <p>Learn proven strategies for integrating your e-commerce platform with the Qnnex network to maximize sales and streamline operations.</p>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="{{ url_for('static', filename='images/speakers/jennifer-wong.jpg') }}" alt="Jennifer Wong" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                        <div>
+                                            <p class="small mb-0">Jennifer Wong</p>
+                                            <p class="small text-muted mb-0">E-Commerce Solutions Architect, Qnnex</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="small text-muted">60 minutes + Q&A</div>
+                                        <a href="/business-digitization/webinars/ecommerce-integration-best-practices" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="ratio ratio-16x9 h-100">
+                                    <div class="bg-light d-flex align-items-center justify-content-center">
+                                        <div class="text-center p-3">
+                                            <i data-feather="calendar" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                            <p class="h5 mb-0">May 22, 2025</p>
+                                            <p class="mb-0">11:00 AM EST</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="badge bg-success">Live Webinar</span>
+                                        <span class="badge bg-info">Beginner</span>
+                                    </div>
+                                    <h3 class="h4">Optimizing Product Listings for Qnnex</h3>
+                                    <p>Discover how to create compelling product listings that perform well across the Qnnex network and drive conversions on multiple marketplaces.</p>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="{{ url_for('static', filename='images/speakers/david-chen.jpg') }}" alt="David Chen" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                        <div>
+                                            <p class="small mb-0">David Chen</p>
+                                            <p class="small text-muted mb-0">Product Marketing Director, Qnnex</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="small text-muted">45 minutes + Q&A</div>
+                                        <a href="/business-digitization/webinars/optimizing-product-listings" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <div class="ratio ratio-16x9 h-100">
+                                    <div class="bg-light d-flex align-items-center justify-content-center">
+                                        <div class="text-center p-3">
+                                            <i data-feather="calendar" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                            <p class="h5 mb-0">June 3, 2025</p>
+                                            <p class="mb-0">1:00 PM EST</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-2">
+                                        <span class="badge bg-success">Live Webinar</span>
+                                        <span class="badge bg-warning text-dark">Advanced</span>
+                                    </div>
+                                    <h3 class="h4">Advanced API Integration Strategies</h3>
+                                    <p>Learn advanced techniques for integrating with the Qnnex API, including webhooks, real-time data synchronization, and optimizing performance at scale.</p>
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="{{ url_for('static', filename='images/speakers/michael-rodriguez.jpg') }}" alt="Michael Rodriguez" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                        <div>
+                                            <p class="small mb-0">Michael Rodriguez</p>
+                                            <p class="small text-muted mb-0">Chief Technology Officer, Qnnex</p>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="small text-muted">90 minutes + Q&A</div>
+                                        <a href="/business-digitization/webinars/advanced-api-integration" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- On-Demand Webinars Section -->
+            <section class="mb-5">
+                <h2 class="h3 mb-4">On-Demand Webinars</h2>
+                
+                <div class="row row-cols-1 row-cols-md-2 g-4">
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">On-Demand</span>
+                                    <span class="badge bg-info">Beginner</span>
+                                </div>
+                                <h3 class="h5">Getting Started with Qnnex</h3>
+                                <p class="small">An introduction to the Qnnex platform and how it can transform your business operations through standardized commerce protocols.</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{{ url_for('static', filename='images/speakers/sarah-patel.jpg') }}" alt="Sarah Patel" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                    <div>
+                                        <p class="small mb-0">Sarah Patel</p>
+                                        <p class="small text-muted mb-0">Product Manager, Qnnex</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <div class="small text-muted">45 minutes</div>
+                                    <a href="/business-digitization/webinars/getting-started-with-qnnex" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">On-Demand</span>
+                                    <span class="badge bg-info">Intermediate</span>
+                                </div>
+                                <h3 class="h5">Multi-Channel Inventory Management</h3>
+                                <p class="small">Learn effective strategies for managing inventory across multiple sales channels while preventing overselling and optimizing stock levels.</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{{ url_for('static', filename='images/speakers/james-wilson.jpg') }}" alt="James Wilson" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                    <div>
+                                        <p class="small mb-0">James Wilson</p>
+                                        <p class="small text-muted mb-0">Supply Chain Specialist, Qnnex</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <div class="small text-muted">60 minutes</div>
+                                    <a href="/business-digitization/webinars/multi-channel-inventory-management" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">On-Demand</span>
+                                    <span class="badge bg-warning text-dark">Advanced</span>
+                                </div>
+                                <h3 class="h5">Implementing Dynamic Pricing Strategies</h3>
+                                <p class="small">Discover how to leverage Qnnex to implement sophisticated dynamic pricing strategies that maximize margins while remaining competitive.</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{{ url_for('static', filename='images/speakers/karen-johnson.jpg') }}" alt="Karen Johnson" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                    <div>
+                                        <p class="small mb-0">Karen Johnson</p>
+                                        <p class="small text-muted mb-0">Pricing Strategy Director, Qnnex</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <div class="small text-muted">75 minutes</div>
+                                    <a href="/business-digitization/webinars/dynamic-pricing-strategies" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="badge bg-secondary">On-Demand</span>
+                                    <span class="badge bg-info">Intermediate</span>
+                                </div>
+                                <h3 class="h5">Payment Gateway Integration Deep Dive</h3>
+                                <p class="small">A comprehensive look at integrating various payment gateways with your Qnnex implementation to provide seamless checkout experiences.</p>
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{{ url_for('static', filename='images/speakers/alex-thompson.jpg') }}" alt="Alex Thompson" class="rounded-circle me-2" style="width: 36px; height: 36px; object-fit: cover;">
+                                    <div>
+                                        <p class="small mb-0">Alex Thompson</p>
+                                        <p class="small text-muted mb-0">Payment Solutions Architect, Qnnex</p>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-end">
+                                    <div class="small text-muted">60 minutes</div>
+                                    <a href="/business-digitization/webinars/payment-gateway-integration" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="/business-digitization/webinars/archive" class="btn btn-outline-primary">View All On-Demand Webinars</a>
+                </div>
+            </section>
+            
+            <!-- Case Study Webinars Section -->
+            <section class="mb-5">
+                <h2 class="h3 mb-4">Case Study Webinars</h2>
+                
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="badge bg-primary mb-2">Retail</div>
+                                <h3 class="h6">Global Fashion Retailer Success Story</h3>
+                                <p class="small">How a leading fashion retailer expanded to 12 new markets using the Qnnex platform.</p>
+                                <a href="/business-digitization/webinars/case-study-fashion-retail" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="badge bg-primary mb-2">Manufacturing</div>
+                                <h3 class="h6">Industrial Equipment Manufacturer Case Study</h3>
+                                <p class="small">How a manufacturer streamlined operations and increased after-market sales by 28%.</p>
+                                <a href="/business-digitization/webinars/case-study-industrial-manufacturer" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="card h-100 border-0 shadow-sm">
+                            <div class="ratio ratio-16x9">
+                                <div class="bg-light d-flex align-items-center justify-content-center">
+                                    <div class="text-center">
+                                        <i data-feather="play-circle" style="width: 48px; height: 48px;" class="text-primary mb-3"></i>
+                                        <p class="mb-0">Webinar Thumbnail</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="badge bg-primary mb-2">Healthcare</div>
+                                <h3 class="h6">Medical Supplies Distributor Transformation</h3>
+                                <p class="small">How a regional distributor reduced order processing errors by 42% with Qnnex integration.</p>
+                                <a href="/business-digitization/webinars/case-study-healthcare-distribution" class="btn btn-outline-primary btn-sm">Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Host Your Own Webinar Section -->
+            <section class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5 text-center">
+                        <h2 class="h3 mb-3">Share Your Qnnex Success Story</h2>
+                        <p class="mb-4">Are you a Qnnex customer with a compelling implementation story? Become a featured speaker in our webinar series and share your experience with the Qnnex community.</p>
+                        <div class="row justify-content-center mb-4">
+                            <div class="col-md-8">
+                                <div class="row row-cols-1 row-cols-md-3 g-4">
+                                    <div class="col">
+                                        <div class="bg-light rounded p-3">
+                                            <i data-feather="users" class="text-primary mb-3" style="width: 32px; height: 32px;"></i>
+                                            <h3 class="h6">Build Your Brand</h3>
+                                            <p class="small text-muted mb-0">Showcase your expertise to thousands of Qnnex users</p>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="bg-light rounded p-3">
+                                            <i data-feather="share-2" class="text-primary mb-3" style="width: 32px; height: 32px;"></i>
+                                            <h3 class="h6">Share Knowledge</h3>
+                                            <p class="small text-muted mb-0">Help others learn from your implementation journey</p>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="bg-light rounded p-3">
+                                            <i data-feather="award" class="text-primary mb-3" style="width: 32px; height: 32px;"></i>
+                                            <h3 class="h6">Gain Recognition</h3>
+                                            <p class="small text-muted mb-0">Be featured in Qnnex customer spotlights</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/business-digitization/webinars/become-a-speaker" class="btn btn-primary">Become a Speaker</a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- FAQ Section -->
+            <section>
+                <h2 class="h3 mb-4">Frequently Asked Questions</h2>
+                
+                <div class="accordion mb-4" id="webinarFAQ">
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                How do I register for a live webinar?
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#webinarFAQ">
+                            <div class="accordion-body">
+                                To register for a live webinar, click the "Register Now" button on the webinar card. You'll be taken to a registration page where you can enter your information. After registering, you'll receive a confirmation email with details on how to join the webinar.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Are webinar recordings available if I can't attend live?
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#webinarFAQ">
+                            <div class="accordion-body">
+                                Yes, all live webinars are recorded and made available on-demand within 48 hours after the event. If you register for a webinar but can't attend, you'll automatically receive an email with access to the recording once it's available.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Can I ask questions during live webinars?
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#webinarFAQ">
+                            <div class="accordion-body">
+                                Yes, all live webinars include a Q&A session where attendees can submit questions to the presenter. You can submit questions throughout the presentation, and they will be addressed during the dedicated Q&A segment at the end of the webinar.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 shadow-sm mb-3">
+                        <h2 class="accordion-header" id="headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                Do I need any special software to attend a webinar?
+                            </button>
+                        </h2>
+                        <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#webinarFAQ">
+                            <div class="accordion-body">
+                                Our webinars are hosted on a browser-based platform, so you don't need to download any special software. You'll need a reliable internet connection and a modern web browser (Chrome, Firefox, Safari, or Edge). For the best experience, we recommend using headphones or speakers.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item border-0 shadow-sm">
+                        <h2 class="accordion-header" id="headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                Are the webinars free to attend?
+                            </button>
+                        </h2>
+                        <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#webinarFAQ">
+                            <div class="accordion-body">
+                                Yes, all of our webinars are complimentary for Qnnex customers and partners. Some specialized technical workshops or certification courses may have associated fees, but these will be clearly indicated on the registration page.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-5">
+                    <h3 class="h4 mb-3">Need More Information?</h3>
+                    <p class="mb-4">Contact our events team for assistance with webinars or to suggest topics for future sessions.</p>
+                    <a href="/business-digitization/contact?dept=events" class="btn btn-outline-primary">Contact Events Team</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,272 @@
+{% extends 'layout.html' %}
+
+{% block title %}Security Documentation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Documentation Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('docs_home') }}" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="{{ url_for('docs_getting_started') }}" class="list-group-item list-group-item-action">Getting Started</a>
+                    <a href="{{ url_for('docs_api_gateway') }}" class="list-group-item list-group-item-action">API Gateway</a>
+                    <a href="{{ url_for('docs_sdk') }}" class="list-group-item list-group-item-action">SDK</a>
+                    <a href="{{ url_for('docs_security') }}" class="list-group-item list-group-item-action active">Security</a>
+                    <a href="{{ url_for('docs_integration_index') }}" class="list-group-item list-group-item-action">Integrations</a>
+                    <a href="{{ url_for('docs_tutorials') }}" class="list-group-item list-group-item-action">Tutorials</a>
+                    <a href="{{ url_for('docs_faq') }}" class="list-group-item list-group-item-action">FAQ</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Security Documentation</h2>
+                </div>
+                <div class="card-body">
+                    <h3>Overview</h3>
+                    <p class="lead">Qnnex platform implements a comprehensive security framework to protect data integrity, privacy, and system availability across all components.</p>
+                    
+                    <div class="alert alert-primary">
+                        <i class="bi bi-info-circle me-2"></i> This documentation provides an overview of the security measures implemented across the Qnnex platform. For more detailed security information, please contact our security team.
+                    </div>
+                    
+                    <h4 class="mt-4">Security Architecture</h4>
+                    <p>The security architecture of the Qnnex platform is built on the following principles:</p>
+                    <ul>
+                        <li>Defense in depth with multiple security layers</li>
+                        <li>Zero trust network architecture</li>
+                        <li>Least privilege access control</li>
+                        <li>Continuous security monitoring and compliance</li>
+                        <li>Regular security assessments and audits</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Authentication</h4>
+                    <p>The platform uses a robust authentication system:</p>
+                    <ul>
+                        <li>JWT-based authentication with short-lived tokens</li>
+                        <li>OAuth 2.0 and OpenID Connect support</li>
+                        <li>Multi-factor authentication (MFA) for administrative access</li>
+                        <li>API key management with granular permissions</li>
+                        <li>Certificate-based authentication for service-to-service communication</li>
+                    </ul>
+                    
+                    <div class="card mb-4 mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Authentication Flow</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>User Authentication</h6>
+                                    <ol>
+                                        <li>User submits credentials to authentication service</li>
+                                        <li>Authentication service validates credentials</li>
+                                        <li>Upon successful validation, JWT is generated with appropriate claims</li>
+                                        <li>JWT is returned to client</li>
+                                        <li>Client includes JWT in Authorization header for subsequent requests</li>
+                                        <li>API Gateway validates JWT signature and claims</li>
+                                    </ol>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>API Key Authentication</h6>
+                                    <ol>
+                                        <li>Developer generates API key from developer portal</li>
+                                        <li>API key is assigned specific permissions and rate limits</li>
+                                        <li>Developer includes API key in request header</li>
+                                        <li>API Gateway validates API key against registry</li>
+                                        <li>Request is authorized based on API key permissions</li>
+                                        <li>Usage is metered for billing and rate limiting</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Authorization</h4>
+                    <p>Authorization in the Qnnex platform is implemented using:</p>
+                    <ul>
+                        <li>Role-based access control (RBAC)</li>
+                        <li>Attribute-based access control (ABAC) for fine-grained permissions</li>
+                        <li>Policy enforcement points at API Gateway and service boundaries</li>
+                        <li>Centralized policy management</li>
+                        <li>Regular authorization audits</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Data Protection</h4>
+                    <p>The platform implements comprehensive data protection measures:</p>
+                    <ul>
+                        <li>Encryption in transit (TLS 1.3)</li>
+                        <li>Encryption at rest (AES-256)</li>
+                        <li>Field-level encryption for sensitive data</li>
+                        <li>Data tokenization for cross-domain data sharing</li>
+                        <li>Comprehensive data retention and purging policies</li>
+                        <li>Data classification and handling procedures</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Network Security</h4>
+                    <p>Network security is maintained through:</p>
+                    <ul>
+                        <li>Network segmentation and micro-segmentation</li>
+                        <li>Web Application Firewall (WAF)</li>
+                        <li>DDoS protection</li>
+                        <li>Intrusion detection and prevention systems</li>
+                        <li>Network traffic encryption</li>
+                        <li>Regular network security assessments</li>
+                    </ul>
+                    
+                    <h4 class="mt-4">Compliance</h4>
+                    <p>The Qnnex platform adheres to the following standards and regulations:</p>
+                    <div class="row mt-3">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Data Privacy</h6>
+                                    <ul class="list-unstyled">
+                                        <li>GDPR</li>
+                                        <li>CCPA</li>
+                                        <li>PIPEDA</li>
+                                        <li>LGPD</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Industry Standards</h6>
+                                    <ul class="list-unstyled">
+                                        <li>ISO 27001</li>
+                                        <li>SOC 2 Type II</li>
+                                        <li>NIST Cybersecurity Framework</li>
+                                        <li>CIS Controls</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Sector-Specific</h6>
+                                    <ul class="list-unstyled">
+                                        <li>HIPAA (Healthcare)</li>
+                                        <li>PCI DSS (Payments)</li>
+                                        <li>FFIEC (Financial)</li>
+                                        <li>FedRAMP (Government)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Security Best Practices for Developers</h4>
+                    <div class="accordion mt-3" id="securityPracticesAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="securityHeading1">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#securityCollapse1" aria-expanded="true" aria-controls="securityCollapse1">
+                                    API Security
+                                </button>
+                            </h2>
+                            <div id="securityCollapse1" class="accordion-collapse collapse show" aria-labelledby="securityHeading1" data-bs-parent="#securityPracticesAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Always use HTTPS for all API communications</li>
+                                        <li>Implement proper authentication for all API endpoints</li>
+                                        <li>Use API keys with the principle of least privilege</li>
+                                        <li>Implement rate limiting to prevent abuse</li>
+                                        <li>Validate all input parameters to prevent injection attacks</li>
+                                        <li>Implement proper error handling without exposing sensitive information</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="securityHeading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#securityCollapse2" aria-expanded="false" aria-controls="securityCollapse2">
+                                    Data Security
+                                </button>
+                            </h2>
+                            <div id="securityCollapse2" class="accordion-collapse collapse" aria-labelledby="securityHeading2" data-bs-parent="#securityPracticesAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Encrypt sensitive data both in transit and at rest</li>
+                                        <li>Use parameterized queries to prevent SQL injection</li>
+                                        <li>Implement proper data validation and sanitization</li>
+                                        <li>Follow data minimization principles</li>
+                                        <li>Implement proper error handling without exposing sensitive information</li>
+                                        <li>Regularly review and audit data access</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="securityHeading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#securityCollapse3" aria-expanded="false" aria-controls="securityCollapse3">
+                                    Authentication & Authorization
+                                </button>
+                            </h2>
+                            <div id="securityCollapse3" class="accordion-collapse collapse" aria-labelledby="securityHeading3" data-bs-parent="#securityPracticesAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Use strong password policies</li>
+                                        <li>Implement multi-factor authentication where possible</li>
+                                        <li>Use secure token-based authentication</li>
+                                        <li>Implement proper session management</li>
+                                        <li>Use the principle of least privilege for authorization</li>
+                                        <li>Regularly review and audit access controls</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Security Resources</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Internal Resources</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#">Security Guidelines</a></li>
+                                        <li class="list-group-item"><a href="#">Secure Coding Practices</a></li>
+                                        <li class="list-group-item"><a href="#">Security Incident Response</a></li>
+                                        <li class="list-group-item"><a href="#">Compliance Documentation</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">External Resources</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="https://owasp.org/www-project-top-ten/" target="_blank">OWASP Top 10</a></li>
+                                        <li class="list-group-item"><a href="https://cheatsheetseries.owasp.org/" target="_blank">OWASP Cheat Sheet Series</a></li>
+                                        <li class="list-group-item"><a href="https://www.sans.org/security-resources/" target="_blank">SANS Security Resources</a></li>
+                                        <li class="list-group-item"><a href="https://csrc.nist.gov/publications/sp" target="_blank">NIST Special Publications</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Contact Security Team</h4>
+                    <p>For security-related inquiries or to report security vulnerabilities, please contact our security team:</p>
+                    <ul>
+                        <li>Email: <a href="mailto:security@qnnex.io">security@qnnex.io</a></li>
+                        <li>PGP Key: <a href="#">Download PGP Key</a></li>
+                        <li>Bug Bounty Program: <a href="#">Qnnex Bug Bounty</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

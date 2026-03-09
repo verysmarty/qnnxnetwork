@@ -1,0 +1,617 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h1>QPP (Qnnex Provider Platform)</h1>
+        <p class="lead">The provider-facing component that responds to requests and fulfills orders in the Qnnex ecosystem</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Add Product/Service to Catalog</h5>
+            </div>
+            <div class="card-body">
+                <form id="add-item-form">
+                    <div class="mb-3">
+                        <label for="provider_id" class="form-label">Provider ID</label>
+                        <input type="text" class="form-control" id="provider_id" name="provider_id" value="provider1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="item_id" class="form-label">Item ID (optional)</label>
+                        <input type="text" class="form-control" id="item_id" name="item_id" placeholder="Auto-generated if empty">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Item Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="2"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="category_id" class="form-label">Category ID</label>
+                        <select class="form-select" id="category_id" name="category_id">
+                            <option value="food">Food</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="furniture">Furniture</option>
+                            <option value="transport">Transport</option>
+                            <option value="services">Services</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="price" class="form-label">Price</label>
+                        <div class="input-group">
+                            <span class="input-group-text">₹</span>
+                            <input type="text" class="form-control" id="price" name="price" placeholder="199.00" required>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="available" name="available" checked>
+                        <label class="form-check-label" for="available">Available for Purchase</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="add-item-btn">Add to Catalog</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Incoming Requests</h5>
+                <span class="badge bg-secondary" id="requests-count">0 requests</span>
+            </div>
+            <div class="card-body">
+                <div class="list-group" id="requests-list">
+                    <div class="text-center py-5 text-muted">
+                        <i data-feather="inbox" style="width: 48px; height: 48px;"></i>
+                        <p class="mt-3">No incoming requests yet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Product/Service Catalog</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <input type="text" class="form-control" id="catalog-search" placeholder="Search catalog...">
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped" id="catalog-table">
+                        <thead>
+                            <tr>
+                                <th>Provider ID</th>
+                                <th>Item ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="catalog-items">
+                            <tr>
+                                <td colspan="7" class="text-center">No items in catalog</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Orders</h5>
+            </div>
+            <div class="card-body">
+                <ul class="nav nav-tabs" id="ordersTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="active-tab" data-bs-toggle="tab" data-bs-target="#active-orders" type="button" role="tab" aria-controls="active-orders" aria-selected="true">Active</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed-orders" type="button" role="tab" aria-controls="completed-orders" aria-selected="false">Completed</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="ordersTabContent">
+                    <div class="tab-pane fade show active" id="active-orders" role="tabpanel" aria-labelledby="active-tab">
+                        <div class="table-responsive mt-3">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>QAP ID</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="active-orders-list">
+                                    <tr>
+                                        <td colspan="6" class="text-center">No active orders</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade" id="completed-orders" role="tabpanel" aria-labelledby="completed-tab">
+                        <div class="table-responsive mt-3">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>QAP ID</th>
+                                        <th>Items</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th>Completed At</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="completed-orders-list">
+                                    <tr>
+                                        <td colspan="6" class="text-center">No completed orders</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Order Details Modal -->
+<div class="modal fade" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="orderDetailsModalLabel">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="order-details-content">
+                <div class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="update-order-status-btn">Update Status</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // QPP specific JavaScript
+    const addItemForm = document.getElementById('add-item-form');
+    const addItemBtn = document.getElementById('add-item-btn');
+    const catalogItems = document.getElementById('catalog-items');
+    const requestsList = document.getElementById('requests-list');
+    const requestsCount = document.getElementById('requests-count');
+    const catalogSearch = document.getElementById('catalog-search');
+    const activeOrdersList = document.getElementById('active-orders-list');
+    const completedOrdersList = document.getElementById('completed-orders-list');
+    
+    // Load catalog on page load
+    loadCatalog();
+    
+    // Add item to catalog
+    addItemForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            provider_id: document.getElementById('provider_id').value,
+            item_id: document.getElementById('item_id').value || null,
+            name: document.getElementById('name').value,
+            description: document.getElementById('description').value,
+            category_id: document.getElementById('category_id').value,
+            price: document.getElementById('price').value,
+            available: document.getElementById('available').checked
+        };
+        
+        // Disable button and show loading state
+        addItemBtn.disabled = true;
+        addItemBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...';
+        
+        // Add item to catalog
+        fetch('/qpp/add_catalog_item', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Reset form
+            addItemForm.reset();
+            document.getElementById('provider_id').value = 'provider1';
+            document.getElementById('available').checked = true;
+            
+            // Restore button state
+            addItemBtn.disabled = false;
+            addItemBtn.innerHTML = 'Add to Catalog';
+            
+            if (data.success) {
+                // Reload catalog
+                loadCatalog();
+                
+                // Add to incoming requests (simulated)
+                simulateIncomingRequest('catalog_update', 'Item added to catalog');
+            } else {
+                alert('Error: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            addItemBtn.disabled = false;
+            addItemBtn.innerHTML = 'Add to Catalog';
+            alert('Error: ' + error.message);
+        });
+    });
+    
+    // Load catalog items
+    function loadCatalog() {
+        fetch('/qpp/catalog')
+            .then(response => response.json())
+            .then(data => {
+                if (data.items && data.items.length > 0) {
+                    // Clear existing items
+                    catalogItems.innerHTML = '';
+                    
+                    // Add items to table
+                    data.items.forEach(item => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${item.provider_id}</td>
+                            <td>${item.item_id}</td>
+                            <td>${item.name}</td>
+                            <td>${item.category_id || 'N/A'}</td>
+                            <td>₹${item.price}</td>
+                            <td>${item.available ? 
+                                '<span class="badge bg-success">Available</span>' : 
+                                '<span class="badge bg-danger">Unavailable</span>'}</td>
+                            <td>
+                                <button class="btn btn-sm btn-outline-primary edit-item-btn" data-item-id="${item.item_id}">
+                                    <i data-feather="edit" style="width: 16px; height: 16px;"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger delete-item-btn" data-item-id="${item.item_id}">
+                                    <i data-feather="trash-2" style="width: 16px; height: 16px;"></i>
+                                </button>
+                            </td>
+                        `;
+                        catalogItems.appendChild(row);
+                    });
+                    
+                    // Initialize feather icons
+                    feather.replace();
+                    
+                    // Add event listeners to buttons
+                    document.querySelectorAll('.edit-item-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            alert('Edit functionality would be implemented in a full version');
+                        });
+                    });
+                    
+                    document.querySelectorAll('.delete-item-btn').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            alert('Delete functionality would be implemented in a full version');
+                        });
+                    });
+                } else {
+                    catalogItems.innerHTML = '<tr><td colspan="7" class="text-center">No items in catalog</td></tr>';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading catalog:', error);
+                catalogItems.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Error loading catalog</td></tr>';
+            });
+    }
+    
+    // Search catalog
+    catalogSearch.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const rows = catalogItems.querySelectorAll('tr');
+        
+        rows.forEach(row => {
+            // Skip the "no items" row
+            if (row.querySelector('td[colspan="7"]')) {
+                return;
+            }
+            
+            const text = row.textContent.toLowerCase();
+            if (text.includes(searchTerm)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+        });
+    });
+    
+    // Simulate incoming requests
+    function simulateIncomingRequest(type, message) {
+        const requestTypes = {
+            'search': 'Search request',
+            'select': 'Select request',
+            'init': 'Init request',
+            'confirm': 'Confirm request',
+            'catalog_update': 'Catalog update'
+        };
+        
+        const requestTime = new Date().toLocaleTimeString();
+        
+        // Remove placeholder if it exists
+        if (requestsList.querySelector('.text-center')) {
+            requestsList.innerHTML = '';
+        }
+        
+        // Add new request
+        const requestElement = document.createElement('a');
+        requestElement.href = '#';
+        requestElement.className = 'list-group-item list-group-item-action';
+        requestElement.innerHTML = `
+            <div class="d-flex w-100 justify-content-between">
+                <h6 class="mb-1">${requestTypes[type] || 'Unknown request'}</h6>
+                <small>${requestTime}</small>
+            </div>
+            <p class="mb-1">${message}</p>
+        `;
+        
+        // Add click event
+        requestElement.addEventListener('click', function(e) {
+            e.preventDefault();
+            alert(`Details for ${requestTypes[type]}: ${message}`);
+        });
+        
+        // Insert at the beginning
+        requestsList.insertBefore(requestElement, requestsList.firstChild);
+        
+        // Update count
+        const count = requestsList.querySelectorAll('.list-group-item').length;
+        requestsCount.textContent = `${count} request${count !== 1 ? 's' : ''}`;
+    }
+    
+    // Simulate orders
+    function simulateOrders() {
+        // Generate a random order
+        const orderId = `ORD-${Math.floor(Math.random() * 1000000)}`;
+        const bapId = `qap-${Math.floor(Math.random() * 100)}`;
+        const itemCount = Math.floor(Math.random() * 5) + 1;
+        const total = Math.floor(Math.random() * 5000) + 200;
+        
+        // Add to active orders
+        if (activeOrdersList.querySelector('td[colspan="6"]')) {
+            activeOrdersList.innerHTML = '';
+        }
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${orderId}</td>
+            <td>${bapId}</td>
+            <td>${itemCount} item${itemCount !== 1 ? 's' : ''}</td>
+            <td>₹${total.toFixed(2)}</td>
+            <td><span class="badge bg-warning">Pending</span></td>
+            <td>
+                <button class="btn btn-sm btn-primary view-order-btn" data-order-id="${orderId}">
+                    View
+                </button>
+                <button class="btn btn-sm btn-success complete-order-btn" data-order-id="${orderId}">
+                    Complete
+                </button>
+            </td>
+        `;
+        activeOrdersList.insertBefore(row, activeOrdersList.firstChild);
+        
+        // Add event listeners
+        row.querySelector('.view-order-btn').addEventListener('click', function() {
+            showOrderDetails(orderId);
+        });
+        
+        row.querySelector('.complete-order-btn').addEventListener('click', function() {
+            completeOrder(orderId, row);
+        });
+        
+        // Simulate incoming request
+        simulateIncomingRequest('confirm', `New order received: ${orderId}`);
+    }
+    
+    // Show order details
+    function showOrderDetails(orderId) {
+        const modal = new bootstrap.Modal(document.getElementById('orderDetailsModal'));
+        const modalContent = document.getElementById('order-details-content');
+        
+        // Show loading state
+        modalContent.innerHTML = `
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        `;
+        
+        modal.show();
+        
+        // Simulate loading order details
+        setTimeout(() => {
+            const orderDetails = {
+                id: orderId,
+                bap_id: `qap-${Math.floor(Math.random() * 100)}`,
+                created_at: new Date().toLocaleString(),
+                status: 'Pending',
+                items: [
+                    {
+                        name: 'Product 1',
+                        quantity: 2,
+                        price: '₹299.00',
+                        total: '₹598.00'
+                    },
+                    {
+                        name: 'Product 2',
+                        quantity: 1,
+                        price: '₹499.00',
+                        total: '₹499.00'
+                    }
+                ],
+                billing: {
+                    name: 'John Doe',
+                    phone: '+91 9876543210',
+                    address: '123 Main St, City',
+                    pincode: '560001'
+                },
+                payment: {
+                    mode: 'Online',
+                    status: 'Paid'
+                },
+                subtotal: '₹1097.00',
+                delivery: '₹50.00',
+                total: '₹1147.00'
+            };
+            
+            // Display order details
+            modalContent.innerHTML = `
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Order Information</h6>
+                        <p><strong>Order ID:</strong> ${orderDetails.id}</p>
+                        <p><strong>QAP ID:</strong> ${orderDetails.bap_id}</p>
+                        <p><strong>Date:</strong> ${orderDetails.created_at}</p>
+                        <p><strong>Status:</strong> <span class="badge bg-warning">${orderDetails.status}</span></p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Billing Information</h6>
+                        <p><strong>Name:</strong> ${orderDetails.billing.name}</p>
+                        <p><strong>Phone:</strong> ${orderDetails.billing.phone}</p>
+                        <p><strong>Address:</strong> ${orderDetails.billing.address}</p>
+                        <p><strong>Pincode:</strong> ${orderDetails.billing.pincode}</p>
+                    </div>
+                </div>
+                <hr>
+                <h6>Order Items</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Quantity</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${orderDetails.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td>${item.quantity}</td>
+                                    <td>${item.price}</td>
+                                    <td>${item.total}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Payment Information</h6>
+                        <p><strong>Mode:</strong> ${orderDetails.payment.mode}</p>
+                        <p><strong>Status:</strong> ${orderDetails.payment.status}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Order Summary</h6>
+                        <div class="d-flex justify-content-between">
+                            <span>Subtotal:</span>
+                            <span>${orderDetails.subtotal}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span>Delivery:</span>
+                            <span>${orderDetails.delivery}</span>
+                        </div>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total:</span>
+                            <span>${orderDetails.total}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }, 1000);
+    }
+    
+    // Complete order
+    function completeOrder(orderId, row) {
+        // Remove from active orders
+        row.remove();
+        
+        if (activeOrdersList.children.length === 0) {
+            activeOrdersList.innerHTML = '<tr><td colspan="6" class="text-center">No active orders</td></tr>';
+        }
+        
+        // Add to completed orders
+        if (completedOrdersList.querySelector('td[colspan="6"]')) {
+            completedOrdersList.innerHTML = '';
+        }
+        
+        const completedRow = document.createElement('tr');
+        const completedAt = new Date().toLocaleString();
+        
+        // Extract data from the active row
+        const cells = row.querySelectorAll('td');
+        const bapId = cells[1].textContent;
+        const items = cells[2].textContent;
+        const total = cells[3].textContent;
+        
+        completedRow.innerHTML = `
+            <td>${orderId}</td>
+            <td>${bapId}</td>
+            <td>${items}</td>
+            <td>${total}</td>
+            <td><span class="badge bg-success">Completed</span></td>
+            <td>${completedAt}</td>
+        `;
+        
+        completedOrdersList.insertBefore(completedRow, completedOrdersList.firstChild);
+        
+        // Simulate incoming request
+        simulateIncomingRequest('status_update', `Order ${orderId} marked as Completed`);
+    }
+    
+    // Simulate periodic activities
+    setTimeout(() => {
+        simulateIncomingRequest('search', 'New search request for "electronics"');
+    }, 5000);
+    
+    setTimeout(() => {
+        simulateIncomingRequest('select', 'User selected 2 items from provider1');
+    }, 10000);
+    
+    setTimeout(() => {
+        simulateIncomingRequest('init', 'Order initialization with billing details');
+    }, 15000);
+    
+    setTimeout(() => {
+        simulateOrders();
+    }, 20000);
+});
+</script>
+{% endblock %}

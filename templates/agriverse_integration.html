@@ -1,0 +1,212 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Agriverse Integration</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">Integrate agricultural capabilities into your applications with Agriverse CaaS.</p>
+            <div class="badge bg-success text-white mb-2">Flagship Integration</div> <span class="text-muted">Enhanced with satellite imagery analysis, agricultural AI, and weather intelligence</span>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Agriverse CaaS Integration Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <h4>What is Agriverse CaaS?</h4>
+                            <p>Agriverse CaaS (Capabilities as a Service) is a comprehensive platform that provides agricultural technology capabilities through standardized APIs. It enables developers to integrate advanced agricultural features into their applications without building complex infrastructure.</p>
+                            <p>By leveraging the Qnnex Platform, Agriverse CaaS offers a modular, scalable, and cost-efficient way to access agricultural technology capabilities that would otherwise require significant investment in hardware, data, and expertise.</p>
+                            <div class="mt-4">
+                                <a href="/agriverse-caas" class="btn btn-success me-2">
+                                    <i data-feather="external-link" class="me-1"></i> Go to Agriverse CaaS
+                                </a>
+                                <a href="/agriverse-caas/documentation" class="btn btn-outline-primary">
+                                    <i data-feather="file-text" class="me-1"></i> View Documentation
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <h4>Key Capabilities</h4>
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h5><i data-feather="eye" class="me-2 text-success"></i> Satellite Imagery Analysis</h5>
+                                            <p class="small mb-0">Advanced processing of multi-spectral imagery for agricultural insights, including NDVI/EVI vegetation indices, crop health assessment, field boundary detection, and zoning for variable rate applications.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h5><i data-feather="cpu" class="me-2 text-primary"></i> Agricultural AI</h5>
+                                            <p class="small mb-0">Machine learning models specialized for agricultural applications, including crop disease detection, yield prediction, weed detection, and pest risk assessment.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <h5><i data-feather="cloud" class="me-2 text-info"></i> Weather Intelligence</h5>
+                                            <p class="small mb-0">Agricultural weather forecasting and analysis, including field-specific forecasts, growing degree days, frost risk assessment, and drought monitoring.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">REST API Integration</h5>
+                                    <i data-feather="server" class="mb-3 text-primary" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Integrate Agriverse CaaS capabilities through standardized REST APIs. Suitable for most applications and programming languages.</p>
+                                    <a href="/agriverse-caas/documentation#rest-api" class="btn btn-primary">View API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">SDK Integration</h5>
+                                    <i data-feather="package" class="mb-3 text-success" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Use our SDKs for seamless integration with your application. Available for Python, JavaScript, Java, and C#.</p>
+                                    <a href="/download/code" class="btn btn-success">Download SDKs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Qnnex Protocol Integration</h5>
+                                    <i data-feather="link" class="mb-3 text-warning" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Integrate through the Qnnex Protocol for enhanced discovery, security, and interoperability with other Qnnex domains.</p>
+                                    <a href="/agriverse-qnnex-integration" class="btn btn-warning">View Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Implementation Examples</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Farm Management Application</h5>
+                                    <p class="card-text">Integration example for a farm management application, showing how to use satellite imagery analysis and weather intelligence for field monitoring and planning.</p>
+                                    <div class="d-flex">
+                                        <a href="/agriverse-caas/examples/farm-management" class="btn btn-outline-primary me-2">View Example</a>
+                                        <a href="/download/code/agriverse-python-sdk.zip" class="btn btn-outline-success">Download Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Crop Monitoring Dashboard</h5>
+                                    <p class="card-text">Integration example for a crop monitoring dashboard, showing how to display NDVI data, crop health status, and weather forecasts.</p>
+                                    <div class="d-flex">
+                                        <a href="/agriverse-caas/examples/crop-monitoring" class="btn btn-outline-primary me-2">View Example</a>
+                                        <a href="/download/code/agriverse-javascript-sdk.zip" class="btn btn-outline-success">Download Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Precision Agriculture System</h5>
+                                    <p class="card-text">Integration example for a precision agriculture system, showing how to generate variable rate application maps using AI and satellite data.</p>
+                                    <div class="d-flex">
+                                        <a href="/agriverse-caas/examples/precision-agriculture" class="btn btn-outline-primary me-2">View Example</a>
+                                        <a href="/download/code/agriverse-python-sdk.zip" class="btn btn-outline-success">Download Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Supply Chain Management</h5>
+                                    <p class="card-text">Integration example for an agricultural supply chain management system, showing how to integrate yield predictions and crop quality assessments.</p>
+                                    <div class="d-flex">
+                                        <a href="/agriverse-caas/examples/supply-chain" class="btn btn-outline-primary me-2">View Example</a>
+                                        <a href="/download/code/agriverse-javascript-sdk.zip" class="btn btn-outline-success">Download Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Getting Started</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="/agriverse-caas/signup" class="btn btn-outline-success w-100">
+                                <i data-feather="user-plus" class="me-2"></i> Sign Up
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/agriverse-caas/documentation" class="btn btn-outline-primary w-100">
+                                <i data-feather="file-text" class="me-2"></i> Documentation
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/download/code" class="btn btn-outline-primary w-100">
+                                <i data-feather="code" class="me-2"></i> Download SDKs
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/agriverse-caas/sandbox" class="btn btn-outline-primary w-100">
+                                <i data-feather="terminal" class="me-2"></i> Try Sandbox
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

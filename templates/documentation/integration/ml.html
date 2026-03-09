@@ -1,0 +1,421 @@
+{% extends "layout.html" %}
+
+{% block title %}Qnnex Machine Learning Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>Machine Learning Integration</h1>
+            <p class="lead">Integrate powerful machine learning capabilities with the Qnnex platform for predictive analytics and automated decision-making.</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">Key Capabilities</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Integration Architecture</a>
+                <a href="#models" class="list-group-item list-group-item-action">Available Models</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="overview">Overview</h2>
+                    <p>The Qnnex Machine Learning integration provides AI-powered capabilities to enhance decision-making, optimize operations, and extract insights from transaction data. It offers pre-trained models as well as tools for building custom models specific to your domain needs.</p>
+                    
+                    <p>The ML integration provides:</p>
+                    <ul>
+                        <li>Predictive analytics for demand forecasting</li>
+                        <li>Anomaly detection for security and operations</li>
+                        <li>Recommendation engines for product and service suggestions</li>
+                        <li>Classification and clustering tools for customer segmentation</li>
+                        <li>Natural language processing for text analytics</li>
+                        <li>Computer vision for image and video analysis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="capabilities">Key Capabilities</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Predictive Analytics</h5>
+                                    <ul>
+                                        <li>Time-series forecasting</li>
+                                        <li>Demand prediction</li>
+                                        <li>Price optimization</li>
+                                        <li>Risk assessment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Customer Insights</h5>
+                                    <ul>
+                                        <li>Customer segmentation</li>
+                                        <li>Churn prediction</li>
+                                        <li>Personalized recommendations</li>
+                                        <li>Customer lifetime value prediction</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Operational Intelligence</h5>
+                                    <ul>
+                                        <li>Anomaly detection</li>
+                                        <li>Process optimization</li>
+                                        <li>Predictive maintenance</li>
+                                        <li>Resource allocation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Domain-Specific ML</h5>
+                                    <ul>
+                                        <li>Custom model development</li>
+                                        <li>Domain-specific feature engineering</li>
+                                        <li>Domain knowledge integration</li>
+                                        <li>Specialized algorithms by domain</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="architecture">Integration Architecture</h2>
+                    <p>The ML integration uses a modular architecture:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>1. Data Ingestion Layer</h5>
+                                    <p>Collects and prepares data for ML processing</p>
+                                    <ul>
+                                        <li>Streaming data connectors</li>
+                                        <li>Batch data processing</li>
+                                        <li>Feature store integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>2. Model Training Layer</h5>
+                                    <p>Handles model development and training</p>
+                                    <ul>
+                                        <li>Automated ML pipelines</li>
+                                        <li>Hyperparameter optimization</li>
+                                        <li>Distributed training capabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>3. Model Registry</h5>
+                                    <p>Manages model versions and metadata</p>
+                                    <ul>
+                                        <li>Model versioning</li>
+                                        <li>Model metadata management</li>
+                                        <li>Model lineage tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>4. Model Serving Layer</h5>
+                                    <p>Deploys and serves models</p>
+                                    <ul>
+                                        <li>Real-time inference APIs</li>
+                                        <li>Batch prediction services</li>
+                                        <li>Model monitoring and performance tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="card border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>5. Explainability Layer</h5>
+                                    <p>Provides insights into model decisions</p>
+                                    <ul>
+                                        <li>Feature importance analysis</li>
+                                        <li>Model transparency tools</li>
+                                        <li>Decision explainability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="models">Available Models</h2>
+                    <p>The ML integration includes the following pre-trained models:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Model Name</th>
+                                    <th>Category</th>
+                                    <th>Use Case</th>
+                                    <th>Accuracy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>DemandForecaster</td>
+                                    <td>Time Series</td>
+                                    <td>Product demand prediction</td>
+                                    <td>87%</td>
+                                </tr>
+                                <tr>
+                                    <td>CustomerSegmenter</td>
+                                    <td>Clustering</td>
+                                    <td>Customer segmentation</td>
+                                    <td>92%</td>
+                                </tr>
+                                <tr>
+                                    <td>FraudDetector</td>
+                                    <td>Classification</td>
+                                    <td>Transaction fraud detection</td>
+                                    <td>96%</td>
+                                </tr>
+                                <tr>
+                                    <td>PricingOptimizer</td>
+                                    <td>Regression</td>
+                                    <td>Price optimization</td>
+                                    <td>89%</td>
+                                </tr>
+                                <tr>
+                                    <td>SentimentAnalyzer</td>
+                                    <td>NLP</td>
+                                    <td>Review sentiment analysis</td>
+                                    <td>91%</td>
+                                </tr>
+                                <tr>
+                                    <td>ChurnPredictor</td>
+                                    <td>Classification</td>
+                                    <td>Customer churn prediction</td>
+                                    <td>85%</td>
+                                </tr>
+                                <tr>
+                                    <td>AnomalyDetector</td>
+                                    <td>Anomaly Detection</td>
+                                    <td>System anomaly detection</td>
+                                    <td>94%</td>
+                                </tr>
+                                <tr>
+                                    <td>RecommendationEngine</td>
+                                    <td>Collaborative Filtering</td>
+                                    <td>Product recommendations</td>
+                                    <td>88%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="api-reference">API Reference</h2>
+                    <p>The ML integration provides the following API endpoints:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/api/ml/models</code></td>
+                                    <td>GET</td>
+                                    <td>List available ML models</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/models/{model_id}</code></td>
+                                    <td>GET</td>
+                                    <td>Get model details and metadata</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/predict/{model_id}</code></td>
+                                    <td>POST</td>
+                                    <td>Make real-time predictions with a model</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/batch/{model_id}</code></td>
+                                    <td>POST</td>
+                                    <td>Submit batch prediction job</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/jobs/{job_id}</code></td>
+                                    <td>GET</td>
+                                    <td>Check status of a batch prediction job</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/train</code></td>
+                                    <td>POST</td>
+                                    <td>Train a custom model with provided data</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/api/ml/explain/{model_id}</code></td>
+                                    <td>POST</td>
+                                    <td>Get explanation for model predictions</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3">For detailed parameter information and response formats, refer to the <a href="/api/docs/ml">API Documentation</a>.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="implementation">Implementation Guide</h2>
+                    <p>Follow these steps to implement the ML integration with your Qnnex deployment:</p>
+                    
+                    <ol>
+                        <li>
+                            <h5>Prerequisites</h5>
+                            <ul>
+                                <li>Qnnex platform v1.0.0 or higher</li>
+                                <li>Python 3.8+ environment</li>
+                                <li>Sufficient compute resources for model training and inference</li>
+                                <li>Data storage for ML datasets</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Installation</h5>
+                            <ol>
+                                <li>Download the ML integration package</li>
+                                <li>Run the setup script: <code>./setup_ml_integration.sh</code></li>
+                                <li>Install required dependencies: <code>pip install -r requirements.txt</code></li>
+                                <li>Configure ML environment in <code>config/ml_config.json</code></li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>Configuration</h5>
+                            <ul>
+                                <li>Set up data connectors in <code>config/data_connectors.json</code></li>
+                                <li>Configure model serving options in <code>config/serving_config.json</code></li>
+                                <li>Set resource limits in <code>config/resource_limits.json</code></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Customization</h5>
+                            <ul>
+                                <li>Define custom models in the model registry</li>
+                                <li>Configure domain-specific feature engineering</li>
+                                <li>Set up automated training pipelines as needed</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="examples">Examples</h2>
+                    
+                    <h5>Example 1: Making a Real-time Prediction</h5>
+                    <pre class="bg-light p-3">
+curl -X POST "https://your-qnnex-instance.com/api/ml/predict/demand-forecaster" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product_id": "PROD-12345",
+    "store_id": "STORE-789",
+    "date_range": {
+      "start": "2025-05-01",
+      "end": "2025-05-31"
+    },
+    "features": {
+      "price": 29.99,
+      "promotion": true,
+      "season": "summer",
+      "weather": "warm"
+    }
+  }'
+                    </pre>
+                    
+                    <h5>Example 2: Training a Custom Model</h5>
+                    <pre class="bg-light p-3">
+curl -X POST "https://your-qnnex-instance.com/api/ml/train" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model_type": "classification",
+    "model_name": "my-custom-churn-model",
+    "training_data": {
+      "source": "database",
+      "query": "SELECT * FROM customer_data WHERE registration_date > '2024-01-01'",
+      "features": ["purchase_frequency", "last_purchase_date", "total_spend", "support_tickets"],
+      "target": "churned"
+    },
+    "parameters": {
+      "algorithm": "random_forest",
+      "max_depth": 10,
+      "n_estimators": 100,
+      "test_size": 0.2
+    },
+    "schedule": {
+      "retrain_frequency": "weekly"
+    }
+  }'
+                    </pre>
+                    
+                    <h5>Example 3: Getting Model Explanation</h5>
+                    <pre class="bg-light p-3">
+curl -X POST "https://your-qnnex-instance.com/api/ml/explain/fraud-detector" \
+  -H "Authorization: Bearer YOUR_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transaction_id": "TXN-987654",
+    "explanation_method": "shap",
+    "num_features": 5
+  }'
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

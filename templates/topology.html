@@ -1,0 +1,202 @@
+{% extends "topology_layout.html" %}
+
+{% block title %}Qnnex Network Topology{% endblock %}
+
+{% block head %}
+<!-- Any additional head content -->
+{% endblock %}
+
+{% block content %}
+<div id="topology-container">
+  <!-- SVG container for D3 visualization -->
+  <svg id="topology-svg"></svg>
+  
+  <!-- Legend -->
+  <div class="legend">
+    <h4>Network Entities</h4>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #8e44ad;"></div>
+      <span>Registry</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #27ae60;"></div>
+      <span>QAP (Qnnex Application Platform)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #e74c3c;"></div>
+      <span>QPP (Qnnex Provider Platform)</span>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #f9ca24;"></div>
+      <span>Messages</span>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #3498db;"></div>
+      <span>Integration Services</span>
+    </div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-color" style="background-color: #3498db;"></div>
+      <span>Integration Services</span>
+    </div>
+  </div>
+  
+  <!-- Control Panel -->
+  <div class="control-panel">
+    <h3>Qnnex Network Control</h3>
+    
+    <div class="control-group">
+      <h4>Simulation Flows</h4>
+      <div class="button-group">
+        <button id="search-flow-btn" class="btn">Simulate Search Flow</button>
+        <button id="order-flow-btn" class="btn">Simulate Order Flow</button>
+      </div>
+    </div>
+    
+    <div class="control-group">
+      <h4>Network Management</h4>
+      <div class="button-group">
+        <button id="add-qap-btn" class="btn">Add QAP</button>
+        <button id="add-qpp-btn" class="btn">Add QPP</button>
+        <button id="reset-view-btn" class="btn">Reset View</button>
+      </div>
+    </div>
+    
+    <div class="control-group">
+      <h4>Filter By Domain</h4>
+      <div class="domain-filters">
+        <div class="form-check">
+          <input type="checkbox" id="retail-filter" checked>
+          <label for="retail-filter">Retail</label>
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="mobility-filter" checked>
+          <label for="mobility-filter">Mobility</label>
+
+    <div class="control-group">
+      <h4>Advanced Integrations</h4>
+      <div class="integration-options">
+        <div class="integration-option">
+          <input type="checkbox" id="bi-tools" class="integration-checkbox">
+          <label for="bi-tools">BI Tools Integration</label>
+          <div class="integration-description">Connect with popular BI tools for data analytics and visualization</div>
+        </div>
+        <div class="integration-option">
+          <input type="checkbox" id="ml-services" class="integration-checkbox">
+          <label for="ml-services">Machine Learning Services</label>
+          <div class="integration-description">Integrate ML for predictive analytics and intelligent recommendations</div>
+        </div>
+        <div class="integration-option">
+          <input type="checkbox" id="nlp-layer" class="integration-checkbox">
+          <label for="nlp-layer">NLP Layer</label>
+          <div class="integration-description">Add natural language processing for conversational interfaces</div>
+        </div>
+        <div class="integration-option">
+          <input type="checkbox" id="blockchain" class="integration-checkbox">
+          <label for="blockchain">Blockchain Smart Contracts</label>
+          <div class="integration-description">Enable transparent, secure transactions with smart contracts</div>
+        </div>
+        <button id="apply-integrations" class="btn">Apply Integrations</button>
+      </div>
+    </div>
+    <!-- Advanced Integrations -->
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="food-filter" checked>
+          <label for="food-filter">Food</label>
+        </div>
+      </div>
+    </div>
+    
+    <div class="control-group">
+      <h4>Visualization Settings</h4>
+      <div class="slider-container">
+        <label for="link-distance">Link Distance: <span id="link-distance-val">150</span></label>
+        <input type="range" id="link-distance" min="50" max="300" value="150">
+      </div>
+      
+      <div class="slider-container">
+        <label for="charge-strength">Charge Strength: <span id="charge-strength-val">-500</span></label>
+        <input type="range" id="charge-strength" min="-1000" max="-100" value="-500">
+      </div>
+      
+      <div class="slider-container">
+        <label for="animation-speed">Animation Speed: <span id="animation-speed-val">1</span></label>
+        <input type="range" id="animation-speed" min="0.1" max="3" step="0.1" value="1">
+      </div>
+      
+      <div class="form-check">
+        <input type="checkbox" id="show-labels" checked>
+        <label for="show-labels">Show Node Labels</label>
+      </div>
+      
+      <button id="update-settings-btn" class="btn">Apply Settings</button>
+    </div>
+  </div>
+  
+  <!-- Node Details Panel -->
+  <div id="node-details" class="node-details">
+    <h4>Node Name</h4>
+    <div><strong>Type:</strong> <span class="node-type">QAP</span></div>
+    <div><strong>Status:</strong> <span class="node-status">Active</span></div>
+    <div><strong>URL:</strong> <span class="node-url">/qap</span></div>
+    <div class="domain-info"><strong>Domain:</strong> <span class="node-domain">retail</span></div>
+    <div class="location-info"><strong>Location:</strong> <span class="node-city">City</span>, <span class="node-country">Country</span></div>
+    <div class="connections-info"><strong>Connections:</strong> <span class="node-connections">0</span></div>
+  </div>
+  
+  <!-- Back link -->
+  <a href="/" class="back-link">← Back to Home</a>
+</div>
+
+<!-- D3.js -->
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<!-- Custom JavaScript -->
+<script src="{{ url_for('static', filename='js/topology.js') }}"></script>
+
+<!-- Value display script -->
+<script>
+  // Update the displayed values for sliders
+  document.addEventListener('DOMContentLoaded', () => {
+    const linkDistanceSlider = document.getElementById('link-distance');
+    const linkDistanceVal = document.getElementById('link-distance-val');
+    
+    linkDistanceSlider.addEventListener('input', () => {
+      linkDistanceVal.textContent = linkDistanceSlider.value;
+    });
+    
+    const chargeStrengthSlider = document.getElementById('charge-strength');
+    const chargeStrengthVal = document.getElementById('charge-strength-val');
+    
+    chargeStrengthSlider.addEventListener('input', () => {
+      chargeStrengthVal.textContent = chargeStrengthSlider.value;
+    });
+    
+    const animationSpeedSlider = document.getElementById('animation-speed');
+    const animationSpeedVal = document.getElementById('animation-speed-val');
+    
+    animationSpeedSlider.addEventListener('input', () => {
+      animationSpeedVal.textContent = animationSpeedSlider.value;
+    });
+    
+    // Add domain filter functionality
+    const retailFilter = document.getElementById('retail-filter');
+    const mobilityFilter = document.getElementById('mobility-filter');
+    const foodFilter = document.getElementById('food-filter');
+    
+    // Add filter event listeners when ready
+    if (retailFilter && mobilityFilter && foodFilter) {
+      const applyDomainFilters = () => {
+        window.applyDomainFilter({
+          retail: retailFilter.checked,
+          mobility: mobilityFilter.checked,
+          food: foodFilter.checked
+        });
+      };
+      
+      retailFilter.addEventListener('change', applyDomainFilters);
+      mobilityFilter.addEventListener('change', applyDomainFilters);
+      foodFilter.addEventListener('change', applyDomainFilters);
+    }
+  });
+</script>
+{% endblock %}

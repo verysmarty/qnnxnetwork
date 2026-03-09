@@ -1,0 +1,273 @@
+{% extends "layout.html" %}
+
+{% block title %}Changelog | Agriverse CaaS | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-integration">Agriverse Integration</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Changelog</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 mb-3">Changelog</h1>
+            <p class="lead">Stay updated with all feature enhancements, API improvements, and bug fixes for Agriverse CaaS</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-dark text-light border-secondary sticky-md-top" style="top: 20px; z-index: 1;">
+                <div class="card-header">
+                    <h5 class="mb-0">Release Filter</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="versionSelect" class="form-label">API Version</label>
+                        <select class="form-select bg-dark text-light border-secondary" id="versionSelect">
+                            <option value="all" selected>All Versions</option>
+                            <option value="v3">v3.x</option>
+                            <option value="v2">v2.x</option>
+                            <option value="v1">v1.x</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="capabilitySelect" class="form-label">Capability</label>
+                        <select class="form-select bg-dark text-light border-secondary" id="capabilitySelect">
+                            <option value="all" selected>All Capabilities</option>
+                            <option value="satellite">Satellite Imagery</option>
+                            <option value="disease">Disease Detection</option>
+                            <option value="irrigation">Irrigation</option>
+                            <option value="yield">Yield Prediction</option>
+                            <option value="weather">Weather Forecasting</option>
+                            <option value="supply">Supply Chain</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Change Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="featureCheck" checked>
+                            <label class="form-check-label" for="featureCheck">
+                                <span class="badge bg-success me-1">Feature</span> New features
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enhancementCheck" checked>
+                            <label class="form-check-label" for="enhancementCheck">
+                                <span class="badge bg-primary me-1">Enhancement</span> Improvements
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="bugfixCheck" checked>
+                            <label class="form-check-label" for="bugfixCheck">
+                                <span class="badge bg-warning me-1">Bug Fix</span> Bug fixes
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="apichangeCheck" checked>
+                            <label class="form-check-label" for="apichangeCheck">
+                                <span class="badge bg-danger me-1">API Change</span> Breaking changes
+                            </label>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-secondary w-100">Apply Filters</button>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">May 10, 2025</h5>
+                    <span class="badge bg-info">v3.2.0</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">Feature</span>
+                            <h6 class="mb-0">Advanced Satellite Imagery Analytics</h6>
+                        </div>
+                        <p>Added new multispectral indices (MSAVI2, GNDVI) to the Satellite Imagery Analysis API, providing more accurate vegetation health monitoring in varied soil conditions.</p>
+                        <ul>
+                            <li>Enhanced vegetation analysis in areas with sparse vegetation</li>
+                            <li>Improved chlorophyll content assessment</li>
+                            <li>Added sample integration code for the new indices</li>
+                        </ul>
+                        <p class="text-muted small">Affected capability: Satellite Imagery Analysis</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-primary me-2">Enhancement</span>
+                            <h6 class="mb-0">Performance Optimizations</h6>
+                        </div>
+                        <p>Improved response times across all Agriverse CaaS APIs by optimizing database queries and implementing better caching mechanisms.</p>
+                        <ul>
+                            <li>Reduced average response time by 35%</li>
+                            <li>Implemented Redis caching for frequently accessed data</li>
+                            <li>Optimized database indexing for faster queries</li>
+                        </ul>
+                        <p class="text-muted small">Affected capabilities: All</p>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-warning me-2">Bug Fix</span>
+                            <h6 class="mb-0">Weather Forecast Data Consistency</h6>
+                        </div>
+                        <p>Fixed an issue where weather forecast data occasionally displayed incorrect temperature units when accessed through the API.</p>
+                        <p class="text-muted small">Affected capability: Weather Forecasting</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/docs/agriverse/releases/v3-2-0" class="btn btn-sm btn-outline-info">View Detailed Release Notes</a>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">April 22, 2025</h5>
+                    <span class="badge bg-info">v3.1.2</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-warning me-2">Bug Fix</span>
+                            <h6 class="mb-0">Authentication Token Validation</h6>
+                        </div>
+                        <p>Fixed an issue where authentication tokens were occasionally being rejected despite being valid, resulting in unnecessary 401 errors.</p>
+                        <p class="text-muted small">Affected capabilities: All</p>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-primary me-2">Enhancement</span>
+                            <h6 class="mb-0">Error Message Clarity</h6>
+                        </div>
+                        <p>Improved error message clarity across all APIs to provide more actionable information when requests fail.</p>
+                        <p class="text-muted small">Affected capabilities: All</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/docs/agriverse/releases/v3-1-2" class="btn btn-sm btn-outline-info">View Detailed Release Notes</a>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">April 5, 2025</h5>
+                    <span class="badge bg-info">v3.1.0</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">Feature</span>
+                            <h6 class="mb-0">Enhanced Disease Detection Models</h6>
+                        </div>
+                        <p>Added support for 15 new crop diseases in our AI-powered disease detection system, improving identification accuracy by 22%.</p>
+                        <ul>
+                            <li>Extended support for tomato, maize, and wheat diseases</li>
+                            <li>Added severity rating for detected diseases</li>
+                            <li>Improved early detection capabilities</li>
+                        </ul>
+                        <p class="text-muted small">Affected capability: Crop Disease Detection</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-primary me-2">Enhancement</span>
+                            <h6 class="mb-0">Precision Irrigation Optimization</h6>
+                        </div>
+                        <p>Improved water usage efficiency calculations in the Precision Irrigation API by incorporating more granular soil moisture data.</p>
+                        <p class="text-muted small">Affected capability: Precision Irrigation</p>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-danger me-2">API Change</span>
+                            <h6 class="mb-0">Weather Data Response Format</h6>
+                        </div>
+                        <p>Changed the response format of the Weather Forecasting API to include more detailed precipitation data. This is a breaking change that requires client updates.</p>
+                        <p class="text-muted small">Affected capability: Weather Forecasting</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/docs/agriverse/releases/v3-1-0" class="btn btn-sm btn-outline-info">View Detailed Release Notes</a>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">March 15, 2025</h5>
+                    <span class="badge bg-info">v3.0.0</span>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">Feature</span>
+                            <h6 class="mb-0">Supply Chain Blockchain Integration</h6>
+                        </div>
+                        <p>Introduced a new blockchain-based traceability system for the Supply Chain Traceability API, providing immutable records of agricultural products from farm to consumer.</p>
+                        <ul>
+                            <li>Tamper-proof record of product journey</li>
+                            <li>QR code generation for consumer transparency</li>
+                            <li>Integration with major blockchain networks</li>
+                        </ul>
+                        <p class="text-muted small">Affected capability: Supply Chain Traceability</p>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-danger me-2">API Change</span>
+                            <h6 class="mb-0">Authentication System Overhaul</h6>
+                        </div>
+                        <p>Completely redesigned our authentication system to use JWT tokens instead of API keys, providing enhanced security and more granular permission controls.</p>
+                        <p class="text-muted small">Affected capabilities: All</p>
+                    </div>
+                    <div>
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="badge bg-success me-2">Feature</span>
+                            <h6 class="mb-0">Machine Learning Yield Prediction</h6>
+                        </div>
+                        <p>Introduced a new machine learning-based yield prediction model that incorporates historical yield data, weather patterns, and soil conditions to provide more accurate harvest forecasts.</p>
+                        <p class="text-muted small">Affected capability: Yield Prediction</p>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/docs/agriverse/releases/v3-0-0" class="btn btn-sm btn-outline-info">View Detailed Release Notes</a>
+                </div>
+            </div>
+
+            <div class="text-center mb-5">
+                <a href="#" class="btn btn-outline-secondary">Load Earlier Releases</a>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Stay Updated</h5>
+                </div>
+                <div class="card-body">
+                    <p>Subscribe to receive notifications about new releases and changes to Agriverse CaaS services.</p>
+                    <form class="row g-3">
+                        <div class="col-md-8">
+                            <input type="email" class="form-control bg-dark text-light border-secondary" id="emailInput" placeholder="Enter your email">
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // This would be replaced with actual filtering logic in production
+  console.log('Changelog page loaded');
+</script>
+{% endblock %}

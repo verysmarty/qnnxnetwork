@@ -1,0 +1,452 @@
+{% extends "layout.html" %}
+
+{% block title %}FAQ | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Frequently Asked Questions</h1>
+            <p class="lead text-muted">Find answers to common questions about the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK</a>
+                            <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                            <a href="/docs/faq" class="list-group-item list-group-item-action active">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">FAQ Categories</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#general" class="list-group-item list-group-item-action">General</a>
+                            <a href="#technical" class="list-group-item list-group-item-action">Technical</a>
+                            <a href="#integration" class="list-group-item list-group-item-action">Integration</a>
+                            <a href="#pricing" class="list-group-item list-group-item-action">Pricing & Billing</a>
+                            <a href="#support" class="list-group-item list-group-item-action">Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <div id="general">
+                        <h2 class="h3 mb-4">General Questions</h2>
+                        
+                        <div class="accordion mb-5" id="faqGeneral">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingGeneral1">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral1" aria-expanded="true" aria-controls="collapseGeneral1">
+                                        What is Qnnex?
+                                    </button>
+                                </h3>
+                                <div id="collapseGeneral1" class="accordion-collapse collapse show" aria-labelledby="headingGeneral1" data-bs-parent="#faqGeneral">
+                                    <div class="accordion-body">
+                                        <p>Qnnex is an open-source network protocol platform designed to enable seamless integration across different domains like mobility, e-commerce, healthcare, and more. It provides standardized interfaces and protocols for applications to communicate and share data, regardless of their underlying technology stack.</p>
+                                        <p>The platform consists of three main components:</p>
+                                        <ul>
+                                            <li><strong>Query Application Provider (QAP):</strong> Client-facing applications that enable end-users to discover and access services</li>
+                                            <li><strong>Query Provider Platform (QPP):</strong> Service provider interfaces that expose capabilities and fulfill service requests</li>
+                                            <li><strong>Registry:</strong> A central directory that manages authentication and enables discovery</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingGeneral2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral2" aria-expanded="false" aria-controls="collapseGeneral2">
+                                        How is Qnnex different from other integration platforms?
+                                    </button>
+                                </h3>
+                                <div id="collapseGeneral2" class="accordion-collapse collapse" aria-labelledby="headingGeneral2" data-bs-parent="#faqGeneral">
+                                    <div class="accordion-body">
+                                        <p>Qnnex stands out from other integration platforms in several key ways:</p>
+                                        <ul>
+                                            <li><strong>Open Protocol:</strong> Qnnex is built on open protocols that anyone can implement, avoiding vendor lock-in</li>
+                                            <li><strong>Domain-Specific Capabilities:</strong> The platform includes specialized capabilities for different domains like healthcare, agriculture, and mobility</li>
+                                            <li><strong>Decentralized Architecture:</strong> Rather than a centralized hub-and-spoke model, Qnnex enables peer-to-peer communication between applications</li>
+                                            <li><strong>High Performance:</strong> The platform is designed to handle high transaction volumes (30,000+ TPS) with low latency</li>
+                                            <li><strong>Security-First Design:</strong> Security is built into the core protocol design, not added as an afterthought</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingGeneral3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGeneral3" aria-expanded="false" aria-controls="collapseGeneral3">
+                                        What domains does Qnnex support?
+                                    </button>
+                                </h3>
+                                <div id="collapseGeneral3" class="accordion-collapse collapse" aria-labelledby="headingGeneral3" data-bs-parent="#faqGeneral">
+                                    <div class="accordion-body">
+                                        <p>Qnnex supports a wide range of domains, including but not limited to:</p>
+                                        <ul>
+                                            <li><strong>E-Commerce:</strong> Online shopping, marketplaces, and retail</li>
+                                            <li><strong>Mobility:</strong> Ride sharing, public transit, and logistics</li>
+                                            <li><strong>Healthcare:</strong> Telemedicine, medication delivery, and patient management</li>
+                                            <li><strong>Agriculture:</strong> Farm management, supply chain, and crop marketplaces</li>
+                                            <li><strong>Urban & Cleantech:</strong> Smart cities, waste management, and renewable energy</li>
+                                            <li><strong>Financial Services:</strong> Payments, lending, and insurance</li>
+                                            <li><strong>Business Digitization:</strong> Enterprise systems, digital workflows, and data analytics</li>
+                                        </ul>
+                                        <p>Each domain has specialized capabilities and adapters to meet its unique requirements.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="technical" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Technical Questions</h2>
+                        
+                        <div class="accordion mb-5" id="faqTechnical">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingTechnical1">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechnical1" aria-expanded="false" aria-controls="collapseTechnical1">
+                                        What programming languages are supported?
+                                    </button>
+                                </h3>
+                                <div id="collapseTechnical1" class="accordion-collapse collapse" aria-labelledby="headingTechnical1" data-bs-parent="#faqTechnical">
+                                    <div class="accordion-body">
+                                        <p>Qnnex provides official SDKs for the following programming languages:</p>
+                                        <ul>
+                                            <li>JavaScript (Node.js and browser)</li>
+                                            <li>Python</li>
+                                            <li>Java</li>
+                                            <li>PHP</li>
+                                            <li>Go</li>
+                                            <li>Ruby</li>
+                                            <li>C# (.NET)</li>
+                                        </ul>
+                                        <p>Additionally, since Qnnex uses standard HTTP/REST protocols, you can integrate with any language capable of making HTTP requests, even if we don't provide an official SDK for it.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingTechnical2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechnical2" aria-expanded="false" aria-controls="collapseTechnical2">
+                                        Is Qnnex cloud-based or can it be self-hosted?
+                                    </button>
+                                </h3>
+                                <div id="collapseTechnical2" class="accordion-collapse collapse" aria-labelledby="headingTechnical2" data-bs-parent="#faqTechnical">
+                                    <div class="accordion-body">
+                                        <p>Qnnex offers both cloud-based and self-hosted deployment options:</p>
+                                        <ul>
+                                            <li><strong>Cloud-Based:</strong> Our fully managed cloud service handles infrastructure, scaling, and maintenance. This is the fastest way to get started.</li>
+                                            <li><strong>Self-Hosted:</strong> For organizations with specific compliance requirements or private infrastructure, you can deploy Qnnex on your own servers. The entire platform is open-source.</li>
+                                            <li><strong>Hybrid:</strong> You can also run some components in the cloud and others on-premises, depending on your needs.</li>
+                                        </ul>
+                                        <p>For self-hosted deployments, we provide Docker containers and Kubernetes configurations to simplify the setup process.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingTechnical3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTechnical3" aria-expanded="false" aria-controls="collapseTechnical3">
+                                        How does Qnnex handle data security and compliance?
+                                    </button>
+                                </h3>
+                                <div id="collapseTechnical3" class="accordion-collapse collapse" aria-labelledby="headingTechnical3" data-bs-parent="#faqTechnical">
+                                    <div class="accordion-body">
+                                        <p>Qnnex treats security and compliance as core design principles:</p>
+                                        <ul>
+                                            <li><strong>Encryption:</strong> All data in transit is encrypted using TLS 1.3. Data at rest is encrypted using AES-256.</li>
+                                            <li><strong>Authentication:</strong> The platform supports multiple authentication methods including API keys, OAuth 2.0, and JWT.</li>
+                                            <li><strong>Authorization:</strong> Fine-grained permission controls ensure data is only accessible to authorized users and applications.</li>
+                                            <li><strong>Audit Logging:</strong> Comprehensive audit logs track all system activities for security monitoring and compliance.</li>
+                                            <li><strong>Compliance:</strong> Qnnex is designed to help you achieve compliance with regulations like GDPR, HIPAA, PCI DSS, and others depending on your domain.</li>
+                                        </ul>
+                                        <p>For domain-specific compliance requirements (like healthcare or finance), additional security modules are available.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="integration" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Integration Questions</h2>
+                        
+                        <div class="accordion mb-5" id="faqIntegration">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingIntegration1">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIntegration1" aria-expanded="false" aria-controls="collapseIntegration1">
+                                        How long does it take to integrate with Qnnex?
+                                    </button>
+                                </h3>
+                                <div id="collapseIntegration1" class="accordion-collapse collapse" aria-labelledby="headingIntegration1" data-bs-parent="#faqIntegration">
+                                    <div class="accordion-body">
+                                        <p>The integration timeline depends on the complexity of your application and the scope of the integration:</p>
+                                        <ul>
+                                            <li><strong>Basic Integration:</strong> A simple integration using our SDKs can be completed in 1-2 days by a single developer.</li>
+                                            <li><strong>Moderate Integration:</strong> More complex integrations involving multiple endpoints and custom business logic typically take 1-2 weeks.</li>
+                                            <li><strong>Enterprise Integration:</strong> Large-scale integrations across multiple systems and domains may take 4-8 weeks or more, depending on the specific requirements.</li>
+                                        </ul>
+                                        <p>Our documentation, sample applications, and support team are available to help you accelerate the process. We also offer professional services for organizations needing deeper assistance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingIntegration2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIntegration2" aria-expanded="false" aria-controls="collapseIntegration2">
+                                        Can I integrate with existing systems and APIs?
+                                    </button>
+                                </h3>
+                                <div id="collapseIntegration2" class="accordion-collapse collapse" aria-labelledby="headingIntegration2" data-bs-parent="#faqIntegration">
+                                    <div class="accordion-body">
+                                        <p>Yes, Qnnex is designed to integrate with existing systems and APIs:</p>
+                                        <ul>
+                                            <li><strong>Adapters:</strong> We provide pre-built adapters for common systems and platforms like Salesforce, SAP, and major e-commerce platforms.</li>
+                                            <li><strong>Custom Integrations:</strong> For systems without pre-built adapters, you can create custom integrations using our SDK and API.</li>
+                                            <li><strong>Legacy Systems:</strong> Qnnex can connect to legacy systems through various protocols including REST, SOAP, FTP, and database connectors.</li>
+                                            <li><strong>ETL Tools:</strong> Our platform works with popular ETL tools for data transformation and migration.</li>
+                                        </ul>
+                                        <p>The platform's adapter architecture makes it flexible enough to connect with virtually any system that has an accessible API or data interface.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingIntegration3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseIntegration3" aria-expanded="false" aria-controls="collapseIntegration3">
+                                        What resources are available to help with integration?
+                                    </button>
+                                </h3>
+                                <div id="collapseIntegration3" class="accordion-collapse collapse" aria-labelledby="headingIntegration3" data-bs-parent="#faqIntegration">
+                                    <div class="accordion-body">
+                                        <p>Qnnex provides a comprehensive set of resources to assist with integration:</p>
+                                        <ul>
+                                            <li><strong>Documentation:</strong> Detailed guides, API references, and tutorials covering all aspects of the platform.</li>
+                                            <li><strong>SDKs:</strong> Client libraries for major programming languages with simple, intuitive interfaces.</li>
+                                            <li><strong>Sample Applications:</strong> Complete example applications demonstrating real-world integration patterns.</li>
+                                            <li><strong>Developer Community:</strong> Forums, chat channels, and knowledge bases where you can get help from other developers.</li>
+                                            <li><strong>Webinars and Workshops:</strong> Regular live sessions covering integration best practices and common use cases.</li>
+                                            <li><strong>Support Team:</strong> Direct access to our support engineers for technical assistance.</li>
+                                            <li><strong>Professional Services:</strong> For enterprise customers, we offer dedicated integration support and consulting.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="pricing" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Pricing & Billing Questions</h2>
+                        
+                        <div class="accordion mb-5" id="faqPricing">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingPricing1">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePricing1" aria-expanded="false" aria-controls="collapsePricing1">
+                                        How is Qnnex priced?
+                                    </button>
+                                </h3>
+                                <div id="collapsePricing1" class="accordion-collapse collapse" aria-labelledby="headingPricing1" data-bs-parent="#faqPricing">
+                                    <div class="accordion-body">
+                                        <p>Qnnex offers several pricing tiers to fit different needs:</p>
+                                        <ul>
+                                            <li><strong>Free Tier:</strong> For developers and small projects, includes limited API calls and basic features.</li>
+                                            <li><strong>Startup:</strong> For growing businesses, with higher limits and additional features at an affordable monthly fee.</li>
+                                            <li><strong>Business:</strong> For established companies, with higher capacity, priority support, and advanced features.</li>
+                                            <li><strong>Enterprise:</strong> For large organizations, with custom limits, dedicated support, and tailored features.</li>
+                                        </ul>
+                                        <p>For self-hosted deployments, we offer license-based pricing that depends on your scale and specific requirements.</p>
+                                        <p>Visit our <a href="/pricing">pricing page</a> for current rates and details about each tier.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingPricing2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePricing2" aria-expanded="false" aria-controls="collapsePricing2">
+                                        Is there a free trial available?
+                                    </button>
+                                </h3>
+                                <div id="collapsePricing2" class="accordion-collapse collapse" aria-labelledby="headingPricing2" data-bs-parent="#faqPricing">
+                                    <div class="accordion-body">
+                                        <p>Yes, we offer a 30-day free trial of our Business tier with no credit card required. This gives you full access to all features so you can properly evaluate the platform before committing.</p>
+                                        <p>Additionally, our Free tier has no time limit, allowing you to continue using Qnnex indefinitely within the Free tier limits.</p>
+                                        <p>For Enterprise customers, we offer a proof-of-concept program where you can test Qnnex in your specific environment with assistance from our team.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingPricing3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePricing3" aria-expanded="false" aria-controls="collapsePricing3">
+                                        How does billing work?
+                                    </button>
+                                </h3>
+                                <div id="collapsePricing3" class="accordion-collapse collapse" aria-labelledby="headingPricing3" data-bs-parent="#faqPricing">
+                                    <div class="accordion-body">
+                                        <p>Billing depends on your subscription model:</p>
+                                        <ul>
+                                            <li><strong>Monthly Subscription:</strong> Billed at the beginning of each month based on your selected tier.</li>
+                                            <li><strong>Annual Subscription:</strong> Billed annually with a discount compared to monthly billing.</li>
+                                            <li><strong>Usage-Based Components:</strong> Some features (like high-volume API calls or storage) are billed based on actual usage at the end of each billing cycle.</li>
+                                        </ul>
+                                        <p>We accept major credit cards, PayPal, and bank transfers for larger accounts. Enterprise customers typically receive invoices with standard payment terms.</p>
+                                        <p>You can view your current usage, billing history, and download invoices from your account dashboard at any time.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="support" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Support Questions</h2>
+                        
+                        <div class="accordion mb-5" id="faqSupport">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingSupport1">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSupport1" aria-expanded="false" aria-controls="collapseSupport1">
+                                        What support options are available?
+                                    </button>
+                                </h3>
+                                <div id="collapseSupport1" class="accordion-collapse collapse" aria-labelledby="headingSupport1" data-bs-parent="#faqSupport">
+                                    <div class="accordion-body">
+                                        <p>Qnnex offers multiple levels of support:</p>
+                                        <ul>
+                                            <li><strong>Self-Service Support:</strong> Documentation, knowledge base, and community forums available to all users.</li>
+                                            <li><strong>Email Support:</strong> Available on all paid plans, with response times based on your subscription tier.</li>
+                                            <li><strong>Priority Support:</strong> Business and Enterprise customers receive expedited responses and dedicated support channels.</li>
+                                            <li><strong>Phone Support:</strong> Available for Enterprise customers during business hours.</li>
+                                            <li><strong>24/7 Emergency Support:</strong> Available for Enterprise customers for critical issues.</li>
+                                            <li><strong>Dedicated Support Manager:</strong> Enterprise customers can opt for a dedicated support manager for their account.</li>
+                                        </ul>
+                                        <p>Our support team includes developers who have built the platform, ensuring you get expert assistance.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingSupport2">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSupport2" aria-expanded="false" aria-controls="collapseSupport2">
+                                        How do I report a bug or request a feature?
+                                    </button>
+                                </h3>
+                                <div id="collapseSupport2" class="accordion-collapse collapse" aria-labelledby="headingSupport2" data-bs-parent="#faqSupport">
+                                    <div class="accordion-body">
+                                        <p>There are several ways to report bugs or request features:</p>
+                                        <ul>
+                                            <li><strong>GitHub Issues:</strong> For our open-source components, you can submit issues directly on GitHub.</li>
+                                            <li><strong>Support Portal:</strong> Log in to your account and use the support portal to submit bug reports or feature requests.</li>
+                                            <li><strong>Email:</strong> Send details to support@qnnex.io with "Bug Report" or "Feature Request" in the subject line.</li>
+                                            <li><strong>Community Forum:</strong> Post in the appropriate section of our community forum for feedback from other users and our team.</li>
+                                        </ul>
+                                        <p>For bug reports, please include as much detail as possible, including steps to reproduce, expected vs. actual behavior, and your environment details. For feature requests, explain your use case and the business value of the proposed feature.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingSupport3">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSupport3" aria-expanded="false" aria-controls="collapseSupport3">
+                                        Do you offer implementation services?
+                                    </button>
+                                </h3>
+                                <div id="collapseSupport3" class="accordion-collapse collapse" aria-labelledby="headingSupport3" data-bs-parent="#faqSupport">
+                                    <div class="accordion-body">
+                                        <p>Yes, we offer several implementation service options:</p>
+                                        <ul>
+                                            <li><strong>Implementation Consulting:</strong> Our experts provide guidance and advice throughout your implementation.</li>
+                                            <li><strong>Integration Development:</strong> Our development team can build custom integrations for your specific systems.</li>
+                                            <li><strong>Full Implementation:</strong> End-to-end implementation services where we handle the entire integration process.</li>
+                                            <li><strong>Training:</strong> Custom training programs for your development and operations teams.</li>
+                                            <li><strong>Architecture Review:</strong> Expert review of your integration architecture and recommendations for optimization.</li>
+                                        </ul>
+                                        <p>These services are typically quoted based on the specific scope and requirements of your project. Contact our sales team at sales@qnnex.io to discuss your needs and get a custom quote.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Still Have Questions?</h2>
+                    <p>If you couldn't find the answer to your question, please reach out to us:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="mail" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Email Support</h3>
+                                    <p class="card-text">Send us a message and we'll get back to you as soon as possible.</p>
+                                    <a href="mailto:support@qnnex.io" class="btn btn-outline-primary">support@qnnex.io</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="message-circle" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Community Forum</h3>
+                                    <p class="card-text">Join our community and get help from other users and our team.</p>
+                                    <a href="https://community.qnnex.io" class="btn btn-outline-primary">Visit Forum</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i data-feather="calendar" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Schedule a Call</h3>
+                                    <p class="card-text">Book a call with one of our product specialists.</p>
+                                    <a href="/contact/schedule" class="btn btn-outline-primary">Book Appointment</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

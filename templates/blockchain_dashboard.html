@@ -1,0 +1,440 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - Blockchain Explorer{% endblock %}
+
+{% block head %}
+<style>
+  .block-card {
+    transition: all 0.3s ease;
+    border-left: 4px solid var(--bs-primary);
+  }
+  .block-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .transaction-item {
+    border-left: 3px solid var(--bs-info);
+    padding-left: 15px;
+    margin-bottom: 15px;
+    transition: all 0.2s ease;
+  }
+  .transaction-item:hover {
+    background-color: rgba(13, 110, 253, 0.05);
+  }
+  .hash {
+    font-family: monospace;
+    word-break: break-all;
+  }
+  .timestamp {
+    font-size: 0.85rem;
+    color: var(--bs-gray-600);
+  }
+  #verify-result {
+    transition: all 0.3s ease;
+  }
+  .icon-large {
+    font-size: 2rem;
+  }
+  .proof-badge {
+    background-color: var(--bs-purple);
+    color: white;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-size: 0.85rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Blockchain Explorer</li>
+        </ol>
+      </nav>
+      <h2>Qnnex Blockchain Explorer</h2>
+      <p class="lead">Immutable ledger for secure transaction records</p>
+    </div>
+  </div>
+
+  <!-- Blockchain Stats -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-primary h-100">
+        <div class="card-body text-center">
+          <i data-feather="link" class="icon-large mb-3"></i>
+          <h5 class="card-title">Total Blocks</h5>
+          <div class="display-6" id="total-blocks">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-success h-100">
+        <div class="card-body text-center">
+          <i data-feather="file-text" class="icon-large mb-3"></i>
+          <h5 class="card-title">Total Transactions</h5>
+          <div class="display-6" id="total-transactions">0</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-info h-100">
+        <div class="card-body text-center">
+          <i data-feather="shield" class="icon-large mb-3"></i>
+          <h5 class="card-title">Latest Hash</h5>
+          <div class="small hash" id="latest-hash">-</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Transaction -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Create New Transaction</h5>
+        </div>
+        <div class="card-body">
+          <form id="transaction-form">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="sender" class="form-label">Sender</label>
+                <input type="text" class="form-control" id="sender" required placeholder="e.g., qap_123">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="recipient" class="form-label">Recipient</label>
+                <input type="text" class="form-control" id="recipient" required placeholder="e.g., qpp_456">
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="action" class="form-label">Action</label>
+                <select class="form-select" id="action" required>
+                  <option value="" selected disabled>Select an action</option>
+                  <option value="search">Search</option>
+                  <option value="select">Select</option>
+                  <option value="init">Init</option>
+                  <option value="confirm">Confirm</option>
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label for="data" class="form-label">Transaction Data</label>
+                <textarea class="form-control" id="data" rows="1" required placeholder='{"key": "value"}'></textarea>
+              </div>
+            </div>
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="submit" class="btn btn-primary">Submit Transaction</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verify Transaction -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Verify Transaction</h5>
+        </div>
+        <div class="card-body">
+          <form id="verify-form" class="row align-items-end">
+            <div class="col-md-9 mb-3">
+              <label for="transaction-id" class="form-label">Transaction ID</label>
+              <input type="text" class="form-control" id="transaction-id" required placeholder="Enter transaction ID to verify">
+            </div>
+            <div class="col-md-3 mb-3">
+              <button type="submit" class="btn btn-primary w-100">Verify</button>
+            </div>
+          </form>
+          
+          <div id="verify-result" class="mt-3" style="display: none;">
+            <!-- Verification results will appear here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Blockchain Explorer -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Blockchain Explorer</h5>
+          <button id="refresh-chain" class="btn btn-sm btn-outline-primary">
+            <i data-feather="refresh-cw" class="me-1"></i> Refresh
+          </button>
+        </div>
+        <div class="card-body">
+          <div id="blockchain-container">
+            <div class="text-center my-5">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+              <p class="mt-3">Loading blockchain data...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Integration Info -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Integration Note</h5>
+        <p>This dashboard demonstrates blockchain integration capabilities with Qnnex platform. In a production environment, this would connect to a proper blockchain network like Ethereum or a custom implementation.</p>
+        <p>For integration examples with other blockchain platforms, see the <a href="/docs/integration/blockchain" class="alert-link">Blockchain Integration Documentation</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize feather icons
+  feather.replace();
+  
+  // Set up event listeners
+  document.getElementById('transaction-form').addEventListener('submit', createTransaction);
+  document.getElementById('verify-form').addEventListener('submit', verifyTransaction);
+  document.getElementById('refresh-chain').addEventListener('click', loadBlockchain);
+  
+  // Load initial blockchain data
+  loadBlockchain();
+});
+
+function loadBlockchain() {
+  fetch('/integration/blockchain/api/chain')
+    .then(response => response.json())
+    .then(data => {
+      if (data.status === 'success') {
+        displayBlockchain(data.data);
+        updateStats(data.data);
+      } else {
+        console.error('Error loading blockchain:', data.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+}
+
+function displayBlockchain(data) {
+  const container = document.getElementById('blockchain-container');
+  const chain = data.chain;
+  
+  if (!chain || chain.length === 0) {
+    container.innerHTML = '<div class="alert alert-warning">No blocks found in the blockchain.</div>';
+    return;
+  }
+  
+  let html = '';
+  
+  // Reverse the chain to show newest blocks first
+  const reversedChain = [...chain].reverse();
+  
+  for (const block of reversedChain) {
+    const timestamp = new Date(block.timestamp * 1000).toLocaleString();
+    const transactions = block.transactions;
+    
+    html += `
+      <div class="card block-card mb-4">
+        <div class="card-header">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="card-title mb-0">Block #${block.index}</h5>
+            <span class="proof-badge">Proof: ${block.proof}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <strong>Timestamp:</strong> <span class="timestamp">${timestamp}</span>
+            </div>
+            <div class="col-md-6">
+              <strong>Previous Hash:</strong> <span class="hash">${block.previous_hash || 'Genesis Block'}</span>
+            </div>
+          </div>
+          
+          <h6 class="mt-4">Transactions (${transactions.length})</h6>
+    `;
+    
+    if (transactions.length === 0) {
+      html += '<p class="text-muted">No transactions in this block</p>';
+    } else {
+      for (const tx of transactions) {
+        const txTimestamp = new Date(tx.timestamp * 1000).toLocaleString();
+        html += `
+          <div class="transaction-item p-3 mt-2">
+            <div class="d-flex justify-content-between align-items-start">
+              <div>
+                <strong>ID:</strong> <span class="hash">${tx.transaction_id}</span>
+              </div>
+              <span class="timestamp">${txTimestamp}</span>
+            </div>
+            <div class="mt-2">
+              <div><strong>Action:</strong> ${tx.action}</div>
+              <div><strong>Sender:</strong> ${tx.sender}</div>
+              <div><strong>Recipient:</strong> ${tx.recipient}</div>
+              <div><strong>Data:</strong> <code>${JSON.stringify(tx.data)}</code></div>
+            </div>
+          </div>
+        `;
+      }
+    }
+    
+    html += `
+        </div>
+      </div>
+    `;
+  }
+  
+  container.innerHTML = html;
+}
+
+function updateStats(data) {
+  const chain = data.chain;
+  
+  // Count total transactions
+  let totalTransactions = 0;
+  for (const block of chain) {
+    totalTransactions += block.transactions.length;
+  }
+  
+  // Update stats in the UI
+  document.getElementById('total-blocks').textContent = chain.length;
+  document.getElementById('total-transactions').textContent = totalTransactions;
+  
+  // Update latest hash if there are blocks
+  if (chain.length > 0) {
+    const latestBlock = chain[chain.length - 1];
+    const blockHash = hashBlock(latestBlock);
+    document.getElementById('latest-hash').textContent = blockHash.substring(0, 20) + '...';
+  }
+}
+
+function hashBlock(block) {
+  // This is a simplified hash function for the UI only
+  // The real hashing is done on the server
+  return btoa(JSON.stringify(block)).substring(0, 40);
+}
+
+function createTransaction(e) {
+  e.preventDefault();
+  
+  const sender = document.getElementById('sender').value;
+  const recipient = document.getElementById('recipient').value;
+  const action = document.getElementById('action').value;
+  let data;
+  
+  try {
+    // Try to parse the data as JSON
+    data = JSON.parse(document.getElementById('data').value);
+  } catch (error) {
+    // If it's not valid JSON, use it as a string
+    data = document.getElementById('data').value;
+  }
+  
+  const transactionData = {
+    sender: sender,
+    recipient: recipient,
+    action: action,
+    data: data
+  };
+  
+  fetch('/integration/blockchain/transaction/new', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(transactionData)
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      // Show success message
+      alert('Transaction created successfully!');
+      
+      // Clear the form
+      document.getElementById('transaction-form').reset();
+      
+      // Reload the blockchain
+      loadBlockchain();
+    } else {
+      alert('Error: ' + data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Error creating transaction');
+  });
+}
+
+function verifyTransaction(e) {
+  e.preventDefault();
+  
+  const transactionId = document.getElementById('transaction-id').value;
+  const resultContainer = document.getElementById('verify-result');
+  
+  fetch('/integration/blockchain/verify', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ transaction_id: transactionId })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      if (data.verified) {
+        // Transaction found
+        resultContainer.innerHTML = `
+          <div class="alert alert-success">
+            <h5><i data-feather="check-circle"></i> Transaction Verified</h5>
+            <p>This transaction exists in block #${data.block_index}</p>
+            <hr>
+            <div class="mt-2">
+              <div><strong>Action:</strong> ${data.transaction.action}</div>
+              <div><strong>Sender:</strong> ${data.transaction.sender}</div>
+              <div><strong>Recipient:</strong> ${data.transaction.recipient}</div>
+              <div><strong>Timestamp:</strong> ${new Date(data.transaction.timestamp * 1000).toLocaleString()}</div>
+              <div><strong>Data:</strong> <code>${JSON.stringify(data.transaction.data)}</code></div>
+            </div>
+          </div>
+        `;
+      } else {
+        // Transaction not found
+        resultContainer.innerHTML = `
+          <div class="alert alert-warning">
+            <h5><i data-feather="alert-triangle"></i> Transaction Not Found</h5>
+            <p>The transaction ID "${transactionId}" was not found in the blockchain.</p>
+          </div>
+        `;
+      }
+      
+      // Show the result container
+      resultContainer.style.display = 'block';
+      
+      // Re-initialize feather icons
+      feather.replace();
+    } else {
+      alert('Error: ' + data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('Error verifying transaction');
+  });
+}
+</script>
+{% endblock %}

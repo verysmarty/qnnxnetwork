@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Qnnex Registry</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">The registry component manages network participants. QAPs and QPPs register themselves with the registry and discover each other through it.</p>
+            <div class="badge bg-info text-white mb-2">NEW</div> <span class="text-muted">Enhanced domain management and multi-network participant discovery</span>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Registry Dashboard</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="users" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Participant Management</h5>
+                                    <p class="card-text">Register, update, and manage QAPs and QPPs in the network.</p>
+                                    <a href="/network-topology?view=participants" class="btn btn-primary">Manage Participants</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="globe" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Domain Management</h5>
+                                    <p class="card-text">Organize participants into specific domains for better discovery.</p>
+                                    <a href="/network-topology?view=domains" class="btn btn-primary">Manage Domains</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="search" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Lookup Service</h5>
+                                    <p class="card-text">Find participants and their capabilities across the network.</p>
+                                    <a href="/network-topology?view=lookup" class="btn btn-primary">Lookup Service</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="shield" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Authentication & Trust</h5>
+                                    <p class="card-text">Manage authentication and establish trust between participants.</p>
+                                    <a href="/network-topology?view=auth" class="btn btn-primary">Manage Trust</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="activity" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Network Analytics</h5>
+                                    <p class="card-text">Monitor network health, participant activity, and performance.</p>
+                                    <a href="/network-topology?view=network-analytics" class="btn btn-primary">View Analytics</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="settings" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Registry Configuration</h5>
+                                    <p class="card-text">Configure registry settings, policies, and discovery parameters.</p>
+                                    <a href="/network-topology?view=registry-config" class="btn btn-primary">Configure</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Domain-Specific Registries</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/health-tech" class="btn btn-outline-primary w-100">Health Tech</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/business-digitization" class="btn btn-outline-warning w-100">Business Digitization</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/urban-cleantech" class="btn btn-outline-success w-100">Urban & Cleantech</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/agriverse-caas" class="btn btn-outline-info w-100">Agriverse CaaS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

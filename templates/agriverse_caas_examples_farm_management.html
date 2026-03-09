@@ -1,0 +1,210 @@
+{% extends "layout.html" %}
+
+{% block title %}Farm Management Example - Agriverse CaaS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Farm Management Example</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-5">
+        <div class="col-lg-8 mb-4">
+            <h1 class="display-5 mb-4">Comprehensive Farm Management</h1>
+            <p class="lead">Streamline operations with our integrated farm management solution powered by Qnnex.</p>
+            
+            <div class="card mb-4">
+                <div class="card-body bg-light">
+                    <h5 class="card-title">Example Implementation</h5>
+                    <p>This comprehensive example demonstrates how Agriverse CaaS capabilities can be integrated into a complete farm management system:</p>
+                    <ul>
+                        <li>Field monitoring and crop health analysis</li>
+                        <li>Precision irrigation management</li>
+                        <li>Weather and climate data integration</li>
+                        <li>Yield prediction and harvest planning</li>
+                        <li>Resource management and optimization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="mt-5 mb-3">System Architecture</h3>
+            <p>The farm management system integrates multiple Agriverse capabilities through the Qnnex protocol:</p>
+            
+            <div class="alert alert-primary">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                This example utilizes <strong>Satellite Imagery Analysis</strong>, <strong>Weather Forecasting</strong>, and <strong>Yield Prediction</strong> capabilities.
+            </div>
+            
+            <div class="my-4">
+                <pre class="bg-dark text-light p-3 rounded"><code>// Example integration code using JavaScript SDK
+import { AgriverseClient } from '@agriverse/sdk';
+import { SatelliteImagery, WeatherForecast, YieldPredictor } from '@agriverse/capabilities';
+
+// Initialize the client with your API key
+const client = new AgriverseClient({
+  apiKey: process.env.AGRIVERSE_API_KEY
+});
+
+// Create farm management dashboard
+async function initFarmManagement(farmId) {
+  // Get satellite imagery for the farm
+  const imagery = await client.capabilities.get(SatelliteImagery);
+  const fieldImages = await imagery.getLatestForFarm(farmId);
+  
+  // Get weather forecast
+  const weather = await client.capabilities.get(WeatherForecast);
+  const forecast = await weather.getMultiDayForecast(farmId.location, 7);
+  
+  // Predict yields based on historical data and current conditions
+  const yields = await client.capabilities.get(YieldPredictor);
+  const prediction = await yields.predictForSeason(farmId, {
+    cropType: 'wheat',
+    season: '2025-summer'
+  });
+  
+  // Render the dashboard with all data
+  renderDashboard({fieldImages, forecast, prediction});
+}</code></pre>
+            </div>
+            
+            <h3 class="mt-5 mb-3">Key Benefits</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Increased Efficiency</h5>
+                            <p class="card-text">Optimize resource allocation and reduce waste through data-driven decision making.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Improved Yield</h5>
+                            <p class="card-text">Increase crop yields by up to 20% through precise management and early intervention.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Reduce Costs</h5>
+                            <p class="card-text">Lower operational costs by optimizing water, fertilizer, and labor resources.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Sustainability</h5>
+                            <p class="card-text">Minimize environmental impact through precise application of resources.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Required Capabilities</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/1">Satellite Imagery Analysis</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/5">Weather Forecasting</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/4">Yield Prediction</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/3">Precision Irrigation</a>
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/2">Crop Disease Detection</a>
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Implementation Resources</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="/download/code/agriverse-farm-management-sample.zip" class="d-flex justify-content-between align-items-center">
+                                Complete Source Code
+                                <i class="bi bi-download"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/docs/farm-management-integration-guide.pdf" class="d-flex justify-content-between align-items-center">
+                                Integration Guide (PDF)
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/agriverse-caas/documentation" class="d-flex justify-content-between align-items-center">
+                                API Documentation
+                                <i class="bi bi-file-code"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-success mb-4">
+                <div class="card-header bg-success text-white">Ready to implement?</div>
+                <div class="card-body">
+                    <p class="card-text">Get started with our Farm Management solution today.</p>
+                    <a href="/agriverse-caas/signup" class="btn btn-success">Create Account</a>
+                    <a href="/agriverse-caas/contact" class="btn btn-outline-secondary mt-2">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12 mb-4">
+            <h3>More Example Solutions</h3>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Crop Monitoring</h5>
+                    <p class="card-text">Real-time monitoring and alerts for crop health and growth stages.</p>
+                    <a href="/agriverse-caas/examples/crop-monitoring" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Precision Agriculture</h5>
+                    <p class="card-text">Variable-rate application of inputs based on field variability.</p>
+                    <a href="/agriverse-caas/examples/precision-agriculture" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Supply Chain Tracking</h5>
+                    <p class="card-text">End-to-end visibility and traceability of agricultural products.</p>
+                    <a href="/agriverse-caas/examples/supply-chain" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

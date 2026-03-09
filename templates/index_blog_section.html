@@ -1,0 +1,26 @@
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Featured Articles</h5>
+                <a href="{{ url_for('blogs') }}" class="btn btn-sm btn-outline-primary">View All Articles</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for blog in featured_blogs %}
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 bg-light border-0">
+                            <div class="card-body">
+                                <h6 class="card-title">{{ blog.title }}</h6>
+                                <p class="small text-muted">{{ blog.created_at.strftime('%B %d, %Y') }}</p>
+                                <p class="card-text small">{{ blog.summary[:150] }}...</p>
+                                <a href="{{ url_for('blog_detail', blog_id=blog.id) }}" class="btn btn-sm btn-outline-info">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

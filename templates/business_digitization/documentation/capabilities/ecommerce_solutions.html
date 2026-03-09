@@ -1,0 +1,949 @@
+{% extends "layout.html" %}
+
+{% block title %}E-Commerce Solutions Documentation | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">E-Commerce Solutions</li>
+                </ol>
+            </nav>
+            <h1>E-Commerce Solutions</h1>
+            <p class="lead">Comprehensive e-commerce capabilities to power your online business presence on the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top pt-3">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#features" class="list-group-item list-group-item-action">Key Features</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Options</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Architecture</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#best-practices" class="list-group-item list-group-item-action">Best Practices</a>
+                <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/user-guide">User Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api-reference">API Reference</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/case-studies">Case Studies</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Overview</h2>
+                </div>
+                <div class="card-body">
+                    <p>The E-Commerce Solutions capability within the Business Digitization domain provides a comprehensive set of tools and services for building and managing online commerce experiences. Built on the Qnnex protocol framework, this capability enables seamless integration between buyers, sellers, and service providers across the digital marketplace.</p>
+                    
+                    <p>Our e-commerce capability adheres to the Qnnex framework principles, allowing businesses to leverage standardized open protocols for commerce while maintaining flexibility and customization options specific to their business needs.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Benefits:</strong>
+                        <ul class="mb-0">
+                            <li>Accelerate time-to-market for e-commerce deployments</li>
+                            <li>Seamlessly connect with other networks in the Qnnex ecosystem</li>
+                            <li>Reduce technical overhead through standardized interfaces</li>
+                            <li>Enable multi-channel selling through a single integration</li>
+                            <li>Scale operations with enterprise-grade performance and reliability</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="features">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Key Features</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="shopping-cart" class="me-2"></i>Product & Catalog Management</h5>
+                                    <ul>
+                                        <li>Standardized product schema compatible with QPP interfaces</li>
+                                        <li>Flexible catalog organization with custom attributes</li>
+                                        <li>Automated inventory synchronization</li>
+                                        <li>Multi-format product media management</li>
+                                        <li>Variant and configuration support</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="credit-card" class="me-2"></i>Payment Processing</h5>
+                                    <ul>
+                                        <li>Secure payment gateway integration</li>
+                                        <li>Support for multiple payment methods</li>
+                                        <li>Subscription and recurring billing</li>
+                                        <li>Split payment capabilities</li>
+                                        <li>Real-time fraud detection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="truck" class="me-2"></i>Order & Fulfillment</h5>
+                                    <ul>
+                                        <li>End-to-end order lifecycle management</li>
+                                        <li>Integration with logistics networks via Qnnex</li>
+                                        <li>Real-time shipment tracking</li>
+                                        <li>Return and exchange processing</li>
+                                        <li>Multi-location inventory management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="users" class="me-2"></i>Customer Management</h5>
+                                    <ul>
+                                        <li>Customer profiles and segmentation</li>
+                                        <li>Personalized shopping experiences</li>
+                                        <li>Loyalty and rewards programs</li>
+                                        <li>Customer service integration</li>
+                                        <li>Review and rating systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="bar-chart-2" class="me-2"></i>Analytics & Reporting</h5>
+                                    <ul>
+                                        <li>Sales and revenue dashboards</li>
+                                        <li>Customer behavior analytics</li>
+                                        <li>Inventory and product performance</li>
+                                        <li>Marketing campaign effectiveness</li>
+                                        <li>Customizable reporting templates</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="globe" class="me-2"></i>Multi-Channel Selling</h5>
+                                    <ul>
+                                        <li>Unified inventory across channels</li>
+                                        <li>Marketplace integrations</li>
+                                        <li>Social commerce capabilities</li>
+                                        <li>Mobile commerce optimization</li>
+                                        <li>Omnichannel customer experience</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Integration Options</h2>
+                </div>
+                <div class="card-body">
+                    <p>The E-Commerce Solutions capability can be integrated into your business ecosystem through multiple approaches:</p>
+                    
+                    <h3 class="fs-5">1. Full-Stack Implementation</h3>
+                    <p>Deploy a complete e-commerce solution built on Qnnex protocols, including both frontend and backend components.</p>
+                    <div class="mb-4">
+                        <strong>Best for:</strong> Businesses starting from scratch or looking to completely replace legacy systems.
+                    </div>
+                    
+                    <h3 class="fs-5">2. API Integration</h3>
+                    <p>Connect your existing systems to our e-commerce capabilities through standard Qnnex APIs.</p>
+                    <div class="mb-4">
+                        <strong>Best for:</strong> Organizations with established systems looking to enhance specific capabilities.
+                    </div>
+                    
+                    <h3 class="fs-5">3. Headless Commerce</h3>
+                    <p>Utilize our backend services with your custom frontend implementation.</p>
+                    <div class="mb-4">
+                        <strong>Best for:</strong> Companies with strong frontend development teams seeking flexibility in presentation layer.
+                    </div>
+                    
+                    <h3 class="fs-5">4. Marketplace Participation</h3>
+                    <p>Join the Qnnex network as a QPP (Qnnex Provider Platform) to offer products and services through compatible QAPs (Qnnex Application Platforms).</p>
+                    <div>
+                        <strong>Best for:</strong> Sellers looking to expand their reach through multiple digital channels.
+                    </div>
+                    
+                    <div class="alert alert-success mt-4">
+                        <strong>Integration Support:</strong> Our team provides comprehensive integration assistance, including technical documentation, sample code, and consultation services to ensure a smooth implementation process.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="architecture">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Architecture</h2>
+                </div>
+                <div class="card-body">
+                    <p>The E-Commerce Solutions capability follows a modular, microservices-based architecture aligned with Qnnex principles:</p>
+                    
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/business_digitization/ecommerce_architecture.svg') }}" alt="E-Commerce Architecture Diagram" class="img-fluid" style="max-width: 800px;">
+                    </div>
+                    
+                    <h3 class="fs-5">Core Architectural Components</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Description</th>
+                                    <th>Key Functions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Catalog Service</td>
+                                    <td>Manages product information and organization</td>
+                                    <td>Product creation, catalog structure, attribute management</td>
+                                </tr>
+                                <tr>
+                                    <td>Inventory Service</td>
+                                    <td>Tracks product availability across locations</td>
+                                    <td>Stock levels, availability checks, inventory adjustments</td>
+                                </tr>
+                                <tr>
+                                    <td>Cart & Checkout Service</td>
+                                    <td>Handles shopping cart and order initiation</td>
+                                    <td>Cart management, pricing calculation, checkout flow</td>
+                                </tr>
+                                <tr>
+                                    <td>Order Management Service</td>
+                                    <td>Processes and tracks orders through fulfillment</td>
+                                    <td>Order status tracking, fulfillment coordination, customer notifications</td>
+                                </tr>
+                                <tr>
+                                    <td>Payment Service</td>
+                                    <td>Secures payment processing and financial transactions</td>
+                                    <td>Payment gateway integration, transaction processing, refunds</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Profile Service</td>
+                                    <td>Manages customer information and preferences</td>
+                                    <td>Account management, preferences, order history</td>
+                                </tr>
+                                <tr>
+                                    <td>Qnnex Protocol Adapters</td>
+                                    <td>Enables communication with the Qnnex network</td>
+                                    <td>Protocol translation, network discovery, transaction routing</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Data Flow</h3>
+                    <p>The e-commerce capability follows the standard Qnnex protocol flow:</p>
+                    <ol>
+                        <li>Discovery: Finding relevant products and services across the network</li>
+                        <li>Selection: Choosing specific items and configuring options</li>
+                        <li>Order: Creating and confirming purchase intent</li>
+                        <li>Fulfillment: Processing and delivering the purchased items</li>
+                        <li>Post-fulfillment: Handling reviews, returns, and customer service</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="implementation">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Implementation Guide</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Implementation Phases</h3>
+                    
+                    <div class="accordion" id="implementationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Phase 1: Discovery and Planning
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Assess business requirements and goals</li>
+                                        <li>Identify integration touchpoints with existing systems</li>
+                                        <li>Determine implementation approach (full-stack, API, headless, etc.)</li>
+                                        <li>Define success metrics and KPIs</li>
+                                        <li>Create implementation roadmap and timeline</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Implementation strategy document and project plan
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Phase 2: Core Setup and Configuration
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Set up Qnnex platform environment</li>
+                                        <li>Configure domain-specific settings</li>
+                                        <li>Establish connectivity with Qnnex registry</li>
+                                        <li>Set up core e-commerce components</li>
+                                        <li>Configure product catalog structure and attributes</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Functioning base system with core components configured
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Phase 3: Data Migration and Integration
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Migrate or create product catalog data</li>
+                                        <li>Establish integration with inventory systems</li>
+                                        <li>Connect payment processing systems</li>
+                                        <li>Integrate with fulfillment and logistics providers</li>
+                                        <li>Configure customer data management</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Integrated system with data flows established between components
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Phase 4: Testing and Validation
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Perform component testing</li>
+                                        <li>Conduct end-to-end transaction testing</li>
+                                        <li>Validate Qnnex protocol compliance</li>
+                                        <li>Test performance and scalability</li>
+                                        <li>Security and compliance validation</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Validated system with test results documentation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Phase 5: Deployment and Launch
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Finalize production environment setup</li>
+                                        <li>Conduct user acceptance testing</li>
+                                        <li>Provide training to business users</li>
+                                        <li>Execute go-live plan</li>
+                                        <li>Implement monitoring and support processes</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Production-ready system with supporting documentation and trained users
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Implementation Timeline</h3>
+                    <p>Typical implementation timeframes vary based on complexity:</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Implementation Type</th>
+                                    <th>Estimated Timeline</th>
+                                    <th>Key Considerations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic Integration</td>
+                                    <td>4-6 weeks</td>
+                                    <td>Core functionality with minimal customization</td>
+                                </tr>
+                                <tr>
+                                    <td>Standard Implementation</td>
+                                    <td>8-12 weeks</td>
+                                    <td>Moderate customization and system integration</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise Deployment</td>
+                                    <td>16-24 weeks</td>
+                                    <td>Extensive customization, complex integrations, high volume support</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="best-practices">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Best Practices</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h3 class="fs-5">Architecture & Integration</h3>
+                            <ul>
+                                <li>Follow the Qnnex protocol standards for maximum interoperability</li>
+                                <li>Implement event-driven architecture for real-time updates</li>
+                                <li>Use stateless microservices for better scalability</li>
+                                <li>Implement robust error handling and recovery mechanisms</li>
+                                <li>Design for horizontal scaling from the beginning</li>
+                            </ul>
+                            
+                            <h3 class="fs-5 mt-4">Data Management</h3>
+                            <ul>
+                                <li>Establish a robust product information management strategy</li>
+                                <li>Implement data validation at entry points</li>
+                                <li>Use caching strategies for frequently accessed data</li>
+                                <li>Implement proper data versioning for product and price changes</li>
+                                <li>Follow data privacy regulations and best practices</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h3 class="fs-5">User Experience</h3>
+                            <ul>
+                                <li>Optimize checkout process for minimal friction</li>
+                                <li>Implement responsive design for all device types</li>
+                                <li>Provide clear product information and high-quality imagery</li>
+                                <li>Implement smart search and filtering capabilities</li>
+                                <li>Design for accessibility compliance</li>
+                            </ul>
+                            
+                            <h3 class="fs-5 mt-4">Operations & Maintenance</h3>
+                            <ul>
+                                <li>Implement comprehensive monitoring and alerting</li>
+                                <li>Schedule regular security assessments</li>
+                                <li>Adopt continuous integration/continuous deployment practices</li>
+                                <li>Establish clear SLAs for system performance</li>
+                                <li>Create disaster recovery and business continuity plans</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning mt-4">
+                        <strong>Common Pitfalls to Avoid:</strong>
+                        <ul>
+                            <li>Underestimating integration complexity with legacy systems</li>
+                            <li>Neglecting mobile experience optimization</li>
+                            <li>Implementing insufficient security measures for payment processing</li>
+                            <li>Ignoring performance optimization until after launch</li>
+                            <li>Failing to plan for seasonal traffic spikes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="case-studies">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Case Studies</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">RetailPlus: Omnichannel Transformation</h5>
+                                    <p class="card-text">A medium-sized retail chain implemented our e-commerce solution to unify their online and in-store operations.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Disconnected inventory systems</li>
+                                        <li>Inconsistent customer experience</li>
+                                        <li>Limited scalability during peak seasons</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Full-stack e-commerce implementation</li>
+                                        <li>POS integration via Qnnex adapters</li>
+                                        <li>Unified customer profiles across channels</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>42% increase in online revenue</li>
+                                        <li>68% reduction in inventory discrepancies</li>
+                                        <li>30% improvement in customer satisfaction</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/retail-plus" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">GlobalCraft: Marketplace Expansion</h5>
+                                    <p class="card-text">An artisan products company used our e-commerce capability to expand their reach through multiple marketplaces.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Managing listings across multiple platforms</li>
+                                        <li>Coordinating fulfillment from diverse suppliers</li>
+                                        <li>Maintaining consistent branding</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>QPP implementation with marketplace connectors</li>
+                                        <li>Centralized inventory and order management</li>
+                                        <li>Standardized product information management</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>Expanded to 5 new marketplaces in 3 months</li>
+                                        <li>85% reduction in listing management time</li>
+                                        <li>114% increase in total sales volume</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/global-craft" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/case-studies?capability=ecommerce" class="btn btn-primary">View All E-Commerce Case Studies</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-reference">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">API Reference</h2>
+                </div>
+                <div class="card-body">
+                    <p>The E-Commerce Solutions capability exposes the following API endpoints that follow Qnnex protocol standards:</p>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Catalog APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/catalog/v1/products</code></td>
+                                        <td>GET</td>
+                                        <td>List products with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/catalog/v1/products/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed product information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/catalog/v1/categories</code></td>
+                                        <td>GET</td>
+                                        <td>List product categories</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/catalog/v1/search</code></td>
+                                        <td>POST</td>
+                                        <td>Search products with advanced criteria</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Cart & Order APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/cart/v1/carts</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new shopping cart</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/cart/v1/carts/{id}/items</code></td>
+                                        <td>POST</td>
+                                        <td>Add items to cart</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/orders/v1/init</code></td>
+                                        <td>POST</td>
+                                        <td>Initialize order from cart</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/orders/v1/confirm</code></td>
+                                        <td>POST</td>
+                                        <td>Confirm and place order</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/orders/v1/status/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Check order status</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Fulfillment APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/fulfillment/v1/options</code></td>
+                                        <td>GET</td>
+                                        <td>Get available fulfillment options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/fulfillment/v1/shipments/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Track shipment status</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/fulfillment/v1/returns/init</code></td>
+                                        <td>POST</td>
+                                        <td>Initialize return process</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <p><strong>Full API Documentation:</strong> For complete API details including request/response schemas, authentication, and additional endpoints, visit the <a href="/business-digitization/documentation/api-reference#ecommerce">E-Commerce API Reference</a>.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3 class="fs-5">API Implementation Examples</h3>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="curl-tab" data-bs-toggle="tab" data-bs-target="#curl" type="button" role="tab" aria-controls="curl" aria-selected="false">cURL</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                            <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                                <pre><code>import requests
+
+# Configuration
+base_url = "https://api.qnnex.io/business-digitization/ecommerce"
+api_key = "YOUR_API_KEY"
+
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": f"Bearer {api_key}"
+}
+
+# Example: Get product catalog
+def get_products(category_id=None, limit=20, offset=0):
+    params = {
+        "limit": limit,
+        "offset": offset
+    }
+    
+    if category_id:
+        params["category_id"] = category_id
+        
+    response = requests.get(
+        f"{base_url}/catalog/v1/products",
+        headers=headers,
+        params=params
+    )
+    
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example: Create a shopping cart
+def create_cart(customer_id=None):
+    payload = {}
+    if customer_id:
+        payload["customer_id"] = customer_id
+        
+    response = requests.post(
+        f"{base_url}/cart/v1/carts",
+        headers=headers,
+        json=payload
+    )
+    
+    if response.status_code == 201:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example usage
+products = get_products(category_id="electronics")
+cart = create_cart(customer_id="customer123")</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                                <pre><code>// Configuration
+const baseUrl = 'https://api.qnnex.io/business-digitization/ecommerce';
+const apiKey = 'YOUR_API_KEY';
+
+const headers = {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${apiKey}`
+};
+
+// Example: Get product catalog
+async function getProducts(categoryId = null, limit = 20, offset = 0) {
+  const params = new URLSearchParams({
+    limit: limit.toString(),
+    offset: offset.toString()
+  });
+  
+  if (categoryId) {
+    params.append('category_id', categoryId);
+  }
+  
+  try {
+    const response = await fetch(
+      `${baseUrl}/catalog/v1/products?${params.toString()}`,
+      { headers }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example: Create a shopping cart
+async function createCart(customerId = null) {
+  const payload = {};
+  if (customerId) {
+    payload.customer_id = customerId;
+  }
+  
+  try {
+    const response = await fetch(
+      `${baseUrl}/cart/v1/carts`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(payload)
+      }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example usage
+getProducts('electronics').then(products => {
+  console.log('Products:', products);
+});
+
+createCart('customer123').then(cart => {
+  console.log('Cart:', cart);
+});</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="curl" role="tabpanel" aria-labelledby="curl-tab">
+                                <pre><code># Get products
+curl -X GET "https://api.qnnex.io/business-digitization/ecommerce/catalog/v1/products?limit=20&offset=0" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"
+
+# Create a cart
+curl -X POST "https://api.qnnex.io/business-digitization/ecommerce/cart/v1/carts" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"customer_id": "customer123"}'
+
+# Add item to cart
+curl -X POST "https://api.qnnex.io/business-digitization/ecommerce/cart/v1/carts/cart_12345/items" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "product_id": "prod_789",
+    "quantity": 2,
+    "options": {
+      "color": "blue",
+      "size": "medium"
+    }
+  }'
+
+# Initialize order
+curl -X POST "https://api.qnnex.io/business-digitization/ecommerce/orders/v1/init" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "cart_id": "cart_12345",
+    "billing_address": {
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "Islamabad",
+      "postal_code": "44000",
+      "country": "Pakistan"
+    },
+    "shipping_address": {
+      "name": "John Doe",
+      "street": "123 Main St",
+      "city": "Islamabad",
+      "postal_code": "44000",
+      "country": "Pakistan"
+    }
+  }'</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('.list-group-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Update active state
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Add active class to current section based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.card');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

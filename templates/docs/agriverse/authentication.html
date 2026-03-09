@@ -1,0 +1,915 @@
+{% extends "layout.html" %}
+
+{% block title %}Authentication | Agriverse Documentation | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush bg-dark">
+                        <a href="/docs" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                        <a href="/docs/getting-started" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Getting Started</a>
+                        <a href="/docs/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Authentication</a>
+                        <a href="/docs/api-reference" class="list-group-item list-group-item-action bg-dark text-light border-secondary">API Reference</a>
+                        <a href="/docs/tutorials" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Tutorials</a>
+                        <a href="/docs/agriverse" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Agriverse</a>
+                        <div class="ms-3">
+                            <a href="/docs/agriverse/overview" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                            <a href="/docs/agriverse/authentication" class="list-group-item list-group-item-action bg-dark text-primary border-secondary fw-bold">Authentication</a>
+                            <a href="/docs/agriverse/integration-examples" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Integration Examples</a>
+                            <a href="/docs/agriverse/satellite-imagery-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Satellite Imagery API</a>
+                            <a href="/docs/agriverse/disease-detection-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Disease Detection API</a>
+                            <a href="/docs/agriverse/precision-irrigation" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Precision Irrigation API</a>
+                            <a href="/docs/agriverse/yield-prediction-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Yield Prediction API</a>
+                            <a href="/docs/agriverse/weather-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Weather Forecasting API</a>
+                            <a href="/docs/agriverse/supply-chain-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Supply Chain API</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                        <li class="breadcrumb-item"><a href="/docs/agriverse">Agriverse</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Authentication</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <h1 class="mb-4">Authentication</h1>
+            <p class="lead mb-4">Secure your requests to Agriverse CaaS APIs using JWT (JSON Web Token) authentication.</p>
+            
+            <div class="alert alert-warning mb-4">
+                <div class="d-flex">
+                    <div class="me-3">
+                        <i class="bi bi-exclamation-triangle fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">API Key Security</h5>
+                        <p class="mb-0">Always keep your API keys secure and never expose them in client-side code. Use environment variables or secure vaults to store your keys.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Authentication Methods</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                    <th>Use Case</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bearer Token</strong></td>
+                                    <td>JWT-based authentication using an API key to generate bearer tokens</td>
+                                    <td>Recommended for all server-side API calls</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>API Key</strong></td>
+                                    <td>Direct API key authentication</td>
+                                    <td>Legacy support only, not recommended for new implementations</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>OAuth 2.0</strong></td>
+                                    <td>Full OAuth 2.0 flow for delegated user access</td>
+                                    <td>Applications requiring end-user authorization</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark text-light border-secondary mb-5">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="authTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active text-light" id="bearer-tab" data-bs-toggle="tab" data-bs-target="#bearer" type="button" role="tab" aria-controls="bearer" aria-selected="true">Bearer Token Authentication</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="apikey-tab" data-bs-toggle="tab" data-bs-target="#apikey" type="button" role="tab" aria-controls="apikey" aria-selected="false">API Key Authentication</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="oauth-tab" data-bs-toggle="tab" data-bs-target="#oauth" type="button" role="tab" aria-controls="oauth" aria-selected="false">OAuth 2.0</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="authTabsContent">
+                        <div class="tab-pane fade show active" id="bearer" role="tabpanel" aria-labelledby="bearer-tab">
+                            <h4 class="mb-3">Bearer Token Authentication</h4>
+                            <p>Bearer token authentication is the preferred method for authenticating API requests to Agriverse CaaS. This approach uses JWT (JSON Web Tokens) for secure, short-lived access tokens.</p>
+                            
+                            <h5 class="mt-4 mb-3">How it Works</h5>
+                            <ol>
+                                <li class="mb-2">Use your API key to request a JWT token from the authentication endpoint</li>
+                                <li class="mb-2">Include the JWT token in the Authorization header of subsequent API requests</li>
+                                <li class="mb-2">Tokens expire after 1 hour and need to be refreshed</li>
+                            </ol>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3">
+                                    <h5 class="mb-2">Step 1: Get a Token</h5>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>POST https://api.agriverse.example.com/v1/auth/token
+Content-Type: application/json
+
+{
+  "api_key": "YOUR_API_KEY"
+}</code></pre>
+                                    <p class="mb-0">Response:</p>
+                                    <pre class="bg-dark text-light p-3 rounded"><code>{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "expires_at": "2025-05-15T11:30:15Z"
+}</code></pre>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <h5 class="mb-2">Step 2: Use the Token</h5>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>GET https://api.agriverse.example.com/v1/satellite-analysis
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...</code></pre>
+                                    <p class="mb-0">Response:</p>
+                                    <pre class="bg-dark text-light p-3 rounded"><code>{
+  "status": "success",
+  "data": {
+    // API response data
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <h5 class="mb-3">Handling Token Expiration</h5>
+                            <p>JWT tokens are valid for 1 hour. Your application should:</p>
+                            <ul>
+                                <li class="mb-2">Store the <code>expires_at</code> timestamp</li>
+                                <li class="mb-2">Request a new token before or when the current token expires</li>
+                                <li class="mb-2">Implement retry logic to handle 401 responses with a new token request</li>
+                            </ul>
+                            
+                            <h5 class="mt-4 mb-3">Code Examples</h5>
+                            <ul class="nav nav-tabs mb-3" id="bearerCodeTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active text-light" id="python-bearer-tab" data-bs-toggle="tab" data-bs-target="#pythonBearer" type="button" role="tab" aria-controls="pythonBearer" aria-selected="true">Python</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="js-bearer-tab" data-bs-toggle="tab" data-bs-target="#jsBearer" type="button" role="tab" aria-controls="jsBearer" aria-selected="false">JavaScript</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="java-bearer-tab" data-bs-toggle="tab" data-bs-target="#javaBearer" type="button" role="tab" aria-controls="javaBearer" aria-selected="false">Java</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="bearerCodeTabsContent">
+                                <div class="tab-pane fade show active" id="pythonBearer" role="tabpanel" aria-labelledby="python-bearer-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>import requests
+import time
+from datetime import datetime, timezone
+import os
+
+class AgriverseClient:
+    """Client for interacting with Agriverse CaaS APIs with token-based authentication"""
+    
+    def __init__(self, api_key=None):
+        self.api_key = api_key or os.environ.get('AGRIVERSE_API_KEY')
+        if not self.api_key:
+            raise ValueError("API key is required")
+        
+        self.base_url = "https://api.agriverse.example.com/v1"
+        self.token = None
+        self.token_expiry = None
+    
+    def get_token(self):
+        """Get a new JWT token using the API key"""
+        response = requests.post(
+            f"{self.base_url}/auth/token",
+            json={"api_key": self.api_key}
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            self.token = data['token']
+            self.token_expiry = datetime.fromisoformat(data['expires_at'].replace('Z', '+00:00'))
+            return self.token
+        else:
+            raise Exception(f"Failed to get token: {response.text}")
+    
+    def ensure_valid_token(self):
+        """Check if token is valid, get a new one if not"""
+        now = datetime.now(timezone.utc)
+        
+        # Get a new token if we don't have one or if it's expired or about to expire
+        if not self.token or not self.token_expiry or (self.token_expiry - now).total_seconds() < 300:
+            self.get_token()
+        
+        return self.token
+    
+    def request(self, method, endpoint, params=None, data=None):
+        """Make an authenticated request to the API"""
+        url = f"{self.base_url}/{endpoint.lstrip('/')}"
+        
+        # Ensure we have a valid token
+        token = self.ensure_valid_token()
+        
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json"
+        }
+        
+        response = requests.request(
+            method, 
+            url, 
+            headers=headers,
+            params=params,
+            json=data
+        )
+        
+        # If unauthorized, token might be invalid - try once with a new token
+        if response.status_code == 401:
+            self.get_token()  # Force token refresh
+            headers["Authorization"] = f"Bearer {self.token}"
+            response = requests.request(
+                method, 
+                url, 
+                headers=headers,
+                params=params,
+                json=data
+            )
+        
+        return response
+
+    def get(self, endpoint, params=None):
+        """Make a GET request"""
+        return self.request("GET", endpoint, params=params)
+    
+    def post(self, endpoint, data=None):
+        """Make a POST request"""
+        return self.request("POST", endpoint, data=data)
+    
+    # Add other methods as needed (put, delete, etc.)
+
+
+# Example usage
+if __name__ == "__main__":
+    client = AgriverseClient()
+    
+    # Get field data
+    field_response = client.get("fields/f12345")
+    if field_response.status_code == 200:
+        field_data = field_response.json()
+        print(f"Field name: {field_data['name']}")
+    else:
+        print(f"Error: {field_response.status_code} - {field_response.text}")
+    
+    # Request satellite analysis
+    analysis_response = client.post("satellite-analysis", {
+        "field_id": "f12345",
+        "indices": ["NDVI", "EVI"],
+        "date": "2025-05-10"
+    })
+    
+    if analysis_response.status_code == 200:
+        analysis_data = analysis_response.json()
+        print(f"Analysis ID: {analysis_data['analysis_id']}")
+        print(f"NDVI Average: {analysis_data['indices']['NDVI']['mean']}")
+    else:
+        print(f"Error: {analysis_response.status_code} - {analysis_response.text}")</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="jsBearer" role="tabpanel" aria-labelledby="js-bearer-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// Using Node.js with axios
+const axios = require('axios');
+
+class AgriverseClient {
+  /**
+   * Client for interacting with Agriverse CaaS APIs with token-based authentication
+   * @param {string} apiKey - Your Agriverse API key
+   */
+  constructor(apiKey) {
+    this.apiKey = apiKey || process.env.AGRIVERSE_API_KEY;
+    if (!this.apiKey) {
+      throw new Error('API key is required');
+    }
+    
+    this.baseUrl = 'https://api.agriverse.example.com/v1';
+    this.token = null;
+    this.tokenExpiry = null;
+  }
+  
+  /**
+   * Get a new JWT token using the API key
+   * @returns {Promise<string>} The JWT token
+   */
+  async getToken() {
+    try {
+      const response = await axios.post(`${this.baseUrl}/auth/token`, {
+        api_key: this.apiKey
+      });
+      
+      this.token = response.data.token;
+      this.tokenExpiry = new Date(response.data.expires_at);
+      return this.token;
+    } catch (error) {
+      throw new Error(`Failed to get token: ${error.response?.data || error.message}`);
+    }
+  }
+  
+  /**
+   * Check if token is valid, get a new one if not
+   * @returns {Promise<string>} A valid JWT token
+   */
+  async ensureValidToken() {
+    const now = new Date();
+    
+    // Get a new token if we don't have one or if it's expired or about to expire (within 5 minutes)
+    if (!this.token || !this.tokenExpiry || 
+        (this.tokenExpiry.getTime() - now.getTime()) < 300000) {
+      await this.getToken();
+    }
+    
+    return this.token;
+  }
+  
+  /**
+   * Make an authenticated request to the API
+   * @param {string} method - HTTP method (GET, POST, etc.)
+   * @param {string} endpoint - API endpoint
+   * @param {Object} params - Query parameters
+   * @param {Object} data - Request body data
+   * @returns {Promise<Object>} Axios response
+   */
+  async request(method, endpoint, params = null, data = null) {
+    const url = `${this.baseUrl}/${endpoint.replace(/^\//, '')}`;
+    
+    // Ensure we have a valid token
+    const token = await this.ensureValidToken();
+    
+    const headers = {
+      'Authorization': `Bearer ${token}`,
+      'Content-Type': 'application/json'
+    };
+    
+    try {
+      const response = await axios({
+        method,
+        url,
+        headers,
+        params,
+        data
+      });
+      
+      return response;
+    } catch (error) {
+      // If unauthorized, token might be invalid - try once with a new token
+      if (error.response && error.response.status === 401) {
+        await this.getToken();  // Force token refresh
+        
+        return await axios({
+          method,
+          url,
+          headers: {
+            'Authorization': `Bearer ${this.token}`,
+            'Content-Type': 'application/json'
+          },
+          params,
+          data
+        });
+      }
+      
+      throw error;
+    }
+  }
+  
+  /**
+   * Make a GET request
+   * @param {string} endpoint - API endpoint
+   * @param {Object} params - Query parameters
+   * @returns {Promise<Object>} Axios response
+   */
+  async get(endpoint, params = null) {
+    return this.request('GET', endpoint, params);
+  }
+  
+  /**
+   * Make a POST request
+   * @param {string} endpoint - API endpoint
+   * @param {Object} data - Request body data
+   * @returns {Promise<Object>} Axios response
+   */
+  async post(endpoint, data = null) {
+    return this.request('POST', endpoint, null, data);
+  }
+  
+  // Add other methods as needed (put, delete, etc.)
+}
+
+// Example usage
+async function main() {
+  try {
+    const client = new AgriverseClient('YOUR_API_KEY');
+    
+    // Get field data
+    const fieldResponse = await client.get('fields/f12345');
+    console.log(`Field name: ${fieldResponse.data.name}`);
+    
+    // Request satellite analysis
+    const analysisResponse = await client.post('satellite-analysis', {
+      field_id: 'f12345',
+      indices: ['NDVI', 'EVI'],
+      date: '2025-05-10'
+    });
+    
+    console.log(`Analysis ID: ${analysisResponse.data.analysis_id}`);
+    console.log(`NDVI Average: ${analysisResponse.data.indices.NDVI.mean}`);
+  } catch (error) {
+    console.error('Error:', error.response?.data || error.message);
+  }
+}
+
+main();</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="javaBearer" role="tabpanel" aria-labelledby="java-bearer-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// Using Java with Spring RestTemplate
+import org.springframework.http.*;
+import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.client.RestTemplate;
+
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+public class AgriverseClient {
+    private final String apiKey;
+    private final String baseUrl;
+    private final RestTemplate restTemplate;
+    
+    private String token;
+    private Instant tokenExpiry;
+    
+    /**
+     * Client for interacting with Agriverse CaaS APIs with token-based authentication
+     * @param apiKey Your Agriverse API key
+     */
+    public AgriverseClient(String apiKey) {
+        this.apiKey = apiKey;
+        if (apiKey == null || apiKey.isEmpty()) {
+            throw new IllegalArgumentException("API key is required");
+        }
+        
+        this.baseUrl = "https://api.agriverse.example.com/v1";
+        this.restTemplate = new RestTemplate();
+    }
+    
+    /**
+     * Get a new JWT token using the API key
+     * @return The JWT token
+     */
+    public String getToken() {
+        String url = baseUrl + "/auth/token";
+        
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        
+        Map<String, String> requestBody = new HashMap<>();
+        requestBody.put("api_key", apiKey);
+        
+        HttpEntity<Map<String, String>> entity = new HttpEntity<>(requestBody, headers);
+        
+        try {
+            ResponseEntity<TokenResponse> response = restTemplate.exchange(
+                url,
+                HttpMethod.POST,
+                entity,
+                TokenResponse.class
+            );
+            
+            if (response.getStatusCode() == HttpStatus.OK && response.getBody() != null) {
+                this.token = response.getBody().getToken();
+                this.tokenExpiry = Instant.parse(response.getBody().getExpiresAt());
+                return this.token;
+            } else {
+                throw new RuntimeException("Failed to get token: " + response.getStatusCode());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to get token: " + e.getMessage(), e);
+        }
+    }
+    
+    /**
+     * Check if token is valid, get a new one if not
+     * @return A valid JWT token
+     */
+    public String ensureValidToken() {
+        Instant now = Instant.now();
+        
+        // Get a new token if we don't have one or if it's expired or about to expire (within 5 minutes)
+        if (token == null || tokenExpiry == null || 
+            now.isAfter(tokenExpiry.minus(5, ChronoUnit.MINUTES))) {
+            getToken();
+        }
+        
+        return token;
+    }
+    
+    /**
+     * Make an authenticated request to the API
+     * @param method HTTP method
+     * @param endpoint API endpoint
+     * @param params Query parameters
+     * @param requestBody Request body data
+     * @param responseType Response type class
+     * @return API response
+     */
+    public <T> ResponseEntity<T> request(
+            HttpMethod method, 
+            String endpoint, 
+            Map<String, String> params,
+            Object requestBody,
+            Class<T> responseType) {
+        
+        String url = baseUrl + "/" + endpoint.replaceFirst("^/", "");
+        
+        if (params != null && !params.isEmpty()) {
+            StringBuilder urlBuilder = new StringBuilder(url);
+            urlBuilder.append("?");
+            
+            for (Map.Entry<String, String> entry : params.entrySet()) {
+                urlBuilder.append(entry.getKey()).append("=").append(entry.getValue()).append("&");
+            }
+            
+            url = urlBuilder.substring(0, urlBuilder.length() - 1);
+        }
+        
+        // Ensure we have a valid token
+        String token = ensureValidToken();
+        
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(token);
+        
+        HttpEntity<?> entity = new HttpEntity<>(requestBody, headers);
+        
+        try {
+            return restTemplate.exchange(url, method, entity, responseType);
+        } catch (HttpClientErrorException.Unauthorized e) {
+            // If unauthorized, token might be invalid - try once with a new token
+            getToken();  // Force token refresh
+            
+            headers.setBearerAuth(this.token);
+            entity = new HttpEntity<>(requestBody, headers);
+            
+            return restTemplate.exchange(url, method, entity, responseType);
+        }
+    }
+    
+    /**
+     * Make a GET request
+     * @param endpoint API endpoint
+     * @param params Query parameters
+     * @param responseType Response type class
+     * @return API response
+     */
+    public <T> ResponseEntity<T> get(String endpoint, Map<String, String> params, Class<T> responseType) {
+        return request(HttpMethod.GET, endpoint, params, null, responseType);
+    }
+    
+    /**
+     * Make a POST request
+     * @param endpoint API endpoint
+     * @param requestBody Request body data
+     * @param responseType Response type class
+     * @return API response
+     */
+    public <T> ResponseEntity<T> post(String endpoint, Object requestBody, Class<T> responseType) {
+        return request(HttpMethod.POST, endpoint, null, requestBody, responseType);
+    }
+    
+    // Inner classes for response objects
+    public static class TokenResponse {
+        private String token;
+        private String expires_at;
+        
+        public String getToken() {
+            return token;
+        }
+        
+        public void setToken(String token) {
+            this.token = token;
+        }
+        
+        public String getExpiresAt() {
+            return expires_at;
+        }
+        
+        public void setExpiresAt(String expiresAt) {
+            this.expires_at = expiresAt;
+        }
+    }
+    
+    // Example usage
+    public static void main(String[] args) {
+        AgriverseClient client = new AgriverseClient("YOUR_API_KEY");
+        
+        try {
+            // Get field data
+            ResponseEntity<FieldResponse> fieldResponse = client.get(
+                "fields/f12345",
+                Collections.emptyMap(),
+                FieldResponse.class
+            );
+            
+            System.out.println("Field name: " + fieldResponse.getBody().getName());
+            
+            // Request satellite analysis
+            Map<String, Object> analysisRequest = new HashMap<>();
+            analysisRequest.put("field_id", "f12345");
+            analysisRequest.put("indices", new String[]{"NDVI", "EVI"});
+            analysisRequest.put("date", "2025-05-10");
+            
+            ResponseEntity<AnalysisResponse> analysisResponse = client.post(
+                "satellite-analysis",
+                analysisRequest,
+                AnalysisResponse.class
+            );
+            
+            System.out.println("Analysis ID: " + analysisResponse.getBody().getAnalysisId());
+            System.out.println("NDVI Average: " + analysisResponse.getBody().getIndices().get("NDVI").get("mean"));
+            
+        } catch (Exception e) {
+            System.err.println("Error: " + e.getMessage());
+        }
+    }
+    
+    // Response classes (simplified for example)
+    public static class FieldResponse {
+        private String name;
+        
+        public String getName() {
+            return name;
+        }
+        
+        public void setName(String name) {
+            this.name = name;
+        }
+    }
+    
+    public static class AnalysisResponse {
+        private String analysis_id;
+        private Map<String, Map<String, Double>> indices;
+        
+        public String getAnalysisId() {
+            return analysis_id;
+        }
+        
+        public void setAnalysisId(String analysisId) {
+            this.analysis_id = analysisId;
+        }
+        
+        public Map<String, Map<String, Double>> getIndices() {
+            return indices;
+        }
+        
+        public void setIndices(Map<String, Map<String, Double>> indices) {
+            this.indices = indices;
+        }
+    }
+}</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="apikey" role="tabpanel" aria-labelledby="apikey-tab">
+                            <h4 class="mb-3">API Key Authentication</h4>
+                            <p class="mb-3">This authentication method uses a direct API key in the request header. While simpler, it's less secure than bearer token authentication and is provided primarily for legacy support.</p>
+                            <div class="alert alert-warning mb-4">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                <strong>Not recommended for new implementations.</strong> Use Bearer Token Authentication instead for enhanced security.
+                            </div>
+                            
+                            <h5 class="mb-3">How it Works</h5>
+                            <p>Include your API key in the <code>X-API-Key</code> header with every request:</p>
+                            
+                            <pre class="bg-dark text-light p-3 rounded mb-4"><code>GET https://api.agriverse.example.com/v1/fields/f12345
+X-API-Key: YOUR_API_KEY</code></pre>
+                            
+                            <h5 class="mb-3">Code Example</h5>
+                            <pre class="bg-dark text-light p-3 rounded mb-3"><code>import requests
+
+API_KEY = "YOUR_API_KEY"
+BASE_URL = "https://api.agriverse.example.com/v1"
+
+def make_request(method, endpoint, params=None, data=None):
+    """Make a request with API key authentication"""
+    url = f"{BASE_URL}/{endpoint.lstrip('/')}"
+    
+    headers = {
+        "X-API-Key": API_KEY,
+        "Content-Type": "application/json"
+    }
+    
+    return requests.request(
+        method,
+        url,
+        headers=headers,
+        params=params,
+        json=data
+    )
+
+# Example usage
+response = make_request("GET", "fields/f12345")
+if response.status_code == 200:
+    field_data = response.json()
+    print(f"Field name: {field_data['name']}")
+else:
+    print(f"Error: {response.status_code} - {response.text}")</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="oauth" role="tabpanel" aria-labelledby="oauth-tab">
+                            <h4 class="mb-3">OAuth 2.0 Authentication</h4>
+                            <p>OAuth 2.0 is available for applications that need to access Agriverse CaaS on behalf of end users. This method is ideal for multi-tenant applications or those requiring user-specific permissions.</p>
+                            
+                            <h5 class="mt-4 mb-3">OAuth 2.0 Flow</h5>
+                            <ol>
+                                <li class="mb-2">Register your application in the Agriverse Developer Portal</li>
+                                <li class="mb-2">Implement the OAuth 2.0 authorization code flow</li>
+                                <li class="mb-2">Exchange the authorization code for access and refresh tokens</li>
+                                <li class="mb-2">Use the access token to make API requests</li>
+                                <li class="mb-2">Refresh the access token when it expires</li>
+                            </ol>
+                            
+                            <div class="card bg-dark text-secondary border-secondary mb-4">
+                                <div class="card-body">
+                                    <h5 class="mb-3 text-light">OAuth 2.0 Endpoints</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-dark text-light border-secondary">
+                                            <strong>Authorization URL:</strong><br>
+                                            <code>https://auth.agriverse.example.com/oauth2/authorize</code>
+                                        </li>
+                                        <li class="list-group-item bg-dark text-light border-secondary">
+                                            <strong>Token URL:</strong><br>
+                                            <code>https://auth.agriverse.example.com/oauth2/token</code>
+                                        </li>
+                                        <li class="list-group-item bg-dark text-light border-secondary">
+                                            <strong>Refresh Token URL:</strong><br>
+                                            <code>https://auth.agriverse.example.com/oauth2/token</code>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="alert alert-info mb-4">
+                                <i class="bi bi-info-circle me-2"></i>
+                                <strong>Need more details?</strong> For a complete guide to implementing OAuth 2.0 with Agriverse CaaS, see our
+                                <a href="/docs/advanced/oauth2-integration" class="alert-link">OAuth 2.0 Integration Guide</a>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mb-3">API Key Management</h3>
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 bg-dark text-light border-secondary">
+                        <div class="card-header">
+                            <h5 class="mb-0">Obtaining API Keys</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>To obtain an API key for Agriverse CaaS:</p>
+                            <ol>
+                                <li class="mb-2">Create an account on the <a href="/agriverse-caas/developer-portal">Agriverse Developer Portal</a></li>
+                                <li class="mb-2">Subscribe to an Agriverse CaaS plan</li>
+                                <li class="mb-2">Navigate to the "API Keys" section in your account</li>
+                                <li class="mb-2">Click "Generate New API Key"</li>
+                                <li class="mb-2">Select the appropriate permissions and create your key</li>
+                            </ol>
+                            <div class="text-center mt-3">
+                                <a href="/agriverse-caas/developer-portal/register" class="btn btn-primary">Create an Account</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 bg-dark text-light border-secondary">
+                        <div class="card-header">
+                            <h5 class="mb-0">API Key Security Best Practices</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul>
+                                <li class="mb-2">Never expose API keys in client-side code or public repositories</li>
+                                <li class="mb-2">Store API keys in environment variables or secure key management systems</li>
+                                <li class="mb-2">Use the principle of least privilege - only grant the permissions each key needs</li>
+                                <li class="mb-2">Implement IP restrictions for API keys when possible</li>
+                                <li class="mb-2">Rotate API keys regularly (we recommend every 90 days)</li>
+                                <li class="mb-2">Monitor API key usage for suspicious activity</li>
+                                <li class="mb-2">Revoke unused or compromised keys immediately</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark text-light border-secondary mb-5">
+                <div class="card-header">
+                    <h5 class="mb-0">Troubleshooting Authentication Issues</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Issue</th>
+                                    <th>Possible Causes</th>
+                                    <th>Solutions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>401 Unauthorized</td>
+                                    <td>
+                                        <ul>
+                                            <li>Invalid API key</li>
+                                            <li>Expired token</li>
+                                            <li>Missing Authorization header</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Check that your API key is valid</li>
+                                            <li>Get a new token if yours has expired</li>
+                                            <li>Ensure the Authorization header is formatted correctly</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>403 Forbidden</td>
+                                    <td>
+                                        <ul>
+                                            <li>Insufficient permissions</li>
+                                            <li>API key restrictions (e.g., IP restrictions)</li>
+                                            <li>Rate limit exceeded</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Check if your API key has the required permissions</li>
+                                            <li>Verify your request is coming from an allowed IP</li>
+                                            <li>Check rate limits and implement backoff strategies</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>400 Bad Request</td>
+                                    <td>
+                                        <ul>
+                                            <li>Malformed authentication parameters</li>
+                                            <li>Invalid token request format</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Check the format of your request body</li>
+                                            <li>Ensure all required parameters are provided</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-secondary mb-5">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-question-circle fs-3 me-3"></i>
+                    <div>
+                        <h5 class="mb-1">Need help with authentication?</h5>
+                        <p class="mb-2">Our team is here to help you with any authentication challenges.</p>
+                        <a href="/agriverse-caas/contact" class="btn btn-sm btn-outline-info">Contact Support</a>
+                        <a href="/docs/faq" class="btn btn-sm btn-outline-secondary ms-2">View FAQ</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // JavaScript for tab switching would go here in production
+  console.log('Authentication docs loaded');
+</script>
+{% endblock %}

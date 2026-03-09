@@ -1,0 +1,371 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Provider Directory API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Provider Directory API</h1>
+    <p class="lead">Access comprehensive healthcare provider information, specialties, locations, and network affiliations through our unified Provider Directory API.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Provider Directory API delivers up-to-date information about healthcare providers, facilities, and their network affiliations. This API enables applications to access provider specialties, locations, contact information, and availability across healthcare networks.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>Comprehensive provider profiles</li>
+                <li>Advanced provider search</li>
+                <li>Network and insurance information</li>
+                <li>Facility and organization details</li>
+                <li>Provider specialties and certifications</li>
+                <li>Location and service area mapping</li>
+                <li>Provider ratings and reviews</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/providers</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List all providers (paginated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve a specific provider profile</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/search</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Search for providers by various criteria</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/{id}/locations</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get provider practice locations</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/{id}/specialties</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List provider specialties and certifications</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/{id}/networks</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get provider network affiliations</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/facilities</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List healthcare facilities</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/facilities/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get facility details</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/networks</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List available provider networks</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/specialties</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List available medical specialties</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X GET \
+  "https://api.qnnex.health/api/v1/providers/search?specialty=cardiology&zipcode=10001&radius=10&network=blue-cross" \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "total": 2,
+  "link": [
+    {
+      "relation": "self",
+      "url": "https://api.qnnex.health/api/v1/providers/search?specialty=cardiology&zipcode=10001&radius=10&network=blue-cross"
+    },
+    {
+      "relation": "next",
+      "url": "https://api.qnnex.health/api/v1/providers/search?specialty=cardiology&zipcode=10001&radius=10&network=blue-cross&page=2"
+    }
+  ],
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prov-12345",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "1234567890"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Johnson",
+            "given": ["Robert", "M"],
+            "prefix": ["Dr."]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+1-212-555-1234",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "value": "robert.johnson@example.com",
+            "use": "work"
+          }
+        ],
+        "gender": "male",
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360/2.7",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            },
+            "period": {
+              "start": "2002-05-15"
+            },
+            "issuer": {
+              "display": "Harvard Medical School"
+            }
+          }
+        ],
+        "communication": [
+          {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en",
+                "display": "English"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "es",
+                "display": "Spanish"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "specialties": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "394579002",
+              "display": "Cardiology"
+            }
+          ],
+          "networks": [
+            {
+              "name": "Blue Cross Blue Shield",
+              "id": "bcbs-network-123",
+              "type": "in-network"
+            }
+          ],
+          "locations": [
+            {
+              "reference": "Location/loc-456",
+              "display": "Manhattan Cardiology Center"
+            }
+          ],
+          "distance": {
+            "value": 2.5,
+            "unit": "miles"
+          },
+          "rating": 4.8,
+          "reviewCount": 156
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "prov-23456",
+        "identifier": [
+          {
+            "system": "http://hl7.org/fhir/sid/us-npi",
+            "value": "0987654321"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Garcia",
+            "given": ["Maria", "L"],
+            "prefix": ["Dr."]
+          }
+        ],
+        "telecom": [
+          {
+            "system": "phone",
+            "value": "+1-212-555-6789",
+            "use": "work"
+          },
+          {
+            "system": "email",
+            "value": "maria.garcia@example.com",
+            "use": "work"
+          }
+        ],
+        "gender": "female",
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0360/2.7",
+                  "code": "MD",
+                  "display": "Doctor of Medicine"
+                }
+              ]
+            },
+            "period": {
+              "start": "2005-06-22"
+            },
+            "issuer": {
+              "display": "Columbia University College of Physicians and Surgeons"
+            }
+          }
+        ],
+        "communication": [
+          {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "en",
+                "display": "English"
+              }
+            ]
+          },
+          {
+            "coding": [
+              {
+                "system": "urn:ietf:bcp:47",
+                "code": "es",
+                "display": "Spanish"
+              }
+            ]
+          }
+        ],
+        "meta": {
+          "specialties": [
+            {
+              "system": "http://snomed.info/sct",
+              "code": "394579002",
+              "display": "Cardiology"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "418532006",
+              "display": "Interventional Cardiology"
+            }
+          ],
+          "networks": [
+            {
+              "name": "Blue Cross Blue Shield",
+              "id": "bcbs-network-123",
+              "type": "in-network"
+            }
+          ],
+          "locations": [
+            {
+              "reference": "Location/loc-789",
+              "display": "NYC Heart Center"
+            }
+          ],
+          "distance": {
+            "value": 3.2,
+            "unit": "miles"
+          },
+          "rating": 4.7,
+          "reviewCount": 132
+        }
+      }
+    }
+  ]
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">API Reference</h5>
+                            <p class="card-text">View complete API documentation including authentication, rate limits, and data schemas.</p>
+                            <a href="/health-tech/api-reference" class="btn btn-outline-primary">View API Reference</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Appointments API</h5>
+                            <p class="card-text">Connect provider directory with appointment scheduling capabilities.</p>
+                            <a href="/health-tech/api/appointments" class="btn btn-outline-primary">View Appointments API</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

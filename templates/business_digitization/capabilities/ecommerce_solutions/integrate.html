@@ -1,0 +1,716 @@
+{% extends "layout.html" %}
+
+{% block title %}E-Commerce Solutions Integration | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/capabilities/ecommerce-solutions">E-Commerce Solutions</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Integrate</li>
+                </ol>
+            </nav>
+            <h1 class="mb-3">Integrate E-Commerce Solutions</h1>
+            <p class="lead text-muted">Connect your e-commerce platform to the Qnnex network and expand your reach</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-4">Integration Overview</h2>
+                    <p>Integrating your e-commerce platform with the Qnnex network allows your business to take advantage of our distributed commerce infrastructure. This integration enables your products to be discovered and purchased across multiple platforms, marketplaces, and applications connected to the network.</p>
+                    
+                    <div class="alert alert-info d-flex">
+                        <div class="flex-shrink-0">
+                            <i data-feather="info" class="me-3"></i>
+                        </div>
+                        <div>
+                            <h5 class="alert-heading h6">Before You Begin</h5>
+                            <p class="mb-0">Make sure you have the following ready:</p>
+                            <ul class="mb-0">
+                                <li>Access to your e-commerce platform's admin panel</li>
+                                <li>API credentials with sufficient permissions</li>
+                                <li>Product catalog that follows standard categorization</li>
+                                <li>Your Qnnex Developer Account credentials</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h2 class="h4 mt-5 mb-4">Integration Steps</h2>
+                    <div class="stepper-vertical mb-5">
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">1</div>
+                            <div class="step-content">
+                                <h3 class="h5">Create a Qnnex Business Account</h3>
+                                <p>If you haven't already, create a business account on the Qnnex platform to access the e-commerce integration features.</p>
+                                <a href="/register/business" class="btn btn-sm btn-outline-primary">Create Business Account</a>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">2</div>
+                            <div class="step-content">
+                                <h3 class="h5">Generate API Credentials</h3>
+                                <p>In your Qnnex dashboard, generate API credentials that will be used to authenticate your e-commerce platform with the Qnnex network.</p>
+                                <ol>
+                                    <li>Navigate to Settings > API Access in your Qnnex dashboard</li>
+                                    <li>Click "Generate New API Key" and provide a name for this integration</li>
+                                    <li>Select "E-Commerce Integration" as the key type</li>
+                                    <li>Save your Client ID and Client Secret in a secure location</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">3</div>
+                            <div class="step-content">
+                                <h3 class="h5">Connect Your E-Commerce Platform</h3>
+                                <p>Depending on your e-commerce platform, choose one of the following integration methods:</p>
+                                
+                                <ul class="nav nav-tabs" id="platformTabs" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="shopify-tab" data-bs-toggle="tab" data-bs-target="#shopify" type="button" role="tab" aria-controls="shopify" aria-selected="true">Shopify</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="woocommerce-tab" data-bs-toggle="tab" data-bs-target="#woocommerce" type="button" role="tab" aria-controls="woocommerce" aria-selected="false">WooCommerce</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="magento-tab" data-bs-toggle="tab" data-bs-target="#magento" type="button" role="tab" aria-controls="magento" aria-selected="false">Magento</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="custom-tab" data-bs-toggle="tab" data-bs-target="#custom" type="button" role="tab" aria-controls="custom" aria-selected="false">Custom</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content p-3 border border-top-0 mb-3" id="platformTabContent">
+                                    <div class="tab-pane fade show active" id="shopify" role="tabpanel" aria-labelledby="shopify-tab">
+                                        <h4 class="h6 mb-3">Shopify Integration</h4>
+                                        <ol>
+                                            <li>Log in to your Shopify admin panel</li>
+                                            <li>Go to Apps > Visit Shopify App Store</li>
+                                            <li>Search for "Qnnex Commerce Network" and install the app</li>
+                                            <li>During setup, enter your Qnnex Client ID and Client Secret</li>
+                                            <li>Follow the app's configuration wizard to map your product catalog</li>
+                                        </ol>
+                                        <a href="https://apps.shopify.com/qnnex-commerce-network" target="_blank" class="btn btn-sm btn-outline-primary">Get Shopify App</a>
+                                    </div>
+                                    <div class="tab-pane fade" id="woocommerce" role="tabpanel" aria-labelledby="woocommerce-tab">
+                                        <h4 class="h6 mb-3">WooCommerce Integration</h4>
+                                        <ol>
+                                            <li>Log in to your WordPress admin dashboard</li>
+                                            <li>Go to Plugins > Add New</li>
+                                            <li>Search for "Qnnex Commerce Network for WooCommerce" and install the plugin</li>
+                                            <li>Activate the plugin and navigate to WooCommerce > Settings > Integration</li>
+                                            <li>Enter your Qnnex Client ID and Client Secret</li>
+                                            <li>Configure product catalog mapping and sync settings</li>
+                                        </ol>
+                                        <a href="https://wordpress.org/plugins/qnnex-commerce-network-for-woocommerce/" target="_blank" class="btn btn-sm btn-outline-primary">Get WordPress Plugin</a>
+                                    </div>
+                                    <div class="tab-pane fade" id="magento" role="tabpanel" aria-labelledby="magento-tab">
+                                        <h4 class="h6 mb-3">Magento Integration</h4>
+                                        <ol>
+                                            <li>Log in to your Magento admin panel</li>
+                                            <li>Go to System > Web Setup Wizard > Extension Manager</li>
+                                            <li>Search for "Qnnex Commerce Network" and install the extension</li>
+                                            <li>After installation, go to Stores > Configuration > Qnnex Integration</li>
+                                            <li>Enter your Qnnex Client ID and Client Secret</li>
+                                            <li>Configure product catalog mapping and sync settings</li>
+                                        </ol>
+                                        <a href="https://marketplace.magento.com/qnnex-commerce-network.html" target="_blank" class="btn btn-sm btn-outline-primary">Get Magento Extension</a>
+                                    </div>
+                                    <div class="tab-pane fade" id="custom" role="tabpanel" aria-labelledby="custom-tab">
+                                        <h4 class="h6 mb-3">Custom Integration</h4>
+                                        <p>For custom e-commerce platforms, you can use our REST API or SDK to integrate with the Qnnex network:</p>
+                                        <h5 class="h6 mt-3">Using REST API</h5>
+                                        <pre><code>curl -X POST https://api.qnnex.io/v1/auth/token \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "grant_type=client_credentials&client_id=YOUR_CLIENT_ID&client_secret=YOUR_CLIENT_SECRET"</code></pre>
+                                        <p class="mt-3">Once authenticated, sync your product catalog:</p>
+                                        <pre><code>curl -X POST https://api.qnnex.io/v1/ecommerce/products \
+  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "products": [
+      {
+        "id": "prod-123",
+        "name": "Example Product",
+        "description": "This is an example product",
+        "price": {
+          "value": 19.99,
+          "currency": "USD"
+        },
+        "categories": ["Electronics", "Accessories"],
+        "images": ["https://example.com/product.jpg"],
+        "availability": "in_stock",
+        "inventory_quantity": 100
+      }
+    ]
+  }'</code></pre>
+                                        <a href="/business-digitization/documentation/api/ecommerce-integration" class="btn btn-sm btn-outline-primary mt-3">View Complete API Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">4</div>
+                            <div class="step-content">
+                                <h3 class="h5">Configure Catalog Mapping</h3>
+                                <p>Map your product attributes to the standard Qnnex product schema to ensure proper display and search capability across the network.</p>
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Qnnex Attribute</th>
+                                                <th>Description</th>
+                                                <th>Required</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>id</td>
+                                                <td>Unique product identifier</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>name</td>
+                                                <td>Product name/title</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>description</td>
+                                                <td>Product description</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>price</td>
+                                                <td>Product price with currency</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>categories</td>
+                                                <td>Product categories</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>images</td>
+                                                <td>Product images (URLs)</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>availability</td>
+                                                <td>Stock status</td>
+                                                <td><span class="badge bg-success">Yes</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>brand</td>
+                                                <td>Product brand</td>
+                                                <td><span class="badge bg-secondary">No</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>variants</td>
+                                                <td>Product variations</td>
+                                                <td><span class="badge bg-secondary">No</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">5</div>
+                            <div class="step-content">
+                                <h3 class="h5">Configure Order Fulfillment</h3>
+                                <p>Set up how orders from the Qnnex network will be processed and fulfilled in your e-commerce system.</p>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="orderSync" checked>
+                                    <label class="form-check-label" for="orderSync">
+                                        Synchronize orders in real-time
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="inventorySync" checked>
+                                    <label class="form-check-label" for="inventorySync">
+                                        Keep inventory synchronized
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="webhooks" checked>
+                                    <label class="form-check-label" for="webhooks">
+                                        Enable order notification webhooks
+                                    </label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="customEmails">
+                                    <label class="form-check-label" for="customEmails">
+                                        Use custom email templates
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">6</div>
+                            <div class="step-content">
+                                <h3 class="h5">Test Your Integration</h3>
+                                <p>Before going live, test your integration in the Qnnex sandbox environment:</p>
+                                <ol>
+                                    <li>In your integration settings, switch to "Sandbox Mode"</li>
+                                    <li>Verify product synchronization is working correctly</li>
+                                    <li>Place a test order through the Qnnex network</li>
+                                    <li>Confirm the order appears in your e-commerce platform</li>
+                                    <li>Process the test order through your normal workflow</li>
+                                </ol>
+                                <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">View Testing Guide</a>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">7</div>
+                            <div class="step-content">
+                                <h3 class="h5">Go Live</h3>
+                                <p>Once testing is complete and everything is working correctly, you can go live with your integration:</p>
+                                <ol>
+                                    <li>In your integration settings, switch from "Sandbox Mode" to "Production Mode"</li>
+                                    <li>Verify your catalog is properly synchronized with the live network</li>
+                                    <li>Monitor your Qnnex dashboard for incoming orders</li>
+                                </ol>
+                                <a href="/business-digitization/go-live-checklist" class="btn btn-sm btn-outline-primary">Go-Live Checklist</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="h4 mt-5 mb-4">Advanced Configuration</h2>
+                    <div class="accordion" id="advancedAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingPricing">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePricing" aria-expanded="false" aria-controls="collapsePricing">
+                                    Dynamic Pricing Rules
+                                </button>
+                            </h2>
+                            <div id="collapsePricing" class="accordion-collapse collapse" aria-labelledby="headingPricing" data-bs-parent="#advancedAccordion">
+                                <div class="accordion-body">
+                                    <p>Configure dynamic pricing rules to adjust prices based on the marketplace or channel:</p>
+                                    <ul>
+                                        <li>Define custom markup or discount percentages per marketplace</li>
+                                        <li>Set time-limited promotional pricing</li>
+                                        <li>Configure volume-based discounts</li>
+                                        <li>Apply location-specific pricing</li>
+                                    </ul>
+                                    <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Pricing Rules Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingInventory">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseInventory" aria-expanded="false" aria-controls="collapseInventory">
+                                    Inventory Management
+                                </button>
+                            </h2>
+                            <div id="collapseInventory" class="accordion-collapse collapse" aria-labelledby="headingInventory" data-bs-parent="#advancedAccordion">
+                                <div class="accordion-body">
+                                    <p>Configure advanced inventory management options:</p>
+                                    <ul>
+                                        <li>Set inventory buffers to prevent overselling</li>
+                                        <li>Configure inventory allocation rules across marketplaces</li>
+                                        <li>Set up low stock alerts and automated replenishment</li>
+                                        <li>Define inventory update frequency</li>
+                                    </ul>
+                                    <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Inventory Management Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingWebhooks">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseWebhooks" aria-expanded="false" aria-controls="collapseWebhooks">
+                                    Webhook Configuration
+                                </button>
+                            </h2>
+                            <div id="collapseWebhooks" class="accordion-collapse collapse" aria-labelledby="headingWebhooks" data-bs-parent="#advancedAccordion">
+                                <div class="accordion-body">
+                                    <p>Set up webhooks to receive real-time notifications for events:</p>
+                                    <ul>
+                                        <li>New orders</li>
+                                        <li>Order status changes</li>
+                                        <li>Inventory updates</li>
+                                        <li>Product catalog changes</li>
+                                        <li>Customer inquiries</li>
+                                    </ul>
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-body">
+                                            <h5 class="h6">Example Webhook Configuration</h5>
+                                            <pre><code>POST https://your-server.com/qnnex-webhook
+Content-Type: application/json
+
+{
+  "event_type": "new_order",
+  "timestamp": "2025-05-07T15:30:45Z",
+  "data": {
+    "order_id": "ord-12345",
+    "customer": {
+      "name": "John Smith",
+      "email": "john@example.com"
+    },
+    "items": [
+      {
+        "product_id": "prod-123",
+        "quantity": 2,
+        "price": 39.98
+      }
+    ],
+    "total": 39.98,
+    "currency": "USD",
+    "shipping_address": {
+      "line1": "123 Main St",
+      "city": "Anytown",
+      "state": "CA",
+      "postal_code": "12345",
+      "country": "US"
+    }
+  }
+}</code></pre>
+                                        </div>
+                                    </div>
+                                    <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Webhook Configuration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingAnalytics">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseAnalytics" aria-expanded="false" aria-controls="collapseAnalytics">
+                                    Analytics & Reporting
+                                </button>
+                            </h2>
+                            <div id="collapseAnalytics" class="accordion-collapse collapse" aria-labelledby="headingAnalytics" data-bs-parent="#advancedAccordion">
+                                <div class="accordion-body">
+                                    <p>Configure analytics and reporting for your Qnnex integration:</p>
+                                    <ul>
+                                        <li>Set up sales performance dashboards by marketplace</li>
+                                        <li>Configure conversion tracking and attribution</li>
+                                        <li>Set up scheduled reports via email</li>
+                                        <li>Configure custom KPIs and metrics tracking</li>
+                                        <li>Integration with analytics platforms (Google Analytics, etc.)</li>
+                                    </ul>
+                                    <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Analytics Configuration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Integration Checklist -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-4">Integration Checklist</h2>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th>Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Create Qnnex Business Account</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Required for API access</td>
+                                </tr>
+                                <tr>
+                                    <td>Generate API Credentials</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Store securely once generated</td>
+                                </tr>
+                                <tr>
+                                    <td>Install Platform Integration</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Choose appropriate plugin/app for your platform</td>
+                                </tr>
+                                <tr>
+                                    <td>Configure Product Mapping</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Map all required fields</td>
+                                </tr>
+                                <tr>
+                                    <td>Set Up Order Fulfillment</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Configure how orders are processed</td>
+                                </tr>
+                                <tr>
+                                    <td>Test in Sandbox Environment</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Complete all test cases</td>
+                                </tr>
+                                <tr>
+                                    <td>Go Live</td>
+                                    <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                    <td>Switch to production mode</td>
+                                </tr>
+                                <tr>
+                                    <td>Configure Advanced Features</td>
+                                    <td><span class="badge bg-secondary">Optional</span></td>
+                                    <td>Dynamic pricing, webhooks, etc.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Resources -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-4">Additional Resources</h2>
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">Documentation</h3>
+                                    <p class="card-text small">Comprehensive guides and API references for e-commerce integration.</p>
+                                    <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">Video Tutorials</h3>
+                                    <p class="card-text small">Step-by-step video tutorials for setting up and configuring your integration.</p>
+                                    <a href="/business-digitization/documentation/videos/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Watch Tutorials</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">Integration Support</h3>
+                                    <p class="card-text small">Get help from our integration specialists for your specific e-commerce platform.</p>
+                                    <a href="/business-digitization/contact?dept=integration-support" class="btn btn-sm btn-outline-primary">Contact Support</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">Payment Integration</h3>
+                                    <p class="card-text small">Guides for integrating with various payment gateways and processors.</p>
+                                    <a href="/business-digitization/documentation/integrations/payment-gateways" class="btn btn-sm btn-outline-primary">Payment Guides</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">ROI Calculator</h3>
+                                    <p class="card-text small">Calculate potential return on investment from joining the Qnnex network.</p>
+                                    <a href="/business-digitization/documentation/white-papers/roi-guide" class="btn btn-sm btn-outline-primary">ROI Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h6 card-title">Best Practices</h3>
+                                    <p class="card-text small">Implementation best practices for successful e-commerce integration.</p>
+                                    <a href="/business-digitization/documentation/white-papers/implementation-best-practices" class="btn btn-sm btn-outline-primary">Best Practices</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="sticky-top pt-3" style="top: 1rem;">
+                <!-- Integration Status -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h3 class="h5 mb-0">Integration Status</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="flex-shrink-0">
+                                <span class="badge rounded-pill bg-warning text-dark px-3 py-2">In Progress</span>
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                                <div class="small mt-1">Integration Progress: 25%</div>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="button" class="btn btn-primary">Save Integration Progress</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Integration Support -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5 mb-3">Need Help?</h3>
+                        <p>Our integration team is available to assist you with setting up your e-commerce platform on the Qnnex network.</p>
+                        <div class="d-grid gap-2">
+                            <a href="/business-digitization/contact?dept=integration-support" class="btn btn-outline-primary">Contact Support</a>
+                            <a href="/business-digitization/schedule-consultation" class="btn btn-outline-secondary">Schedule Consultation</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Integration Benefits -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="h5 mb-3">Benefits of Integration</h3>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="globe" class="text-primary me-2"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1">Expanded Reach</h4>
+                                        <p class="small text-muted mb-0">Access customers across multiple marketplaces and platforms</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="trending-up" class="text-primary me-2"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1">Increased Sales</h4>
+                                        <p class="small text-muted mb-0">Drive more orders through additional sales channels</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="zap" class="text-primary me-2"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1">Simplified Operations</h4>
+                                        <p class="small text-muted mb-0">Manage inventory and orders from a single dashboard</p>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <i data-feather="bar-chart-2" class="text-primary me-2"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="h6 mb-1">Actionable Analytics</h4>
+                                        <p class="small text-muted mb-0">Gain insights into performance across all channels</p>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Upcoming Webinars -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h3 class="h5 mb-0">Upcoming Webinars</h3>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-light rounded text-center p-2" style="width: 50px;">
+                                            <div class="small">May</div>
+                                            <div class="fw-bold">15</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h4 class="h6 mb-1">E-Commerce Integration Best Practices</h4>
+                                        <p class="small text-muted mb-0">2:00 PM EST | 60 minutes</p>
+                                        <a href="/business-digitization/webinars" class="btn btn-sm btn-outline-primary mt-2">Register Now</a>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="list-group-item px-0 border-0">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="bg-light rounded text-center p-2" style="width: 50px;">
+                                            <div class="small">May</div>
+                                            <div class="fw-bold">22</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h4 class="h6 mb-1">Optimizing Product Listings for Qnnex</h4>
+                                        <p class="small text-muted mb-0">11:00 AM EST | 45 minutes</p>
+                                        <a href="/business-digitization/webinars" class="btn btn-sm btn-outline-primary mt-2">Register Now</a>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-footer bg-light text-center">
+                        <a href="/business-digitization/webinars" class="text-decoration-none">View All Webinars</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Add custom styles for the stepper
+        const style = document.createElement('style');
+        style.textContent = `
+            .stepper-vertical {
+                position: relative;
+            }
+            .step {
+                position: relative;
+                padding-left: 45px;
+                margin-bottom: 35px;
+            }
+            .step:last-child {
+                margin-bottom: 0;
+            }
+            .step-number {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 32px;
+                font-weight: bold;
+            }
+            .step-content {
+                position: relative;
+                padding-bottom: 0;
+            }
+            .step::after {
+                content: '';
+                position: absolute;
+                left: 16px;
+                top: 32px;
+                height: calc(100% - 32px);
+                width: 1px;
+                background-color: #dee2e6;
+            }
+            .step:last-child::after {
+                display: none;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

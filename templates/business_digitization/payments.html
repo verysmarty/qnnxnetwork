@@ -1,0 +1,325 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization Payments | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Business Digitization <span class="text-primary">Payments</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Gateway Status: Operational</span>
+                            <span class="text-muted">Last Checked: {{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payments Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Payments Integration Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="lead">The Business Digitization Payments Gateway provides secure, reliable payment processing capabilities for your digital commerce solutions.</p>
+                            <p>This integration allows you to:</p>
+                            <ul>
+                                <li>Accept multiple payment methods (credit cards, digital wallets, bank transfers)</li>
+                                <li>Process transactions securely with PCI DSS compliance</li>
+                                <li>Manage subscriptions and recurring billing</li>
+                                <li>Handle refunds and payment disputes</li>
+                                <li>Access detailed transaction reporting</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/business-digitization/documentation/payments" class="btn btn-primary">Payments Documentation</a>
+                                <a href="/business-digitization/api-keys" class="btn btn-outline-secondary ms-2">Manage API Keys</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">Payments API Endpoint</h5>
+                                    <div class="bg-dark text-light p-3 rounded mb-3">
+                                        <code>https://api.qnnex.io/business-digitization/v1/payments</code>
+                                    </div>
+                                    <h6>Supported Payment Providers</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Stripe</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>PayPal</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Square</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Braintree</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Adyen</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-warning rounded-circle"></div>
+                                                <span>Others</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted">Transaction Success Rate</span>
+                                        <span class="badge bg-success">99.9%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Services -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Payment Services</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-credit-card text-primary me-2"></i>
+                                        Payment Processing
+                                    </h5>
+                                    <p class="card-text">Process one-time payments, authorize transactions, and capture funds when ready.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/process</div>
+                                        <div><strong>Methods:</strong> POST</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/processing" class="btn btn-sm btn-outline-primary">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-redo text-success me-2"></i>
+                                        Subscriptions
+                                    </h5>
+                                    <p class="card-text">Create and manage recurring payment plans with flexible billing options.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/subscriptions</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/subscriptions" class="btn btn-sm btn-outline-success">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-wallet text-warning me-2"></i>
+                                        Customer Management
+                                    </h5>
+                                    <p class="card-text">Store payment methods securely and manage customer payment profiles.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/customers</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/customers" class="btn btn-sm btn-outline-warning">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-exchange-alt text-info me-2"></i>
+                                        Payouts
+                                    </h5>
+                                    <p class="card-text">Transfer funds to connected accounts, vendors, or partners with automated scheduling.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/payouts</div>
+                                        <div><strong>Methods:</strong> GET, POST</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/payouts" class="btn btn-sm btn-outline-info">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-undo text-danger me-2"></i>
+                                        Refunds & Disputes
+                                    </h5>
+                                    <p class="card-text">Manage payment refunds, handle chargebacks, and resolve payment disputes.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/refunds</div>
+                                        <div><strong>Methods:</strong> GET, POST</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/refunds" class="btn btn-sm btn-outline-danger">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-bar text-dark me-2"></i>
+                                        Reporting & Analytics
+                                    </h5>
+                                    <p class="card-text">Comprehensive reporting on transactions, revenue, refunds, and payment trends.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /payments/reports</div>
+                                        <div><strong>Methods:</strong> GET</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/payments/reports" class="btn btn-sm btn-outline-dark">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation Guide -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Implementation Guide</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <h5>Quick Start Guide</h5>
+                            <ol>
+                                <li><strong>Set up your account</strong> - Create an API key with payments permissions</li>
+                                <li><strong>Choose a payment provider</strong> - Connect one or more payment providers</li>
+                                <li><strong>Integrate checkout flow</strong> - Use our SDKs or direct API integration</li>
+                                <li><strong>Test transactions</strong> - Verify functionality in sandbox environment</li>
+                                <li><strong>Go live</strong> - Switch to production mode for real transactions</li>
+                            </ol>
+                            
+                            <h5 class="mt-4">Sample API Request</h5>
+                            <div class="bg-dark text-light p-3 rounded mb-3">
+<pre><code>POST https://api.qnnex.io/business-digitization/v1/payments/process
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "amount": 1999,
+  "currency": "usd",
+  "payment_method": "pm_card_visa",
+  "description": "Example payment",
+  "customer_id": "cus_12345",
+  "metadata": {
+    "order_id": "ord_12345"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Available Resources</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-book text-primary me-2"></i>
+                                            <a href="/business-digitization/documentation/payments">Full Documentation</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-code text-primary me-2"></i>
+                                            <a href="/business-digitization/documentation/sdk">SDK Libraries</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-laptop-code text-primary me-2"></i>
+                                            <a href="/business-digitization/documentation/payments/examples">Code Examples</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-tools text-primary me-2"></i>
+                                            <a href="/business-digitization/documentation/payments/testing">Testing Tools</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-question-circle text-primary me-2"></i>
+                                            <a href="/business-digitization/support">Support Resources</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Information -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-1 text-center mb-3 mb-md-0">
+                            <i class="fas fa-shield-alt text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <div class="col-md-8 mb-3 mb-md-0">
+                            <h4>Payment Security</h4>
+                            <p class="mb-0">Our payment processing services comply with PCI DSS Level 1, the highest security standard in the payments industry. All data is encrypted in transit and at rest, and we employ tokenization to ensure sensitive payment information is never exposed.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <a href="/business-digitization/documentation/payments/security" class="btn btn-primary">Security Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

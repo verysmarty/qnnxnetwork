@@ -1,0 +1,809 @@
+{% extends 'layout.html' %}
+
+{% block title %}Urban & Cleantech Integration Documentation | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech <span class="text-primary">Integration</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">API Status: Available</span>
+                            <span class="text-muted">Version 1.0.0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Documentation Navigation -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-3 mb-4 mb-md-0">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation Sections</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="#architecture" class="list-group-item list-group-item-action">Architecture</a>
+                    <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                    <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                    <a href="#capabilities" class="list-group-item list-group-item-action">Capabilities</a>
+                    <a href="#integration-guide" class="list-group-item list-group-item-action">Integration Guide</a>
+                    <a href="#use-cases" class="list-group-item list-group-item-action">Use Cases</a>
+                    <a href="#resources" class="list-group-item list-group-item-action">Resources</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Links</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/integration/urban-cleantech" class="list-group-item list-group-item-action">Urban & Cleantech Dashboard</a>
+                    <a href="/integration/urban-cleantech/gateway" class="list-group-item list-group-item-action">Gateway Access</a>
+                    <a href="/docs/integration/urban-cleantech/caas" class="list-group-item list-group-item-action">Technical Specification</a>
+                    <a href="/docs/urban-cleantech/user-guide" class="list-group-item list-group-item-action">User Guide</a>
+                    <a href="/network-topology?integration=urban-cleantech" class="list-group-item list-group-item-action">Network Topology</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Overview Section -->
+                    <section id="overview" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Overview</h2>
+                        <p class="lead">The Urban & Cleantech Capability as a Service (CaaS) integration enables secure access to smart city and cleantech capabilities within the Qnnex network.</p>
+                        
+                        <p>This integration provides a standardized way for third-party applications to utilize Urban & Cleantech capabilities including:</p>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 bg-secondary bg-opacity-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-city text-primary me-2"></i> Smart City Technologies</h5>
+                                        <ul class="mb-0">
+                                            <li>Computer Vision AI for urban monitoring</li>
+                                            <li>Digital Twins for urban planning</li>
+                                            <li>Urban analytics and visualization</li>
+                                            <li>Citizen engagement platforms</li>
+                                            <li>Augmented Reality for data overlay</li>
+                                            <li>Smart infrastructure management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 bg-secondary bg-opacity-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-leaf text-success me-2"></i> Cleantech Solutions</h5>
+                                        <ul class="mb-0">
+                                            <li>P2P Energy Transaction platform</li>
+                                            <li>Environmental monitoring systems</li>
+                                            <li>Waste management optimization</li>
+                                            <li>Carbon footprint tracking</li>
+                                            <li>Renewable energy integration</li>
+                                            <li>Water resource management</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4">
+                            <p class="mb-0"><strong>Note:</strong> The Urban & Cleantech CaaS is built on Qnnex's core infrastructure and leverages the QAP (Qnnex Application Provider), QPP (Qnnex Protocol Provider), and Registry components to enable secure, interoperable integrations.</p>
+                        </div>
+                    </section>
+
+                    <!-- Architecture Section -->
+                    <section id="architecture" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Architecture</h2>
+                        
+                        <p>The Urban & Cleantech CaaS leverages the Qnnex infrastructure to provide a secure, scalable, and standardized integration architecture:</p>
+
+                        <div class="card bg-secondary bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Key Architectural Components</h5>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-primary rounded-circle">
+                                                <i class="fas fa-server text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Urban & Cleantech Gateway</h6>
+                                                <p class="small mb-0">Central entry point for all API requests, handling authentication, routing, and traffic management.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-success rounded-circle">
+                                                <i class="fas fa-cubes text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Capability Modules</h6>
+                                                <p class="small mb-0">Modular services providing specific Urban & Cleantech functionalities through standardized interfaces.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-warning rounded-circle">
+                                                <i class="fas fa-shield-alt text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Security Layer</h6>
+                                                <p class="small mb-0">Comprehensive security controls including authentication, authorization, encryption, and auditing.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-info rounded-circle">
+                                                <i class="fas fa-exchange-alt text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Integration Adapters</h6>
+                                                <p class="small mb-0">Protocol adapters for seamless integration with various client technologies and existing systems.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-danger rounded-circle">
+                                                <i class="fas fa-tachometer-alt text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Monitoring & Analytics</h6>
+                                                <p class="small mb-0">Comprehensive monitoring of API usage, performance metrics, and integration health.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-dark rounded-circle">
+                                                <i class="fas fa-database text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Data Management</h6>
+                                                <p class="small mb-0">Secure data storage, processing, and exchange mechanisms for Urban & Cleantech data.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Integration Flow</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li><strong>Client Authentication:</strong> Third-party applications authenticate with the Urban & Cleantech Gateway using API keys or OAuth tokens.</li>
+                                    <li><strong>Capability Discovery:</strong> Clients discover available capabilities and their specifications through the discovery endpoint.</li>
+                                    <li><strong>Capability Integration:</strong> Clients integrate with specific Urban & Cleantech capabilities through standardized API endpoints.</li>
+                                    <li><strong>Data Exchange:</strong> Secure, standardized data exchange between client applications and Urban & Cleantech services.</li>
+                                    <li><strong>Monitoring & Analytics:</strong> Usage tracking, performance monitoring, and analytics collection for all integrations.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Authentication Section -->
+                    <section id="authentication" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Authentication</h2>
+                        
+                        <p>The Urban & Cleantech CaaS uses secure authentication methods to protect access to its capabilities:</p>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Authentication Methods</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title"><i class="fas fa-key text-primary me-2"></i> API Key Authentication</h5>
+                                                <p>Simple authentication using API keys for server-to-server integrations.</p>
+                                                <div class="bg-secondary bg-opacity-10 p-3 rounded">
+                                                    <code>
+                                                        GET /urban-cleantech/v1/capabilities<br>
+                                                        X-API-Key: your_api_key_here
+                                                    </code>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title"><i class="fas fa-user-shield text-success me-2"></i> OAuth 2.0</h5>
+                                                <p>Token-based authentication for user context and delegated access.</p>
+                                                <div class="bg-secondary bg-opacity-10 p-3 rounded">
+                                                    <code>
+                                                        GET /urban-cleantech/v1/capabilities<br>
+                                                        Authorization: Bearer your_token_here
+                                                    </code>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="mt-4">Obtaining API Keys</h5>
+                                <p>To obtain API keys for the Urban & Cleantech CaaS:</p>
+                                <ol>
+                                    <li>Navigate to the <a href="/urban-cleantech/api-keys">Urban & Cleantech API Keys</a> section</li>
+                                    <li>Click "Create New API Key"</li>
+                                    <li>Select the required capabilities and permissions</li>
+                                    <li>Click "Generate Key"</li>
+                                </ol>
+
+                                <div class="alert alert-warning mt-3">
+                                    <p class="mb-0"><strong>Security Note:</strong> API keys should be kept secure and never exposed in client-side code or public repositories. Use environment variables or secure vaults to store API keys.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- API Reference Section -->
+                    <section id="api-reference" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">API Reference</h2>
+                        
+                        <p>The Urban & Cleantech CaaS provides a comprehensive API for accessing Smart City and Cleantech capabilities:</p>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Base URL</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="bg-dark text-light p-3 rounded">
+                                    <code>https://api.qnnex.io/urban-cleantech/v1</code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Smart City Endpoints</h5>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Endpoint</th>
+                                                <th>Method</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>/smart-city/capabilities</code></td>
+                                                <td>GET</td>
+                                                <td>List all available smart city capabilities</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/smart-city/capabilities/{id}</code></td>
+                                                <td>GET</td>
+                                                <td>Get details of a specific smart city capability</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/smart-city/computer-vision/analyze</code></td>
+                                                <td>POST</td>
+                                                <td>Analyze urban imagery using computer vision</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/smart-city/digital-twin/{city_id}</code></td>
+                                                <td>GET</td>
+                                                <td>Access digital twin data for a specific city</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/smart-city/traffic-flow/{zone_id}</code></td>
+                                                <td>GET</td>
+                                                <td>Get traffic flow data for a specific zone</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/smart-city/urban-analytics/{metric}</code></td>
+                                                <td>GET</td>
+                                                <td>Access urban analytics for specific metrics</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Cleantech Endpoints</h5>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Endpoint</th>
+                                                <th>Method</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>/cleantech/capabilities</code></td>
+                                                <td>GET</td>
+                                                <td>List all available cleantech capabilities</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/cleantech/capabilities/{id}</code></td>
+                                                <td>GET</td>
+                                                <td>Get details of a specific cleantech capability</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/cleantech/energy-data/{location_id}</code></td>
+                                                <td>GET</td>
+                                                <td>Get energy consumption and production data</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/cleantech/carbon-footprint/calculate</code></td>
+                                                <td>POST</td>
+                                                <td>Calculate carbon footprint based on provided data</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/cleantech/waste-management/{zone_id}</code></td>
+                                                <td>GET</td>
+                                                <td>Access waste management data for a specific zone</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/cleantech/environmental-monitoring/{metric}</code></td>
+                                                <td>GET</td>
+                                                <td>Get environmental monitoring data for specific metrics</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="mb-0">Energy Transaction Endpoints</h5>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Endpoint</th>
+                                                <th>Method</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>/energy/p2p/markets</code></td>
+                                                <td>GET</td>
+                                                <td>List all available P2P energy markets</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/energy/p2p/offers</code></td>
+                                                <td>GET</td>
+                                                <td>Get all energy sale offers in a market</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/energy/p2p/offers</code></td>
+                                                <td>POST</td>
+                                                <td>Create a new energy sale offer</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/energy/p2p/transactions</code></td>
+                                                <td>GET</td>
+                                                <td>List energy transactions for a user</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>/energy/p2p/transactions</code></td>
+                                                <td>POST</td>
+                                                <td>Create a new energy purchase transaction</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Capabilities Section -->
+                    <section id="capabilities" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Capabilities</h2>
+                        
+                        <p>The Urban & Cleantech CaaS offers a range of capabilities for smart city and cleantech applications:</p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-primary rounded-circle">
+                                                <i class="fas fa-eye text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">Computer Vision AI</h5>
+                                        </div>
+                                        <p>Advanced computer vision for urban infrastructure analysis, traffic monitoring, waste management, and environmental monitoring.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-primary me-2">Image Analysis</span>
+                                            <span class="badge bg-primary me-2">Object Detection</span>
+                                            <span class="badge bg-primary">Video Processing</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-success rounded-circle">
+                                                <i class="fas fa-robot text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">Machine Learning</h5>
+                                        </div>
+                                        <p>Predictive analytics and machine learning for urban planning, resource optimization, and demand forecasting in smart cities.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-success me-2">Predictive Models</span>
+                                            <span class="badge bg-success me-2">Pattern Recognition</span>
+                                            <span class="badge bg-success">Anomaly Detection</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-info rounded-circle">
+                                                <i class="fas fa-comment-dots text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">Generative AI & NLP</h5>
+                                        </div>
+                                        <p>Natural language processing and generative AI for citizen services, virtual assistants, and automated documentation.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-info me-2">Text Generation</span>
+                                            <span class="badge bg-info me-2">Sentiment Analysis</span>
+                                            <span class="badge bg-info">Chatbots</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-primary rounded-circle">
+                                                <i class="fas fa-cube text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">Digital Twins</h5>
+                                        </div>
+                                        <p>Virtual models of physical urban environments for simulation, scenario planning, and infrastructure management.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-primary me-2">3D Modeling</span>
+                                            <span class="badge bg-primary me-2">Simulation</span>
+                                            <span class="badge bg-primary">Real-time Data</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-danger rounded-circle">
+                                                <i class="fas fa-microchip text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">IoT Gateway</h5>
+                                        </div>
+                                        <p>Secure IoT device connectivity, data collection, and management for smart city infrastructure and environmental monitoring.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-danger me-2">Device Management</span>
+                                            <span class="badge bg-danger me-2">Data Collection</span>
+                                            <span class="badge bg-danger">Edge Computing</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center mb-3">
+                                            <div class="p-2 me-3 bg-warning rounded-circle">
+                                                <i class="fas fa-bolt text-white"></i>
+                                            </div>
+                                            <h5 class="mb-0">P2P Energy Transactions</h5>
+                                        </div>
+                                        <p>Peer-to-peer energy trading platform enabling distributed energy resource management and microgrid optimization.</p>
+                                        <div class="mt-3">
+                                            <span class="badge bg-warning me-2">Energy Trading</span>
+                                            <span class="badge bg-warning me-2">Smart Contracts</span>
+                                            <span class="badge bg-warning">Microgrid Management</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Integration Guide Section -->
+                    <section id="integration-guide" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Integration Guide</h2>
+                        
+                        <p>Follow these steps to integrate with the Urban & Cleantech CaaS:</p>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 1: Register as an Integration Partner</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Navigate to the <a href="/urban-cleantech/integrations">Urban & Cleantech Integrations</a> page</li>
+                                    <li>Click "Become an Integration Partner"</li>
+                                    <li>Complete the registration form with your organization and integration details</li>
+                                    <li>Agree to the terms of service and submit the application</li>
+                                    <li>Wait for approval (typically within 1-2 business days)</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 2: Obtain API Credentials</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Once approved, navigate to the <a href="/urban-cleantech/api-keys">API Keys</a> section</li>
+                                    <li>Create a new API key for your integration</li>
+                                    <li>Select the required capabilities and set appropriate permissions</li>
+                                    <li>Generate and securely store your API key</li>
+                                </ol>
+                                <div class="alert alert-warning mt-3">
+                                    <p class="mb-0"><strong>Note:</strong> API keys will only be displayed once at creation time. Store them securely as they cannot be retrieved later.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 3: Explore Available Capabilities</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Review the <a href="#capabilities">Capabilities</a> section above</li>
+                                    <li>Use the discovery endpoint to get a complete list of capabilities:</li>
+                                </ol>
+                                <div class="bg-secondary bg-opacity-10 p-3 rounded mt-3">
+                                    <code>
+                                        GET https://api.qnnex.io/urban-cleantech/v1/capabilities<br>
+                                        X-API-Key: your_api_key_here
+                                    </code>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 4: Implement Integration</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Choose one of the following integration patterns:</p>
+                                <div class="row g-4 mt-2">
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-secondary bg-opacity-10">
+                                            <div class="card-body">
+                                                <h5 class="card-title">REST API Integration</h5>
+                                                <p>Direct API integration for simple, stateless interactions:</p>
+                                                <ol>
+                                                    <li>Make authenticated HTTP requests to API endpoints</li>
+                                                    <li>Handle JSON request/response payloads</li>
+                                                    <li>Implement error handling based on HTTP status codes</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-secondary bg-opacity-10">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Event-Driven Integration</h5>
+                                                <p>Real-time, event-based integration:</p>
+                                                <ol>
+                                                    <li>Register webhook endpoints for event notifications</li>
+                                                    <li>Subscribe to relevant event types</li>
+                                                    <li>Implement event handlers for processing notifications</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 5: Test Your Integration</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Use the sandbox environment for testing: <code>https://sandbox.api.qnnex.io/urban-cleantech/v1</code></li>
+                                    <li>Validate your integration using test data and scenarios</li>
+                                    <li>Check error handling and edge cases</li>
+                                    <li>Verify performance and security</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h5 class="mb-0">Step 6: Deploy to Production</h5>
+                            </div>
+                            <div class="card-body">
+                                <ol>
+                                    <li>Request production access through the <a href="/urban-cleantech/integrations">Urban & Cleantech Integrations</a> portal</li>
+                                    <li>Generate production API keys</li>
+                                    <li>Update your integration to use the production endpoints</li>
+                                    <li>Monitor integration performance and usage</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Use Cases Section -->
+                    <section id="use-cases" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Use Cases</h2>
+                        
+                        <p>The Urban & Cleantech CaaS enables a wide range of use cases for smart city and cleantech applications:</p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Smart City Traffic Management</h5>
+                                        <p class="card-text">Use computer vision and machine learning to optimize traffic flow, reduce congestion, and improve urban mobility.</p>
+                                        <p class="card-text"><strong>Key Capabilities:</strong></p>
+                                        <ul>
+                                            <li>Real-time traffic monitoring</li>
+                                            <li>Predictive congestion analysis</li>
+                                            <li>Adaptive traffic signal control</li>
+                                            <li>Multi-modal transportation optimization</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Distributed Energy Management</h5>
+                                        <p class="card-text">Enable peer-to-peer energy trading, microgrid management, and renewable energy optimization.</p>
+                                        <p class="card-text"><strong>Key Capabilities:</strong></p>
+                                        <ul>
+                                            <li>P2P energy trading platform</li>
+                                            <li>Microgrid management</li>
+                                            <li>Renewable energy forecasting</li>
+                                            <li>Demand-response optimization</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Environmental Monitoring & Management</h5>
+                                        <p class="card-text">Implement comprehensive environmental monitoring, reporting, and management systems.</p>
+                                        <p class="card-text"><strong>Key Capabilities:</strong></p>
+                                        <ul>
+                                            <li>Air quality monitoring</li>
+                                            <li>Water resource management</li>
+                                            <li>Noise pollution tracking</li>
+                                            <li>Carbon footprint calculation</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Urban Planning & Simulation</h5>
+                                        <p class="card-text">Utilize digital twins and simulation tools for data-driven urban planning and development.</p>
+                                        <p class="card-text"><strong>Key Capabilities:</strong></p>
+                                        <ul>
+                                            <li>Digital twin technology</li>
+                                            <li>Urban development simulation</li>
+                                            <li>Infrastructure impact assessment</li>
+                                            <li>Scenario planning</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Resources Section -->
+                    <section id="resources" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">Resources</h2>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-book text-primary me-2"></i> Documentation</h5>
+                                        <p class="card-text">Comprehensive documentation resources for Urban & Cleantech integration:</p>
+                                        <ul>
+                                            <li><a href="{{ url_for('docs_urban_cleantech_caas') }}">Technical Specification</a></li>
+                                            <li><a href="{{ url_for('docs_urban_cleantech_user_guide') }}">User Guide</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_api_reference') }}">API Reference</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_sdk') }}">SDK Documentation</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-code text-success me-2"></i> Code Samples & SDKs</h5>
+                                        <p class="card-text">Ready-to-use code samples and SDKs for different programming languages:</p>
+                                        <ul>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_sdk') }}#javascript">JavaScript SDK</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_sdk') }}#python">Python SDK</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_sdk') }}#java">Java SDK</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_documentation_sdk') }}#csharp">C# SDK</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-laptop-code text-warning me-2"></i> Developer Portal</h5>
+                                        <p class="card-text">Access the developer portal for additional resources:</p>
+                                        <ul>
+                                            <li><a href="{{ url_for('urban_cleantech_gateway') }}">Developer Dashboard</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_gateway') }}">Sandbox Environment</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_gateway') }}">Developer Tools</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_gateway') }}">Integration Analytics</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title"><i class="fas fa-headset text-info me-2"></i> Support</h5>
+                                        <p class="card-text">Get help with Urban & Cleantech integration:</p>
+                                        <ul>
+                                            <li><a href="{{ url_for('urban_cleantech_support') }}">Support Portal</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_support') }}">FAQ</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_community') }}">Community Forum</a></li>
+                                            <li><a href="{{ url_for('urban_cleantech_support') }}">Submit Support Ticket</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Add any specific scripts for the documentation page here -->
+{% endblock %}

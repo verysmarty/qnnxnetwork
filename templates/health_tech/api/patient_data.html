@@ -1,0 +1,184 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Patient Data API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Patient Data API</h1>
+    <p class="lead">Securely access and manage patient health information with our HIPAA-compliant Patient Data API.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Patient Data API provides secure, standardized access to patient health information across healthcare systems. Enable your applications to create, read, update, and manage patient records while maintaining strict compliance with healthcare privacy regulations.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>HIPAA and GDPR compliant data handling</li>
+                <li>FHIR-compatible patient data structures</li>
+                <li>Comprehensive audit logging</li>
+                <li>Fine-grained access controls</li>
+                <li>Advanced data encryption</li>
+                <li>Patient consent management</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/patients</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List all patients (paginated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve a specific patient record</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Create a new patient record</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}</code></td>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td>Update a patient record</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/medical-history</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get patient medical history</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/search</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Search for patients by various criteria</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/consent</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve patient consent records</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/consent</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Record new patient consent</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X GET \
+  https://api.qnnex.health/api/v1/patients/12345 \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "id": "12345",
+  "resourceType": "Patient",
+  "meta": {
+    "lastUpdated": "2025-04-15T14:30:22Z"
+  },
+  "identifier": [
+    {
+      "use": "official",
+      "system": "urn:qnnex:patient-id",
+      "value": "PT-789456"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Smith",
+      "given": ["John", "Robert"]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "+1-555-123-4567",
+      "use": "home"
+    },
+    {
+      "system": "email",
+      "value": "john.smith@example.com",
+      "use": "work"
+    }
+  ],
+  "gender": "male",
+  "birthDate": "1980-05-22",
+  "address": [
+    {
+      "use": "home",
+      "line": ["123 Main St"],
+      "city": "Anytown",
+      "state": "CA",
+      "postalCode": "12345",
+      "country": "USA"
+    }
+  ]
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Documentation</h5>
+                            <p class="card-text">View complete API documentation including authentication, rate limits, and data schemas.</p>
+                            <a href="/health-tech/documentation" class="btn btn-outline-primary">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">SDK</h5>
+                            <p class="card-text">Download our client libraries for easy integration with your application.</p>
+                            <a href="/health-tech/documentation/sdk" class="btn btn-outline-primary">Access SDKs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

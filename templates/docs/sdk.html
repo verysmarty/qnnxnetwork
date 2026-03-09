@@ -1,0 +1,311 @@
+{% extends "layout.html" %}
+
+{% block title %}SDK Documentation | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">SDK Documentation</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Qnnex SDK Documentation</h1>
+            <p class="lead text-muted">Integrate Qnnex capabilities using our Software Development Kits</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/docs/sdk" class="list-group-item list-group-item-action active">SDK</a>
+                            <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                            <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">SDK Languages</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#javascript" class="list-group-item list-group-item-action">JavaScript</a>
+                            <a href="#python" class="list-group-item list-group-item-action">Python</a>
+                            <a href="#java" class="list-group-item list-group-item-action">Java</a>
+                            <a href="#php" class="list-group-item list-group-item-action">PHP</a>
+                            <a href="#go" class="list-group-item list-group-item-action">Go</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Available SDKs</h2>
+                    <p>Qnnex provides Software Development Kits (SDKs) in multiple programming languages to simplify integration with our platform. Each SDK handles authentication, request formatting, and error handling, allowing you to focus on building your application.</p>
+                    
+                    <div id="javascript" class="mt-5 pt-2">
+                        <h3 class="h4 mb-3">JavaScript SDK</h3>
+                        <p>Our JavaScript SDK can be used in both browser and Node.js environments.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Installation</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code># Using npm
+npm install @qnnex/sdk
+
+# Using yarn
+yarn add @qnnex/sdk</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Basic Usage</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>import { QnnexClient } from '@qnnex/sdk';
+
+// Initialize the client
+const client = new QnnexClient({
+  apiKey: 'YOUR_API_KEY',
+  environment: 'production' // or 'sandbox'
+});
+
+// Make an API request
+async function getProducts() {
+  try {
+    const products = await client.qap.products.list();
+    console.log(products);
+  } catch (error) {
+    console.error('Error fetching products:', error);
+  }
+}</code></pre>
+                        </div>
+                        
+                        <div class="text-end mt-3">
+                            <a href="/docs/sdk/javascript" class="btn btn-outline-primary">View Complete JavaScript SDK Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div id="python" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Python SDK</h3>
+                        <p>Our Python SDK works with Python 3.6 and higher.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Installation</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>pip install qnnex-sdk</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Basic Usage</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>from qnnex.client import QnnexClient
+
+# Initialize the client
+client = QnnexClient(
+    api_key='YOUR_API_KEY',
+    environment='production'  # or 'sandbox'
+)
+
+# Make an API request
+try:
+    products = client.qap.products.list()
+    print(products)
+except Exception as e:
+    print(f"Error fetching products: {e}")</code></pre>
+                        </div>
+                        
+                        <div class="text-end mt-3">
+                            <a href="/docs/sdk/python" class="btn btn-outline-primary">View Complete Python SDK Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div id="java" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Java SDK</h3>
+                        <p>Our Java SDK is compatible with Java 8 and higher.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Installation</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>// Maven
+&lt;dependency&gt;
+    &lt;groupId&gt;io.qnnex&lt;/groupId&gt;
+    &lt;artifactId&gt;qnnex-sdk&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+// Gradle
+implementation 'io.qnnex:qnnex-sdk:1.0.0'</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Basic Usage</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>import io.qnnex.client.QnnexClient;
+import io.qnnex.models.Product;
+
+public class QnnexExample {
+    public static void main(String[] args) {
+        // Initialize the client
+        QnnexClient client = QnnexClient.builder()
+            .apiKey("YOUR_API_KEY")
+            .environment("production") // or "sandbox"
+            .build();
+            
+        // Make an API request
+        try {
+            List&lt;Product&gt; products = client.getQap().getProducts().list();
+            System.out.println(products);
+        } catch (Exception e) {
+            System.err.println("Error fetching products: " + e.getMessage());
+        }
+    }
+}</code></pre>
+                        </div>
+                        
+                        <div class="text-end mt-3">
+                            <a href="/docs/sdk/java" class="btn btn-outline-primary">View Complete Java SDK Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div id="php" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">PHP SDK</h3>
+                        <p>Our PHP SDK requires PHP 7.2 or higher.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Installation</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>composer require qnnex/qnnex-sdk</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Basic Usage</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>&lt;?php
+require_once 'vendor/autoload.php';
+
+use Qnnex\Client\QnnexClient;
+
+// Initialize the client
+$client = new QnnexClient([
+    'api_key' => 'YOUR_API_KEY',
+    'environment' => 'production' // or 'sandbox'
+]);
+
+// Make an API request
+try {
+    $products = $client->qap->products->list();
+    print_r($products);
+} catch (Exception $e) {
+    echo "Error fetching products: " . $e->getMessage();
+}
+?&gt;</code></pre>
+                        </div>
+                        
+                        <div class="text-end mt-3">
+                            <a href="/docs/sdk/php" class="btn btn-outline-primary">View Complete PHP SDK Documentation</a>
+                        </div>
+                    </div>
+                    
+                    <div id="go" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Go SDK</h3>
+                        <p>Our Go SDK works with Go 1.13 and higher.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Installation</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>go get github.com/qnnex/qnnex-go</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Basic Usage</h4>
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>package main
+
+import (
+    "fmt"
+    "github.com/qnnex/qnnex-go"
+)
+
+func main() {
+    // Initialize the client
+    client := qnnex.NewClient(&qnnex.ClientConfig{
+        APIKey:      "YOUR_API_KEY",
+        Environment: "production", // or "sandbox"
+    })
+    
+    // Make an API request
+    products, err := client.QAP.Products.List()
+    if err != nil {
+        fmt.Printf("Error fetching products: %v\n", err)
+        return
+    }
+    
+    fmt.Println(products)
+}</code></pre>
+                        </div>
+                        
+                        <div class="text-end mt-3">
+                            <a href="/docs/sdk/go" class="btn btn-outline-primary">View Complete Go SDK Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">SDK Features</h2>
+                    
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i data-feather="shield" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title text-center">Authentication</h3>
+                                    <p class="card-text">Automatic handling of API key and OAuth authentication flows.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i data-feather="refresh-cw" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title text-center">Rate Limiting</h3>
+                                    <p class="card-text">Intelligent retry mechanisms to handle rate limits and temporary failures.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="text-center mb-3">
+                                        <i data-feather="code" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title text-center">Type Safety</h3>
+                                    <p class="card-text">Language-specific type definitions for request and response objects.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

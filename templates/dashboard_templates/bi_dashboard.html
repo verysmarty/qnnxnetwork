@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Business Intelligence{% endblock %}
+{% block dashboard_header %}Business Intelligence Dashboard{% endblock %}
+{% block dashboard_description %}Advanced analytics and data visualization for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#metrics" class="list-group-item list-group-item-action">Key Metrics</a>
+<a href="#trends" class="list-group-item list-group-item-action">Market Trends</a>
+<a href="#reports" class="list-group-item list-group-item-action">Custom Reports</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Generate Report</button>
+  <button class="btn btn-outline-success btn-sm">Export to Excel</button>
+  <button class="btn btn-outline-info btn-sm">Schedule Analytics</button>
+</div>
+{% endblock %}

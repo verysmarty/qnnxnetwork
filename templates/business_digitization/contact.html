@@ -1,0 +1,173 @@
+{% extends 'layout.html' %}
+
+{% block title %}Business Digitization Contact{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <h1 class="mb-4">Contact Business Digitization Team</h1>
+            <p class="lead mb-5">Have questions about our Business Digitization capabilities? We're here to help you transform your business with cutting-edge digital solutions.</p>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="h4 mb-3">Get in Touch</h2>
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="company" class="form-label">Company Name *</label>
+                                <input type="text" class="form-control" id="company" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="phone">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject *</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="industry" class="form-label">Industry Sector</label>
+                            <select class="form-select" id="industry">
+                                <option selected>Please select...</option>
+                                <option value="retail">Retail</option>
+                                <option value="manufacturing">Manufacturing</option>
+                                <option value="financial">Financial Services</option>
+                                <option value="healthcare">Healthcare</option>
+                                <option value="education">Education</option>
+                                <option value="government">Government</option>
+                                <option value="technology">Technology</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="interests" class="form-label">Areas of Interest</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest1">
+                                <label class="form-check-label" for="interest1">
+                                    Business Intelligence & Analytics
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest2">
+                                <label class="form-check-label" for="interest2">
+                                    Process Automation
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest3">
+                                <label class="form-check-label" for="interest3">
+                                    E-commerce Solutions
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest4">
+                                <label class="form-check-label" for="interest4">
+                                    CRM Integration
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest5">
+                                <label class="form-check-label" for="interest5">
+                                    Digital Marketing
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="interest6">
+                                <label class="form-check-label" for="interest6">
+                                    Cybersecurity
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message *</label>
+                            <textarea class="form-control" id="message" rows="5" required></textarea>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" value="" id="privacyPolicy" required>
+                            <label class="form-check-label" for="privacyPolicy">
+                                I agree to the <a href="#">Privacy Policy</a> and consent to being contacted by the Business Digitization team.
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">General Inquiries</h3>
+                            <p class="card-text">For general questions about our Business Digitization capabilities.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-envelope"></i> <a href="mailto:business-digitization@qnnex.net">business-digitization@qnnex.net</a></li>
+                                <li><i class="bi bi-telephone"></i> +1 (555) 123-4567</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">Technical Support</h3>
+                            <p class="card-text">For technical questions or issues with our Business Digitization services.</p>
+                            <ul class="list-unstyled">
+                                <li><i class="bi bi-envelope"></i> <a href="mailto:bd-support@qnnex.net">bd-support@qnnex.net</a></li>
+                                <li><i class="bi bi-headset"></i> <a href="/business-digitization/support">Submit a Support Ticket</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mb-4">
+                <div class="card-body">
+                    <h3 class="h5">Office Locations</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <address>
+                                <strong>Headquarters</strong><br>
+                                123 Business Avenue<br>
+                                Suite 400<br>
+                                San Francisco, CA 94107<br>
+                                United States
+                            </address>
+                        </div>
+                        <div class="col-md-6">
+                            <address>
+                                <strong>Asia Pacific Office</strong><br>
+                                789 Digital Tower<br>
+                                Level 21<br>
+                                Singapore 058416<br>
+                                Singapore
+                            </address>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <h3 class="h5 mb-4">Connect with Us</h3>
+                <div class="social-links">
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="bi bi-linkedin"></i> LinkedIn</a>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="bi bi-twitter"></i> Twitter</a>
+                    <a href="#" class="btn btn-outline-primary me-2"><i class="bi bi-youtube"></i> YouTube</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="bi bi-medium"></i> Medium</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

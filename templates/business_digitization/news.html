@@ -1,0 +1,333 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">News</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization News</h1>
+            <p class="lead">Stay informed about the latest updates, announcements, and innovations</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <!-- Featured News -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-body p-0">
+                    <div class="row g-0">
+                        <div class="col-md-5">
+                            <img src="/static/img/news/business-digitization-platform-update.jpg" alt="Platform Update" class="img-fluid rounded-start h-100" style="object-fit: cover;">
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card-body">
+                                <div class="badge bg-primary mb-2">Featured</div>
+                                <h2 class="card-title">Business Digitization Platform 3.0 Released</h2>
+                                <p class="card-text">We're excited to announce the release of Business Digitization Platform 3.0, featuring enhanced AI capabilities, expanded integration options, and a redesigned user experience.</p>
+                                <p class="card-text">The latest version introduces intelligent workflow automation, advanced analytics dashboards, and a new marketplace for third-party capabilities.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="text-muted small">May 1, 2025</div>
+                                    <a href="/business-digitization/news/platform-3-release" class="btn btn-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent News -->
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h3 class="mb-0">Recent News</h3>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="newsFilterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            Filter
+                        </button>
+                        <ul class="dropdown-menu" aria-labelledby="newsFilterDropdown">
+                            <li><a class="dropdown-item active" href="#">All News</a></li>
+                            <li><a class="dropdown-item" href="#">Product Updates</a></li>
+                            <li><a class="dropdown-item" href="#">Company News</a></li>
+                            <li><a class="dropdown-item" href="#">Industry Insights</a></li>
+                            <li><a class="dropdown-item" href="#">Customer Stories</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="list-group list-group-flush">
+                    <!-- News Item 1 -->
+                    <div class="list-group-item p-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex">
+                                    <div class="badge bg-info me-2">Product</div>
+                                    <div class="text-muted small">April 28, 2025</div>
+                                </div>
+                                <h4 class="mt-2 mb-2"><a href="/business-digitization/news/enhanced-security" class="text-decoration-none">Enhanced Security Features for Enterprise Customers</a></h4>
+                                <p>We've strengthened our enterprise security offerings with advanced threat detection, improved authentication options, and comprehensive audit logging capabilities.</p>
+                                <a href="/business-digitization/news/enhanced-security" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                            <div class="col-md-3 d-none d-md-block">
+                                <img src="/static/img/news/enhanced-security.jpg" alt="Enhanced Security" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 2 -->
+                    <div class="list-group-item p-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex">
+                                    <div class="badge bg-success me-2">Partnership</div>
+                                    <div class="text-muted small">April 20, 2025</div>
+                                </div>
+                                <h4 class="mt-2 mb-2"><a href="/business-digitization/news/global-consulting-partnership" class="text-decoration-none">Strategic Partnership with Global Consulting Firm Announced</a></h4>
+                                <p>We're pleased to announce a strategic partnership with Accenture to accelerate digital transformation initiatives for enterprise customers worldwide.</p>
+                                <a href="/business-digitization/news/global-consulting-partnership" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                            <div class="col-md-3 d-none d-md-block">
+                                <img src="/static/img/news/partnership-announcement.jpg" alt="Partnership Announcement" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 3 -->
+                    <div class="list-group-item p-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex">
+                                    <div class="badge bg-warning text-dark me-2">Industry</div>
+                                    <div class="text-muted small">April 15, 2025</div>
+                                </div>
+                                <h4 class="mt-2 mb-2"><a href="/business-digitization/news/fintech-integration-trends" class="text-decoration-none">Fintech Integration Trends in 2025</a></h4>
+                                <p>Our latest industry report explores emerging trends in financial technology integration and how businesses are leveraging digital capabilities to transform financial services.</p>
+                                <a href="/business-digitization/news/fintech-integration-trends" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                            <div class="col-md-3 d-none d-md-block">
+                                <img src="/static/img/news/fintech-trends.jpg" alt="Fintech Trends" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 4 -->
+                    <div class="list-group-item p-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex">
+                                    <div class="badge bg-danger me-2">Event</div>
+                                    <div class="text-muted small">April 10, 2025</div>
+                                </div>
+                                <h4 class="mt-2 mb-2"><a href="/business-digitization/news/summit-announcement" class="text-decoration-none">Digital Transformation Summit 2025 Announced</a></h4>
+                                <p>Mark your calendars for our annual Digital Transformation Summit, taking place June 15-17, 2025 in San Francisco and virtually. Early bird registration is now open.</p>
+                                <a href="/business-digitization/news/summit-announcement" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                            <div class="col-md-3 d-none d-md-block">
+                                <img src="/static/img/news/summit-announcement.jpg" alt="Summit Announcement" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- News Item 5 -->
+                    <div class="list-group-item p-4">
+                        <div class="row">
+                            <div class="col-md-9">
+                                <div class="d-flex">
+                                    <div class="badge bg-primary me-2">Customer</div>
+                                    <div class="text-muted small">April 5, 2025</div>
+                                </div>
+                                <h4 class="mt-2 mb-2"><a href="/business-digitization/news/global-retail-success" class="text-decoration-none">Global Retail Chain Transforms Customer Experience with Business Digitization</a></h4>
+                                <p>Learn how a leading global retail chain implemented our e-commerce and CRM capabilities to create a seamless omnichannel shopping experience, resulting in a 35% increase in customer satisfaction.</p>
+                                <a href="/business-digitization/news/global-retail-success" class="btn btn-sm btn-outline-primary">Read More</a>
+                            </div>
+                            <div class="col-md-3 d-none d-md-block">
+                                <img src="/static/img/news/retail-success.jpg" alt="Retail Success Story" class="img-fluid rounded">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <nav aria-label="News pagination">
+                        <ul class="pagination justify-content-center mb-0">
+                            <li class="page-item disabled">
+                                <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                            </li>
+                            <li class="page-item active" aria-current="page">
+                                <a class="page-link" href="#">1</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">2</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">3</a>
+                            </li>
+                            <li class="page-item">
+                                <a class="page-link" href="#">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <!-- Newsletter Signup -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Newsletter</h3>
+                </div>
+                <div class="card-body">
+                    <p>Stay up-to-date with the latest Business Digitization news, updates, and insights delivered directly to your inbox.</p>
+                    <form>
+                        <div class="mb-3">
+                            <label for="emailNewsletter" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="emailNewsletter" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletterProductUpdates" checked>
+                                <label class="form-check-label" for="newsletterProductUpdates">
+                                    Product Updates
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletterIndustryInsights" checked>
+                                <label class="form-check-label" for="newsletterIndustryInsights">
+                                    Industry Insights
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="newsletterEvents" checked>
+                                <label class="form-check-label" for="newsletterEvents">
+                                    Events & Webinars
+                                </label>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Press Kit -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Press Resources</h3>
+                </div>
+                <div class="card-body">
+                    <p>Access our press kit, media assets, and contact information for press inquiries.</p>
+                    <div class="d-grid">
+                        <a href="/business-digitization/news/press-kit" class="btn btn-outline-primary">Download Press Kit</a>
+                    </div>
+                    <hr>
+                    <h6>Media Contact</h6>
+                    <p class="mb-0">
+                        <strong>Media Relations</strong><br>
+                        <a href="mailto:press@qnnex.io">press@qnnex.io</a><br>
+                        +1 (800) 555-9876
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Popular Tags -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Popular Tags</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="/business-digitization/news/tag/product-updates" class="badge bg-primary text-decoration-none">Product Updates</a>
+                        <a href="/business-digitization/news/tag/integrations" class="badge bg-primary text-decoration-none">Integrations</a>
+                        <a href="/business-digitization/news/tag/case-studies" class="badge bg-primary text-decoration-none">Case Studies</a>
+                        <a href="/business-digitization/news/tag/api" class="badge bg-primary text-decoration-none">API</a>
+                        <a href="/business-digitization/news/tag/security" class="badge bg-primary text-decoration-none">Security</a>
+                        <a href="/business-digitization/news/tag/events" class="badge bg-primary text-decoration-none">Events</a>
+                        <a href="/business-digitization/news/tag/partnerships" class="badge bg-primary text-decoration-none">Partnerships</a>
+                        <a href="/business-digitization/news/tag/industry-trends" class="badge bg-primary text-decoration-none">Industry Trends</a>
+                        <a href="/business-digitization/news/tag/tutorials" class="badge bg-primary text-decoration-none">Tutorials</a>
+                        <a href="/business-digitization/news/tag/best-practices" class="badge bg-primary text-decoration-none">Best Practices</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Blog Posts -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">From Our Blog</h3>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <h6 class="mb-1"><a href="/business-digitization/blog/digital-transformation-strategy" class="text-decoration-none">Building a Sustainable Digital Transformation Strategy</a></h6>
+                            <p class="text-muted small mb-0">By Sarah Johnson • April 25, 2025</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1"><a href="/business-digitization/blog/api-design-best-practices" class="text-decoration-none">API Design Best Practices for Business Capabilities</a></h6>
+                            <p class="text-muted small mb-0">By Michael Chen • April 18, 2025</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1"><a href="/business-digitization/blog/measuring-digital-roi" class="text-decoration-none">Measuring ROI from Your Digital Initiatives</a></h6>
+                            <p class="text-muted small mb-0">By Jennifer Lee • April 12, 2025</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1"><a href="/business-digitization/blog/process-automation-guide" class="text-decoration-none">The Complete Guide to Process Automation</a></h6>
+                            <p class="text-muted small mb-0">By David Wilson • April 5, 2025</p>
+                        </li>
+                    </ul>
+                    <div class="card-footer text-center">
+                        <a href="/business-digitization/blog" class="btn btn-sm btn-outline-primary">Visit Blog</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Social Media -->
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Follow Us</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <a href="https://twitter.com/QnnexBD" target="_blank" class="btn btn-outline-primary" aria-label="Twitter">
+                            <i class="bi bi-twitter"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/qnnex-business-digitization" target="_blank" class="btn btn-outline-primary" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+                        <a href="https://facebook.com/QnnexBusinessDigitization" target="_blank" class="btn btn-outline-primary" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://www.youtube.com/c/QnnexBusinessDigitization" target="_blank" class="btn btn-outline-danger" aria-label="YouTube">
+                            <i class="bi bi-youtube"></i>
+                        </a>
+                        <a href="https://github.com/qnnex-community" target="_blank" class="btn btn-outline-dark" aria-label="GitHub">
+                            <i class="bi bi-github"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h3>Have a News Tip?</h3>
+                            <p class="mb-0">We're always looking for interesting stories about digital transformation successes and innovations. If you have a newsworthy story to share, we'd love to hear from you.</p>
+                        </div>
+                        <div class="col-md-6 d-grid d-md-flex justify-content-md-end">
+                            <a href="/business-digitization/news/submit-tip" class="btn btn-primary">Submit a News Tip</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

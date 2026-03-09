@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+
+{% block title %}Telemedicine Platform Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Telemedicine</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Telemedicine Platform</h1>
+            <p class="lead text-muted">Connect patients with healthcare providers through video consultations</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">JavaScript</span>
+                <span class="badge bg-secondary">Vue.js</span>
+                <span class="badge bg-secondary">Express</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>Build a telemedicine platform that enables patients to book appointments, conduct video consultations with doctors, and manage prescriptions - all integrated with the Qnnex Health Tech capabilities.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Doctor discovery and booking</li>
+                        <li>Video consultations</li>
+                        <li>Digital prescriptions</li>
+                        <li>Medical record management</li>
+                        <li>Payment processing</li>
+                        <li>Follow-up scheduling</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">Book Appointment</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>const bookAppointment = async (patientId, doctorId, slot) => {
+  const appointment = await qnnex.healthTech.appointments.create({
+    patientId,
+    providerId: doctorId,
+    scheduledAt: slot.datetime,
+    type: 'video_consultation',
+    reason: slot.reason
+  });
+  
+  // Generate video room
+  const room = await qnnex.healthTech.videoRooms.create({
+    appointmentId: appointment.id,
+    expiresAt: new Date(slot.datetime.getTime() + 60 * 60 * 1000)
+  });
+  
+  return { appointment, roomUrl: room.joinUrl };
+};</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-telemedicine.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-telemedicine" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/integration/health-tech" class="btn btn-outline-primary w-100 mb-2">Health Tech Docs</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

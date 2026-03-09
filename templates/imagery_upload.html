@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriverse - Satellite Image Upload</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <style>
+        .progress {
+            height: 25px;
+        }
+        #dropArea {
+            border: 2px dashed var(--bs-secondary);
+            border-radius: 5px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        #dropArea.highlight {
+            border-color: var(--bs-info);
+            background-color: rgba(13, 202, 240, 0.1);
+        }
+        .chunk-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark">
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="mb-4">Satellite Image Upload</h1>
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Upload New Satellite Image</h4>
+                    </div>
+                    <div class="card-body">
+                        <div id="authAlert" class="alert alert-warning mb-3" role="alert">
+                            <strong>Authentication Required</strong>
+                            <p>Please enter your JWT token to continue.</p>
+                            <div class="input-group">
+                                <input type="text" id="jwtToken" class="form-control" placeholder="JWT Token">
+                                <button class="btn btn-outline-secondary" type="button" id="validateToken">Validate</button>
+                            </div>
+                        </div>
+                        
+                        <div id="uploadForm" style="display: none;">
+                            <form id="imageUploadForm">
+                                <div class="mb-3">
+                                    <label for="imageName" class="form-label">Image Name</label>
+                                    <input type="text" class="form-control" id="imageName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="imageSource" class="form-label">Source</label>
+                                    <select class="form-select" id="imageSource" required>
+                                        <option value="Sentinel-2">Sentinel-2</option>
+                                        <option value="Landsat-8">Landsat-8</option>
+                                        <option value="MODIS">MODIS</option>
+                                        <option value="Drone">Drone</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="imageDescription" class="form-label">Description</label>
+                                    <textarea class="form-control" id="imageDescription" rows="2"></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="acquisitionDate" class="form-label">Acquisition Date</label>
+                                    <input type="date" class="form-control" id="acquisitionDate" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Image File</label>
+                                    <div id="dropArea" class="mb-2">
+                                        <p>Drag & drop your satellite image here or</p>
+                                        <button type="button" class="btn btn-outline-secondary" id="browseButton">Browse Files</button>
+                                        <input type="file" id="fileInput" style="display: none;">
+                                    </div>
+                                    <div id="fileInfo" class="d-none mb-3">
+                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                            <strong id="fileName"></strong>
+                                            <span id="fileSize" class="badge bg-secondary"></span>
+                                        </div>
+                                        <div class="progress">
+                                            <div id="uploadProgress" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Advanced Settings</label>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <div class="mb-3">
+                                                <label for="chunkSize" class="form-label">Chunk Size (MB)</label>
+                                                <input type="range" class="form-range" min="1" max="10" value="2" id="chunkSize">
+                                                <div class="d-flex justify-content-between">
+                                                    <span>1 MB</span>
+                                                    <span id="chunkSizeValue">2 MB</span>
+                                                    <span>10 MB</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="button" class="btn btn-primary" id="uploadButton" disabled>Upload Image</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card d-none" id="uploadStatus">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">Upload Status</h4>
+                        <span class="badge bg-info" id="statusBadge">Initializing</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress mb-3">
+                            <div id="overallProgress" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mb-3">
+                            <div><strong>Uploaded Chunks:</strong> <span id="uploadedChunks">0</span>/<span id="totalChunks">0</span></div>
+                            <div><strong>Upload ID:</strong> <span id="uploadId">-</span></div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h5>Chunk Status</h5>
+                            <div class="chunk-list" id="chunkList">
+                                <!-- Chunk status will be added here -->
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-success d-none" id="uploadComplete">
+                            <h5>Upload Complete!</h5>
+                            <p>The satellite image has been successfully uploaded and processed.</p>
+                            <div class="mb-2">
+                                <strong>Image ID:</strong> <span id="imageId"></span>
+                            </div>
+                            <div>
+                                <a href="#" class="btn btn-outline-success btn-sm" id="viewImageLink">View Image Details</a>
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="newUploadButton">Upload Another Image</button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-danger d-none" id="uploadError">
+                            <h5>Upload Failed</h5>
+                            <p id="errorMessage"></p>
+                            <button type="button" class="btn btn-outline-danger btn-sm" id="retryButton">Retry Upload</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elements
+            const jwtTokenInput = document.getElementById('jwtToken');
+            const validateTokenButton = document.getElementById('validateToken');
+            const authAlert = document.getElementById('authAlert');
+            const uploadForm = document.getElementById('uploadForm');
+            
+            const dropArea = document.getElementById('dropArea');
+            const browseButton = document.getElementById('browseButton');
+            const fileInput = document.getElementById('fileInput');
+            const fileInfo = document.getElementById('fileInfo');
+            const fileName = document.getElementById('fileName');
+            const fileSize = document.getElementById('fileSize');
+            const uploadProgress = document.getElementById('uploadProgress');
+            const uploadButton = document.getElementById('uploadButton');
+            
+            const chunkSize = document.getElementById('chunkSize');
+            const chunkSizeValue = document.getElementById('chunkSizeValue');
+            
+            const uploadStatus = document.getElementById('uploadStatus');
+            const statusBadge = document.getElementById('statusBadge');
+            const overallProgress = document.getElementById('overallProgress');
+            const uploadedChunks = document.getElementById('uploadedChunks');
+            const totalChunks = document.getElementById('totalChunks');
+            const uploadId = document.getElementById('uploadId');
+            const chunkList = document.getElementById('chunkList');
+            
+            const uploadComplete = document.getElementById('uploadComplete');
+            const imageId = document.getElementById('imageId');
+            const viewImageLink = document.getElementById('viewImageLink');
+            const newUploadButton = document.getElementById('newUploadButton');
+            
+            const uploadError = document.getElementById('uploadError');
+            const errorMessage = document.getElementById('errorMessage');
+            const retryButton = document.getElementById('retryButton');
+            
+            // Variables
+            let selectedFile = null;
+            let isAuthenticated = false;
+            let authToken = '';
+            let chunks = [];
+            let currentUploadId = '';
+            let currentImageId = '';
+            
+            // Auth token validation
+            validateTokenButton.addEventListener('click', function() {
+                const token = jwtTokenInput.value.trim();
+                if (!token) {
+                    alert('Please enter a JWT token');
+                    return;
+                }
+                
+                // Simple check to see if token looks like a JWT
+                if (!token.match(/^[a-zA-Z0-9\-_]+\.[a-zA-Z0-9\-_]+\.[a-zA-Z0-9\-_]+$/)) {
+                    alert('Invalid token format');
+                    return;
+                }
+                
+                // Simple validation - in a real app would verify with API
+                authToken = token;
+                authAlert.style.display = 'none';
+                uploadForm.style.display = 'block';
+                isAuthenticated = true;
+            });
+            
+            // Range input for chunk size
+            chunkSize.addEventListener('input', function() {
+                chunkSizeValue.textContent = chunkSize.value + ' MB';
+            });
+            
+            // File selection via browse button
+            browseButton.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                handleFileSelection(this.files);
+            });
+            
+            // Drag and drop functionality
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                dropArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                dropArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                dropArea.classList.add('highlight');
+            }
+            
+            function unhighlight() {
+                dropArea.classList.remove('highlight');
+            }
+            
+            dropArea.addEventListener('drop', function(e) {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                handleFileSelection(files);
+            });
+            
+            function handleFileSelection(files) {
+                if (files.length > 0) {
+                    selectedFile = files[0];
+                    fileName.textContent = selectedFile.name;
+                    fileSize.textContent = formatFileSize(selectedFile.size);
+                    fileInfo.classList.remove('d-none');
+                    uploadButton.disabled = false;
+                }
+            }
+            
+            function formatFileSize(bytes) {
+                if (bytes < 1024) return bytes + ' bytes';
+                else if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
+                else if (bytes < 1073741824) return (bytes / 1048576).toFixed(1) + ' MB';
+                else return (bytes / 1073741824).toFixed(1) + ' GB';
+            }
+            
+            // Upload button click
+            uploadButton.addEventListener('click', startUpload);
+            
+            function startUpload() {
+                if (!selectedFile || !isAuthenticated) return;
+                
+                const imageName = document.getElementById('imageName').value;
+                const imageSource = document.getElementById('imageSource').value;
+                const imageDescription = document.getElementById('imageDescription').value;
+                const acquisitionDate = document.getElementById('acquisitionDate').value;
+                
+                if (!imageName || !imageSource || !acquisitionDate) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Show upload status
+                uploadStatus.classList.remove('d-none');
+                statusBadge.textContent = 'Initializing';
+                statusBadge.className = 'badge bg-info';
+                
+                // Reset previous upload data
+                uploadComplete.classList.add('d-none');
+                uploadError.classList.add('d-none');
+                chunkList.innerHTML = '';
+                
+                // Calculate chunks
+                const chunkSizeBytes = parseInt(chunkSize.value) * 1024 * 1024;
+                chunks = [];
+                const totalChunksCount = Math.ceil(selectedFile.size / chunkSizeBytes);
+                totalChunks.textContent = totalChunksCount;
+                uploadedChunks.textContent = '0';
+                
+                // Initialize upload on server
+                const initData = {
+                    name: imageName,
+                    description: imageDescription,
+                    source: imageSource,
+                    acquisition_date: new Date(acquisitionDate).toISOString(),
+                    file_size: selectedFile.size,
+                    file_format: selectedFile.name.split('.').pop().toUpperCase(),
+                    total_chunks: totalChunksCount
+                };
+                
+                // Create chunks display
+                chunkList.innerHTML = '';
+                for (let i = 0; i < totalChunksCount; i++) {
+                    const chunkItem = document.createElement('div');
+                    chunkItem.className = 'mb-2';
+                    chunkItem.innerHTML = `
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>Chunk ${i + 1}</div>
+                            <span class="badge bg-secondary" id="chunk-status-${i}">Pending</span>
+                        </div>
+                        <div class="progress" style="height: 5px;">
+                            <div id="chunk-progress-${i}" class="progress-bar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    `;
+                    chunkList.appendChild(chunkItem);
+                }
+                
+                // Initialize upload with server
+                fetch('/imagery/satellite-images/initialize-upload', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: JSON.stringify(initData)
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Server responded with ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Upload initialized:', data);
+                    currentUploadId = data.upload_id;
+                    currentImageId = data.satellite_image_id;
+                    uploadId.textContent = currentUploadId;
+                    
+                    // Start uploading chunks
+                    statusBadge.textContent = 'Uploading';
+                    uploadChunks(chunkSizeBytes);
+                })
+                .catch(error => {
+                    console.error('Error initializing upload:', error);
+                    showError('Failed to initialize upload: ' + error.message);
+                });
+            }
+            
+            function uploadChunks(chunkSizeBytes) {
+                let uploadedCount = 0;
+                
+                for (let i = 0; i < Math.ceil(selectedFile.size / chunkSizeBytes); i++) {
+                    const start = i * chunkSizeBytes;
+                    const end = Math.min(start + chunkSizeBytes, selectedFile.size);
+                    const chunk = selectedFile.slice(start, end);
+                    
+                    uploadChunk(chunk, i, function(success) {
+                        if (success) {
+                            uploadedCount++;
+                            uploadedChunks.textContent = uploadedCount;
+                            
+                            // Update progress bar
+                            const progress = (uploadedCount / Math.ceil(selectedFile.size / chunkSizeBytes)) * 100;
+                            overallProgress.style.width = progress + '%';
+                            overallProgress.setAttribute('aria-valuenow', progress);
+                            
+                            // If all chunks uploaded, complete the upload
+                            if (uploadedCount === Math.ceil(selectedFile.size / chunkSizeBytes)) {
+                                completeUpload();
+                            }
+                        }
+                    });
+                }
+            }
+            
+            function uploadChunk(chunk, index, callback) {
+                // Update chunk status
+                const chunkStatus = document.getElementById(`chunk-status-${index}`);
+                const chunkProgress = document.getElementById(`chunk-progress-${index}`);
+                
+                chunkStatus.textContent = 'Uploading';
+                chunkStatus.className = 'badge bg-primary';
+                
+                // Create form data
+                const formData = new FormData();
+                formData.append('file', chunk, `chunk-${index}`);
+                
+                // Upload chunk
+                fetch(`/imagery/satellite-images/upload-chunk/${currentUploadId}/${index}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    },
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Server responded with ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log(`Chunk ${index} uploaded:`, data);
+                    
+                    // Update chunk status
+                    chunkStatus.textContent = 'Uploaded';
+                    chunkStatus.className = 'badge bg-success';
+                    chunkProgress.style.width = '100%';
+                    
+                    callback(true);
+                })
+                .catch(error => {
+                    console.error(`Error uploading chunk ${index}:`, error);
+                    
+                    // Update chunk status
+                    chunkStatus.textContent = 'Failed';
+                    chunkStatus.className = 'badge bg-danger';
+                    
+                    showError(`Failed to upload chunk ${index}: ${error.message}`);
+                    callback(false);
+                });
+            }
+            
+            function completeUpload() {
+                statusBadge.textContent = 'Finalizing';
+                statusBadge.className = 'badge bg-warning';
+                
+                fetch(`/imagery/satellite-images/complete-upload/${currentUploadId}`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${authToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`Server responded with ${response.status}: ${response.statusText}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('Upload completed:', data);
+                    
+                    // Show complete message
+                    uploadComplete.classList.remove('d-none');
+                    imageId.textContent = currentImageId;
+                    viewImageLink.href = `/imagery/satellite-images/${currentImageId}`;
+                    
+                    statusBadge.textContent = 'Completed';
+                    statusBadge.className = 'badge bg-success';
+                })
+                .catch(error => {
+                    console.error('Error completing upload:', error);
+                    showError('Failed to complete upload: ' + error.message);
+                });
+            }
+            
+            function showError(message) {
+                uploadError.classList.remove('d-none');
+                errorMessage.textContent = message;
+                statusBadge.textContent = 'Failed';
+                statusBadge.className = 'badge bg-danger';
+            }
+            
+            // Reset for new upload
+            newUploadButton.addEventListener('click', function() {
+                uploadStatus.classList.add('d-none');
+                fileInfo.classList.add('d-none');
+                uploadButton.disabled = true;
+                fileInput.value = '';
+                selectedFile = null;
+            });
+            
+            // Retry upload
+            retryButton.addEventListener('click', function() {
+                uploadError.classList.add('d-none');
+                startUpload();
+            });
+        });
+    </script>
+</body>
+</html>

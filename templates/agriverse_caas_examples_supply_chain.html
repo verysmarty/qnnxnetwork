@@ -1,0 +1,272 @@
+{% extends "layout.html" %}
+
+{% block title %}Supply Chain Example - Agriverse CaaS{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Supply Chain Example</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-5">
+        <div class="col-lg-8 mb-4">
+            <h1 class="display-5 mb-4">Agricultural Supply Chain Tracking</h1>
+            <p class="lead">End-to-end visibility and traceability from farm to consumer with blockchain verification.</p>
+            
+            <div class="card mb-4">
+                <div class="card-body bg-light">
+                    <h5 class="card-title">Example Implementation</h5>
+                    <p>This supply chain tracking example demonstrates how to:</p>
+                    <ul>
+                        <li>Track agricultural products from field to retail</li>
+                        <li>Verify product authenticity and origin with blockchain</li>
+                        <li>Monitor storage conditions throughout transit</li>
+                        <li>Enable consumer-facing transparency through QR codes</li>
+                        <li>Meet regulatory compliance for food safety</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="mt-5 mb-3">System Architecture</h3>
+            <p>The supply chain solution creates an immutable record of product journey:</p>
+            
+            <div class="alert alert-primary">
+                <i class="bi bi-info-circle-fill me-2"></i>
+                This example utilizes <strong>Supply Chain Traceability</strong> capability along with optional satellite imagery data.
+            </div>
+            
+            <div class="my-4">
+                <pre class="bg-dark text-light p-3 rounded"><code>// Example integration code using JavaScript SDK
+import { AgriverseClient } from '@agriverse/sdk';
+import { SupplyChainTraceability, SatelliteImagery } from '@agriverse/capabilities';
+
+// Initialize the client with your API key
+const client = new AgriverseClient({
+  apiKey: process.env.AGRIVERSE_API_KEY
+});
+
+// Product tracking class
+class ProductTracker {
+  constructor(productId) {
+    this.productId = productId;
+    this.chain = client.capabilities.get(SupplyChainTraceability);
+    this.imagery = client.capabilities.get(SatelliteImagery);
+  }
+  
+  async createProduct(fieldId, cropType, harvestDate) {
+    // Get field imagery for verification
+    const fieldData = await this.imagery.getFieldData(fieldId);
+    
+    // Create blockchain entry for new product
+    const product = await this.chain.createProduct({
+      fieldId,
+      cropType,
+      harvestDate,
+      fieldImageUrl: fieldData.imageUrl,
+      geolocation: fieldData.coordinates
+    });
+    
+    // Generate QR code for the product
+    const qrCode = await this.chain.generateProductQR(product.id);
+    
+    return {
+      productId: product.id,
+      blockchainRef: product.blockchainReference,
+      qrCodeUrl: qrCode.url
+    };
+  }
+  
+  async recordTransportEvent(fromLocation, toLocation, timestamp, conditions) {
+    return await this.chain.addSupplyChainEvent(this.productId, {
+      eventType: 'transport',
+      fromLocation,
+      toLocation,
+      timestamp,
+      temperature: conditions.temperature,
+      humidity: conditions.humidity,
+      handlerName: conditions.handlerName
+    });
+  }
+  
+  async getProductHistory() {
+    return await this.chain.getProductHistory(this.productId);
+  }
+  
+  async getConsumerVerificationUrl() {
+    return await this.chain.getVerificationUrl(this.productId);
+  }
+}</code></pre>
+            </div>
+            
+            <h3 class="mt-5 mb-3">Key Benefits</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Consumer Trust</h5>
+                            <p class="card-text">Build confidence with verifiable claims about product origin and handling.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Regulatory Compliance</h5>
+                            <p class="card-text">Meet food safety regulations with complete chain of custody documentation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Rapid Issue Response</h5>
+                            <p class="card-text">Quickly identify and isolate affected products in case of contamination or recall.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-3 h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Premium Positioning</h5>
+                            <p class="card-text">Command higher prices for products with verified sustainable practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="mt-5 mb-3">Consumer Verification Portal</h3>
+            <p>The end consumer can verify product authenticity by scanning a QR code that accesses a verification page showing:</p>
+            <ul>
+                <li>Farm origin with satellite imagery of the field</li>
+                <li>Harvest date and product journey timeline</li>
+                <li>Storage conditions throughout transport</li>
+                <li>Handling certifications (organic, fair trade, etc.)</li>
+                <li>Blockchain verification proof</li>
+            </ul>
+            
+            <div class="alert alert-success mt-4">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Studies show that 76% of consumers are more likely to trust brands that provide supply chain transparency.
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Required Capabilities</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/6">Supply Chain Traceability</a>
+                            <span class="badge bg-primary rounded-pill">Core</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/agriverse-caas/capabilities/1">Satellite Imagery Analysis</a>
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Technology Stack</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Blockchain Technology
+                            <span class="badge bg-primary rounded-pill">Ethereum</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            QR Code Generation
+                            <span class="badge bg-primary rounded-pill">Dynamic</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Event Logging
+                            <span class="badge bg-primary rounded-pill">Real-time</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            Consumer Portal
+                            <span class="badge bg-primary rounded-pill">Mobile-first</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            IoT Sensors
+                            <span class="badge bg-secondary rounded-pill">Optional</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Implementation Resources</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <a href="/download/code/agriverse-supply-chain-sample.zip" class="d-flex justify-content-between align-items-center">
+                                Complete Source Code
+                                <i class="bi bi-download"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/docs/supply-chain-guide.pdf" class="d-flex justify-content-between align-items-center">
+                                Integration Guide (PDF)
+                                <i class="bi bi-file-earmark-pdf"></i>
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/presentations/blockchain-traceability.pptx" class="d-flex justify-content-between align-items-center">
+                                Presentation Slides
+                                <i class="bi bi-file-earmark-slides"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card border-success mb-4">
+                <div class="card-header bg-success text-white">Ready to implement?</div>
+                <div class="card-body">
+                    <p class="card-text">Get started with Supply Chain Tracking today.</p>
+                    <a href="/agriverse-caas/signup" class="btn btn-success">Create Account</a>
+                    <a href="/agriverse-caas/contact" class="btn btn-outline-secondary mt-2">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-5">
+        <div class="col-12 mb-4">
+            <h3>More Example Solutions</h3>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Farm Management</h5>
+                    <p class="card-text">Comprehensive farm management system for all operations.</p>
+                    <a href="/agriverse-caas/examples/farm-management" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Crop Monitoring</h5>
+                    <p class="card-text">Real-time monitoring and alerts for crop health and growth stages.</p>
+                    <a href="/agriverse-caas/examples/crop-monitoring" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Precision Agriculture</h5>
+                    <p class="card-text">Variable-rate application of inputs based on field variability.</p>
+                    <a href="/agriverse-caas/examples/precision-agriculture" class="btn btn-outline-primary">View Example</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

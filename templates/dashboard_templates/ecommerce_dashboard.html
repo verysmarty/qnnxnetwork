@@ -1,0 +1,561 @@
+{% extends 'base.html' %}
+
+{% block title %}Enhanced E-commerce | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-5 mb-3">Enhanced E-commerce Services</h1>
+            <p class="lead">Comprehensive e-commerce solutions to help businesses grow their online presence and streamline operations.</p>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i> Our enhanced e-commerce platform provides a complete suite of tools to create, manage, and scale your online business across multiple channels.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Key Features -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card shadow-sm border-0 bg-secondary bg-opacity-25">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Key Features</h3>
+                    <div class="row g-4">
+                        <!-- Multi-channel Integration -->
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-network-wired fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">Multi-channel Integration</h5>
+                                    <p class="card-text small">Manage products, inventory, and orders across multiple sales channels from a single dashboard.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 text-center">
+                                    <a href="#multi-channel" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Subscription Management -->
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-sync fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">Subscription Management</h5>
+                                    <p class="card-text small">Create and manage subscription products with flexible billing options and automated renewals.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 text-center">
+                                    <a href="#subscriptions" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Recommendation Engine -->
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-lightbulb fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">Smart Recommendations</h5>
+                                    <p class="card-text small">Boost sales with AI-powered product recommendations tailored to each customer's preferences.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 text-center">
+                                    <a href="#recommendations" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Commerce -->
+                        <div class="col-md-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <div class="mb-3">
+                                        <i class="fas fa-share-alt fa-3x text-primary"></i>
+                                    </div>
+                                    <h5 class="card-title">Social Commerce</h5>
+                                    <p class="card-text small">Turn social media followers into customers with integrated shopping experiences on popular platforms.</p>
+                                </div>
+                                <div class="card-footer bg-transparent border-0 text-center">
+                                    <a href="#social" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Multi-channel Integration -->
+    <div class="row mb-5" id="multi-channel">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">Multi-channel Integration</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4>Seamless Channel Management</h4>
+                            <p>Connect and manage all your sales channels from a single platform, including:</p>
+                            <ul>
+                                <li>Your own online store</li>
+                                <li>Major marketplaces (Amazon, eBay, Etsy, etc.)</li>
+                                <li>Social media shops (Facebook, Instagram)</li>
+                                <li>Physical retail locations</li>
+                                <li>Mobile apps</li>
+                            </ul>
+                            <p>Our powerful synchronization engine ensures your inventory, pricing, and product data stay consistent across all channels.</p>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-primary">Connect Channels</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">Documentation</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5>Channel Performance</h5>
+                                    <canvas id="channelChart" width="400" height="300"></canvas>
+                                    <div class="small text-muted text-center mt-2">Example channel performance metrics</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Subscription Management -->
+    <div class="row mb-5" id="subscriptions">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h3 class="card-title mb-0">Subscription Management</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-secondary bg-opacity-25 mb-4">
+                                <div class="card-body">
+                                    <h5>Subscription Plans</h5>
+                                    <div class="table-responsive">
+                                        <table class="table table-sm">
+                                            <thead>
+                                                <tr>
+                                                    <th>Plan Name</th>
+                                                    <th>Interval</th>
+                                                    <th>Price</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>Basic Monthly</td>
+                                                    <td>Monthly</td>
+                                                    <td>$29.99</td>
+                                                    <td><span class="badge bg-success">Active</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Premium Quarterly</td>
+                                                    <td>Quarterly</td>
+                                                    <td>$79.99</td>
+                                                    <td><span class="badge bg-success">Active</span></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Pro Annual</td>
+                                                    <td>Annual</td>
+                                                    <td>$249.99</td>
+                                                    <td><span class="badge bg-success">Active</span></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-success">Create Subscription Plan</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">Manage Subscribers</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Recurring Revenue Made Easy</h4>
+                            <p>Build sustainable revenue with our flexible subscription management system:</p>
+                            <ul>
+                                <li>Multiple billing intervals (daily, weekly, monthly, annual, etc.)</li>
+                                <li>Free trial periods with automatic conversion</li>
+                                <li>Setup fees and custom pricing options</li>
+                                <li>Automatic renewals and payment processing</li>
+                                <li>Customer self-service portal for subscription management</li>
+                                <li>Recovery tools for failed payments</li>
+                                <li>Detailed analytics and subscription health metrics</li>
+                            </ul>
+                            <p>Perfect for subscription boxes, digital content, SaaS products, or any recurring service.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Smart Recommendations -->
+    <div class="row mb-5" id="recommendations">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">Smart Recommendation Engine</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <h4>Personalized Shopping Experiences</h4>
+                            <p>Boost sales by showing customers products they'll love with our AI-powered recommendation engine:</p>
+                            <ul>
+                                <li>Personalized product recommendations based on browsing and purchase history</li>
+                                <li>Similar product suggestions ("Customers also viewed")</li>
+                                <li>Complementary product recommendations ("Frequently bought together")</li>
+                                <li>Upsell and cross-sell opportunities</li>
+                                <li>Category-based recommendations</li>
+                                <li>Recently viewed items</li>
+                            </ul>
+                            <p>Our engine continuously learns from customer interactions to improve recommendation accuracy over time.</p>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-info text-white">Configure Recommendations</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">View Performance</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-secondary bg-opacity-25">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Recommendation Preview</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <h6 class="small text-muted">Based on your recent view of "Premium Organic Coffee"</h6>
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <div class="card">
+                                                    <div class="card-body p-2 text-center">
+                                                        <img src="https://via.placeholder.com/80" class="mb-2" alt="Product">
+                                                        <p class="small mb-0">Coffee Grinder</p>
+                                                        <p class="small text-success">$39.99</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="card">
+                                                    <div class="card-body p-2 text-center">
+                                                        <img src="https://via.placeholder.com/80" class="mb-2" alt="Product">
+                                                        <p class="small mb-0">French Press</p>
+                                                        <p class="small text-success">$24.99</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h6 class="small text-muted">Frequently Bought Together</h6>
+                                        <div class="row g-2">
+                                            <div class="col-6">
+                                                <div class="card">
+                                                    <div class="card-body p-2 text-center">
+                                                        <img src="https://via.placeholder.com/80" class="mb-2" alt="Product">
+                                                        <p class="small mb-0">Coffee Filters</p>
+                                                        <p class="small text-success">$9.99</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="card">
+                                                    <div class="card-body p-2 text-center">
+                                                        <img src="https://via.placeholder.com/80" class="mb-2" alt="Product">
+                                                        <p class="small mb-0">Coffee Mug Set</p>
+                                                        <p class="small text-success">$19.99</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Social Commerce -->
+    <div class="row mb-5" id="social">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-purple text-white" style="background-color: #6f42c1;">
+                    <h3 class="card-title mb-0">Social Commerce</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-7">
+                            <h4>Turn Social Media Into Sales Channels</h4>
+                            <p>Connect with customers where they already spend their time with our social commerce solutions:</p>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <div class="card bg-secondary bg-opacity-25 h-100">
+                                        <div class="card-body">
+                                            <h5 class="h6">Social Media Integration</h5>
+                                            <ul class="small ps-3">
+                                                <li>Instagram Shopping</li>
+                                                <li>Facebook Shop</li>
+                                                <li>Pinterest Product Pins</li>
+                                                <li>TikTok Shopping</li>
+                                                <li>YouTube Product Tags</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="card bg-secondary bg-opacity-25 h-100">
+                                        <div class="card-body">
+                                            <h5 class="h6">Shoppable Content</h5>
+                                            <ul class="small ps-3">
+                                                <li>Tag products in posts</li>
+                                                <li>Shoppable stories</li>
+                                                <li>Live shopping streams</li>
+                                                <li>User-generated content</li>
+                                                <li>Influencer collaborations</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <p>Our platform synchronizes your product catalog with social platforms and provides analytics to track performance across all channels.</p>
+                            <div class="mt-4">
+                                <a href="#" class="btn text-white" style="background-color: #6f42c1;">Connect Social Accounts</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">View Social Analytics</a>
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="card mb-3">
+                                <div class="card-body text-center p-2">
+                                    <div class="mb-2">
+                                        <i class="fab fa-instagram fa-2x text-danger me-2"></i>
+                                        <span>Instagram Shopping Post Example</span>
+                                    </div>
+                                    <div class="position-relative">
+                                        <img src="https://via.placeholder.com/400x300" class="img-fluid rounded" alt="Instagram Post">
+                                        <div class="position-absolute" style="top: 55%; left: 35%;">
+                                            <span class="badge bg-secondary bg-opacity-25 text-dark">View Product</span>
+                                        </div>
+                                        <div class="position-absolute" style="top: 70%; left: 60%;">
+                                            <span class="badge bg-secondary bg-opacity-25 text-dark">Shop Now</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card bg-secondary bg-opacity-25">
+                                <div class="card-body p-3">
+                                    <h6>Social Commerce Stats</h6>
+                                    <div class="small mb-2">
+                                        <span class="text-muted">Average Conversion Rate:</span>
+                                        <span class="float-end fw-bold">4.2%</span>
+                                    </div>
+                                    <div class="small mb-2">
+                                        <span class="text-muted">CTR from Social Posts:</span>
+                                        <span class="float-end fw-bold">5.7%</span>
+                                    </div>
+                                    <div class="small">
+                                        <span class="text-muted">Social Revenue:</span>
+                                        <span class="float-end fw-bold">$1,245 this month</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Voice Commerce -->
+    <div class="row mb-5" id="voice">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h3 class="card-title mb-0">Voice Commerce</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-6">
+                            <img src="https://via.placeholder.com/500x300" class="img-fluid rounded" alt="Voice Commerce">
+                        </div>
+                        <div class="col-md-6">
+                            <h4>The Future of Shopping is Voice-Enabled</h4>
+                            <p>Tap into the growing market of voice-enabled shopping with our voice commerce solutions:</p>
+                            <ul>
+                                <li>Integration with smart assistants (Alexa, Google Assistant, Siri)</li>
+                                <li>Voice search optimization for your products</li>
+                                <li>Voice-enabled shopping carts and checkout</li>
+                                <li>Natural language processing for complex product queries</li>
+                                <li>Voice-based product recommendations</li>
+                            </ul>
+                            <p>Get ahead of competitors by making your store accessible through the fastest growing shopping interface.</p>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-danger">Enable Voice Commerce</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">Documentation</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Advanced Analytics -->
+    <div class="row mb-5" id="analytics">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white">
+                    <h3 class="card-title mb-0">Advanced Analytics</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Data-Driven Decision Making</h4>
+                            <p>Gain deep insights into your e-commerce performance with comprehensive analytics:</p>
+                            <ul>
+                                <li>Real-time sales and revenue tracking</li>
+                                <li>Customer acquisition and retention metrics</li>
+                                <li>Detailed conversion funnel analysis</li>
+                                <li>Shopping cart abandonment insights</li>
+                                <li>Product performance metrics</li>
+                                <li>Channel performance comparison</li>
+                                <li>Customer segmentation analytics</li>
+                                <li>Custom report builder</li>
+                            </ul>
+                            <p>Our intuitive dashboards make it easy to identify trends, spot opportunities, and optimize your e-commerce operations.</p>
+                            <div class="mt-4">
+                                <a href="#" class="btn btn-dark">View Analytics Dashboard</a>
+                                <a href="#" class="btn btn-outline-secondary ms-2">Setup Alerts</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-secondary bg-opacity-25 mb-3">
+                                <div class="card-body">
+                                    <h5 class="h6">Revenue by Channel</h5>
+                                    <canvas id="revenueChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                            <div class="card bg-secondary bg-opacity-25">
+                                <div class="card-body">
+                                    <h5 class="h6">Customer Journey</h5>
+                                    <div class="d-flex justify-content-between text-center">
+                                        <div>
+                                            <h3 class="mb-0">12,450</h3>
+                                            <small class="text-muted">Visitors</small>
+                                        </div>
+                                        <div>
+                                            <h3 class="mb-0">3,215</h3>
+                                            <small class="text-muted">Product Views</small>
+                                        </div>
+                                        <div>
+                                            <h3 class="mb-0">1,078</h3>
+                                            <small class="text-muted">Add to Cart</small>
+                                        </div>
+                                        <div>
+                                            <h3 class="mb-0">532</h3>
+                                            <small class="text-muted">Purchases</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Get Started -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body text-center py-5">
+                    <h2 class="card-title mb-3">Ready to Transform Your E-commerce Experience?</h2>
+                    <p class="lead">Get started with our comprehensive e-commerce capabilities today.</p>
+                    <div class="mt-4">
+                        <a href="#" class="btn btn-light btn-lg me-2">Get Started</a>
+                        <a href="#" class="btn btn-outline-light btn-lg">Schedule Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Sample chart data - This would be replaced with real data in production
+document.addEventListener('DOMContentLoaded', function() {
+    // Channel Performance Chart
+    if (document.getElementById('channelChart')) {
+        const channelCtx = document.getElementById('channelChart').getContext('2d');
+        new Chart(channelCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Your Store', 'Amazon', 'eBay', 'Facebook', 'Instagram'],
+                datasets: [{
+                    label: 'Sales ($)',
+                    data: [12000, 8500, 5200, 3800, 2100],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 153, 0, 0.5)',
+                        'rgba(220, 53, 69, 0.5)',
+                        'rgba(59, 89, 152, 0.5)',
+                        'rgba(195, 42, 163, 0.5)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 153, 0, 1)',
+                        'rgba(220, 53, 69, 1)',
+                        'rgba(59, 89, 152, 1)',
+                        'rgba(195, 42, 163, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    }
+    
+    // Revenue Chart
+    if (document.getElementById('revenueChart')) {
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Your Store', 'Marketplaces', 'Social Media', 'Voice Commerce'],
+                datasets: [{
+                    data: [45, 30, 20, 5],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(255, 153, 0, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(220, 53, 69, 0.7)'
+                    ],
+                    borderWidth: 1
+                }]
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

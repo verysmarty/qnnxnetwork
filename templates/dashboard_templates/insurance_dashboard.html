@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Shipment Insurance{% endblock %}
+{% block dashboard_header %}Shipment Insurance Dashboard{% endblock %}
+{% block dashboard_description %}Manage shipment insurance policies and claims for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#policies" class="list-group-item list-group-item-action">Insurance Policies</a>
+<a href="#providers" class="list-group-item list-group-item-action">Insurance Providers</a>
+<a href="#claims" class="list-group-item list-group-item-action">Claims Processing</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Get Quote</button>
+  <button class="btn btn-outline-success btn-sm">File Claim</button>
+  <button class="btn btn-outline-info btn-sm">Policy Status</button>
+</div>
+{% endblock %}

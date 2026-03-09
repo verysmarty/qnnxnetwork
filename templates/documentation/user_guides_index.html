@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+
+{% block title %}User Guides - Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active">User Guides</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 mb-3"><i data-feather="users" class="me-3"></i>User Guides</h1>
+            <p class="lead text-muted">Comprehensive guides for using the Qnnex Platform and its domain integrations</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i data-feather="sun" class="me-2"></i>Agriverse User Guide</h5>
+                </div>
+                <div class="card-body">
+                    <p>Complete guide to using the Agriverse CaaS platform for agricultural technology solutions.</p>
+                    <ul>
+                        <li>Satellite imagery analysis</li>
+                        <li>Crop health monitoring</li>
+                        <li>Weather intelligence</li>
+                        <li>Agricultural AI capabilities</li>
+                    </ul>
+                    <a href="/docs/user-guides/agriverse" class="btn btn-success">View Guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i data-feather="heart" class="me-2"></i>Health Tech User Guide</h5>
+                </div>
+                <div class="card-body">
+                    <p>Guide for implementing and using Health Tech CaaS capabilities in healthcare applications.</p>
+                    <ul>
+                        <li>Telemedicine services</li>
+                        <li>Medical records management</li>
+                        <li>Remote patient monitoring</li>
+                        <li>Healthcare analytics</li>
+                    </ul>
+                    <a href="/docs/user-guides/health-tech" class="btn btn-danger">View Guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i data-feather="briefcase" class="me-2"></i>Business Digitization User Guide</h5>
+                </div>
+                <div class="card-body">
+                    <p>Guide for businesses adopting digital transformation through the Qnnex platform.</p>
+                    <ul>
+                        <li>E-commerce integration</li>
+                        <li>Digital payments setup</li>
+                        <li>Business analytics</li>
+                        <li>CRM integration</li>
+                    </ul>
+                    <a href="/docs/user-guides/business-digitization" class="btn btn-warning">View Guide</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i data-feather="home" class="me-2"></i>Urban & Cleantech User Guide</h5>
+                </div>
+                <div class="card-body">
+                    <p>Guide for implementing smart city and clean technology solutions.</p>
+                    <ul>
+                        <li>Smart city infrastructure</li>
+                        <li>Clean energy integration</li>
+                        <li>Environmental monitoring</li>
+                        <li>Sustainable solutions</li>
+                    </ul>
+                    <a href="/docs/urban-cleantech/user-guide" class="btn btn-info">View Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="code" class="me-2"></i>Platform Guides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <a href="/qap-ui" class="btn btn-outline-primary w-100">
+                                <i data-feather="shopping-bag" class="me-2"></i>QAP Implementation Guide
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/qpp-ui" class="btn btn-outline-primary w-100">
+                                <i data-feather="package" class="me-2"></i>QPP Implementation Guide
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/registry-ui" class="btn btn-outline-primary w-100">
+                                <i data-feather="database" class="me-2"></i>Registry Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="/documentation" class="btn btn-primary">
+                <i data-feather="arrow-left" class="me-2"></i>Back to Documentation
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends 'layout.html' %}
+
+{% block title %}RAAST Payment - {{ product_name }}{% endblock %}
+
+{% block head %}
+<style>
+  .payment-header {
+    padding: 2rem 0;
+    text-align: center;
+    border-bottom: 1px solid var(--bs-border-color);
+    margin-bottom: 2rem;
+  }
+  
+  .checkout-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .card-title-icon {
+    background-color: var(--bs-primary);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 10px;
+  }
+  
+  .amount-display {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 1.5rem 0;
+  }
+  
+  .currency-code {
+    font-size: 1rem;
+    color: var(--bs-secondary);
+    margin-right: 0.5rem;
+  }
+  
+  .bank-logo {
+    max-height: 40px;
+    max-width: 80px;
+    margin-right: 10px;
+  }
+  
+  /* RAAST Colors */
+  .raast-primary {
+    color: #164194;
+  }
+  
+  .raast-secondary {
+    color: #ed1c24;
+  }
+  
+  .btn-raast {
+    background-color: #164194;
+    border-color: #164194;
+  }
+  
+  .btn-raast:hover {
+    background-color: #0d316e;
+    border-color: #0d316e;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="checkout-container">
+    <div class="payment-header">
+      <div class="logo mb-3">
+        <h2 class="mb-0">
+          <span class="raast-primary">RAAST</span>
+          <span class="raast-secondary">Pay</span>
+        </h2>
+        <div class="text-muted small">Pakistan's Instant Payment System</div>
+      </div>
+      <h4>{{ product_name }}</h4>
+      <p class="text-muted mb-0">{{ product_description }}</p>
+    </div>
+    
+    <div class="amount-display">
+      <span class="currency-code">PKR</span>{{ amount }}
+    </div>
+    
+    <div class="card mb-4">
+      <div class="card-body">
+        <h5 class="card-title">
+          <span class="card-title-icon"><i data-feather="credit-card" class="icon-sm"></i></span>
+          Payment Details
+        </h5>
+        
+        <form id="raast-payment-form" action="/integration/payments/process-raast-payment" method="POST">
+          <input type="hidden" name="product_name" value="{{ product_name }}">
+          <input type="hidden" name="amount" value="{{ amount }}">
+          <input type="hidden" name="currency" value="{{ currency }}">
+          
+          <div class="mb-3">
+            <label for="account_title" class="form-label">Account Title</label>
+            <input type="text" class="form-control" id="account_title" name="account_title" required placeholder="Enter account holder name">
+          </div>
+          
+          <div class="mb-3">
+            <label for="iban" class="form-label">IBAN Number</label>
+            <input type="text" class="form-control" id="iban" name="iban" required placeholder="PK36SCBL0000001123456702" pattern="PK[0-9]{2}[A-Z]{4}[A-Z0-9]{16}">
+            <div class="form-text">Enter your 24-character IBAN starting with PK</div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="bank_name" class="form-label">Bank Name</label>
+            <select class="form-select" id="bank_name" name="bank_name" required>
+              <option value="" selected disabled>Select your bank</option>
+              <option value="Allied Bank">Allied Bank</option>
+              <option value="Askari Bank">Askari Bank</option>
+              <option value="Bank Al Habib">Bank Al Habib</option>
+              <option value="Bank Alfalah">Bank Alfalah</option>
+              <option value="Bank of Punjab">Bank of Punjab</option>
+              <option value="Bank of Khyber">Bank of Khyber</option>
+              <option value="Dubai Islamic Bank">Dubai Islamic Bank</option>
+              <option value="Faysal Bank">Faysal Bank</option>
+              <option value="Habib Bank Limited">Habib Bank Limited</option>
+              <option value="Habib Metropolitan Bank">Habib Metropolitan Bank</option>
+              <option value="JS Bank">JS Bank</option>
+              <option value="MCB Bank">MCB Bank</option>
+              <option value="Meezan Bank">Meezan Bank</option>
+              <option value="National Bank">National Bank</option>
+              <option value="Soneri Bank">Soneri Bank</option>
+              <option value="Standard Chartered Bank">Standard Chartered Bank</option>
+              <option value="United Bank Limited">United Bank Limited</option>
+            </select>
+          </div>
+          
+          <div class="mb-4">
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="terms_agreement" required>
+              <label class="form-check-label" for="terms_agreement">
+                I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">terms and conditions</a>
+              </label>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-raast btn-lg w-100 text-white">
+            <i data-feather="arrow-right" class="icon-sm me-2"></i> Proceed to Pay
+          </button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="text-center mb-4">
+      <div class="mb-2">Secured by</div>
+      <div class="d-flex justify-content-center">
+        <div class="px-2">
+          <i data-feather="lock" class="text-success"></i>
+          <span class="small ms-1">SSL Secure</span>
+        </div>
+        <div class="px-2">
+          <i data-feather="shield" class="text-success"></i>
+          <span class="small ms-1">SBP Regulated</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mb-4">
+      <a href="#" onclick="history.back(); return false;" class="btn btn-link">Cancel and return</a>
+    </div>
+  </div>
+</div>
+
+<!-- Terms and Conditions Modal -->
+<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="termsModalLabel">RAAST Payment Terms & Conditions</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <h6>1. Introduction</h6>
+        <p>These terms and conditions govern your use of the RAAST payment system through our platform. By using our RAAST payment services, you agree to these terms.</p>
+        
+        <h6>2. Payment Authorization</h6>
+        <p>By initiating a RAAST payment, you authorize us to transmit your payment information to the relevant banking institutions and to debit your account for the amount specified.</p>
+        
+        <h6>3. Security and Data Privacy</h6>
+        <p>We implement security measures to protect your financial information. Your data will be processed in accordance with our Privacy Policy and applicable laws in Pakistan.</p>
+        
+        <h6>4. Refunds and Cancellations</h6>
+        <p>Refund policies are determined by the merchant. Once a RAAST payment is processed, cancellations may not be possible as funds are transferred immediately.</p>
+        
+        <h6>5. Limitations of Liability</h6>
+        <p>We are not liable for issues arising from incorrect information provided by you, bank processing errors, or system downtime due to maintenance or technical issues.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Format IBAN as user types
+    const ibanInput = document.getElementById('iban');
+    ibanInput.addEventListener('input', function(e) {
+      let value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '');
+      
+      if (value.length > 24) {
+        value = value.slice(0, 24);
+      }
+      
+      // Add PK prefix if not present
+      if (value.length > 0 && !value.startsWith('PK')) {
+        if (!value.startsWith('P')) {
+          value = 'PK' + value;
+        } else if (!value.startsWith('PK')) {
+          value = 'PK' + value.slice(1);
+        }
+      }
+      
+      e.target.value = value;
+    });
+  });
+</script>
+{% endblock %}

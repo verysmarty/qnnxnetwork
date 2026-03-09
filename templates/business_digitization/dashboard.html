@@ -1,0 +1,496 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization Capability as a Service | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Business Digitization <span class="text-primary">CaaS</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Status: Online</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Available Capabilities</h5>
+                    <h2 class="display-4 mb-0 text-primary">12</h2>
+                    <p class="text-muted small">Active and ready to deploy</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Active Integrations</h5>
+                    <h2 class="display-4 mb-0 text-success">37</h2>
+                    <p class="text-muted small">Live integrations</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-success">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">API Requests</h5>
+                    <h2 class="display-4 mb-0 text-info">168K</h2>
+                    <p class="text-muted small">Last 30 days</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-info">Analytics</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Success Rate</h5>
+                    <h2 class="display-4 mb-0 text-warning">99.8%</h2>
+                    <p class="text-muted small">Overall performance</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-warning">Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Row -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Access</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="/business-digitization/capabilities" class="btn btn-primary w-100 d-flex align-items-center justify-content-between">
+                                <span>Capabilities</span>
+                                <i class="fas fa-cubes"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/business-digitization/integrations" class="btn btn-success w-100 d-flex align-items-center justify-content-between">
+                                <span>Integrations</span>
+                                <i class="fas fa-plug"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/business-digitization/api-keys" class="btn btn-info w-100 d-flex align-items-center justify-content-between">
+                                <span>API Keys</span>
+                                <i class="fas fa-key"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/business-digitization/documentation" class="btn btn-dark w-100 d-flex align-items-center justify-content-between">
+                                <span>Documentation</span>
+                                <i class="fas fa-book"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Capabilities -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Business Digitization Capabilities</h5>
+                    <a href="/business-digitization/capabilities/create" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i> Create Capability
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-primary rounded-circle">
+                                            <i class="fas fa-chart-line text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Business Intelligence</h5>
+                                    </div>
+                                    <p class="card-text">Advanced analytics and data visualization tools for informed decision-making based on business metrics.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 8 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-success rounded-circle">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Process Automation</h5>
+                                    </div>
+                                    <p class="card-text">Automated workflows and business process management to streamline operations and reduce manual tasks.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 12 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.7% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-success">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-info rounded-circle">
+                                            <i class="fas fa-store text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">E-commerce Solutions</h5>
+                                    </div>
+                                    <p class="card-text">Complete digital storefront with multi-channel selling, inventory management, and payment processing.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 15 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-info">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-warning rounded-circle">
+                                            <i class="fas fa-users-cog text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">CRM Integration</h5>
+                                    </div>
+                                    <p class="card-text">Seamless customer relationship management tools for improved customer acquisition and retention.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 9 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.8% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-warning">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-danger rounded-circle">
+                                            <i class="fas fa-chart-pie text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Digital Marketing</h5>
+                                    </div>
+                                    <p class="card-text">Integrated digital marketing tools for campaign management, analytics, and multi-channel outreach.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 11 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.6% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-danger">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-dark rounded-circle">
+                                            <i class="fas fa-shield-alt text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Cybersecurity</h5>
+                                    </div>
+                                    <p class="card-text">Comprehensive security solutions for data protection, compliance, and threat prevention for businesses.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 7 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 100% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-dark">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="/business-digitization/capabilities" class="btn btn-outline-primary">View All Capabilities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Integrations Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Integrations</h5>
+                    <a href="/business-digitization/integrations" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Requests (24h)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Acme Corp Analytics</td>
+                                    <td>Business Intelligence</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-21</td>
+                                    <td>12,458</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary">View</button>
+                                            <button class="btn btn-outline-secondary">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>GlobalTrade E-commerce</td>
+                                    <td>E-commerce Solutions</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-22</td>
+                                    <td>9,127</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary">View</button>
+                                            <button class="btn btn-outline-secondary">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TechFirm Automation</td>
+                                    <td>Process Automation</td>
+                                    <td><span class="badge bg-warning">Maintenance</span></td>
+                                    <td>2025-04-23</td>
+                                    <td>5,841</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary">View</button>
+                                            <button class="btn btn-outline-secondary">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Nexus Marketing Suite</td>
+                                    <td>Digital Marketing</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-24</td>
+                                    <td>7,632</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary">View</button>
+                                            <button class="btn btn-outline-secondary">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>FinSecure Protection</td>
+                                    <td>Cybersecurity</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-25</td>
+                                    <td>6,213</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <button class="btn btn-outline-primary">View</button>
+                                            <button class="btn btn-outline-secondary">Edit</button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources and Documentation -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/business-digitization/documentation/guides/user-guide" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-book me-2 text-primary"></i>
+                                User Guide
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/documentation/guides/developer-guide" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-code me-2 text-success"></i>
+                                Developer Guide
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/documentation/presentations" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-file-powerpoint me-2 text-danger"></i>
+                                Presentations
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/documentation/api-reference" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-file-code me-2 text-info"></i>
+                                API Reference
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/documentation/case-studies" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-briefcase me-2 text-warning"></i>
+                                Case Studies
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Support & Community</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/business-digitization/support" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-headset me-2 text-primary"></i>
+                                Technical Support
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/community" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-users me-2 text-success"></i>
+                                Community Forum
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/training" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-graduation-cap me-2 text-info"></i>
+                                Training Resources
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/events" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-calendar-alt me-2 text-danger"></i>
+                                Upcoming Events
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                        <a href="/business-digitization/news" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-newspaper me-2 text-dark"></i>
+                                Latest News
+                            </div>
+                            <i class="fas fa-chevron-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Usage Chart
+    const usageCtx = document.getElementById('usageChart').getContext('2d');
+    new Chart(usageCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [
+                {
+                    label: 'API Requests (Millions)',
+                    data: [1.2, 1.8, 2.3, 2.5, 3.1, 3.8, 4.2, 4.9, 5.3, 5.8, 6.2, 6.8],
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Active Integrations',
+                    data: [5, 8, 12, 15, 18, 22, 25, 28, 31, 34, 36, 39],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Platform Growth 2025'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

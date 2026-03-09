@@ -1,0 +1,672 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5">
+        <h1>Qnnex Platform Implementation</h1>
+        <p class="lead">A high-performance, open-source framework for creating decentralized commerce networks</p>
+        <p class="text-muted">Connecting buyers and sellers seamlessly across domains with 30,000+ TPS capability</p>
+        <div class="badge bg-info text-white mb-2">NEW</div> <span class="small text-light">Multi-domain inheritance, API gateway & management, and enhanced security</span>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i data-feather="shopping-bag" class="mb-3" style="width: 48px; height: 48px;"></i>
+                <h5 class="card-title">QAP (Qnnex Application Platform)</h5>
+                <p class="card-text">The consumer-facing component of the Qnnex Platform. QAP initiates search, select, init, and confirm requests to one or more QPPs.</p>
+                <a href="/qap-ui" class="btn btn-primary">Go to QAP</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i data-feather="package" class="mb-3" style="width: 48px; height: 48px;"></i>
+                <h5 class="card-title">QPP (Qnnex Provider Platform)</h5>
+                <p class="card-text">The provider-facing component of the Qnnex Platform. QPP responds to requests from QAPs with catalogs, quotes, and order confirmations.</p>
+                <a href="/qpp-ui" class="btn btn-primary">Go to QPP</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <i data-feather="database" class="mb-3" style="width: 48px; height: 48px;"></i>
+                <h5 class="card-title">Registry</h5>
+                <p class="card-text">The registry component manages network participants. QAPs and QPPs register themselves with the registry and discover each other through it.</p>
+                <div class="badge bg-info text-white mb-1">NEW</div> <span class="small">Advanced domain management</span>
+                <a href="/registry-ui" class="btn btn-primary mt-2">Go to Registry</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Advanced Integration Services</h5>
+                <a href="/integration" class="btn btn-sm btn-outline-primary">Explore All Integrations</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="bar-chart-2" class="me-3" style="width: 28px; height: 28px; color: #3498db;"></i>
+                                    <h6 class="mb-0">Business Intelligence</h6>
+                                </div>
+                                <p class="card-text small">Transaction analytics, network performance metrics, domain-specific insights</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="cpu" class="me-3" style="width: 28px; height: 28px; color: #9b59b6;"></i>
+                                    <h6 class="mb-0">Machine Learning</h6>
+                                </div>
+                                <p class="card-text small">Demand forecasting, price optimization, personalized recommendations</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="message-circle" class="me-3" style="width: 28px; height: 28px; color: #2ecc71;"></i>
+                                    <h6 class="mb-0">NLP Engine</h6>
+                                </div>
+                                <p class="card-text small">Sentiment analysis, conversational interfaces, text classification</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="link" class="me-3" style="width: 28px; height: 28px; color: #f39c12;"></i>
+                                    <h6 class="mb-0">Blockchain</h6>
+                                </div>
+                                <p class="card-text small">Smart contracts, immutable transaction records, decentralized verification</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="shopping-cart" class="me-3" style="width: 28px; height: 28px; color: #e74c3c;"></i>
+                                    <h6 class="mb-0">E-commerce Store Builder</h6>
+                                </div>
+                                <p class="card-text small">Drag-and-drop interface, template selection, product catalog management</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="credit-card" class="me-3" style="width: 28px; height: 28px; color: #1abc9c;"></i>
+                                    <h6 class="mb-0">Payment Processing</h6>
+                                    <span class="badge bg-info ms-2">Updated</span>
+                                </div>
+                                <p class="card-text small">Stripe integration, multiple payment gateways, digital wallet support, RAAST integration</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="trending-up" class="me-3" style="width: 28px; height: 28px; color: #34495e;"></i>
+                                    <h6 class="mb-0">Credit Scoring</h6>
+                                </div>
+                                <p class="card-text small">AI-based scoring for buyers and sellers, transaction risk evaluation</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="dollar-sign" class="me-3" style="width: 28px; height: 28px; color: #16a085;"></i>
+                                    <h6 class="mb-0">Lending Platform</h6>
+                                </div>
+                                <p class="card-text small">Multiple lending partners, loan application processing, rate comparison</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="layers" class="me-3" style="width: 28px; height: 28px; color: #3498db;"></i>
+                                    <h6 class="mb-0">API Gateway & Management</h6>
+                                    <span class="badge bg-info ms-2">New</span>
+                                </div>
+                                <p class="card-text small">Centralized API management, usage analytics, authentication & authorization</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 bg-light">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <i data-feather="truck" class="me-3" style="width: 28px; height: 28px; color: #e67e22;"></i>
+                                    <h6 class="mb-0">Supply Chain Management</h6>
+                                    <span class="badge bg-info ms-2">New</span>
+                                </div>
+                                <p class="card-text small">Inventory tracking, logistics optimization, multi-level supplier management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if featured_blogs %}
+{% include "index_blog_section.html" %}
+{% endif %}
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Agriverse CaaS <span class="badge bg-success ms-2">Flagship Feature</span> <span class="badge bg-info ms-1">Updated</span></h5>
+                <a href="/agriverse-caas" class="btn btn-sm btn-outline-success">Explore Agriverse CaaS</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="eye" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                            <h5 class="mt-2">Satellite Imagery Analysis</h5>
+                            <p class="text-muted small">Advanced processing of multi-spectral imagery for agricultural insights</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> NDVI/EVI vegetation indices</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Crop health assessment</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> Field boundary detection</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Zoning for variable rate applications</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="cpu" style="width: 48px; height: 48px; color: #3498db;"></i>
+                            <h5 class="mt-2">Agricultural AI</h5>
+                            <p class="text-muted small">Machine learning models specialized for agricultural applications</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Crop disease detection</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Yield prediction</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Weed detection</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Pest risk assessment</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="cloud" style="width: 48px; height: 48px; color: #9b59b6;"></i>
+                            <h5 class="mt-2">Weather Intelligence</h5>
+                            <p class="text-muted small">Agricultural weather forecasting and analysis</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Field-specific forecasts</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Growing degree days</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Frost risk assessment</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Drought monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="zap" style="width: 24px; height: 24px; color: #f39c12;" class="me-3"></i>
+                            <h6 class="mb-0">Capability as a Service (CaaS) Model</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Access agricultural technology capabilities through standardized APIs without building complex infrastructure. Modular, scalable, and cost-efficient.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="lock" style="width: 24px; height: 24px; color: #e74c3c;" class="me-3"></i>
+                            <h6 class="mb-0">Qnnex Integration</h6>
+                            <span class="badge bg-info ms-2">Enhanced</span>
+                        </div>
+                        <p class="text-muted small ps-5">Seamless discovery and consumption of agricultural capabilities through the Qnnex network with industry-standard authentication and security.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Health Tech CaaS <span class="badge bg-primary ms-2">Flagship Feature</span> <span class="badge bg-info ms-1">Updated</span></h5>
+                <a href="/integration/health-tech" class="btn btn-sm btn-outline-primary">Explore Health Tech CaaS</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="image" style="width: 48px; height: 48px; color: #e74c3c;"></i>
+                            <h5 class="mt-2">Medical Imaging AI</h5>
+                            <p class="text-muted small">Advanced image analysis for improved diagnostic accuracy</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> X-ray analysis</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> MRI segmentation</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Anomaly detection</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Multi-modal fusion</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="heart" style="width: 48px; height: 48px; color: #3498db;"></i>
+                            <h5 class="mt-2">Remote Monitoring</h5>
+                            <p class="text-muted small">Connected health solutions for continuous patient care</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Vital signs tracking</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Medication adherence</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Symptom reporting</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Alert escalation</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="video" style="width: 48px; height: 48px; color: #9b59b6;"></i>
+                            <h5 class="mt-2">Telehealth Services</h5>
+                            <p class="text-muted small">Secure virtual care delivery infrastructure</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Video consultation</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Appointment scheduling</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Digital prescriptions</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-primary me-2"></i> <span class="badge bg-info me-1">New</span> Provider networks</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="shield" style="width: 24px; height: 24px; color: #2ecc71;" class="me-3"></i>
+                            <h6 class="mb-0">HIPAA-Compliant Data Exchange</h6>
+                            <span class="badge bg-info ms-2">Enhanced</span>
+                        </div>
+                        <p class="text-muted small ps-5">Industry-standard security with end-to-end encryption, granular access controls, and comprehensive audit trails for healthcare data compliance.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="database" style="width: 24px; height: 24px; color: #f39c12;" class="me-3"></i>
+                            <h6 class="mb-0">Health Analytics Platform</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Advanced healthcare data processing with machine learning models, predictive analytics, and population health insights for better decision making.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Business Digitization CaaS <span class="badge bg-warning text-dark ms-2">Flagship Feature</span> <span class="badge bg-info ms-1">NEW</span></h5>
+                <a href="/integration/business-digitization" class="btn btn-sm btn-outline-warning">Explore Business Digitization CaaS</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="shopping-cart" style="width: 48px; height: 48px; color: #f39c12;"></i>
+                            <h5 class="mt-2">E-commerce Suite</h5>
+                            <p class="text-muted small">Complete online business presence with advanced selling tools</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Multi-channel integration</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Product recommendations</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Social commerce</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Inventory management</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="trending-up" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                            <h5 class="mt-2">Business Intelligence</h5>
+                            <p class="text-muted small">Data-driven insights for strategic decision making</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Customer analytics</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Predictive forecasting</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Performance dashboards</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Competitive analysis</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="link" style="width: 48px; height: 48px; color: #3498db;"></i>
+                            <h5 class="mt-2">Supply Chain Management</h5>
+                            <p class="text-muted small">End-to-end visibility and optimization</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Supplier integration</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Logistics tracking</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Inventory forecasting</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-warning me-2"></i> <span class="badge bg-info me-1">New</span> Blockchain verification</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="dollar-sign" style="width: 24px; height: 24px; color: #9b59b6;" class="me-3"></i>
+                            <h6 class="mb-0">Financial Services Integration</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Seamless access to payment processing, credit facilities, and financial analytics through standardized APIs, enabling businesses to enhance financial operations.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="server" style="width: 24px; height: 24px; color: #e74c3c;" class="me-3"></i>
+                            <h6 class="mb-0">API Gateway & Management</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Centralized platform for managing all business capability APIs with advanced monitoring, documentation, security controls, and usage analytics.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Urban & Cleantech CaaS <span class="badge bg-success ms-2">Flagship Feature</span> <span class="badge bg-info ms-1">NEW</span></h5>
+                <a href="/integration/urban-cleantech" class="btn btn-sm btn-outline-success">Explore Urban & Cleantech CaaS</a>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="eye" style="width: 48px; height: 48px; color: #3498db;"></i>
+                            <h5 class="mt-2">Computer Vision AI</h5>
+                            <p class="text-muted small">Advanced visual intelligence for urban environments</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Traffic monitoring</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Infrastructure inspection</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Crowd analytics</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Waste management</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="box" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                            <h5 class="mt-2">Digital Twins</h5>
+                            <p class="text-muted small">Virtual models of physical urban environments</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> 3D city modeling</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Urban simulations</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Infrastructure monitoring</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Scenario planning</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center mb-3">
+                            <i data-feather="zap" style="width: 48px; height: 48px; color: #f39c12;"></i>
+                            <h5 class="mt-2">P2P Energy Transactions</h5>
+                            <p class="text-muted small">Peer-to-peer energy trading platform</p>
+                        </div>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Energy marketplace</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Microgrid management</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Renewable integration</li>
+                            <li class="mb-2"><i data-feather="check-circle" class="text-success me-2"></i> <span class="badge bg-info me-1">New</span> Smart contracts</li>
+                        </ul>
+                    </div>
+                </div>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="cpu" style="width: 24px; height: 24px; color: #9b59b6;" class="me-3"></i>
+                            <h6 class="mb-0">IoT Gateway Integration</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Secure connection and management of IoT devices across urban environments with real-time data collection, device management, and edge computing capabilities.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-2">
+                            <i data-feather="layers" style="width: 24px; height: 24px; color: #16a085;" class="me-3"></i>
+                            <h6 class="mb-0">Environmental Monitoring</h6>
+                            <span class="badge bg-info ms-2">New</span>
+                        </div>
+                        <p class="text-muted small ps-5">Comprehensive environmental data collection and analysis for air quality, water resources, noise levels, and carbon emissions with advanced visualization and reporting.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5>Core Features</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled feature-list">
+                            <li><i data-feather="check" class="text-success me-2"></i> Public key infrastructure</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Participant discovery services</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Transaction flow management</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> End-to-end encryption</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Multi-factor authentication</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Comprehensive audit logs</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> <span class="badge bg-info text-white">New</span> Domain inheritance trees</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled feature-list">
+                            <li><i data-feather="check" class="text-success me-2"></i> Multi-domain adaptors</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> SDK packages for developers</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Plugin architecture</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Customizable workflows</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Shipment insurance</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> Domain filtering</li>
+                            <li><i data-feather="check" class="text-success me-2"></i> <span class="badge bg-info text-white">New</span> Context validation levels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header">
+                <h5>Technical Capabilities</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled feature-list">
+                            <li><i data-feather="zap" class="text-warning me-2"></i> 30,000+ TPS processing</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Low-latency communication</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Horizontal scaling</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Geographic distribution</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Interactive visualization</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Transaction flow tracking</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> <span class="badge bg-info text-white">New</span> NestJS migration</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled feature-list">
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Node and link visualization</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Domain-specific insights</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Real-time analytics</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Secure authentication</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Distributed architecture</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> Event-driven communication</li>
+                            <li><i data-feather="zap" class="text-warning me-2"></i> <span class="badge bg-info text-white">New</span> Multi-currency support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>About Qnnex Platform</h5>
+            </div>
+            <div class="card-body">
+                <p>The Qnnex Platform is a decentralized platform that enables commerce between buyers and sellers in any domain through a standardized set of APIs. It is designed to be:</p>
+                <div class="row">
+                    <div class="col-md-3 mb-3 text-center">
+                        <div class="p-3 rounded bg-secondary bg-opacity-25">
+                            <i data-feather="unlock" class="mb-3" style="width: 36px; height: 36px; color: #3498db;"></i>
+                            <h6><strong>Open</strong></h6>
+                            <p class="small">Anyone can implement it without permission</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3 text-center">
+                        <div class="p-3 rounded bg-secondary bg-opacity-25">
+                            <i data-feather="server" class="mb-3" style="width: 36px; height: 36px; color: #e74c3c;"></i>
+                            <h6><strong>Decentralized</strong></h6>
+                            <p class="small">No central platform or intermediary required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3 text-center">
+                        <div class="p-3 rounded bg-secondary bg-opacity-25">
+                            <i data-feather="refresh-cw" class="mb-3" style="width: 36px; height: 36px; color: #2ecc71;"></i>
+                            <h6><strong>Interoperable</strong></h6>
+                            <p class="small">Any QAP can interact with any QPP</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3 text-center">
+                        <div class="p-3 rounded bg-secondary bg-opacity-25">
+                            <i data-feather="globe" class="mb-3" style="width: 36px; height: 36px; color: #9b59b6;"></i>
+                            <h6><strong>Domain-agnostic</strong></h6>
+                            <p class="small">Works across mobility, retail, healthcare, and more</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-3">This implementation follows Qnnex Platform v1.1.0 specifications and includes both core components and advanced integration services to build comprehensive decentralized commerce applications.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Interactive Network Visualization</h5>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p>Explore the Qnnex network with our interactive topology visualization. This tool provides a real-time view of network participants and message flows.</p>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled feature-list">
+                                    <li><i data-feather="activity" class="text-info me-2"></i> Interactive nodes and links</li>
+                                    <li><i data-feather="activity" class="text-info me-2"></i> Animated message flows</li>
+                                    <li><i data-feather="activity" class="text-info me-2"></i> Real-time updates</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled feature-list">
+                                    <li><i data-feather="activity" class="text-info me-2"></i> Participant details on hover</li>
+                                    <li><i data-feather="activity" class="text-info me-2"></i> <span class="badge bg-info text-white">New</span> Domain inheritance tree view</li>
+                                    <li><i data-feather="activity" class="text-info me-2"></i> <span class="badge bg-info text-white">New</span> Enhanced security visualization</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <a href="/network-topology" class="btn btn-outline-primary mt-3">View Network Topology</a>
+                    </div>
+                    <div class="col-md-4">
+                        <img src="{{ url_for('static', filename='images/topology_preview.svg') }}" alt="Network Topology" class="img-fluid rounded shadow-sm">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5>Get Started Now</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-7">
+                        <p>Ready to revolutionize your commerce network? Start implementing the Qnnex Platform today.</p>
+                        <div class="d-flex flex-wrap">
+                            <a href="/download/code" class="btn btn-primary me-2 mb-2">
+                                <i data-feather="download" class="me-1"></i> Download Code</a>
+                            <a href="/download/docs" class="btn btn-outline-primary me-2 mb-2">
+                                <i data-feather="file-text" class="me-1"></i> Documentation</a>
+                            <a href="/download/presentation" class="btn btn-outline-primary me-2 mb-2">
+                                <i data-feather="layers" class="me-1"></i> Presentation Materials</a>
+                            <a href="/download/presentation-pdf" class="btn btn-outline-primary me-2 mb-2">
+                                <i data-feather="file-text" class="me-1"></i> Presentation PDF</a>
+                            <a href="/download/qnnex-pdf" class="btn btn-outline-primary me-2 mb-2">
+                                <i data-feather="file" class="me-1"></i> Technical PDF</a>
+                            <a href="/stripe-checkout" class="btn btn-success mb-2">
+                                <i data-feather="shield" class="me-1"></i> Enterprise License</a>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="card bg-secondary bg-opacity-25">
+                            <div class="card-body">
+                                <h6 class="card-title"><i data-feather="award" class="me-2"></i> Qnnex in Numbers</h6>
+                                <div class="row text-center mt-3">
+                                    <div class="col">
+                                        <h3>30K+</h3>
+                                        <p class="small">Transactions Per Second</p>
+                                    </div>
+                                    <div class="col">
+                                        <h3>20+</h3>
+                                        <p class="small">Domain Integrations</p>
+                                    </div>
+                                    <div class="col">
+                                        <h3>100%</h3>
+                                        <p class="small">Open Source</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

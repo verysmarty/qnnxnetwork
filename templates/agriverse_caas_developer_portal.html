@@ -1,0 +1,370 @@
+{% extends "layout.html" %}
+
+{% block title %}Developer Portal | Agriverse CaaS | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-integration">Agriverse Integration</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Developer Portal</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 mb-3">Developer Portal</h1>
+            <p class="lead">Your central hub for managing, monitoring, and maximizing Agriverse CaaS integrations</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-key me-2"></i>API Management</h5>
+                    <p class="card-text">Manage API keys, access tokens, and permissions for your Agriverse CaaS integrations.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Generate and revoke API keys</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Set API access permissions</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Configure IP restrictions</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Monitor API usage</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/agriverse-caas/developer-portal/api-management" class="btn btn-outline-info w-100">Go to API Management</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-clipboard-data me-2"></i>Dashboard & Analytics</h5>
+                    <p class="card-text">Track API usage, performance metrics, and integration health in real-time.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Request volume monitoring</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Error rate tracking</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Response time analysis</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Usage trending and forecasting</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/agriverse-caas/developer-portal/dashboard" class="btn btn-outline-info w-100">View Your Dashboard</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-gear me-2"></i>Integration Tools</h5>
+                    <p class="card-text">Access SDKs, sample code, and testing tools to accelerate your integration process.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>SDKs for multiple languages</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>API explorer and testing tools</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Sample applications and templates</li>
+                        <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Validation and debugging utilities</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/agriverse-caas/developer-portal/integration-tools" class="btn btn-outline-info w-100">Explore Integration Tools</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-8 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Start Guide</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0 bg-secondary rounded-circle p-3 me-3">
+                                    <h3 class="mb-0">1</h3>
+                                </div>
+                                <div>
+                                    <h5>Create Account</h5>
+                                    <p class="mb-0">Sign up for an Agriverse CaaS developer account</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0 bg-secondary rounded-circle p-3 me-3">
+                                    <h3 class="mb-0">2</h3>
+                                </div>
+                                <div>
+                                    <h5>Choose Capabilities</h5>
+                                    <p class="mb-0">Select the Agriverse capabilities you need</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0 bg-secondary rounded-circle p-3 me-3">
+                                    <h3 class="mb-0">3</h3>
+                                </div>
+                                <div>
+                                    <h5>Generate API Keys</h5>
+                                    <p class="mb-0">Create and configure authentication credentials</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex mb-3">
+                                <div class="flex-shrink-0 bg-secondary rounded-circle p-3 me-3">
+                                    <h3 class="mb-0">4</h3>
+                                </div>
+                                <div>
+                                    <h5>Integrate APIs</h5>
+                                    <p class="mb-0">Use our SDKs and documentation to integrate</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="/agriverse-caas/developer-portal/register" class="btn btn-primary me-2">Create Account</a>
+                        <a href="/docs/agriverse/getting-started" class="btn btn-outline-secondary">View Detailed Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Developer Resources</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="/docs/agriverse/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary d-flex align-items-center">
+                            <i class="bi bi-shield-lock me-3 text-info"></i>
+                            <div>
+                                <h6 class="mb-0">Authentication Guide</h6>
+                                <p class="mb-0 small">Secure your API requests</p>
+                            </div>
+                        </a>
+                        <a href="/docs/agriverse/api-reference" class="list-group-item list-group-item-action bg-dark text-light border-secondary d-flex align-items-center">
+                            <i class="bi bi-file-earmark-code me-3 text-info"></i>
+                            <div>
+                                <h6 class="mb-0">API Reference</h6>
+                                <p class="mb-0 small">Complete API documentation</p>
+                            </div>
+                        </a>
+                        <a href="/docs/agriverse/sdks" class="list-group-item list-group-item-action bg-dark text-light border-secondary d-flex align-items-center">
+                            <i class="bi bi-box me-3 text-info"></i>
+                            <div>
+                                <h6 class="mb-0">SDK Downloads</h6>
+                                <p class="mb-0 small">Client libraries for all languages</p>
+                            </div>
+                        </a>
+                        <a href="/docs/agriverse/integration-examples" class="list-group-item list-group-item-action bg-dark text-light border-secondary d-flex align-items-center">
+                            <i class="bi bi-code-square me-3 text-info"></i>
+                            <div>
+                                <h6 class="mb-0">Code Examples</h6>
+                                <p class="mb-0 small">Sample applications and snippets</p>
+                            </div>
+                        </a>
+                        <a href="/agriverse-caas/changelog" class="list-group-item list-group-item-action bg-dark text-light border-secondary d-flex align-items-center">
+                            <i class="bi bi-journal-text me-3 text-info"></i>
+                            <div>
+                                <h6 class="mb-0">API Changelog</h6>
+                                <p class="mb-0 small">Latest updates and changes</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Featured Integration Examples</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-dark text-light border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Farm Management Dashboard</h5>
+                                    <p class="card-text">A comprehensive React.js dashboard integrating satellite imagery, weather forecasting, and yield prediction APIs.</p>
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-secondary">React.js</span>
+                                        <span class="badge bg-secondary">Node.js</span>
+                                        <span class="badge bg-secondary">Leaflet Maps</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/integration-examples#example1" class="btn btn-sm btn-outline-info">View Example</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-dark text-light border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Mobile Disease Scanner</h5>
+                                    <p class="card-text">A React Native application that uses the Disease Detection API to identify crop diseases from smartphone photos.</p>
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-secondary">React Native</span>
+                                        <span class="badge bg-secondary">Expo</span>
+                                        <span class="badge bg-secondary">Camera API</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/integration-examples#example2" class="btn btn-sm btn-outline-info">View Example</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card bg-dark text-light border-secondary h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Smart Irrigation Controller</h5>
+                                    <p class="card-text">A Raspberry Pi-based irrigation controller that uses the Precision Irrigation API to optimize water usage.</p>
+                                    <div class="d-flex flex-wrap gap-2 mb-3">
+                                        <span class="badge bg-secondary">Python</span>
+                                        <span class="badge bg-secondary">Raspberry Pi</span>
+                                        <span class="badge bg-secondary">IoT Sensors</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/integration-examples#example3" class="btn btn-sm btn-outline-info">View Example</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Developer Community</h5>
+                </div>
+                <div class="card-body">
+                    <p>Join our growing community of Agriverse CaaS developers to share ideas, get help, and collaborate on innovative agricultural technology solutions.</p>
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-people-fill fs-2 me-3 text-info"></i>
+                                <div>
+                                    <h6 class="mb-0">Discussion Forums</h6>
+                                    <p class="mb-0 small">Ask questions and share insights</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-github fs-2 me-3 text-info"></i>
+                                <div>
+                                    <h6 class="mb-0">GitHub Repositories</h6>
+                                    <p class="mb-0 small">Contribute to open-source projects</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-calendar-event fs-2 me-3 text-info"></i>
+                                <div>
+                                    <h6 class="mb-0">Webinars & Events</h6>
+                                    <p class="mb-0 small">Learn from expert developers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-trophy fs-2 me-3 text-info"></i>
+                                <div>
+                                    <h6 class="mb-0">Hackathons</h6>
+                                    <p class="mb-0 small">Build innovative solutions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="/agriverse-caas/community" class="btn btn-outline-primary">Join the Community</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Support & Help</h5>
+                </div>
+                <div class="card-body">
+                    <p>Get the support you need to successfully integrate and use Agriverse CaaS in your applications.</p>
+                    <div class="accordion accordion-flush" id="supportAccordion">
+                        <div class="accordion-item bg-dark text-light border-secondary">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    Technical Documentation
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#supportAccordion">
+                                <div class="accordion-body">
+                                    <p>Access comprehensive technical documentation, including API references, guides, and tutorials in our <a href="/docs/agriverse">Documentation Portal</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark text-light border-secondary">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Developer Support
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#supportAccordion">
+                                <div class="accordion-body">
+                                    <p>Our developer support team is available to help with technical questions and integration challenges. Contact us through our <a href="/agriverse-caas/contact">Support Portal</a> or email at <a href="mailto:dev-support@agriverse.example.com">dev-support@agriverse.example.com</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark text-light border-secondary">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed bg-dark text-light" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Integration Consulting
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#supportAccordion">
+                                <div class="accordion-body">
+                                    <p>Need expert help with your integration? Our consulting team can provide custom solutions and guidance for complex implementations. <a href="/agriverse-caas/consulting">Learn more about our consulting services</a>.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/agriverse-caas/support" class="btn btn-outline-primary">Get Support</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center">
+            <h3 class="mb-4">Ready to Start Building?</h3>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/agriverse-caas/developer-portal/register" class="btn btn-lg btn-primary">Create Developer Account</a>
+                <a href="/docs/agriverse/getting-started" class="btn btn-lg btn-outline-secondary">Read Getting Started Guide</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

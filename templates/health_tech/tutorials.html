@@ -1,0 +1,334 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Tutorials{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">Tutorials</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">15 Tutorials Available</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tutorial Categories -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Tutorial Categories</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="#getting-started" class="card text-center h-100 text-decoration-none">
+                                <div class="card-body">
+                                    <div class="p-3 bg-primary bg-opacity-10 rounded-circle d-inline-flex mb-3">
+                                        <i class="fas fa-rocket text-primary fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Getting Started</h5>
+                                    <p class="card-text small text-muted">Basic tutorials for platform beginners</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#integration" class="card text-center h-100 text-decoration-none">
+                                <div class="card-body">
+                                    <div class="p-3 bg-success bg-opacity-10 rounded-circle d-inline-flex mb-3">
+                                        <i class="fas fa-plug text-success fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Integration Guides</h5>
+                                    <p class="card-text small text-muted">How to integrate different capabilities</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#cross-app" class="card text-center h-100 text-decoration-none">
+                                <div class="card-body">
+                                    <div class="p-3 bg-info bg-opacity-10 rounded-circle d-inline-flex mb-3">
+                                        <i class="fas fa-exchange-alt text-info fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Cross-App Transactions</h5>
+                                    <p class="card-text small text-muted">Working with cross-app features</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="#advanced" class="card text-center h-100 text-decoration-none">
+                                <div class="card-body">
+                                    <div class="p-3 bg-warning bg-opacity-10 rounded-circle d-inline-flex mb-3">
+                                        <i class="fas fa-code text-warning fa-2x"></i>
+                                    </div>
+                                    <h5 class="card-title">Advanced Topics</h5>
+                                    <p class="card-text small text-muted">Deeper technical tutorials</p>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Getting Started Tutorials -->
+    <div class="row mb-4" id="getting-started">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-rocket me-2 text-primary"></i> Getting Started</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Health+Tech+Platform+Introduction" class="card-img-top" alt="Platform Introduction">
+                                <div class="card-body">
+                                    <h5 class="card-title">Health Tech Platform Introduction</h5>
+                                    <p class="card-text">Learn about the core components of the Health Tech CaaS platform and how they work together.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Beginner</span>
+                                        <span class="small text-muted">15 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-primary w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Setting+Up+Your+Account" class="card-img-top" alt="Setting Up Your Account">
+                                <div class="card-body">
+                                    <h5 class="card-title">Setting Up Your Account</h5>
+                                    <p class="card-text">A step-by-step guide to creating and configuring your Health Tech account for optimal performance.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Beginner</span>
+                                        <span class="small text-muted">10 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-primary w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Creating+Your+First+Integration" class="card-img-top" alt="Creating Your First Integration">
+                                <div class="card-body">
+                                    <h5 class="card-title">Creating Your First Integration</h5>
+                                    <p class="card-text">Learn how to set up your first integration with the Health Tech platform in less than 15 minutes.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-primary">Beginner</span>
+                                        <span class="small text-muted">15 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-primary w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integration Guides -->
+    <div class="row mb-4" id="integration">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-plug me-2 text-success"></i> Integration Guides</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Patient+Monitoring+Integration" class="card-img-top" alt="Patient Monitoring Integration">
+                                <div class="card-body">
+                                    <h5 class="card-title">Patient Monitoring Integration</h5>
+                                    <p class="card-text">Connect your application to real-time patient monitoring capabilities with secure data handling.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Intermediate</span>
+                                        <span class="small text-muted">25 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-success w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Medical+AI+Implementation" class="card-img-top" alt="Medical AI Implementation">
+                                <div class="card-body">
+                                    <h5 class="card-title">Medical AI Implementation</h5>
+                                    <p class="card-text">Step-by-step guide to implementing AI-powered diagnostics in your healthcare application.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Intermediate</span>
+                                        <span class="small text-muted">30 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-success w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Healthcare+E-commerce+Setup" class="card-img-top" alt="Healthcare E-commerce Setup">
+                                <div class="card-body">
+                                    <h5 class="card-title">Healthcare E-commerce Setup</h5>
+                                    <p class="card-text">Learn how to integrate healthcare e-commerce capabilities with inventory and payment processing.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">Intermediate</span>
+                                        <span class="small text-muted">20 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-success w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-App Transaction Tutorials -->
+    <div class="row mb-4" id="cross-app">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-exchange-alt me-2 text-info"></i> Cross-App Transaction Tutorials</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Cross-App+Fundamentals" class="card-img-top" alt="Cross-App Fundamentals">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cross-App Transaction Fundamentals</h5>
+                                    <p class="card-text">Understanding the core concepts of cross-app transactions in the Qnnex ecosystem.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-info">Intermediate</span>
+                                        <span class="small text-muted">20 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-info w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Patient+Data+Exchange" class="card-img-top" alt="Patient Data Exchange">
+                                <div class="card-body">
+                                    <h5 class="card-title">Patient Data Exchange Implementation</h5>
+                                    <p class="card-text">How to implement secure patient data exchange between different healthcare applications.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-info">Intermediate</span>
+                                        <span class="small text-muted">25 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-info w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Cross-Domain+Integration" class="card-img-top" alt="Cross-Domain Integration">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cross-Domain Integration Guide</h5>
+                                    <p class="card-text">Connecting Health Tech apps with Agriverse, Business Digitization, and Urban & Cleantech domains.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-info">Advanced</span>
+                                        <span class="small text-muted">35 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-info w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advanced Topics -->
+    <div class="row mb-4" id="advanced">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-code me-2 text-warning"></i> Advanced Topics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=FHIR+Data+Integration" class="card-img-top" alt="FHIR Data Integration">
+                                <div class="card-body">
+                                    <h5 class="card-title">FHIR Data Integration</h5>
+                                    <p class="card-text">Deep dive into integrating FHIR standards for healthcare data exchange in your applications.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Advanced</span>
+                                        <span class="small text-muted">40 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-warning w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Healthcare+Webhooks" class="card-img-top" alt="Healthcare Webhooks">
+                                <div class="card-body">
+                                    <h5 class="card-title">Advanced Webhook Implementation</h5>
+                                    <p class="card-text">Setting up secure, efficient webhook systems for real-time healthcare data updates.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Advanced</span>
+                                        <span class="small text-muted">35 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-warning w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=HIPAA+Compliance" class="card-img-top" alt="HIPAA Compliance">
+                                <div class="card-body">
+                                    <h5 class="card-title">HIPAA Compliance Framework</h5>
+                                    <p class="card-text">Comprehensive guide to implementing HIPAA-compliant features in your healthcare applications.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-warning">Advanced</span>
+                                        <span class="small text-muted">45 min</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <a href="#" class="btn btn-outline-warning w-100">Watch Tutorial</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

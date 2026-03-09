@@ -1,0 +1,179 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Support{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="display-5 mb-4">Health Tech CaaS Support</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">How Can We Help?</h5>
+                    <p class="card-text">Get support for Health Tech Capability as a Service. Our team is ready to assist you with any questions or issues you may have.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Contact Support</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="supportCategory" class="form-label">Support Category</label>
+                            <select class="form-select" id="supportCategory" required>
+                                <option value="" selected disabled>Select a category</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="account">Account Management</option>
+                                <option value="billing">Billing & Subscription</option>
+                                <option value="api">API Issues</option>
+                                <option value="feature">Feature Request</option>
+                                <option value="bug">Bug Report</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="supportSubject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="supportSubject" placeholder="Brief summary of your issue" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="supportDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="supportDescription" rows="6" placeholder="Please provide detailed information about your issue" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="supportPriority" class="form-label">Priority</label>
+                            <select class="form-select" id="supportPriority" required>
+                                <option value="low">Low - General question or feature request</option>
+                                <option value="medium" selected>Medium - Issue impacting functionality but with workaround</option>
+                                <option value="high">High - Serious issue with no workaround</option>
+                                <option value="critical">Critical - Service outage or security issue</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="supportAttachment" class="form-label">Attachment (optional)</label>
+                            <input class="form-control" type="file" id="supportAttachment">
+                            <div class="form-text">Upload screenshots or logs to help us understand your issue better.</div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary">Submit Support Request</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Your Support Tickets</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Ticket ID</th>
+                                    <th>Subject</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="#">#HT-2487</a></td>
+                                    <td>API authentication error</td>
+                                    <td><span class="badge bg-success">Resolved</span></td>
+                                    <td>2025-03-15</td>
+                                    <td>2025-03-16</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#">#HT-2532</a></td>
+                                    <td>Integration with Hospital System</td>
+                                    <td><span class="badge bg-warning text-dark">In Progress</span></td>
+                                    <td>2025-04-10</td>
+                                    <td>2025-04-22</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="#">#HT-2589</a></td>
+                                    <td>Request for API rate limit increase</td>
+                                    <td><span class="badge bg-info text-dark">Pending Review</span></td>
+                                    <td>2025-04-25</td>
+                                    <td>2025-04-25</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Help Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/health-tech/documentation" class="text-decoration-none">Documentation</a>
+                            <span class="badge bg-primary rounded-pill">14</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="#" class="text-decoration-none">FAQs</a>
+                            <span class="badge bg-primary rounded-pill">8</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="#" class="text-decoration-none">Video Tutorials</a>
+                            <span class="badge bg-primary rounded-pill">5</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="/health-tech/community" class="text-decoration-none">Community Forums</a>
+                            <span class="badge bg-primary rounded-pill">23</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <a href="#" class="text-decoration-none">API Reference</a>
+                            <span class="badge bg-primary rounded-pill">11</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Contact Information</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Email:</strong> <a href="mailto:healthtech-support@qnnex.org">healthtech-support@qnnex.org</a></p>
+                    <p><strong>Phone:</strong> +92 (51) 123-4567</p>
+                    <p><strong>Hours:</strong> Monday-Friday, 9:00 AM - 6:00 PM PKT</p>
+                    <p><strong>Response Time:</strong> Within 24 hours for standard issues, 4 hours for critical issues</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Support Status</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-2">All systems operational</p>
+                    <div class="progress mb-3">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <p class="mb-1 small text-muted">Updated: 2025-04-26 17:30 UTC</p>
+                    <p class="mb-0"><a href="/health-tech/status" class="btn btn-sm btn-outline-primary mt-2">View Status Page</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

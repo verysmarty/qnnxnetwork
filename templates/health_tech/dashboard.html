@@ -1,0 +1,500 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Capability as a Service{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">CaaS</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Status: Online</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Available Capabilities</h5>
+                    <h2 class="display-4 mb-0 text-primary">15</h2>
+                    <p class="text-muted small">Active and ready to deploy</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="/health-tech/capabilities" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Active Integrations</h5>
+                    <h2 class="display-4 mb-0 text-success">42</h2>
+                    <p class="text-muted small">Live integrations</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="/health-tech/integrations" class="btn btn-sm btn-outline-success">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">API Requests</h5>
+                    <h2 class="display-4 mb-0 text-info">195K</h2>
+                    <p class="text-muted small">Last 30 days</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="/health-tech/analytics" class="btn btn-sm btn-outline-info">Analytics</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Success Rate</h5>
+                    <h2 class="display-4 mb-0 text-warning">99.9%</h2>
+                    <p class="text-muted small">Overall performance</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="/health-tech/status" class="btn btn-sm btn-outline-warning">Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-App Transaction Capabilities -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-exchange-alt me-2"></i> Cross-App Transaction Capabilities</h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <p class="mb-0">All Health Tech capabilities support cross-app transactions, enabling third-party apps to interact with users of other third-party apps across any domain (Agriverse, Health Tech, Business Digitization, and Urban & Cleantech) using the Qnnex standardized protocols.</p>
+                    </div>
+                    
+                    <h6 class="mt-3 mb-3">Popular Cross-App Scenarios:</h6>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="card h-100 border border-primary">
+                                <div class="card-body">
+                                    <h6 class="card-title text-primary"><i class="fas fa-file-medical me-2"></i> Patient Data Exchange</h6>
+                                    <p class="card-text small">A patient monitoring app can securely share health metrics with a diagnostic app from a different provider with proper consent. Both apps can collaborate on patient care while maintaining data security.</p>
+                                    <div class="d-flex align-items-center small text-muted mt-2">
+                                        <span class="badge bg-primary">App A: Patient App</span>
+                                        <i class="fas fa-exchange-alt mx-2"></i>
+                                        <span class="badge bg-success">App B: Diagnostic App</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border border-success">
+                                <div class="card-body">
+                                    <h6 class="card-title text-success"><i class="fas fa-calendar-check me-2"></i> Healthcare Service Transactions</h6>
+                                    <p class="card-text small">A telemedicine app can book lab tests through a diagnostic service provider app. Payments and scheduling happen seamlessly across the two independent applications through the Qnnex platform.</p>
+                                    <div class="d-flex align-items-center small text-muted mt-2">
+                                        <span class="badge bg-primary">App A: Telemedicine App</span>
+                                        <i class="fas fa-exchange-alt mx-2"></i>
+                                        <span class="badge bg-success">App B: Lab Services App</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border border-info">
+                                <div class="card-body">
+                                    <h6 class="card-title text-info"><i class="fas fa-shopping-cart me-2"></i> Healthcare E-commerce</h6>
+                                    <p class="card-text small">A patient health tracking app can order medical supplies or medications through a pharmacy app. The transaction is completed through the Qnnex payment framework with full security compliance.</p>
+                                    <div class="d-flex align-items-center small text-muted mt-2">
+                                        <span class="badge bg-primary">App A: Health Tracking App</span>
+                                        <i class="fas fa-exchange-alt mx-2"></i>
+                                        <span class="badge bg-success">App B: Pharmacy App</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 border border-warning">
+                                <div class="card-body">
+                                    <h6 class="card-title text-warning"><i class="fas fa-shield-alt me-2"></i> Health Insurance Processing</h6>
+                                    <p class="card-text small">A healthcare provider app can verify coverage and process claims with an insurance provider's app. Verification and financial transactions occur through the secure Qnnex protocol.</p>
+                                    <div class="d-flex align-items-center small text-muted mt-2">
+                                        <span class="badge bg-primary">App A: Provider App</span>
+                                        <i class="fas fa-exchange-alt mx-2"></i>
+                                        <span class="badge bg-success">App B: Insurance App</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/api/docs" class="btn btn-outline-primary">View API Documentation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Row -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Access</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="/health-tech/capabilities" class="btn btn-primary w-100 d-flex align-items-center justify-content-between">
+                                <span>Capabilities</span>
+                                <i class="fas fa-cubes"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/health-tech/integrations" class="btn btn-success w-100 d-flex align-items-center justify-content-between">
+                                <span>Integrations</span>
+                                <i class="fas fa-plug"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/health-tech/api-keys" class="btn btn-info w-100 d-flex align-items-center justify-content-between">
+                                <span>API Keys</span>
+                                <i class="fas fa-key"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/health-tech/documentation" class="btn btn-dark w-100 d-flex align-items-center justify-content-between">
+                                <span>Documentation</span>
+                                <i class="fas fa-book"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Capabilities -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Health Tech Capabilities</h5>
+                    <a href="/health-tech/capabilities/create" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i> Create Capability
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-primary rounded-circle">
+                                            <i class="fas fa-heartbeat text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Patient Monitoring</h5>
+                                    </div>
+                                    <p class="card-text">Advanced patient monitoring systems with real-time data collection, analysis, and health status alerts.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 9 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-success rounded-circle">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Medical AI Diagnostics</h5>
+                                    </div>
+                                    <p class="card-text">AI-powered diagnostic tools for medical image analysis, symptom assessment, and clinical decision support.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 11 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.8% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-success">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-info rounded-circle">
+                                            <i class="fas fa-store text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">E-commerce Solutions</h5>
+                                    </div>
+                                    <p class="card-text">Complete digital healthcare marketplace with multi-channel selling, inventory management, and payment processing.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 14 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-info">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-warning rounded-circle">
+                                            <i class="fas fa-users-cog text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Patient Relationship Management</h5>
+                                    </div>
+                                    <p class="card-text">Seamless patient relationship management tools for improved patient acquisition, engagement, and retention.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 8 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.7% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-warning">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-danger rounded-circle">
+                                            <i class="fas fa-chart-pie text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Healthcare Analytics</h5>
+                                    </div>
+                                    <p class="card-text">Comprehensive analytics and visualization tools for healthcare metrics, patient outcomes, and business performance.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 10 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.6% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-danger">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-dark rounded-circle">
+                                            <i class="fas fa-shield-alt text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Healthcare Cybersecurity</h5>
+                                    </div>
+                                    <p class="card-text">Comprehensive security solutions for healthcare data protection, HIPAA compliance, and threat prevention.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 7 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 100% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-dark">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="/health-tech/capabilities" class="btn btn-outline-primary">View All Capabilities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Integrations Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Integrations</h5>
+                    <a href="/health-tech/integrations" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Requests (24h)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MedCloud Analytics</td>
+                                    <td>Healthcare Analytics</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-25</td>
+                                    <td>5,382</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-secondary">View</a>
+                                            <a href="#" class="btn btn-outline-primary">Manage</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>PatientCare Portal</td>
+                                    <td>Patient Monitoring</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-23</td>
+                                    <td>12,847</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-secondary">View</a>
+                                            <a href="#" class="btn btn-outline-primary">Manage</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>MedMart Healthcare</td>
+                                    <td>E-commerce Solutions</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-21</td>
+                                    <td>8,532</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-secondary">View</a>
+                                            <a href="#" class="btn btn-outline-primary">Manage</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>DiagnosticAI</td>
+                                    <td>Medical AI Diagnostics</td>
+                                    <td><span class="badge bg-warning">Maintenance</span></td>
+                                    <td>2025-04-19</td>
+                                    <td>3,621</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-secondary">View</a>
+                                            <a href="#" class="btn btn-outline-primary">Manage</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>SecureHealth Vault</td>
+                                    <td>Healthcare Cybersecurity</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-15</td>
+                                    <td>7,193</td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="#" class="btn btn-outline-secondary">View</a>
+                                            <a href="#" class="btn btn-outline-primary">Manage</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources and Support Section -->
+    <div class="row mb-4">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/health-tech/documentation" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-book me-2 text-primary"></i> Documentation
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/tutorials" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-graduation-cap me-2 text-primary"></i> Tutorials
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/case-studies" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-clipboard-list me-2 text-primary"></i> Case Studies
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/api-reference" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-code me-2 text-primary"></i> API Reference
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Support & Community</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/health-tech/support" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-headset me-2 text-success"></i> Support Center
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/community" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-users me-2 text-success"></i> Community Forums
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/status" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-server me-2 text-success"></i> System Status
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                        <a href="/health-tech/events" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <i class="fas fa-calendar-alt me-2 text-success"></i> Upcoming Events
+                            </div>
+                            <i class="fas fa-chevron-right text-muted"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

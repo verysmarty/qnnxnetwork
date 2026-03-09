@@ -1,0 +1,353 @@
+{% extends "layout.html" %}
+
+{% block title %}Qnnex Business Digitization CaaS Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>Business Digitization CaaS Integration</h1>
+            <p class="lead">Comprehensive business capability services for digital transformation, offered as modular, API-first components to build innovative applications.</p>
+            <div class="badge bg-info text-white mb-2">NEW</div> <span class="small text-light">Added with platform version 1.1.0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">Key Capabilities</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Integration Architecture</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="overview">Overview</h2>
+                    <p>The Qnnex Business Digitization CaaS integration enables third-party applications to access a complete suite of digital transformation capabilities through standardized APIs, reducing development time and cost while enhancing functionality.</p>
+                    
+                    <p>The Business Digitization CaaS integration provides:</p>
+                    <ul>
+                        <li>Access to enterprise-grade business services without building complex infrastructure</li>
+                        <li>Modular capabilities that can be combined to create custom workflows</li>
+                        <li>Secure, scalable, and high-performance access to business digitization tools</li>
+                        <li>Standardized interfaces for easy integration with existing applications</li>
+                        <li>Usage-based pricing model to optimize costs based on actual consumption</li>
+                        <li>Comprehensive analytics and reporting on capability usage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="capabilities">Key Capabilities</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Business Intelligence</h5>
+                                    <ul>
+                                        <li>Data visualization and dashboarding</li>
+                                        <li>Key performance indicator tracking</li>
+                                        <li>Advanced analytics and reporting</li>
+                                        <li>Custom report generation</li>
+                                        <li>Real-time business metrics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Process Automation</h5>
+                                    <ul>
+                                        <li>Workflow automation engine</li>
+                                        <li>Business process modeling</li>
+                                        <li>Rule-based decision systems</li>
+                                        <li>Document processing automation</li>
+                                        <li>Integration with existing systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>E-commerce Solutions</h5>
+                                    <ul>
+                                        <li>Multi-channel storefront capabilities</li>
+                                        <li>Product catalog management</li>
+                                        <li>Inventory and order management</li>
+                                        <li>Pricing and promotion engines</li>
+                                        <li>Payment processing integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Customer Relationship Management</h5>
+                                    <ul>
+                                        <li>Customer data management</li>
+                                        <li>Lead tracking and scoring</li>
+                                        <li>Customer engagement tools</li>
+                                        <li>Service ticket management</li>
+                                        <li>Customer analytics and insights</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Digital Marketing</h5>
+                                    <ul>
+                                        <li>Campaign management</li>
+                                        <li>Email marketing automation</li>
+                                        <li>Social media integration</li>
+                                        <li>Content personalization</li>
+                                        <li>Marketing analytics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Cybersecurity</h5>
+                                    <ul>
+                                        <li>Data encryption and protection</li>
+                                        <li>Identity and access management</li>
+                                        <li>Threat detection and prevention</li>
+                                        <li>Compliance monitoring</li>
+                                        <li>Security incident response</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="architecture">Integration Architecture</h2>
+                    <p>The Business Digitization CaaS integration uses a layered architecture:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>API Gateway Layer</h5>
+                                    <p>The entry point for all capability requests, handling authentication, rate limiting, and request routing.</p>
+                                    <ul>
+                                        <li>Security enforcement and API key validation</li>
+                                        <li>Request/response transformation</li>
+                                        <li>Service discovery and routing</li>
+                                        <li>Rate limiting and quota management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Capability Service Layer</h5>
+                                    <p>The core business logic implementing each specific business digitization capability.</p>
+                                    <ul>
+                                        <li>Modular capability services</li>
+                                        <li>Domain-specific business logic</li>
+                                        <li>Service composition and orchestration</li>
+                                        <li>Stateless microservices design</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Data Layer</h5>
+                                    <p>Handles data persistence, caching, and integration with external data sources.</p>
+                                    <ul>
+                                        <li>Secure data storage and retrieval</li>
+                                        <li>Multi-tenancy data isolation</li>
+                                        <li>Caching for performance optimization</li>
+                                        <li>Data synchronization with external systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Integration Layer</h5>
+                                    <p>Connects Business Digitization CaaS with external systems and services.</p>
+                                    <ul>
+                                        <li>Connectors for third-party services</li>
+                                        <li>Event-driven integration patterns</li>
+                                        <li>Webhook support</li>
+                                        <li>Legacy system adapters</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="api-reference">API Reference</h2>
+                    <p>The Business Digitization CaaS integration provides the following API endpoints:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/business-digitization/v1/capabilities</code></td>
+                                    <td>GET</td>
+                                    <td>List all available business digitization capabilities</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/capabilities/{capability_id}</code></td>
+                                    <td>GET</td>
+                                    <td>Get details for a specific capability</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/capabilities/{capability_id}/invoke</code></td>
+                                    <td>POST</td>
+                                    <td>Invoke a specific business digitization capability</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/integrations</code></td>
+                                    <td>GET, POST</td>
+                                    <td>List or create integrations between applications and capabilities</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/integrations/{integration_id}</code></td>
+                                    <td>GET, PUT, DELETE</td>
+                                    <td>Manage a specific integration</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/analytics</code></td>
+                                    <td>GET</td>
+                                    <td>Retrieve usage analytics for capabilities and integrations</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/webhooks</code></td>
+                                    <td>GET, POST</td>
+                                    <td>Manage webhook configurations for receiving capability events</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/business-digitization/v1/auth</code></td>
+                                    <td>POST</td>
+                                    <td>Authenticate and obtain access tokens for API usage</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3">For detailed parameter information and response formats, refer to the <a href="/business-digitization/documentation/api">API Documentation</a>.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="implementation">Implementation Guide</h2>
+                    <p>Follow these steps to implement the Business Digitization CaaS integration with your Qnnex deployment:</p>
+                    
+                    <ol>
+                        <li>
+                            <h5>Prerequisites</h5>
+                            <ul>
+                                <li>Valid Qnnex Platform account with Business Digitization CaaS access</li>
+                                <li>API key with appropriate permissions (available in the API Keys dashboard)</li>
+                                <li>Knowledge of RESTful API concepts and JSON data structure</li>
+                                <li>Network connectivity to the Qnnex API endpoints</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Installation</h5>
+                            <ol>
+                                <li>Register your application in the Business Digitization CaaS dashboard</li>
+                                <li>Generate API keys with the appropriate scope for your integration needs</li>
+                                <li>Install the official Qnnex SDK for your programming language (optional but recommended)</li>
+                                <li>Configure your application to connect to the Business Digitization CaaS gateway endpoint</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>Configuration</h5>
+                            <ul>
+                                <li>Set up environment variables for API keys and gateway URLs</li>
+                                <li>Configure authentication method (OAuth2 recommended for production)</li>
+                                <li>Set up webhook endpoints if your application needs to receive event notifications</li>
+                                <li>Configure retry logic and error handling for API calls</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Customization</h5>
+                            <ul>
+                                <li>Define which Business Digitization capabilities your application will use</li>
+                                <li>Customize the user experience around the integration points</li>
+                                <li>Implement logging and monitoring for integration activity</li>
+                                <li>Set up analytics to track usage and performance metrics</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="examples">Examples</h2>
+                    
+                    <h5>Example 1: Listing Available Capabilities</h5>
+                    <pre class="bg-light p-3">
+curl -X GET \
+  https://api.qnnex.io/business-digitization/v1/capabilities \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY'
+                    </pre>
+                    
+                    <h5>Example 2: Invoking a Business Intelligence Capability</h5>
+                    <pre class="bg-light p-3">
+curl -X POST \
+  https://api.qnnex.io/business-digitization/v1/capabilities/bi-dashboard-generate/invoke \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY' \
+  -d '{
+    "report_type": "sales_performance",
+    "period": "last_30_days",
+    "dimensions": ["product", "region", "channel"],
+    "metrics": ["revenue", "units_sold", "profit_margin"],
+    "format": "interactive_dashboard"
+}'
+                    </pre>
+                    
+                    <h5>Example 3: Creating an Integration</h5>
+                    <pre class="bg-light p-3">
+curl -X POST \
+  https://api.qnnex.io/business-digitization/v1/integrations \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY' \
+  -d '{
+    "name": "My E-commerce Integration",
+    "description": "Integration with our e-commerce platform",
+    "capabilities": ["ecommerce_catalog", "ecommerce_order_management", "payment_processing"],
+    "webhook_url": "https://myapp.example.com/webhooks/qnnex-events",
+    "allowed_domains": ["example.com", "myapp.example.com"]
+}'
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

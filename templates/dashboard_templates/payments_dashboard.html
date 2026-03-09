@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Payments{% endblock %}
+{% block dashboard_header %}Payment Processing Dashboard{% endblock %}
+{% block dashboard_description %}Manage payment gateways and transactions for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#transactions" class="list-group-item list-group-item-action">Transactions</a>
+<a href="#gateways" class="list-group-item list-group-item-action">Payment Gateways</a>
+<a href="#settlements" class="list-group-item list-group-item-action">Settlements</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Process Payment</button>
+  <button class="btn btn-outline-success btn-sm">Add Gateway</button>
+  <button class="btn btn-outline-info btn-sm">View Reports</button>
+</div>
+{% endblock %}

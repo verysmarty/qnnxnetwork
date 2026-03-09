@@ -1,0 +1,243 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Qnnex Blog</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">Latest news, updates, and insights about the Qnnex Platform.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <span class="badge bg-primary">Featured</span>
+                            <span class="badge bg-secondary">Platform</span>
+                        </div>
+                        <small class="text-muted">April 28, 2025</small>
+                    </div>
+                    <h3 class="card-title">Qnnex Platform 3.2 Released: What's New</h3>
+                    <p class="card-text">The latest release of the Qnnex Platform brings several new features and improvements. In this post, we dive into the most significant changes and how they enhance the platform's capabilities.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar1.png') }}" alt="Author" width="40" height="40" class="rounded-circle me-2">
+                        <div>
+                            <div class="fw-bold">Rahul Sharma</div>
+                            <small class="text-muted">Lead Platform Engineer</small>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-primary">Read More</a>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <span class="badge bg-success">Agriverse</span>
+                            <span class="badge bg-info">Case Study</span>
+                        </div>
+                        <small class="text-muted">April 20, 2025</small>
+                    </div>
+                    <h3 class="card-title">How FarmConnect Used Agriverse CaaS to Transform Agricultural Operations</h3>
+                    <p class="card-text">Learn how FarmConnect, a leading agricultural management platform, leveraged Agriverse CaaS to enhance their services and provide valuable insights to farmers across three continents.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar2.png') }}" alt="Author" width="40" height="40" class="rounded-circle me-2">
+                        <div>
+                            <div class="fw-bold">Elena Rodriguez</div>
+                            <small class="text-muted">Agriverse Domain Lead</small>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-success">Read More</a>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <span class="badge bg-warning">Business Digitization</span>
+                            <span class="badge bg-secondary">Tutorial</span>
+                        </div>
+                        <small class="text-muted">April 15, 2025</small>
+                    </div>
+                    <h3 class="card-title">Implementing Business Digitization CaaS: A Step-by-Step Guide</h3>
+                    <p class="card-text">This comprehensive tutorial walks you through the process of integrating Business Digitization CaaS into your existing systems, with code examples and best practices.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar3.png') }}" alt="Author" width="40" height="40" class="rounded-circle me-2">
+                        <div>
+                            <div class="fw-bold">Michael Chen</div>
+                            <small class="text-muted">Developer Advocate</small>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-warning">Read More</a>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <span class="badge bg-danger">Health Tech</span>
+                            <span class="badge bg-info">Innovation</span>
+                        </div>
+                        <small class="text-muted">April 10, 2025</small>
+                    </div>
+                    <h3 class="card-title">Revolutionizing Telemedicine with Health Tech CaaS</h3>
+                    <p class="card-text">Discover how Health Tech CaaS is transforming telemedicine platforms, enabling secure patient data sharing, real-time consultations, and AI-assisted diagnostics.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar4.png') }}" alt="Author" width="40" height="40" class="rounded-circle me-2">
+                        <div>
+                            <div class="fw-bold">Dr. Sarah Johnson</div>
+                            <small class="text-muted">Health Tech Domain Specialist</small>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-danger">Read More</a>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <div>
+                            <span class="badge bg-info">Urban & Cleantech</span>
+                            <span class="badge bg-secondary">Research</span>
+                        </div>
+                        <small class="text-muted">April 5, 2025</small>
+                    </div>
+                    <h3 class="card-title">Smart City Implementation: Learnings from 5 Global Deployments</h3>
+                    <p class="card-text">An in-depth analysis of five smart city implementations using Urban & Cleantech CaaS, highlighting successes, challenges, and key learnings for future projects.</p>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="{{ url_for('static', filename='images/avatar5.png') }}" alt="Author" width="40" height="40" class="rounded-circle me-2">
+                        <div>
+                            <div class="fw-bold">Alex Thompson</div>
+                            <small class="text-muted">Urban Solutions Architect</small>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-info">Read More</a>
+                </div>
+            </div>
+
+            <nav aria-label="Blog navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                    <li class="page-item"><a class="page-link" href="#">2</a></li>
+                    <li class="page-item"><a class="page-link" href="#">3</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Categories</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Platform Updates
+                            <span class="badge bg-primary rounded-pill">12</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Agriverse
+                            <span class="badge bg-success rounded-pill">8</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Health Tech
+                            <span class="badge bg-danger rounded-pill">7</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Business Digitization
+                            <span class="badge bg-warning rounded-pill">9</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Urban & Cleantech
+                            <span class="badge bg-info rounded-pill">6</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Tutorials
+                            <span class="badge bg-secondary rounded-pill">15</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            Case Studies
+                            <span class="badge bg-dark rounded-pill">10</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Popular Posts</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Guide to Cross-Domain Integration</h6>
+                                <small class="text-muted">3d ago</small>
+                            </div>
+                            <small class="text-muted">4,523 views</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Scaling Qnnex: Best Practices</h6>
+                                <small class="text-muted">1w ago</small>
+                            </div>
+                            <small class="text-muted">3,891 views</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">The Future of CaaS: 2026 and Beyond</h6>
+                                <small class="text-muted">2w ago</small>
+                            </div>
+                            <small class="text-muted">3,218 views</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Setting Up Your First QPP: Tutorial</h6>
+                                <small class="text-muted">3w ago</small>
+                            </div>
+                            <small class="text-muted">2,976 views</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Securing Qnnex Deployments</h6>
+                                <small class="text-muted">1m ago</small>
+                            </div>
+                            <small class="text-muted">2,654 views</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Newsletter</h5>
+                </div>
+                <div class="card-body">
+                    <p>Subscribe to our newsletter for the latest updates on Qnnex and its integrations.</p>
+                    <form>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your email address">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

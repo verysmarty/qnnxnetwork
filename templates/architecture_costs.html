@@ -1,0 +1,1050 @@
+{% extends "layout.html" %}
+
+{% block title %}Platform Architecture & Cost Analysis - Qnnex Platform{% endblock %}
+
+{% block head %}
+<style>
+    .cost-table th, .cost-table td {
+        text-align: right;
+    }
+    .cost-table th:first-child, .cost-table td:first-child {
+        text-align: left;
+    }
+    .architecture-diagram {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 15px;
+        padding: 30px;
+        margin: 20px 0;
+    }
+    .layer-box {
+        background: rgba(255,255,255,0.1);
+        border: 2px solid rgba(255,255,255,0.2);
+        border-radius: 10px;
+        padding: 20px;
+        margin: 10px 0;
+        transition: all 0.3s ease;
+    }
+    .layer-box:hover {
+        background: rgba(255,255,255,0.15);
+        border-color: rgba(102, 126, 234, 0.5);
+    }
+    .cost-highlight {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 10px;
+        padding: 20px;
+        color: white;
+    }
+    .scaling-card {
+        border-left: 4px solid;
+        transition: transform 0.2s;
+    }
+    .scaling-card:hover {
+        transform: translateX(5px);
+    }
+    .year-1 { border-left-color: #3498db; }
+    .year-3 { border-left-color: #2ecc71; }
+    .year-5 { border-left-color: #f39c12; }
+    .year-10 { border-left-color: #e74c3c; }
+    .cost-input {
+        background: #2d3748;
+        border: 1px solid #4a5568;
+        color: #fff;
+        text-align: right;
+        width: 100%;
+        min-width: 90px;
+    }
+    .cost-input:focus {
+        background: #3d4758;
+        border-color: #667eea;
+        box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.3);
+        color: #fff;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active">Architecture & Costs</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i data-feather="server" class="me-3"></i>
+                Platform Architecture & Cost Analysis
+            </h1>
+            <p class="lead text-muted">Comprehensive technical architecture and financial projections for the Qnnex Platform</p>
+        </div>
+    </div>
+
+    <!-- Executive Summary -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="file-text" class="me-2"></i>Executive Summary</h3>
+                </div>
+                <div class="card-body">
+                    <p>The Qnnex Platform is a comprehensive open-source framework designed to create decentralized commerce networks across Pakistan. This document provides a detailed breakdown of the technical architecture, development costs, and infrastructure scaling requirements from initial deployment to supporting 1 million businesses.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-3 text-center">
+                            <div class="cost-highlight">
+                                <h2 class="mb-0">$2.4M</h2>
+                                <small>Initial Development</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="cost-highlight">
+                                <h2 class="mb-0">30K+</h2>
+                                <small>TPS Capacity</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="cost-highlight">
+                                <h2 class="mb-0">1M</h2>
+                                <small>Business Target (Year 10)</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <div class="cost-highlight">
+                                <h2 class="mb-0">99.99%</h2>
+                                <small>Uptime SLA</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Architecture -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="layers" class="me-2"></i>Technical Architecture</h3>
+                </div>
+                <div class="card-body">
+                    <div class="architecture-diagram">
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="layer-box text-center" style="background: rgba(52, 152, 219, 0.3); border-color: #3498db;">
+                                    <h5><i data-feather="smartphone" class="me-2"></i>Presentation Layer</h5>
+                                    <p class="mb-0 small">Web Applications | Mobile Apps | Partner Portals | Admin Dashboards</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="layer-box" style="background: rgba(46, 204, 113, 0.3); border-color: #2ecc71;">
+                                    <h5><i data-feather="shopping-bag" class="me-2"></i>QAP Layer (Buyer Apps)</h5>
+                                    <ul class="small mb-0">
+                                        <li>Consumer-facing applications</li>
+                                        <li>Search, Select, Init, Confirm flows</li>
+                                        <li>Multi-platform support (Web, Mobile, USSD)</li>
+                                        <li>Regional language support (Urdu, English)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <div class="layer-box" style="background: rgba(155, 89, 182, 0.3); border-color: #9b59b6;">
+                                    <h5><i data-feather="package" class="me-2"></i>QPP Layer (Seller Apps)</h5>
+                                    <ul class="small mb-0">
+                                        <li>Business-facing applications</li>
+                                        <li>Catalog, Quote, Fulfillment management</li>
+                                        <li>Inventory sync and order processing</li>
+                                        <li>Integration with existing POS systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="layer-box text-center" style="background: rgba(241, 196, 15, 0.3); border-color: #f1c40f;">
+                                    <h5><i data-feather="globe" class="me-2"></i>Gateway Layer</h5>
+                                    <p class="mb-0 small">API Gateway | Load Balancer | Rate Limiting | Authentication | SSL Termination | Protocol Translation</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="layer-box" style="background: rgba(231, 76, 60, 0.3); border-color: #e74c3c;">
+                                    <h5><i data-feather="database" class="me-2"></i>Registry Service</h5>
+                                    <ul class="small mb-0">
+                                        <li>Participant registration</li>
+                                        <li>Service discovery</li>
+                                        <li>Network topology</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="layer-box" style="background: rgba(26, 188, 156, 0.3); border-color: #1abc9c;">
+                                    <h5><i data-feather="activity" class="me-2"></i>Transaction Engine</h5>
+                                    <ul class="small mb-0">
+                                        <li>Order processing</li>
+                                        <li>State machine management</li>
+                                        <li>Event sourcing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="layer-box" style="background: rgba(230, 126, 34, 0.3); border-color: #e67e22;">
+                                    <h5><i data-feather="shield" class="me-2"></i>Security Layer</h5>
+                                    <ul class="small mb-0">
+                                        <li>OAuth 2.0 / JWT</li>
+                                        <li>Encryption at rest/transit</li>
+                                        <li>Audit logging</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 mb-3">
+                                <div class="layer-box text-center" style="background: rgba(52, 73, 94, 0.3); border-color: #34495e;">
+                                    <h5><i data-feather="hard-drive" class="me-2"></i>Data Layer</h5>
+                                    <p class="mb-0 small">PostgreSQL (Primary) | Redis (Caching) | Elasticsearch (Search) | Kafka (Events) | S3-Compatible (Objects)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4 mb-3">Core Components</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-dark">
+                                <thead>
+                                    <tr><th>Component</th><th>Technology</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Backend Framework</td><td>Python Flask / NestJS (TypeScript)</td></tr>
+                                    <tr><td>API Gateway</td><td>Kong / AWS API Gateway</td></tr>
+                                    <tr><td>Primary Database</td><td>PostgreSQL with PostGIS</td></tr>
+                                    <tr><td>Caching Layer</td><td>Redis Cluster</td></tr>
+                                    <tr><td>Message Queue</td><td>Apache Kafka</td></tr>
+                                    <tr><td>Search Engine</td><td>Elasticsearch</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-dark">
+                                <thead>
+                                    <tr><th>Component</th><th>Technology</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Container Orchestration</td><td>Kubernetes</td></tr>
+                                    <tr><td>Service Mesh</td><td>Istio</td></tr>
+                                    <tr><td>Monitoring</td><td>Prometheus + Grafana</td></tr>
+                                    <tr><td>Logging</td><td>ELK Stack</td></tr>
+                                    <tr><td>CI/CD</td><td>GitLab CI / GitHub Actions</td></tr>
+                                    <tr><td>Infrastructure</td><td>Terraform / Ansible</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Costs -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="code" class="me-2"></i>Development Cost Analysis</h3>
+                    <small class="text-muted">Based on $15/hour development rate</small>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <i data-feather="info" class="me-2"></i>
+                        All estimates assume a blended rate of $15/hour for development resources including developers, architects, QA engineers, DevOps, and project management.
+                    </div>
+
+                    <h4 class="mt-4">Phase 1: Core Platform Development</h4>
+                    <table class="table table-dark cost-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Person-Months</th>
+                                <th>Hours</th>
+                                <th>Cost ($15/hr)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>QAP Core Framework</td>
+                                <td>6</td>
+                                <td>960</td>
+                                <td>$14,400</td>
+                            </tr>
+                            <tr>
+                                <td>QPP Core Framework</td>
+                                <td>6</td>
+                                <td>960</td>
+                                <td>$14,400</td>
+                            </tr>
+                            <tr>
+                                <td>Registry Service</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Gateway & Authentication</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Transaction Engine</td>
+                                <td>5</td>
+                                <td>800</td>
+                                <td>$12,000</td>
+                            </tr>
+                            <tr>
+                                <td>Protocol Implementation (Beckn)</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Database Design & Implementation</td>
+                                <td>3</td>
+                                <td>480</td>
+                                <td>$7,200</td>
+                            </tr>
+                            <tr>
+                                <td>Admin Dashboard</td>
+                                <td>3</td>
+                                <td>480</td>
+                                <td>$7,200</td>
+                            </tr>
+                            <tr class="table-primary">
+                                <td><strong>Phase 1 Subtotal</strong></td>
+                                <td><strong>35</strong></td>
+                                <td><strong>5,600</strong></td>
+                                <td><strong>$84,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="mt-4">Phase 2: Domain Integration (CaaS Modules)</h4>
+                    <table class="table table-dark cost-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Person-Months</th>
+                                <th>Hours</th>
+                                <th>Cost ($15/hr)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Agriverse CaaS (Agriculture)</td>
+                                <td>8</td>
+                                <td>1,280</td>
+                                <td>$19,200</td>
+                            </tr>
+                            <tr>
+                                <td>Health Tech CaaS</td>
+                                <td>8</td>
+                                <td>1,280</td>
+                                <td>$19,200</td>
+                            </tr>
+                            <tr>
+                                <td>Business Digitization CaaS</td>
+                                <td>6</td>
+                                <td>960</td>
+                                <td>$14,400</td>
+                            </tr>
+                            <tr>
+                                <td>Urban & Cleantech CaaS</td>
+                                <td>6</td>
+                                <td>960</td>
+                                <td>$14,400</td>
+                            </tr>
+                            <tr>
+                                <td>Payment Gateway Integration (Raast)</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Logistics Integration</td>
+                                <td>3</td>
+                                <td>480</td>
+                                <td>$7,200</td>
+                            </tr>
+                            <tr class="table-primary">
+                                <td><strong>Phase 2 Subtotal</strong></td>
+                                <td><strong>35</strong></td>
+                                <td><strong>5,600</strong></td>
+                                <td><strong>$84,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="mt-4">Phase 3: Enterprise Features & Scaling</h4>
+                    <table class="table table-dark cost-table">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Person-Months</th>
+                                <th>Hours</th>
+                                <th>Cost ($15/hr)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>High-Performance Migration (NestJS)</td>
+                                <td>12</td>
+                                <td>1,920</td>
+                                <td>$28,800</td>
+                            </tr>
+                            <tr>
+                                <td>Kubernetes Deployment & Orchestration</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Monitoring & Observability Stack</td>
+                                <td>3</td>
+                                <td>480</td>
+                                <td>$7,200</td>
+                            </tr>
+                            <tr>
+                                <td>Security Hardening & Compliance</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Multi-tenancy Implementation</td>
+                                <td>5</td>
+                                <td>800</td>
+                                <td>$12,000</td>
+                            </tr>
+                            <tr>
+                                <td>Analytics & Reporting Platform</td>
+                                <td>4</td>
+                                <td>640</td>
+                                <td>$9,600</td>
+                            </tr>
+                            <tr>
+                                <td>Mobile Applications (iOS/Android)</td>
+                                <td>8</td>
+                                <td>1,280</td>
+                                <td>$19,200</td>
+                            </tr>
+                            <tr class="table-primary">
+                                <td><strong>Phase 3 Subtotal</strong></td>
+                                <td><strong>40</strong></td>
+                                <td><strong>6,400</strong></td>
+                                <td><strong>$96,000</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="mt-4">Total Development Investment</h4>
+                    <table class="table table-dark cost-table">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Person-Months</th>
+                                <th>Total Hours</th>
+                                <th>Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Development (Phases 1-3)</td>
+                                <td>110</td>
+                                <td>17,600</td>
+                                <td>$264,000</td>
+                            </tr>
+                            <tr>
+                                <td>Project Management (15%)</td>
+                                <td>16.5</td>
+                                <td>2,640</td>
+                                <td>$39,600</td>
+                            </tr>
+                            <tr>
+                                <td>Quality Assurance (20%)</td>
+                                <td>22</td>
+                                <td>3,520</td>
+                                <td>$52,800</td>
+                            </tr>
+                            <tr>
+                                <td>Documentation & Training (10%)</td>
+                                <td>11</td>
+                                <td>1,760</td>
+                                <td>$26,400</td>
+                            </tr>
+                            <tr>
+                                <td>Contingency (15%)</td>
+                                <td>16.5</td>
+                                <td>2,640</td>
+                                <td>$39,600</td>
+                            </tr>
+                            <tr class="table-success">
+                                <td><strong>TOTAL DEVELOPMENT</strong></td>
+                                <td><strong>176</strong></td>
+                                <td><strong>28,160</strong></td>
+                                <td><strong>$422,400</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Infrastructure Scaling Costs -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="trending-up" class="me-2"></i>Infrastructure Scaling Projections</h3>
+                </div>
+                <div class="card-body">
+                    <p>Infrastructure costs for hosting the Qnnex Platform at various scales, including data center costs, servers, networking equipment, software licenses, electricity, and human services.</p>
+
+                    <!-- Year 1: 1,000 Businesses -->
+                    <div class="card mb-4 scaling-card year-1">
+                        <div class="card-header bg-primary">
+                            <h4 class="mb-0">Year 1: 1,000 Businesses</h4>
+                            <small>Initial launch phase with pilot businesses</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Infrastructure Requirements</h5>
+                                    <ul>
+                                        <li>2x Application Servers (16 vCPU, 64GB RAM)</li>
+                                        <li>2x Database Servers (PostgreSQL HA)</li>
+                                        <li>1x Redis Cluster (3 nodes)</li>
+                                        <li>1x Elasticsearch Cluster (3 nodes)</li>
+                                        <li>Load Balancer (HAProxy/Nginx)</li>
+                                        <li>100TB Storage (SAN)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-dark cost-table">
+                                        <thead><tr><th>Cost Category</th><th>Monthly</th><th>Annual</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Cloud/Server Hosting</td><td>$3,500</td><td>$42,000</td></tr>
+                                            <tr><td>Database Services</td><td>$1,200</td><td>$14,400</td></tr>
+                                            <tr><td>CDN & Networking</td><td>$500</td><td>$6,000</td></tr>
+                                            <tr><td>Monitoring & Logging</td><td>$400</td><td>$4,800</td></tr>
+                                            <tr><td>Security & SSL</td><td>$300</td><td>$3,600</td></tr>
+                                            <tr><td>Backup & DR</td><td>$600</td><td>$7,200</td></tr>
+                                            <tr><td>DevOps Team (2 FTE)</td><td>$6,000</td><td>$72,000</td></tr>
+                                            <tr><td>Support Team (2 FTE)</td><td>$4,000</td><td>$48,000</td></tr>
+                                            <tr class="table-primary"><td><strong>Total</strong></td><td><strong>$16,500</strong></td><td><strong>$198,000</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 3: 100,000 Businesses -->
+                    <div class="card mb-4 scaling-card year-3">
+                        <div class="card-header bg-success">
+                            <h4 class="mb-0">Year 3: 100,000 Businesses</h4>
+                            <small>National rollout with significant market penetration</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Infrastructure Requirements</h5>
+                                    <ul>
+                                        <li>Kubernetes Cluster (20 nodes)</li>
+                                        <li>PostgreSQL Cluster (6 nodes, read replicas)</li>
+                                        <li>Redis Cluster (9 nodes)</li>
+                                        <li>Elasticsearch Cluster (12 nodes)</li>
+                                        <li>Kafka Cluster (6 brokers)</li>
+                                        <li>2 Data Centers (Primary + DR)</li>
+                                        <li>500TB Storage (SAN + Object Storage)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-dark cost-table">
+                                        <thead><tr><th>Cost Category</th><th>Monthly</th><th>Annual</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Server Infrastructure</td><td>$35,000</td><td>$420,000</td></tr>
+                                            <tr><td>Database Clusters</td><td>$12,000</td><td>$144,000</td></tr>
+                                            <tr><td>Networking (Switches, Routers)</td><td>$5,000</td><td>$60,000</td></tr>
+                                            <tr><td>Security (Firewalls, WAF)</td><td>$4,000</td><td>$48,000</td></tr>
+                                            <tr><td>Software Licenses</td><td>$8,000</td><td>$96,000</td></tr>
+                                            <tr><td>Electricity & Cooling</td><td>$6,000</td><td>$72,000</td></tr>
+                                            <tr><td>CDN & Bandwidth</td><td>$5,000</td><td>$60,000</td></tr>
+                                            <tr><td>Engineering Team (10 FTE)</td><td>$30,000</td><td>$360,000</td></tr>
+                                            <tr><td>Operations Team (8 FTE)</td><td>$20,000</td><td>$240,000</td></tr>
+                                            <tr class="table-success"><td><strong>Total</strong></td><td><strong>$125,000</strong></td><td><strong>$1,500,000</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 5: 250,000 Businesses -->
+                    <div class="card mb-4 scaling-card year-5">
+                        <div class="card-header bg-warning text-dark">
+                            <h4 class="mb-0">Year 5: 250,000 Businesses</h4>
+                            <small>Market leader with international expansion preparation</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Infrastructure Requirements</h5>
+                                    <ul>
+                                        <li>Multi-region Kubernetes (50 nodes)</li>
+                                        <li>PostgreSQL with Citus (distributed)</li>
+                                        <li>Redis Enterprise Cluster</li>
+                                        <li>Elasticsearch (24 nodes)</li>
+                                        <li>Kafka (12 brokers)</li>
+                                        <li>3 Data Centers (Multi-region)</li>
+                                        <li>2PB Storage (Hybrid cloud)</li>
+                                        <li>Edge Computing (5 PoPs)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-dark cost-table">
+                                        <thead><tr><th>Cost Category</th><th>Monthly</th><th>Annual</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Server Infrastructure</td><td>$85,000</td><td>$1,020,000</td></tr>
+                                            <tr><td>Database Services</td><td>$30,000</td><td>$360,000</td></tr>
+                                            <tr><td>Networking Equipment</td><td>$12,000</td><td>$144,000</td></tr>
+                                            <tr><td>Security Infrastructure</td><td>$10,000</td><td>$120,000</td></tr>
+                                            <tr><td>Software & Licensing</td><td>$20,000</td><td>$240,000</td></tr>
+                                            <tr><td>Data Center (Colo/Power)</td><td>$25,000</td><td>$300,000</td></tr>
+                                            <tr><td>CDN & Global Bandwidth</td><td>$15,000</td><td>$180,000</td></tr>
+                                            <tr><td>Engineering Team (20 FTE)</td><td>$60,000</td><td>$720,000</td></tr>
+                                            <tr><td>Operations Team (15 FTE)</td><td>$37,500</td><td>$450,000</td></tr>
+                                            <tr><td>Security Team (5 FTE)</td><td>$15,000</td><td>$180,000</td></tr>
+                                            <tr class="table-warning"><td><strong>Total</strong></td><td><strong>$309,500</strong></td><td><strong>$3,714,000</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Year 10: 1,000,000 Businesses -->
+                    <div class="card mb-4 scaling-card year-10">
+                        <div class="card-header bg-danger">
+                            <h4 class="mb-0">Year 10: 1,000,000 Businesses</h4>
+                            <small>Full-scale national infrastructure with international presence</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5>Infrastructure Requirements</h5>
+                                    <ul>
+                                        <li>Global Kubernetes (200+ nodes)</li>
+                                        <li>Distributed Database (CockroachDB/Spanner-like)</li>
+                                        <li>Global Redis Enterprise</li>
+                                        <li>Elasticsearch (100+ nodes)</li>
+                                        <li>Confluent Kafka Enterprise</li>
+                                        <li>5+ Data Centers (Global)</li>
+                                        <li>10PB+ Storage (Multi-cloud)</li>
+                                        <li>Edge Computing (20+ PoPs)</li>
+                                        <li>Private Network Backbone</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <table class="table table-dark cost-table">
+                                        <thead><tr><th>Cost Category</th><th>Monthly</th><th>Annual</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Server Infrastructure</td><td>$350,000</td><td>$4,200,000</td></tr>
+                                            <tr><td>Database Services</td><td>$120,000</td><td>$1,440,000</td></tr>
+                                            <tr><td>Networking (Backbone + Edge)</td><td>$50,000</td><td>$600,000</td></tr>
+                                            <tr><td>Security & Compliance</td><td>$40,000</td><td>$480,000</td></tr>
+                                            <tr><td>Software & Enterprise Licenses</td><td>$60,000</td><td>$720,000</td></tr>
+                                            <tr><td>Data Centers (Multi-region)</td><td>$100,000</td><td>$1,200,000</td></tr>
+                                            <tr><td>Global CDN & Bandwidth</td><td>$60,000</td><td>$720,000</td></tr>
+                                            <tr><td>Engineering Team (50 FTE)</td><td>$150,000</td><td>$1,800,000</td></tr>
+                                            <tr><td>Operations Team (30 FTE)</td><td>$75,000</td><td>$900,000</td></tr>
+                                            <tr><td>Security Team (15 FTE)</td><td>$45,000</td><td>$540,000</td></tr>
+                                            <tr><td>Support Team (25 FTE)</td><td>$50,000</td><td>$600,000</td></tr>
+                                            <tr class="table-danger"><td><strong>Total</strong></td><td><strong>$1,100,000</strong></td><td><strong>$13,200,000</strong></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CAPEX vs OPEX Breakdown - Editable -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h3 class="mb-0"><i data-feather="pie-chart" class="me-2"></i>CAPEX vs OPEX Analysis</h3>
+                        <small class="text-muted">Capital Expenditure vs Operational Expenditure - Edit values below</small>
+                    </div>
+                    <div>
+                        <button type="button" id="reset-defaults" class="btn btn-outline-secondary btn-sm me-2">
+                            <i data-feather="refresh-cw" class="me-1"></i>Reset to Defaults
+                        </button>
+                        <button type="button" id="download-pdf" class="btn btn-success btn-sm">
+                            <i data-feather="download" class="me-1"></i>Download PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info mb-4">
+                        <i data-feather="edit-3" class="me-2"></i>
+                        <strong>Interactive Calculator:</strong> Edit any value below and totals will update automatically. Your changes are saved in your browser. Click "Download PDF" to export your custom estimate.
+                    </div>
+
+                    <form id="cost-calculator-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4 class="text-success mb-3"><i data-feather="package" class="me-2"></i>CAPEX (One-Time Costs)</h4>
+                            <table class="table table-dark cost-table">
+                                <thead><tr><th>Category</th><th>Year 1</th><th>Year 5</th><th>Year 10</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Server Hardware</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="server_hardware" data-year="year1" value="80000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="server_hardware" data-year="year5" value="400000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="server_hardware" data-year="year10" value="1500000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Networking Equipment</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="networking" data-year="year1" value="25000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="networking" data-year="year5" value="150000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="networking" data-year="year10" value="500000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Storage Systems (SAN/NAS)</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="storage" data-year="year1" value="40000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="storage" data-year="year5" value="200000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="storage" data-year="year10" value="800000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Center Setup</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="datacenter_setup" data-year="year1" value="50000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="datacenter_setup" data-year="year5" value="300000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="datacenter_setup" data-year="year10" value="1000000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Security Infrastructure</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="security_infra" data-year="year1" value="20000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="security_infra" data-year="year5" value="100000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="security_infra" data-year="year10" value="350000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Backup & DR Infrastructure</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="backup_dr" data-year="year1" value="30000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="backup_dr" data-year="year5" value="150000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="backup_dr" data-year="year10" value="500000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Software Development</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="software_dev" data-year="year1" value="422400"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="software_dev" data-year="year5" value="0"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="capex" data-category="software_dev" data-year="year10" value="0"></td>
+                                    </tr>
+                                    <tr class="table-success">
+                                        <td><strong>Total CAPEX</strong></td>
+                                        <td><strong id="capex-total-year1">$667,400</strong></td>
+                                        <td><strong id="capex-total-year5">$1,300,000</strong></td>
+                                        <td><strong id="capex-total-year10">$4,650,000</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-warning mb-3"><i data-feather="repeat" class="me-2"></i>OPEX (Annual Recurring)</h4>
+                            <table class="table table-dark cost-table">
+                                <thead><tr><th>Category</th><th>Year 1</th><th>Year 5</th><th>Year 10</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Data Center Rent</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="datacenter_rent" data-year="year1" value="24000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="datacenter_rent" data-year="year5" value="180000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="datacenter_rent" data-year="year10" value="600000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Electricity & Cooling</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="electricity" data-year="year1" value="12000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="electricity" data-year="year5" value="120000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="electricity" data-year="year10" value="480000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Internet/Bandwidth</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="bandwidth" data-year="year1" value="18000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="bandwidth" data-year="year5" value="180000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="bandwidth" data-year="year10" value="720000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Software Licenses</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="software_licenses" data-year="year1" value="24000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="software_licenses" data-year="year5" value="240000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="software_licenses" data-year="year10" value="720000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cloud Services</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="cloud_services" data-year="year1" value="18000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="cloud_services" data-year="year5" value="180000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="cloud_services" data-year="year10" value="600000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Hardware Maintenance</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="maintenance" data-year="year1" value="13000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="maintenance" data-year="year5" value="130000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="maintenance" data-year="year10" value="430000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Security & Compliance</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="security_compliance" data-year="year1" value="12000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="security_compliance" data-year="year5" value="120000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="security_compliance" data-year="year10" value="480000"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Staff (All Teams)</td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="staff" data-year="year1" value="120000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="staff" data-year="year5" value="1350000"></td>
+                                        <td><input type="number" class="form-control form-control-sm cost-input" data-type="opex" data-category="staff" data-year="year10" value="3840000"></td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td><strong>Total OPEX/Year</strong></td>
+                                        <td><strong id="opex-total-year1">$241,000</strong></td>
+                                        <td><strong id="opex-total-year5">$2,500,000</strong></td>
+                                        <td><strong id="opex-total-year10">$7,870,000</strong></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    </form>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 1 Total Cost</h5>
+                                    <h2 class="text-success" id="summary-year1-total">$908,400</h2>
+                                    <small id="summary-year1-detail">CAPEX: $667,400 + OPEX: $241,000</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 5 Total Cost</h5>
+                                    <h2 class="text-warning" id="summary-year5-total">$3,800,000</h2>
+                                    <small id="summary-year5-detail">CAPEX: $1.3M + OPEX: $2.5M</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 10 Total Cost</h5>
+                                    <h2 class="text-danger" id="summary-year10-total">$12,520,000</h2>
+                                    <small id="summary-year10-detail">CAPEX: $4.65M + OPEX: $7.87M</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="mt-4 mb-3">Data Center Cost Details</h4>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <table class="table table-dark cost-table">
+                                <thead>
+                                    <tr>
+                                        <th>Data Center Component</th>
+                                        <th>Year 1 (Single DC)</th>
+                                        <th>Year 5 (3 DCs)</th>
+                                        <th>Year 10 (5+ DCs)</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Rack Space (42U racks)</td>
+                                        <td>2 racks @ $500/mo</td>
+                                        <td>20 racks @ $450/mo</td>
+                                        <td>100 racks @ $400/mo</td>
+                                        <td>Volume discounts at scale</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Power (kW/rack)</td>
+                                        <td>5kW @ $0.12/kWh</td>
+                                        <td>8kW @ $0.10/kWh</td>
+                                        <td>10kW @ $0.08/kWh</td>
+                                        <td>Pakistan industrial rates</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cross-connects</td>
+                                        <td>$200/mo</td>
+                                        <td>$2,000/mo</td>
+                                        <td>$8,000/mo</td>
+                                        <td>ISP + Cloud provider links</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Remote Hands</td>
+                                        <td>$100/mo</td>
+                                        <td>$500/mo</td>
+                                        <td>$2,000/mo</td>
+                                        <td>On-site technical support</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Geographic Locations</td>
+                                        <td>Karachi (Primary)</td>
+                                        <td>+Lahore, +Islamabad</td>
+                                        <td>+Peshawar, +Multan, +Dubai</td>
+                                        <td>Regional expansion</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 1 Total Cost</h5>
+                                    <h2 class="text-success">$908,400</h2>
+                                    <small>CAPEX: $667,400 + OPEX: $241,000</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 5 Total Cost</h5>
+                                    <h2 class="text-warning">$3,800,000</h2>
+                                    <small>CAPEX: $1.3M + OPEX: $2.5M</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-secondary">
+                                <div class="card-body text-center">
+                                    <h5>Year 10 Total Cost</h5>
+                                    <h2 class="text-danger">$12,520,000</h2>
+                                    <small>CAPEX: $4.65M + OPEX: $7.87M</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="bar-chart-2" class="me-2"></i>Total Cost Summary</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-dark cost-table">
+                        <thead>
+                            <tr>
+                                <th>Milestone</th>
+                                <th>Businesses</th>
+                                <th>Development Cost</th>
+                                <th>Annual OpEx</th>
+                                <th>Cost per Business/Year</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Initial Development</td>
+                                <td>-</td>
+                                <td>$422,400</td>
+                                <td>-</td>
+                                <td>-</td>
+                            </tr>
+                            <tr class="year-1">
+                                <td>Year 1</td>
+                                <td>1,000</td>
+                                <td>Included above</td>
+                                <td>$198,000</td>
+                                <td>$198.00</td>
+                            </tr>
+                            <tr class="year-3">
+                                <td>Year 3</td>
+                                <td>100,000</td>
+                                <td>$150,000 (enhancements)</td>
+                                <td>$1,500,000</td>
+                                <td>$15.00</td>
+                            </tr>
+                            <tr class="year-5">
+                                <td>Year 5</td>
+                                <td>250,000</td>
+                                <td>$200,000 (enhancements)</td>
+                                <td>$3,714,000</td>
+                                <td>$14.86</td>
+                            </tr>
+                            <tr class="year-10">
+                                <td>Year 10</td>
+                                <td>1,000,000</td>
+                                <td>$300,000 (enhancements)</td>
+                                <td>$13,200,000</td>
+                                <td>$13.20</td>
+                            </tr>
+                            <tr class="table-info">
+                                <td><strong>10-Year Total</strong></td>
+                                <td><strong>1,000,000</strong></td>
+                                <td><strong>$1,072,400</strong></td>
+                                <td><strong>~$60,000,000</strong></td>
+                                <td><strong>Avg: $35.25</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="alert alert-success mt-4">
+                        <h5><i data-feather="trending-up" class="me-2"></i>Economies of Scale</h5>
+                        <p class="mb-0">As the platform scales, the cost per business decreases significantly from $198/year at 1,000 businesses to just $13.20/year at 1 million businesses - a <strong>93% reduction</strong> in per-business operating costs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <a href="/documentation" class="btn btn-primary btn-lg me-2">
+                <i data-feather="book" class="me-2"></i>Back to Documentation
+            </a>
+            <a href="/qnnex-pakistan" class="btn btn-outline-primary btn-lg me-2">
+                <i data-feather="globe" class="me-2"></i>Qnnex Pakistan Impact
+            </a>
+            <a href="/contact" class="btn btn-outline-secondary btn-lg">
+                <i data-feather="mail" class="me-2"></i>Contact Us
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/cost-calculator.js"></script>
+{% endblock %}

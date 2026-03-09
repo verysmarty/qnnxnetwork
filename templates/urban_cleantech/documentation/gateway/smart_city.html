@@ -1,0 +1,817 @@
+{% extends "layout.html" %}
+
+{% block title %}Smart City Module | Urban & Cleantech | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech">Urban & Cleantech</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech/documentation/gateway">Gateway</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Smart City Module</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Smart City Module</h1>
+            <p class="lead text-muted">Comprehensive documentation for the Smart City module of the Urban & Cleantech Gateway</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Smart City Components</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="#features" class="list-group-item list-group-item-action">Key Features</a>
+                            <a href="#architecture" class="list-group-item list-group-item-action">Architecture</a>
+                            <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                            <a href="#api" class="list-group-item list-group-item-action">API Reference</a>
+                            <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Related Modules</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/urban-cleantech/documentation/gateway/cleantech" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="wind" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Cleantech Module
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/energy" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="zap" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Energy Management
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/sensors" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="cpu" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Sensor Integration
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/analytics" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="bar-chart-2" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Analytics & Reporting
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Resources</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/urban-cleantech/documentation/gateway" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="arrow-left" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Back to Gateway
+                            </a>
+                            <a href="/urban-cleantech/documentation/api/smart-city" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="code" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                API Reference
+                            </a>
+                            <a href="/static/download/docs/smart_city_implementation_guide.pdf" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="download" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Download Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <section id="overview" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <h2 class="h3 mb-4">Smart City Module Overview</h2>
+                        <p>The Smart City module is a component of the Qnnex Urban & Cleantech Gateway that enables integration with various urban systems and infrastructure to create comprehensive city management solutions. It provides a standardized way to connect, monitor, and control city infrastructure through the Qnnex network.</p>
+                        
+                        <div class="alert alert-info d-flex mt-4">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h3 class="alert-heading h5">Key Benefits</h3>
+                                <ul class="mb-0">
+                                    <li>Unified management of city infrastructure and services</li>
+                                    <li>Real-time monitoring and control of urban systems</li>
+                                    <li>Data-driven decision making for urban planning</li>
+                                    <li>Improved efficiency and sustainability of city operations</li>
+                                    <li>Enhanced quality of life for citizens through optimized services</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="features" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h2 class="h4 mb-0">Key Features</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="map" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Urban Mapping & GIS Integration</h3>
+                                        <p class="mb-0">Integration with Geographic Information Systems (GIS) for spatial analysis and visualization of urban data.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="truck" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Traffic Management</h3>
+                                        <p class="mb-0">Real-time traffic monitoring, signal control, congestion detection, and routing optimization.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="trash" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Waste Management</h3>
+                                        <p class="mb-0">Smart waste collection, bin monitoring, route optimization, and waste processing tracking.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="sun" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Smart Lighting</h3>
+                                        <p class="mb-0">Adaptive street lighting, remote control, maintenance monitoring, and energy optimization.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="navigation" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Parking Systems</h3>
+                                        <p class="mb-0">Parking availability monitoring, automated payment systems, and space optimization.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="video" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Public Safety</h3>
+                                        <p class="mb-0">Video surveillance integration, incident detection, emergency response coordination, and public alerts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="users" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Public Transportation</h3>
+                                        <p class="mb-0">Transit tracking, passenger counting, scheduling optimization, and multi-modal integration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="activity" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h3 class="h5">Environmental Monitoring</h3>
+                                        <p class="mb-0">Air quality, noise level, temperature, and other environmental parameter monitoring and reporting.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="architecture" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h2 class="h4 mb-0">Architecture</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-lg-8 offset-lg-2 mb-4">
+                                <div class="bg-light p-3 rounded text-center">
+                                    <p class="text-muted mb-0">Smart City Module Architecture Diagram</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="h5 mt-4 mb-3">Module Components</h3>
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Component</th>
+                                        <th>Description</th>
+                                        <th>Key Functionality</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Urban Systems Connector</td>
+                                        <td>Interfaces with various urban infrastructure systems</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Protocol adaptation</li>
+                                                <li>System discovery</li>
+                                                <li>Data normalization</li>
+                                                <li>Authentication handling</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Processing Engine</td>
+                                        <td>Processes and transforms urban data streams</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Stream processing</li>
+                                                <li>Data aggregation</li>
+                                                <li>Pattern detection</li>
+                                                <li>Event generation</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Command & Control</td>
+                                        <td>Enables remote management of urban systems</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Command authorization</li>
+                                                <li>Action scheduling</li>
+                                                <li>Command execution</li>
+                                                <li>Status monitoring</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>GIS Engine</td>
+                                        <td>Handles geospatial data and visualization</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Spatial indexing</li>
+                                                <li>Map rendering</li>
+                                                <li>Geolocation services</li>
+                                                <li>Routing algorithms</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Urban Analytics</td>
+                                        <td>Provides insights from urban data</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Statistical analysis</li>
+                                                <li>Predictive modeling</li>
+                                                <li>Trend detection</li>
+                                                <li>Optimization algorithms</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Service Orchestrator</td>
+                                        <td>Coordinates services across urban systems</td>
+                                        <td>
+                                            <ul class="small mb-0">
+                                                <li>Service discovery</li>
+                                                <li>Workflow management</li>
+                                                <li>Service composition</li>
+                                                <li>Inter-service communication</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <h3 class="h5 mt-4 mb-3">Integration Points</h3>
+                        <p>The Smart City module integrates with the following components of the Urban & Cleantech Gateway:</p>
+                        <div class="row row-cols-1 row-cols-md-3 g-4">
+                            <div class="col">
+                                <div class="card h-100 bg-light border-0">
+                                    <div class="card-body">
+                                        <h4 class="h6 mb-3">Core Gateway</h4>
+                                        <ul class="small mb-0">
+                                            <li>Configuration management</li>
+                                            <li>Authentication services</li>
+                                            <li>Event bus integration</li>
+                                            <li>Service registration</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 bg-light border-0">
+                                    <div class="card-body">
+                                        <h4 class="h6 mb-3">Sensor Integration</h4>
+                                        <ul class="small mb-0">
+                                            <li>Sensor data consumption</li>
+                                            <li>Device control interfaces</li>
+                                            <li>Sensor deployment management</li>
+                                            <li>Data quality validation</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 bg-light border-0">
+                                    <div class="card-body">
+                                        <h4 class="h6 mb-3">Analytics & Reporting</h4>
+                                        <ul class="small mb-0">
+                                            <li>Data export for analysis</li>
+                                            <li>Dashboard integration</li>
+                                            <li>Report generation</li>
+                                            <li>Visualization components</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="implementation" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h2 class="h4 mb-0">Implementation Guide</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="stepper-vertical mb-4">
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">1</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Prerequisites & Planning</h3>
+                                    <p>Prepare your environment and plan your Smart City implementation.</p>
+                                    <ul>
+                                        <li>Identify urban systems to be integrated</li>
+                                        <li>Define use cases and requirements</li>
+                                        <li>Map existing city infrastructure</li>
+                                        <li>Assess data sources and interfaces</li>
+                                        <li>Define key performance indicators (KPIs)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">2</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Gateway Configuration</h3>
+                                    <p>Configure the Urban & Cleantech Gateway for Smart City module integration.</p>
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-body">
+                                            <pre class="mb-0"><code># Example gateway configuration
+module:
+  smart_city:
+    enabled: true
+    components:
+      traffic_management: true
+      waste_management: true
+      smart_lighting: true
+      parking_systems: true
+    data_retention: 90d
+    gis:
+      provider: "mapbox"
+      api_key: "${MAPBOX_API_KEY}"</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">3</div>
+                                <div class="step-content">
+                                    <h3 class="h5">System Integration</h3>
+                                    <p>Integrate urban systems with the Smart City module.</p>
+                                    <ul>
+                                        <li>Configure system connectors for each urban system</li>
+                                        <li>Establish data mapping between systems</li>
+                                        <li>Set up authentication and security parameters</li>
+                                        <li>Configure data synchronization schedules</li>
+                                        <li>Test connectivity and data flow</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">4</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Geospatial Configuration</h3>
+                                    <p>Set up the GIS components for spatial visualization and analysis.</p>
+                                    <ul>
+                                        <li>Import city map data</li>
+                                        <li>Configure spatial layers for different systems</li>
+                                        <li>Set up geocoding and reverse geocoding services</li>
+                                        <li>Define geofences and areas of interest</li>
+                                        <li>Configure routing algorithms</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">5</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Service Orchestration</h3>
+                                    <p>Configure cross-system service orchestration for coordinated operations.</p>
+                                    <div class="card bg-light mb-3">
+                                        <div class="card-body">
+                                            <pre class="mb-0"><code># Example service orchestration for a traffic incident
+orchestration:
+  name: "traffic_incident_response"
+  trigger:
+    type: "event"
+    source: "traffic_sensors"
+    event: "congestion_detected"
+  actions:
+    - service: "traffic_signals"
+      action: "adjust_timing"
+      parameters:
+        location: "${event.location}"
+        pattern: "congestion_relief"
+    - service: "public_information"
+      action: "send_alert"
+      parameters:
+        area: "${event.affected_area}"
+        message: "Traffic congestion detected on ${event.road_name}"
+    - service: "route_recommendations"
+      action: "generate_alternatives"
+      parameters:
+        congestion_location: "${event.location}"</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">6</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Analytics & Dashboards</h3>
+                                    <p>Set up analytical capabilities and dashboards for monitoring and insights.</p>
+                                    <ul>
+                                        <li>Configure data aggregation rules</li>
+                                        <li>Set up KPI tracking dashboards</li>
+                                        <li>Configure automated reporting</li>
+                                        <li>Set up anomaly detection</li>
+                                        <li>Implement historical data analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="step">
+                                <div class="step-number bg-primary text-white">7</div>
+                                <div class="step-content">
+                                    <h3 class="h5">Testing & Optimization</h3>
+                                    <p>Thoroughly test the implementation and optimize performance.</p>
+                                    <ul>
+                                        <li>Perform system integration testing</li>
+                                        <li>Validate data accuracy and completeness</li>
+                                        <li>Test service orchestration scenarios</li>
+                                        <li>Conduct performance and load testing</li>
+                                        <li>Optimize data processing and storage</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="api" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h2 class="h4 mb-0">API Reference</h2>
+                    </div>
+                    <div class="card-body">
+                        <p>The Smart City module provides a comprehensive API for interacting with urban systems and data. Below is a summary of key API endpoints.</p>
+                        
+                        <h3 class="h5 mt-4 mb-3">Traffic Management API</h3>
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h4 class="h6 mb-2">Get Traffic Status</h4>
+                                <pre class="mb-3"><code>GET /api/smart-city/traffic/status
+Parameters:
+  - area: (optional) Geographical area ID
+  - road: (optional) Specific road ID
+  - timestamp: (optional) Timestamp for historical data
+
+Response:
+  - traffic_status: Overall status (normal, congested, incident)
+  - segments: Array of road segments with traffic data
+  - incidents: Array of active traffic incidents
+  - last_updated: Timestamp of last data update</code></pre>
+                                
+                                <h4 class="h6 mb-2">Update Traffic Signal Timing</h4>
+                                <pre class="mb-0"><code>PUT /api/smart-city/traffic/signals/{signal_id}
+Parameters:
+  - signal_id: Traffic signal identifier
+  
+Body:
+  {
+    "pattern": "rush_hour_am | rush_hour_pm | normal | event | emergency",
+    "cycle_length": 120,
+    "phases": [
+      {
+        "id": 1,
+        "duration": 30,
+        "type": "green_ns"
+      },
+      {
+        "id": 2,
+        "duration": 5,
+        "type": "yellow_ns"
+      },
+      // Additional phases...
+    ]
+  }
+
+Response:
+  - success: Boolean indicating success
+  - signal_id: Traffic signal identifier
+  - current_pattern: Currently active pattern
+  - next_transition: Timestamp for next phase transition</code></pre>
+                            </div>
+                        </div>
+                        
+                        <h3 class="h5 mt-4 mb-3">Waste Management API</h3>
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h4 class="h6 mb-2">Get Bin Status</h4>
+                                <pre class="mb-3"><code>GET /api/smart-city/waste/bins
+Parameters:
+  - area: (optional) Geographical area ID
+  - status: (optional) Filter by status (empty, partial, full, maintenance)
+  - type: (optional) Bin type (general, recycling, organic)
+
+Response:
+  - total_bins: Total number of bins in the result
+  - bins: Array of bin objects with status data
+  - collection_summary: Summary of bin status distribution</code></pre>
+                                
+                                <h4 class="h6 mb-2">Optimize Collection Route</h4>
+                                <pre class="mb-0"><code>POST /api/smart-city/waste/routes/optimize
+Body:
+  {
+    "vehicle_id": "truck-123",
+    "starting_point": {
+      "latitude": 40.7128,
+      "longitude": -74.0060
+    },
+    "bin_filter": {
+      "min_fill_level": 75,
+      "types": ["general", "recycling"],
+      "priority": "fill_level | proximity | type"
+    },
+    "constraints": {
+      "max_duration": 240,
+      "max_bins": 50,
+      "avoid_zones": ["school-zone-123", "construction-456"]
+    }
+  }
+
+Response:
+  - route_id: Generated route identifier
+  - bins_count: Number of bins in the route
+  - estimated_duration: Estimated route duration in minutes
+  - estimated_distance: Estimated route distance in kilometers
+  - waypoints: Array of route waypoints with bin information</code></pre>
+                            </div>
+                        </div>
+                        
+                        <h3 class="h5 mt-4 mb-3">Additional API Documentation</h3>
+                        <p>For complete API documentation, please refer to the following resources:</p>
+                        <ul>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/traffic">Traffic Management API Reference</a></li>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/waste">Waste Management API Reference</a></li>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/lighting">Smart Lighting API Reference</a></li>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/parking">Parking Systems API Reference</a></li>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/safety">Public Safety API Reference</a></li>
+                            <li><a href="/urban-cleantech/documentation/api/smart-city/transport">Public Transportation API Reference</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="case-studies" class="mb-5">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white">
+                        <h2 class="h4 mb-0">Case Studies</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="row row-cols-1 row-cols-md-2 g-4">
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h3 class="h5 mb-3">Traffic Optimization in Metropolis City</h3>
+                                        <div class="mb-3">
+                                            <span class="badge bg-primary">Traffic Management</span>
+                                            <span class="badge bg-secondary">Public Transportation</span>
+                                        </div>
+                                        <p>Metropolis City implemented the Smart City traffic management system across 250 intersections, reducing average commute times by 23% and decreasing traffic congestion by 35% during peak hours.</p>
+                                        <h4 class="h6 mt-3 mb-2">Key Achievements:</h4>
+                                        <ul class="small">
+                                            <li>Real-time adaptive signal control based on traffic conditions</li>
+                                            <li>Integrated public transportation priority system</li>
+                                            <li>Emergency vehicle prioritization with 98% success rate</li>
+                                            <li>Reduced carbon emissions by 27% in target areas</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a href="/urban-cleantech/case-studies/metropolis-traffic" class="text-decoration-none">Read Case Study <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h3 class="h5 mb-3">Smart Waste Management in Coastal City</h3>
+                                        <div class="mb-3">
+                                            <span class="badge bg-primary">Waste Management</span>
+                                            <span class="badge bg-secondary">Environmental Monitoring</span>
+                                        </div>
+                                        <p>Coastal City deployed smart waste bins and route optimization for collection vehicles, reducing collection costs by 42% and improving recycling rates by 28%.</p>
+                                        <h4 class="h6 mt-3 mb-2">Key Achievements:</h4>
+                                        <ul class="small">
+                                            <li>Fill-level monitoring across 1,200 smart bins</li>
+                                            <li>Dynamic route optimization reducing vehicle mileage by 31%</li>
+                                            <li>Predictive maintenance reducing bin downtime by 63%</li>
+                                            <li>Real-time reporting system for illegal dumping incidents</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a href="/urban-cleantech/case-studies/coastal-waste" class="text-decoration-none">Read Case Study <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h3 class="h5 mb-3">Intelligent Lighting System in Historic District</h3>
+                                        <div class="mb-3">
+                                            <span class="badge bg-primary">Smart Lighting</span>
+                                            <span class="badge bg-secondary">Public Safety</span>
+                                        </div>
+                                        <p>Historic District implemented adaptive lighting control across its historic streets, reducing energy consumption by 62% while improving pedestrian safety and preserving the area's aesthetic character.</p>
+                                        <h4 class="h6 mt-3 mb-2">Key Achievements:</h4>
+                                        <ul class="small">
+                                            <li>Motion-based adaptive lighting in pedestrian areas</li>
+                                            <li>Integration with public safety systems reducing crime by 18%</li>
+                                            <li>Remote monitoring reducing maintenance costs by 41%</li>
+                                            <li>Specialized lighting profiles for heritage conservation areas</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a href="/urban-cleantech/case-studies/historic-lighting" class="text-decoration-none">Read Case Study <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h3 class="h5 mb-3">Integrated Parking Management in Central Business District</h3>
+                                        <div class="mb-3">
+                                            <span class="badge bg-primary">Parking Systems</span>
+                                            <span class="badge bg-secondary">Traffic Management</span>
+                                        </div>
+                                        <p>Central Business District deployed an integrated parking management system across 5,000 spaces, reducing parking search time by 73% and increasing parking revenue by 34%.</p>
+                                        <h4 class="h6 mt-3 mb-2">Key Achievements:</h4>
+                                        <ul class="small">
+                                            <li>Real-time parking availability information across mobile apps and signage</li>
+                                            <li>Integration with traffic management reducing congestion by 18%</li>
+                                            <li>Automated payment systems with 99.2% transaction accuracy</li>
+                                            <li>Predictive analytics for parking demand with 92% accuracy</li>
+                                        </ul>
+                                    </div>
+                                    <div class="card-footer bg-transparent">
+                                        <a href="/urban-cleantech/case-studies/cbd-parking" class="text-decoration-none">Read Case Study <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-3">Need Additional Help?</h2>
+                    <p class="mb-4">Our technical support team is available to assist with your Smart City module implementation.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="/static/download/docs/smart_city_implementation_guide.pdf" class="btn btn-primary">Download Complete Guide</a>
+                        <a href="/urban-cleantech/contact?dept=smart-city-support" class="btn btn-outline-primary">Contact Support</a>
+                        <a href="/urban-cleantech/schedule-consultation" class="btn btn-outline-secondary">Schedule Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Add custom styles for the stepper
+        const style = document.createElement('style');
+        style.textContent = `
+            .stepper-vertical {
+                position: relative;
+            }
+            .step {
+                position: relative;
+                padding-left: 45px;
+                margin-bottom: 35px;
+            }
+            .step:last-child {
+                margin-bottom: 0;
+            }
+            .step-number {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 32px;
+                font-weight: bold;
+            }
+            .step-content {
+                position: relative;
+                padding-bottom: 0;
+            }
+            .step::after {
+                content: '';
+                position: absolute;
+                left: 16px;
+                top: 32px;
+                height: calc(100% - 32px);
+                width: 1px;
+                background-color: #dee2e6;
+            }
+            .step:last-child::after {
+                display: none;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

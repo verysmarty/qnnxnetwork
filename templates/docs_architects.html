@@ -1,0 +1,1022 @@
+{% extends "layout.html" %}
+
+{% block title %}System Architects Guide - Qnnex Platform{% endblock %}
+
+{% block head %}
+<style>
+    .tech-card {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .version-badge {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+        margin-left: 8px;
+    }
+    .license-badge {
+        display: inline-block;
+        background: #28a745;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 0.85em;
+    }
+    .section-divider {
+        border-top: 2px solid #667eea;
+        margin: 40px 0;
+    }
+    .requirement-table th {
+        background: #667eea;
+        color: white;
+    }
+    .layer-diagram {
+        background: #1e1e2e;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+    }
+    .layer-box {
+        background: rgba(102, 126, 234, 0.2);
+        border: 2px solid #667eea;
+        border-radius: 8px;
+        padding: 15px;
+        margin: 10px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+            <li class="breadcrumb-item active">System Architects Guide</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i data-feather="layers" class="me-3"></i>System Architects Guide</h1>
+            <p class="lead">Comprehensive technical specifications and build requirements for deploying the Qnnex Platform infrastructure.</p>
+            <div class="alert alert-info">
+                <i data-feather="info" class="me-2"></i>
+                This guide covers all software, tools, licenses, libraries, APIs, and cloud integrations required to build and deploy the Qnnex Platform.
+            </div>
+        </div>
+    </div>
+
+    <!-- Executive Overview -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="target" class="me-2"></i>1. Executive Overview</h3>
+                </div>
+                <div class="card-body">
+                    <p>The Qnnex Platform is an open-source framework for creating interoperable commerce networks. It is designed to handle high-scale operations with a modular microservices architecture that can scale from 1,000 to over 1,000,000 businesses.</p>
+                    
+                    <h5 class="mt-4">Architecture Principles</h5>
+                    <ul>
+                        <li><strong>Protocol-First Design:</strong> Qnnex protocol as foundation for all inter-service communication</li>
+                        <li><strong>Domain-Driven Design:</strong> Clear boundaries between QAP, QPP, Registry, and integration domains</li>
+                        <li><strong>Cloud-Native:</strong> Containerized microservices with Kubernetes orchestration</li>
+                        <li><strong>Event-Driven:</strong> Asynchronous messaging with Kafka for high-throughput scenarios</li>
+                        <li><strong>Security-First:</strong> TLS 1.3, mTLS for internal services, zero-trust architecture</li>
+                    </ul>
+
+                    <h5 class="mt-4">Target Performance Metrics</h5>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card bg-secondary text-center p-3">
+                                <h4 class="text-success">30,000+</h4>
+                                <small>Transactions/Second</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-secondary text-center p-3">
+                                <h4 class="text-warning">&lt;100ms</h4>
+                                <small>API Latency (P99)</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-secondary text-center p-3">
+                                <h4 class="text-info">99.99%</h4>
+                                <small>Uptime SLA</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card bg-secondary text-center p-3">
+                                <h4 class="text-danger">1M+</h4>
+                                <small>Concurrent Users</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Platform Stack -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="box" class="me-2"></i>2. Core Platform Stack</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-primary mb-4">2.1 Programming Languages & Runtimes</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Technology</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Python</strong></td>
+                                <td><span class="version-badge">3.11.x</span></td>
+                                <td>Core API services, data processing, ML pipelines</td>
+                                <td><span class="license-badge">PSF License</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Node.js</strong></td>
+                                <td><span class="version-badge">20.x LTS</span></td>
+                                <td>High-performance microservices, real-time features</td>
+                                <td><span class="license-badge">MIT</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TypeScript</strong></td>
+                                <td><span class="version-badge">5.4.x</span></td>
+                                <td>Type-safe development for Node.js services</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-primary mb-4 mt-5">2.2 Web Frameworks</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Framework</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Flask</strong></td>
+                                <td><span class="version-badge">3.0.x</span></td>
+                                <td>Current primary web framework for API services</td>
+                                <td><span class="license-badge">BSD-3</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>NestJS</strong></td>
+                                <td><span class="version-badge">10.x</span></td>
+                                <td>Migration target for high-performance services</td>
+                                <td><span class="license-badge">MIT</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>FastAPI</strong></td>
+                                <td><span class="version-badge">0.109.x</span></td>
+                                <td>Alternative for async Python services</td>
+                                <td><span class="license-badge">MIT</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-primary mb-4 mt-5">2.3 Databases</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Database</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>PostgreSQL</strong></td>
+                                <td><span class="version-badge">15.x / 16.x</span></td>
+                                <td>Primary relational database for transactional data</td>
+                                <td><span class="license-badge">PostgreSQL License</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Redis</strong></td>
+                                <td><span class="version-badge">7.x</span></td>
+                                <td>Caching, session storage, pub/sub messaging</td>
+                                <td><span class="license-badge">BSD-3</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Elasticsearch</strong></td>
+                                <td><span class="version-badge">8.x</span></td>
+                                <td>Full-text search, log aggregation (optional)</td>
+                                <td><span class="license-badge">Elastic License 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>TimescaleDB</strong></td>
+                                <td><span class="version-badge">2.x</span></td>
+                                <td>Time-series data for IoT and analytics</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-primary mb-4 mt-5">2.4 Message Queues & Event Streaming</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Technology</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Apache Kafka</strong></td>
+                                <td><span class="version-badge">3.6.x</span></td>
+                                <td>Event streaming, async messaging between services</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>RabbitMQ</strong></td>
+                                <td><span class="version-badge">3.12.x</span></td>
+                                <td>Task queues, RPC patterns (alternative)</td>
+                                <td><span class="license-badge">MPL 2.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Python Libraries -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="package" class="me-2"></i>3. Required Libraries & Dependencies</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success mb-4">3.1 Python Libraries</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Core Framework</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>flask</td><td><span class="version-badge">3.0.x</span></td><td>Web framework</td></tr>
+                                    <tr><td>flask-sqlalchemy</td><td><span class="version-badge">3.1.x</span></td><td>ORM integration</td></tr>
+                                    <tr><td>flask-migrate</td><td><span class="version-badge">4.0.x</span></td><td>Database migrations</td></tr>
+                                    <tr><td>flask-jwt-extended</td><td><span class="version-badge">4.6.x</span></td><td>JWT authentication</td></tr>
+                                    <tr><td>flask-cors</td><td><span class="version-badge">4.0.x</span></td><td>CORS handling</td></tr>
+                                    <tr><td>gunicorn</td><td><span class="version-badge">21.x</span></td><td>WSGI server</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Database & ORM</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>sqlalchemy</td><td><span class="version-badge">2.0.x</span></td><td>SQL toolkit & ORM</td></tr>
+                                    <tr><td>psycopg2-binary</td><td><span class="version-badge">2.9.x</span></td><td>PostgreSQL adapter</td></tr>
+                                    <tr><td>alembic</td><td><span class="version-badge">1.13.x</span></td><td>Migration tool</td></tr>
+                                    <tr><td>redis</td><td><span class="version-badge">5.0.x</span></td><td>Redis client</td></tr>
+                                    <tr><td>geoalchemy2</td><td><span class="version-badge">0.14.x</span></td><td>Geospatial support</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Data Processing</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>numpy</td><td><span class="version-badge">1.26.x</span></td><td>Numerical computing</td></tr>
+                                    <tr><td>pandas</td><td><span class="version-badge">2.1.x</span></td><td>Data analysis</td></tr>
+                                    <tr><td>shapely</td><td><span class="version-badge">2.0.x</span></td><td>Geometric objects</td></tr>
+                                    <tr><td>pyproj</td><td><span class="version-badge">3.6.x</span></td><td>Cartographic projections</td></tr>
+                                    <tr><td>pillow</td><td><span class="version-badge">10.x</span></td><td>Image processing</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>API & Integration</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>requests</td><td><span class="version-badge">2.31.x</span></td><td>HTTP client</td></tr>
+                                    <tr><td>openai</td><td><span class="version-badge">1.x</span></td><td>OpenAI API client</td></tr>
+                                    <tr><td>anthropic</td><td><span class="version-badge">0.18.x</span></td><td>Anthropic API client</td></tr>
+                                    <tr><td>stripe</td><td><span class="version-badge">8.x</span></td><td>Payment processing</td></tr>
+                                    <tr><td>kafkajs</td><td><span class="version-badge">2.2.x</span></td><td>Kafka client</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5>Security & Validation</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>pydantic</td><td><span class="version-badge">2.6.x</span></td><td>Data validation</td></tr>
+                                    <tr><td>cryptography</td><td><span class="version-badge">42.x</span></td><td>Cryptographic primitives</td></tr>
+                                    <tr><td>python-jose</td><td><span class="version-badge">3.3.x</span></td><td>JWT implementation</td></tr>
+                                    <tr><td>bcrypt</td><td><span class="version-badge">4.1.x</span></td><td>Password hashing</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>PDF & Reporting</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>weasyprint</td><td><span class="version-badge">61.x</span></td><td>PDF generation</td></tr>
+                                    <tr><td>reportlab</td><td><span class="version-badge">4.1.x</span></td><td>PDF toolkit</td></tr>
+                                    <tr><td>matplotlib</td><td><span class="version-badge">3.8.x</span></td><td>Data visualization</td></tr>
+                                    <tr><td>jinja2</td><td><span class="version-badge">3.1.x</span></td><td>Template engine</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">3.2 Node.js Libraries (NestJS Stack)</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Core Framework</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>@nestjs/core</td><td><span class="version-badge">10.x</span></td><td>NestJS core</td></tr>
+                                    <tr><td>@nestjs/common</td><td><span class="version-badge">10.x</span></td><td>Common utilities</td></tr>
+                                    <tr><td>@nestjs/platform-express</td><td><span class="version-badge">10.x</span></td><td>Express adapter</td></tr>
+                                    <tr><td>@nestjs/config</td><td><span class="version-badge">3.x</span></td><td>Configuration</td></tr>
+                                    <tr><td>@nestjs/typeorm</td><td><span class="version-badge">10.x</span></td><td>TypeORM integration</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Database & Messaging</h5>
+                            <table class="table table-dark table-sm">
+                                <tbody>
+                                    <tr><td>typeorm</td><td><span class="version-badge">0.3.x</span></td><td>ORM for TypeScript</td></tr>
+                                    <tr><td>pg</td><td><span class="version-badge">8.11.x</span></td><td>PostgreSQL driver</td></tr>
+                                    <tr><td>redis</td><td><span class="version-badge">4.6.x</span></td><td>Redis client</td></tr>
+                                    <tr><td>kafkajs</td><td><span class="version-badge">2.2.x</span></td><td>Kafka client</td></tr>
+                                    <tr><td>class-validator</td><td><span class="version-badge">0.14.x</span></td><td>Validation decorators</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Infrastructure & Deployment -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="cloud" class="me-2"></i>4. Infrastructure & Cloud Deployment</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-info mb-4">4.1 Container & Orchestration</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Technology</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Docker</strong></td>
+                                <td><span class="version-badge">24.x / 25.x</span></td>
+                                <td>Container runtime and image building</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kubernetes</strong></td>
+                                <td><span class="version-badge">1.29.x / 1.30.x</span></td>
+                                <td>Container orchestration platform</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Helm</strong></td>
+                                <td><span class="version-badge">3.14.x</span></td>
+                                <td>Kubernetes package manager</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>ArgoCD</strong></td>
+                                <td><span class="version-badge">2.10.x</span></td>
+                                <td>GitOps continuous delivery</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">4.2 Cloud Provider Options</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="cloud" class="me-2 text-warning"></i>AWS</h5>
+                                <ul class="small">
+                                    <li><strong>EKS</strong> - Kubernetes</li>
+                                    <li><strong>RDS PostgreSQL</strong> - Database</li>
+                                    <li><strong>ElastiCache</strong> - Redis</li>
+                                    <li><strong>MSK</strong> - Managed Kafka</li>
+                                    <li><strong>S3</strong> - Object Storage</li>
+                                    <li><strong>CloudFront</strong> - CDN</li>
+                                    <li><strong>Route 53</strong> - DNS</li>
+                                    <li><strong>Secrets Manager</strong> - Secrets</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="cloud" class="me-2 text-info"></i>Google Cloud</h5>
+                                <ul class="small">
+                                    <li><strong>GKE</strong> - Kubernetes</li>
+                                    <li><strong>Cloud SQL</strong> - PostgreSQL</li>
+                                    <li><strong>Memorystore</strong> - Redis</li>
+                                    <li><strong>Pub/Sub</strong> - Messaging</li>
+                                    <li><strong>Cloud Storage</strong> - Objects</li>
+                                    <li><strong>Cloud CDN</strong> - CDN</li>
+                                    <li><strong>Cloud DNS</strong> - DNS</li>
+                                    <li><strong>Secret Manager</strong> - Secrets</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="cloud" class="me-2 text-primary"></i>Azure</h5>
+                                <ul class="small">
+                                    <li><strong>AKS</strong> - Kubernetes</li>
+                                    <li><strong>Azure Database</strong> - PostgreSQL</li>
+                                    <li><strong>Azure Cache</strong> - Redis</li>
+                                    <li><strong>Event Hubs</strong> - Kafka-compatible</li>
+                                    <li><strong>Blob Storage</strong> - Objects</li>
+                                    <li><strong>Azure CDN</strong> - CDN</li>
+                                    <li><strong>Azure DNS</strong> - DNS</li>
+                                    <li><strong>Key Vault</strong> - Secrets</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-info mb-4 mt-5">4.3 Infrastructure as Code</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Terraform</strong></td>
+                                <td><span class="version-badge">1.7.x</span></td>
+                                <td>Cloud infrastructure provisioning</td>
+                                <td><span class="license-badge">BUSL 1.1</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pulumi</strong></td>
+                                <td><span class="version-badge">3.x</span></td>
+                                <td>Alternative IaC with programming languages</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ansible</strong></td>
+                                <td><span class="version-badge">2.16.x</span></td>
+                                <td>Configuration management and automation</td>
+                                <td><span class="license-badge">GPL 3.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">4.4 API Gateway & Load Balancing</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Technology</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Kong</strong></td>
+                                <td><span class="version-badge">3.5.x</span></td>
+                                <td>API gateway with plugins</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>NGINX Ingress</strong></td>
+                                <td><span class="version-badge">1.9.x</span></td>
+                                <td>Kubernetes ingress controller</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Traefik</strong></td>
+                                <td><span class="version-badge">3.0.x</span></td>
+                                <td>Cloud-native reverse proxy</td>
+                                <td><span class="license-badge">MIT</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>HAProxy</strong></td>
+                                <td><span class="version-badge">2.9.x</span></td>
+                                <td>High-performance load balancer</td>
+                                <td><span class="license-badge">GPL 2.0</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- External APIs & Integrations -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="link" class="me-2"></i>5. External APIs & Integrations</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">5.1 Payment Gateways</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>API Version</th>
+                                <th>Features</th>
+                                <th>Pricing Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Stripe</strong></td>
+                                <td><span class="version-badge">2024-01</span></td>
+                                <td>Cards, wallets, subscriptions, payouts</td>
+                                <td>2.9% + $0.30 per transaction</td>
+                            </tr>
+                            <tr>
+                                <td><strong>JazzCash</strong></td>
+                                <td><span class="version-badge">v2</span></td>
+                                <td>Mobile payments, Pakistan market</td>
+                                <td>Variable per transaction</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Easypaisa</strong></td>
+                                <td><span class="version-badge">v2</span></td>
+                                <td>Mobile wallet, Pakistan market</td>
+                                <td>Variable per transaction</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-danger mb-4 mt-5">5.2 AI & Machine Learning APIs</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>API Version</th>
+                                <th>Features</th>
+                                <th>Pricing Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>OpenAI</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>GPT-4, embeddings, vision, audio</td>
+                                <td>Per token/request</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Anthropic</strong></td>
+                                <td><span class="version-badge">2024-01</span></td>
+                                <td>Claude models for analysis</td>
+                                <td>Per token</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google Vertex AI</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>Gemini, custom ML models</td>
+                                <td>Per prediction/training</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-danger mb-4 mt-5">5.3 Satellite & Geospatial APIs</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>API Version</th>
+                                <th>Features</th>
+                                <th>Pricing Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Planet Labs</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>Daily satellite imagery</td>
+                                <td>Per km² subscription</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sentinel Hub</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>ESA Sentinel data processing</td>
+                                <td>Processing units</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Google Earth Engine</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>Planetary-scale analysis</td>
+                                <td>Commercial licensing</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mapbox</strong></td>
+                                <td><span class="version-badge">v2</span></td>
+                                <td>Maps, geocoding, navigation</td>
+                                <td>Per request tiers</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-danger mb-4 mt-5">5.4 Communication APIs</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Provider</th>
+                                <th>API Version</th>
+                                <th>Features</th>
+                                <th>Pricing Model</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Twilio</strong></td>
+                                <td><span class="version-badge">2010-04-01</span></td>
+                                <td>SMS, voice, WhatsApp</td>
+                                <td>Per message/minute</td>
+                            </tr>
+                            <tr>
+                                <td><strong>SendGrid</strong></td>
+                                <td><span class="version-badge">v3</span></td>
+                                <td>Transactional email</td>
+                                <td>Per email tiers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Firebase Cloud Messaging</strong></td>
+                                <td><span class="version-badge">v1</span></td>
+                                <td>Push notifications</td>
+                                <td>Free (usage limits)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Development Tools -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="tool" class="me-2"></i>6. Development Tools</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success mb-4">6.1 IDEs & Editors</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5>VS Code</h5>
+                                <p class="small text-muted">Primary recommended IDE</p>
+                                <ul class="small">
+                                    <li>Python extension</li>
+                                    <li>Pylance</li>
+                                    <li>ESLint</li>
+                                    <li>Prettier</li>
+                                    <li>Docker extension</li>
+                                    <li>Kubernetes extension</li>
+                                    <li>GitLens</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5>PyCharm Professional</h5>
+                                <p class="small text-muted">Alternative for Python development</p>
+                                <ul class="small">
+                                    <li>Database tools</li>
+                                    <li>Docker integration</li>
+                                    <li>Remote development</li>
+                                    <li>Profiler</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5>WebStorm</h5>
+                                <p class="small text-muted">For TypeScript/NestJS development</p>
+                                <ul class="small">
+                                    <li>TypeScript support</li>
+                                    <li>Jest integration</li>
+                                    <li>Node.js debugging</li>
+                                    <li>Database tools</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-success mb-4 mt-5">6.2 Version Control & CI/CD</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Git</strong></td>
+                                <td><span class="version-badge">2.43.x</span></td>
+                                <td>Version control</td>
+                                <td><span class="license-badge">GPL 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>GitHub Actions</strong></td>
+                                <td><span class="version-badge">-</span></td>
+                                <td>CI/CD pipelines</td>
+                                <td><span class="license-badge">Commercial</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>GitLab CI</strong></td>
+                                <td><span class="version-badge">16.x</span></td>
+                                <td>Alternative CI/CD</td>
+                                <td><span class="license-badge">MIT (CE)</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jenkins</strong></td>
+                                <td><span class="version-badge">2.426.x</span></td>
+                                <td>Self-hosted CI/CD</td>
+                                <td><span class="license-badge">MIT</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-success mb-4 mt-5">6.3 Testing Tools</h4>
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>Language</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>pytest</strong></td>
+                                <td><span class="version-badge">8.0.x</span></td>
+                                <td>Python unit & integration testing</td>
+                                <td>Python</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jest</strong></td>
+                                <td><span class="version-badge">29.x</span></td>
+                                <td>JavaScript/TypeScript testing</td>
+                                <td>Node.js</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Playwright</strong></td>
+                                <td><span class="version-badge">1.41.x</span></td>
+                                <td>End-to-end testing</td>
+                                <td>Multi-language</td>
+                            </tr>
+                            <tr>
+                                <td><strong>k6</strong></td>
+                                <td><span class="version-badge">0.49.x</span></td>
+                                <td>Load testing</td>
+                                <td>JavaScript</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Postman/Newman</strong></td>
+                                <td><span class="version-badge">-</span></td>
+                                <td>API testing</td>
+                                <td>-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monitoring & Observability -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="activity" class="me-2"></i>7. Monitoring & Observability</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Prometheus</strong></td>
+                                <td><span class="version-badge">2.49.x</span></td>
+                                <td>Metrics collection and alerting</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Grafana</strong></td>
+                                <td><span class="version-badge">10.3.x</span></td>
+                                <td>Metrics visualization and dashboards</td>
+                                <td><span class="license-badge">AGPL 3.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loki</strong></td>
+                                <td><span class="version-badge">2.9.x</span></td>
+                                <td>Log aggregation</td>
+                                <td><span class="license-badge">AGPL 3.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Jaeger</strong></td>
+                                <td><span class="version-badge">1.53.x</span></td>
+                                <td>Distributed tracing</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OpenTelemetry</strong></td>
+                                <td><span class="version-badge">1.x</span></td>
+                                <td>Observability SDK</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>PagerDuty</strong></td>
+                                <td><span class="version-badge">-</span></td>
+                                <td>Incident management</td>
+                                <td><span class="license-badge">Commercial</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security Tools -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="shield" class="me-2"></i>8. Security Infrastructure</h3>
+                </div>
+                <div class="card-body">
+                    <table class="table table-dark requirement-table">
+                        <thead>
+                            <tr>
+                                <th>Tool</th>
+                                <th>Version</th>
+                                <th>Purpose</th>
+                                <th>License</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>HashiCorp Vault</strong></td>
+                                <td><span class="version-badge">1.15.x</span></td>
+                                <td>Secrets management</td>
+                                <td><span class="license-badge">BUSL 1.1</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Cert-Manager</strong></td>
+                                <td><span class="version-badge">1.14.x</span></td>
+                                <td>Certificate management for Kubernetes</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Trivy</strong></td>
+                                <td><span class="version-badge">0.49.x</span></td>
+                                <td>Container vulnerability scanning</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Falco</strong></td>
+                                <td><span class="version-badge">0.37.x</span></td>
+                                <td>Runtime security monitoring</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>OWASP ZAP</strong></td>
+                                <td><span class="version-badge">2.14.x</span></td>
+                                <td>Web application security testing</td>
+                                <td><span class="license-badge">Apache 2.0</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>Snyk</strong></td>
+                                <td><span class="version-badge">-</span></td>
+                                <td>Dependency vulnerability scanning</td>
+                                <td><span class="license-badge">Commercial</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- License Summary -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="file-text" class="me-2"></i>9. License Summary</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i data-feather="alert-triangle" class="me-2"></i>
+                        <strong>Important:</strong> Review all license terms before deployment. Some tools have changed licensing (e.g., Terraform, Vault to BUSL 1.1). Commercial licenses may be required for enterprise features.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h5 class="text-success">Open Source (Free)</h5>
+                            <ul>
+                                <li>Apache 2.0: Kafka, Kubernetes, Kong</li>
+                                <li>MIT: NestJS, Redis, Flask</li>
+                                <li>BSD: PostgreSQL, NumPy</li>
+                                <li>PSF: Python</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-warning">Source Available (Restricted)</h5>
+                            <ul>
+                                <li>BUSL 1.1: Terraform, HashiCorp Vault</li>
+                                <li>SSPL: MongoDB (if used)</li>
+                                <li>Elastic License: Elasticsearch</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h5 class="text-danger">Commercial (Paid)</h5>
+                            <ul>
+                                <li>Cloud providers (AWS, GCP, Azure)</li>
+                                <li>Stripe transaction fees</li>
+                                <li>AI APIs (OpenAI, Anthropic)</li>
+                                <li>Satellite data providers</li>
+                                <li>PagerDuty, Snyk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <a href="/documentation" class="btn btn-primary btn-lg me-2">
+                <i data-feather="arrow-left" class="me-2"></i>Back to Documentation
+            </a>
+            <a href="/docs/developers" class="btn btn-success btn-lg me-2">
+                <i data-feather="code" class="me-2"></i>Developer Guide
+            </a>
+            <a href="/docs/operations" class="btn btn-warning btn-lg">
+                <i data-feather="server" class="me-2"></i>Operations Guide
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

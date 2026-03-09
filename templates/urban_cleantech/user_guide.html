@@ -1,0 +1,779 @@
+{% extends 'base.html' %}
+
+{% block title %}Urban & Cleantech User Guide | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech <span class="text-primary">User Guide</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Version 1.0.0</span>
+                            <span class="text-muted">Last Updated: {{ now.strftime('%Y-%m-%d') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Guide Navigation -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-3 mb-4 mb-md-0">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Table of Contents</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#introduction" class="list-group-item list-group-item-action">1. Introduction</a>
+                    <a href="#getting-started" class="list-group-item list-group-item-action">2. Getting Started</a>
+                    <a href="#dashboard" class="list-group-item list-group-item-action">3. Dashboard Overview</a>
+                    <a href="#capabilities" class="list-group-item list-group-item-action">4. Capabilities</a>
+                    <a href="#integrations" class="list-group-item list-group-item-action">5. Managing Integrations</a>
+                    <a href="#api-keys" class="list-group-item list-group-item-action">6. API Keys</a>
+                    <a href="#analytics" class="list-group-item list-group-item-action">7. Analytics & Reporting</a>
+                    <a href="#troubleshooting" class="list-group-item list-group-item-action">8. Troubleshooting</a>
+                    <a href="#faqs" class="list-group-item list-group-item-action">9. FAQs</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/integration/urban-cleantech" class="list-group-item list-group-item-action">Dashboard</a>
+                    <a href="/docs/integration/urban-cleantech" class="list-group-item list-group-item-action">Integration Guide</a>
+                    <a href="/docs/integration/urban-cleantech/caas" class="list-group-item list-group-item-action">Technical Specification</a>
+                    <a href="/urban-cleantech/support" class="list-group-item list-group-item-action">Support Portal</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Section 1: Introduction -->
+                    <section id="introduction" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">1. Introduction</h2>
+                        
+                        <p class="lead">Welcome to the Urban & Cleantech Capability as a Service (CaaS) user guide. This document provides comprehensive instructions for using and managing Urban & Cleantech capabilities within the Qnnex platform.</p>
+                        
+                        <div class="card bg-secondary bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.1 About Urban & Cleantech CaaS</h5>
+                                <p>The Urban & Cleantech CaaS is a comprehensive platform that delivers:</p>
+                                <ul>
+                                    <li><strong>Smart City Technologies:</strong> Computer vision AI, digital twins, urban analytics, and mobility services for smart urban environments</li>
+                                    <li><strong>Cleantech Solutions:</strong> Environmental monitoring, waste management, energy optimization, and carbon tracking for sustainability initiatives</li>
+                                    <li><strong>Energy Transaction Platform:</strong> Peer-to-peer energy trading, microgrid management, and distributed energy resource optimization</li>
+                                </ul>
+                                <p>Through the Urban & Cleantech CaaS, organizations can access these capabilities via standardized APIs and integrations without having to build or maintain complex infrastructure.</p>
+                            </div>
+                        </div>
+
+                        <div class="card bg-secondary bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.2 Who This Guide Is For</h5>
+                                <p>This user guide is designed for:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Platform Administrators</h6>
+                                                <p class="small mb-0">Users responsible for managing the Urban & Cleantech CaaS platform, including configuration, user management, and system monitoring.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Integration Partners</h6>
+                                                <p class="small mb-0">Developers and organizations integrating with Urban & Cleantech capabilities for their applications and services.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">End Users</h6>
+                                                <p class="small mb-0">Users accessing and utilizing Urban & Cleantech capabilities through the platform interface and integrated applications.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-secondary bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.3 How to Use This Guide</h5>
+                                <p>This guide is organized to provide both a sequential learning path and quick reference for specific topics:</p>
+                                <ul>
+                                    <li><strong>New Users:</strong> We recommend starting with the "Getting Started" section and proceeding sequentially through the guide.</li>
+                                    <li><strong>Returning Users:</strong> Use the table of contents to navigate directly to the specific information you need.</li>
+                                    <li><strong>Integration Partners:</strong> Focus on the "Capabilities", "Managing Integrations", and "API Keys" sections for implementation guidance.</li>
+                                </ul>
+                                <p>Throughout this guide, you'll find:</p>
+                                <ul>
+                                    <li><strong>Step-by-Step Instructions:</strong> Detailed procedures for common tasks</li>
+                                    <li><strong>Screenshots:</strong> Visual references to guide you through the interface</li>
+                                    <li><strong>Tips & Best Practices:</strong> Recommendations to optimize your experience</li>
+                                    <li><strong>Troubleshooting:</strong> Solutions to common issues</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Getting Started -->
+                    <section id="getting-started" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">2. Getting Started</h2>
+                        
+                        <p>This section covers the essential steps to begin using the Urban & Cleantech CaaS platform.</p>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.1 Accessing the Platform</h5>
+                                <p>The Urban & Cleantech CaaS platform can be accessed through the following methods:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Web Interface</h6>
+                                                <ol class="small mb-0">
+                                                    <li>Navigate to <code>https://platform.qnnex.io</code> in your web browser</li>
+                                                    <li>Log in with your Qnnex account credentials</li>
+                                                    <li>Select "Urban & Cleantech" from the Initiatives dropdown menu</li>
+                                                    <li>You will be directed to the Urban & Cleantech dashboard</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">API Access</h6>
+                                                <ol class="small mb-0">
+                                                    <li>Obtain API credentials from the API Keys section</li>
+                                                    <li>Use the base URL: <code>https://api.qnnex.io/urban-cleantech/v1</code></li>
+                                                    <li>Include your API key in the request headers</li>
+                                                    <li>Refer to the API Reference for detailed endpoint documentation</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.2 User Roles & Permissions</h5>
+                                <p>The Urban & Cleantech CaaS platform uses a role-based access control system with the following standard roles:</p>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Role</th>
+                                                <th>Description</th>
+                                                <th>Permissions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Administrator</strong></td>
+                                                <td>Full platform management access</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Create, edit, and delete all resources</li>
+                                                        <li>Manage users and roles</li>
+                                                        <li>Configure system settings</li>
+                                                        <li>Access all analytics and reports</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Manager</strong></td>
+                                                <td>Department or team-level management</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Create and manage capabilities</li>
+                                                        <li>Approve integrations</li>
+                                                        <li>View analytics and reports</li>
+                                                        <li>Manage team members</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Developer</strong></td>
+                                                <td>Technical implementation role</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Create and manage API keys</li>
+                                                        <li>Access API documentation</li>
+                                                        <li>Test capabilities</li>
+                                                        <li>View own analytics</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>User</strong></td>
+                                                <td>Standard platform user</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>View available capabilities</li>
+                                                        <li>Use enabled capabilities</li>
+                                                        <li>Access basic reports</li>
+                                                        <li>Manage own profile</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Auditor</strong></td>
+                                                <td>Read-only oversight role</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>View all platform activities</li>
+                                                        <li>Access comprehensive reports</li>
+                                                        <li>View audit logs</li>
+                                                        <li>Export data</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.3 Initial Configuration</h5>
+                                <p>When setting up the Urban & Cleantech CaaS for the first time, complete these essential configuration steps:</p>
+                                <ol>
+                                    <li>
+                                        <strong>Profile Setup</strong>
+                                        <p>Complete your organization profile with relevant information about your city, district, or cleantech initiative.</p>
+                                    </li>
+                                    <li>
+                                        <strong>User Management</strong>
+                                        <p>Add team members and assign appropriate roles based on their responsibilities.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Location Configuration</strong>
+                                        <p>Define geographic areas, zones, or locations relevant to your urban & cleantech implementation.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Integration Preferences</strong>
+                                        <p>Configure default settings for integrations, including notification preferences and security policies.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Capability Activation</strong>
+                                        <p>Enable the specific smart city and cleantech capabilities you plan to use.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Dashboard Overview -->
+                    <section id="dashboard" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">3. Dashboard Overview</h2>
+                        
+                        <p>The Urban & Cleantech dashboard provides a centralized view of your capabilities, integrations, and performance metrics.</p>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">3.1 Dashboard Layout</h5>
+                                <p>The dashboard is organized into the following sections:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Header & Navigation</h6>
+                                                <p class="small">The top section of the dashboard contains:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Platform status indicator</li>
+                                                    <li>User profile menu</li>
+                                                    <li>Notifications center</li>
+                                                    <li>Quick search functionality</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Overview Cards</h6>
+                                                <p class="small">Key metrics displayed as summary cards:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Available capabilities count</li>
+                                                    <li>Active integrations</li>
+                                                    <li>API request volume</li>
+                                                    <li>Success rate percentage</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Quick Access</h6>
+                                                <p class="small">Direct links to frequently used sections:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Capabilities management</li>
+                                                    <li>Integrations management</li>
+                                                    <li>API keys management</li>
+                                                    <li>Documentation access</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Capabilities Cards</h6>
+                                                <p class="small">Visual representation of available capabilities:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Capability icons and names</li>
+                                                    <li>Brief descriptions</li>
+                                                    <li>Integration counts</li>
+                                                    <li>Quick access links</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Recent Integrations</h6>
+                                                <p class="small">Table of recently configured integrations:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Integration name and type</li>
+                                                    <li>Status indicator</li>
+                                                    <li>Creation date</li>
+                                                    <li>Usage statistics</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Featured Case Studies</h6>
+                                                <p class="small">Highlighted implementation examples:</p>
+                                                <ul class="small mb-0">
+                                                    <li>Success story summaries</li>
+                                                    <li>Key metrics and outcomes</li>
+                                                    <li>Used capabilities</li>
+                                                    <li>Links to detailed case studies</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">3.2 Dashboard Customization</h5>
+                                <p>You can personalize your dashboard experience with these customization options:</p>
+                                <ol>
+                                    <li>
+                                        <strong>Layout Customization</strong>
+                                        <p>Rearrange dashboard components by clicking the "Customize" button in the top-right corner and dragging elements to your preferred locations.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Widget Selection</strong>
+                                        <p>Add or remove specific widgets by clicking "Add Widget" and selecting from the available options.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Metric Preferences</strong>
+                                        <p>Choose which key performance indicators appear in your overview cards by accessing the dashboard settings.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Time Range Selection</strong>
+                                        <p>Adjust the time period for displayed metrics using the time range selector at the top of the dashboard.</p>
+                                    </li>
+                                    <li>
+                                        <strong>Save Configurations</strong>
+                                        <p>Create multiple saved dashboard configurations for different purposes or user preferences.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">3.3 Navigation Shortcuts</h5>
+                                <p>Use these keyboard shortcuts to navigate the dashboard efficiently:</p>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <table class="table table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Shortcut</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>C</kbd></td>
+                                                    <td>Go to Capabilities</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>I</kbd></td>
+                                                    <td>Go to Integrations</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>K</kbd></td>
+                                                    <td>Go to API Keys</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>D</kbd></td>
+                                                    <td>Go to Documentation</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <table class="table table-sm">
+                                            <thead class="table-light">
+                                                <tr>
+                                                    <th>Shortcut</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>S</kbd></td>
+                                                    <td>Open Search</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>R</kbd></td>
+                                                    <td>Refresh Dashboard</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>Alt</kbd> + <kbd>H</kbd></td>
+                                                    <td>Show Help</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><kbd>/</kbd></td>
+                                                    <td>Command Palette</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Capabilities -->
+                    <section id="capabilities" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">4. Capabilities</h2>
+                        
+                        <p>This section provides detailed information about the smart city and cleantech capabilities available through the platform.</p>
+
+                        <div class="alert alert-info mb-4">
+                            <h5><i class="fas fa-exchange-alt me-2"></i> Cross-App Transaction Capabilities</h5>
+                            <p class="mb-0">All Urban & Cleantech capabilities support cross-app transactions, enabling third-party apps to interact with users of other third-party apps across any domain (Agriverse, Health Tech, Business Digitization, and Urban & Cleantech) using the Qnnex standardized protocols.</p>
+                        </div>
+                        
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.1 Cross-App Transaction Scenarios</h5>
+                                <p>Here are some key cross-app transaction scenarios enabled by the Urban & Cleantech CaaS:</p>
+                                
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Scenario</th>
+                                                <th>Description</th>
+                                                <th>Apps Involved</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Smart City Service Integration</strong></td>
+                                                <td>A citizen services app requests maintenance for infrastructure issues through a city maintenance provider app</td>
+                                                <td>Citizen App (App A) ↔ Maintenance Provider App (App B)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>P2P Energy Trading</strong></td>
+                                                <td>A home energy management app sells excess solar power to a community energy market app</td>
+                                                <td>Home Energy App (App A) ↔ Energy Market App (App B)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Urban Mobility Coordination</strong></td>
+                                                <td>A public transit app books last-mile transportation through a ride-sharing app</td>
+                                                <td>Transit App (App A) ↔ Ride-Sharing App (App B)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Environmental Response</strong></td>
+                                                <td>An air quality monitoring app triggers actions in building management systems</td>
+                                                <td>Air Quality App (App A) ↔ Building Management App (App B)</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Cross-Domain Transactions</strong></td>
+                                                <td>A health tech app books carbon offset credits from an environmental marketplace app</td>
+                                                <td>Health App (Health Domain) ↔ Carbon Credit App (Urban & Cleantech Domain)</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <h6 class="mt-4">Implementation Guide</h6>
+                                <ol>
+                                    <li>Register both applications with the Qnnex platform</li>
+                                    <li>Configure service discovery for cross-app visibility</li>
+                                    <li>Implement the standardized transaction protocols</li>
+                                    <li>Test compatibility using the verification endpoints</li>
+                                    <li>Deploy the integration in production environment</li>
+                                </ol>
+                                
+                                <div class="alert alert-warning">
+                                    <small><strong>Note:</strong> For detailed implementation instructions, refer to the <a href="/docs/integration/urban-cleantech" class="alert-link">Integration Guide</a> and <a href="/api/docs" class="alert-link">API Documentation</a>.</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.2 Smart City Capabilities</h5>
+                                <p>Smart City capabilities focus on urban technology solutions:</p>
+                                <div class="accordion" id="smartCityAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                                Computer Vision AI
+                                            </button>
+                                        </h2>
+                                        <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#smartCityAccordion">
+                                            <div class="accordion-body">
+                                                <p>Advanced computer vision for urban infrastructure analysis, traffic monitoring, waste management, and environmental monitoring.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>Object detection and tracking in urban environments</li>
+                                                    <li>Traffic flow analysis and vehicle counting</li>
+                                                    <li>Pedestrian movement and density analysis</li>
+                                                    <li>Infrastructure inspection and anomaly detection</li>
+                                                    <li>Waste container monitoring and collection optimization</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Traffic management and congestion reduction</li>
+                                                    <li>Public safety and emergency response</li>
+                                                    <li>Infrastructure maintenance and asset management</li>
+                                                    <li>Waste collection route optimization</li>
+                                                    <li>Environmental compliance monitoring</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                                Digital Twins
+                                            </button>
+                                        </h2>
+                                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#smartCityAccordion">
+                                            <div class="accordion-body">
+                                                <p>Virtual models of physical urban environments for simulation, scenario planning, and infrastructure management.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>3D city modeling with real-time data integration</li>
+                                                    <li>Infrastructure simulation and what-if analysis</li>
+                                                    <li>Urban planning visualization and scenario testing</li>
+                                                    <li>Resource flow modeling (energy, water, traffic)</li>
+                                                    <li>Predictive maintenance visualization</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Urban development planning and impact assessment</li>
+                                                    <li>Emergency response training and planning</li>
+                                                    <li>Infrastructure optimization</li>
+                                                    <li>Citizen engagement through visualization</li>
+                                                    <li>Cross-domain coordination</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Additional accordion items for other capabilities -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.3 Cleantech Capabilities</h5>
+                                <p>Cleantech capabilities focus on environmental and sustainability solutions:</p>
+                                <div class="accordion" id="cleantechAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#cleantechOne" aria-expanded="true" aria-controls="cleantechOne">
+                                                Energy Management
+                                            </button>
+                                        </h2>
+                                        <div id="cleantechOne" class="accordion-collapse collapse show" data-bs-parent="#cleantechAccordion">
+                                            <div class="accordion-body">
+                                                <p>Comprehensive energy monitoring, management, and optimization capabilities for buildings, districts, and cities.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>Real-time energy consumption monitoring</li>
+                                                    <li>Energy demand forecasting and prediction</li>
+                                                    <li>Efficiency optimization recommendations</li>
+                                                    <li>Load balancing and demand response</li>
+                                                    <li>Renewable energy integration</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Building energy management</li>
+                                                    <li>District energy optimization</li>
+                                                    <li>Grid stabilization and management</li>
+                                                    <li>Energy cost reduction</li>
+                                                    <li>Carbon footprint minimization</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#cleantechTwo" aria-expanded="false" aria-controls="cleantechTwo">
+                                                Environmental Monitoring
+                                            </button>
+                                        </h2>
+                                        <div id="cleantechTwo" class="accordion-collapse collapse" data-bs-parent="#cleantechAccordion">
+                                            <div class="accordion-body">
+                                                <p>Environmental data collection, analysis, and reporting capabilities for air, water, and noise pollution monitoring.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>Multi-parameter air quality monitoring</li>
+                                                    <li>Water quality data collection and analysis</li>
+                                                    <li>Noise level detection and mapping</li>
+                                                    <li>Pollution source identification</li>
+                                                    <li>Environmental compliance reporting</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Urban air quality management</li>
+                                                    <li>Waterway protection and monitoring</li>
+                                                    <li>Noise pollution mitigation</li>
+                                                    <li>Public health protection</li>
+                                                    <li>Regulatory compliance</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Additional accordion items for other capabilities -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-light mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.4 Energy Transaction Capabilities</h5>
+                                <p>Energy Transaction capabilities focus on peer-to-peer energy trading and distributed energy resource management:</p>
+                                <div class="accordion" id="energyAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#energyOne" aria-expanded="true" aria-controls="energyOne">
+                                                P2P Energy Trading
+                                            </button>
+                                        </h2>
+                                        <div id="energyOne" class="accordion-collapse collapse show" data-bs-parent="#energyAccordion">
+                                            <div class="accordion-body">
+                                                <p>Platform for direct energy trading between producers and consumers in a local energy market.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>Energy marketplace with bid/ask matching</li>
+                                                    <li>Real-time pricing and trading</li>
+                                                    <li>Smart contract execution for transactions</li>
+                                                    <li>Producer and consumer registration</li>
+                                                    <li>Settlement and payment processing</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Community solar sharing</li>
+                                                    <li>Microgrid energy markets</li>
+                                                    <li>Prosumer engagement</li>
+                                                    <li>Renewable energy monetization</li>
+                                                    <li>Energy cost optimization</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#energyTwo" aria-expanded="false" aria-controls="energyTwo">
+                                                Microgrid Management
+                                            </button>
+                                        </h2>
+                                        <div id="energyTwo" class="accordion-collapse collapse" data-bs-parent="#energyAccordion">
+                                            <div class="accordion-body">
+                                                <p>Tools for managing localized energy grids that can disconnect from the traditional grid.</p>
+                                                <h6>Features:</h6>
+                                                <ul>
+                                                    <li>Grid balancing and stability management</li>
+                                                    <li>Load forecasting and demand prediction</li>
+                                                    <li>Demand response coordination</li>
+                                                    <li>Island mode operation support</li>
+                                                    <li>Resilience planning and optimization</li>
+                                                </ul>
+                                                <h6>Use Cases:</h6>
+                                                <ul>
+                                                    <li>Campus energy management</li>
+                                                    <li>Industrial park energy optimization</li>
+                                                    <li>Community resilience hubs</li>
+                                                    <li>Remote area electrification</li>
+                                                    <li>Critical infrastructure backup</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Additional accordion items for other capabilities -->
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Placeholder for additional sections -->
+                    <section id="integrations" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">5. Managing Integrations</h2>
+                        <p>Detailed instructions for setting up and managing integrations are available in the Integration Management guide.</p>
+                    </section>
+
+                    <section id="api-keys" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">6. API Keys</h2>
+                        <p>Information about creating and managing API keys can be found in the API Key Management guide.</p>
+                    </section>
+
+                    <section id="analytics" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">7. Analytics & Reporting</h2>
+                        <p>Learn about available analytics and reporting tools in the Analytics guide.</p>
+                    </section>
+
+                    <section id="troubleshooting" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">8. Troubleshooting</h2>
+                        <p>Common issues and their solutions are documented in the Troubleshooting guide.</p>
+                    </section>
+
+                    <section id="faqs" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">9. FAQs</h2>
+                        <p>Answers to frequently asked questions can be found in the FAQ section.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Add any specific scripts for the user guide page here -->
+{% endblock %}

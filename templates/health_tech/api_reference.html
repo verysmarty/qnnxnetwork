@@ -1,0 +1,635 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech API Reference{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">API Reference</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">v2.5.0</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Content -->
+    <div class="row">
+        <!-- Sidebar Navigation -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm sticky-top" style="top: 20px; z-index: 1000;">
+                <div class="card-header">
+                    <h5 class="mb-0">API Sections</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                        <a href="#capabilities" class="list-group-item list-group-item-action">Capabilities</a>
+                        <a href="#integrations" class="list-group-item list-group-item-action">Integrations</a>
+                        <a href="#cross-app" class="list-group-item list-group-item-action">Cross-App Transactions</a>
+                        <a href="#webhooks" class="list-group-item list-group-item-action">Webhooks</a>
+                        <a href="#analytics" class="list-group-item list-group-item-action">Analytics</a>
+                        <a href="#errors" class="list-group-item list-group-item-action">Error Handling</a>
+                        <a href="#sdks" class="list-group-item list-group-item-action">SDK Reference</a>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a href="#" class="btn btn-sm btn-primary w-100">Download API Spec</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Documentation -->
+        <div class="col-md-9">
+            <!-- Authentication -->
+            <div class="card shadow-sm mb-4" id="authentication">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Authentication</h5>
+                </div>
+                <div class="card-body">
+                    <p>All API requests must be authenticated using your API key in the Authorization header:</p>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Creating API Keys</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/api-keys
+Content-Type: application/json
+Authorization: Bearer YOUR_MASTER_KEY
+
+{
+  "name": "Production API Key",
+  "permissions": ["read", "write", "execute"],
+  "expiration": "2026-12-31T23:59:59Z"
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Response</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>{
+  "id": "key_12345abcde",
+  "key": "ht_sk_12345abcdefghijklmnopqrstuvwxyz",
+  "name": "Production API Key",
+  "permissions": ["read", "write", "execute"],
+  "created_at": "2025-05-04T08:00:00Z",
+  "expires_at": "2026-12-31T23:59:59Z"
+}</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Your API key will only be shown once. Store it securely as it cannot be retrieved later.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Capabilities -->
+            <div class="card shadow-sm mb-4" id="capabilities">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Capabilities</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">List Capabilities</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/capabilities
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Get Capability Details</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/capabilities/{capability_id}
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Execute Capability</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/capabilities/{capability_id}/execute
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "input_data": {
+    "image_url": "https://example.com/medical-image.dcm",
+    "analysis_type": "pneumonia-detection"
+  },
+  "async": false,
+  "callback_url": "https://your-app.com/webhooks/results"
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Integrations -->
+            <div class="card shadow-sm mb-4" id="integrations">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Integrations</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">List Integrations</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/integrations
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Create Integration</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/integrations
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "capability_id": "cap_12345abcde",
+  "app_id": "app_67890fghij",
+  "webhook_url": "https://your-app.com/webhooks/health-tech",
+  "config": {
+    "data_format": "FHIR",
+    "fhir_version": "R4",
+    "error_notification_email": "alerts@your-app.com"
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Update Integration</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>PUT /api/health-tech/integrations/{integration_id}
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "webhook_url": "https://your-app.com/webhooks/health-tech/updated",
+  "config": {
+    "data_format": "FHIR",
+    "fhir_version": "R4",
+    "error_notification_email": "new-alerts@your-app.com"
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Delete Integration</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>DELETE /api/health-tech/integrations/{integration_id}
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cross-App Transactions -->
+            <div class="card shadow-sm mb-4" id="cross-app">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-exchange-alt me-2"></i> Cross-App Transactions</h5>
+                </div>
+                <div class="card-body">
+                    <p>The Cross-App Transaction API enables your healthcare application to interact with other applications across the Qnnex ecosystem.</p>
+                    
+                    <h6 class="mb-3">Register for Cross-App Capabilities</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/cross-app/register
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "app_id": "your_app_id",
+  "supported_transaction_types": [
+    "patient_data_exchange", 
+    "appointment_booking", 
+    "payment_processing", 
+    "insurance_verification"
+  ],
+  "callback_url": "https://your-app.com/api/cross-app/callback",
+  "domains_allowed": ["health_tech", "business_digitization", "agriverse"]
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Discover Compatible Services</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/cross-app/discover?domain=health_tech&service_type=lab_diagnostics&location=37.7749,-122.4194&radius=10
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Verify Compatibility</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/cross-app/verify
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "source_app_id": "your_app_id",
+  "target_app_id": "target_app_id",
+  "transaction_type": "patient_data_exchange"
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Initiate Transaction</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/cross-app/transactions
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "source_app_id": "your_app_id",
+  "source_user_id": "user_123",
+  "target_app_id": "target_app_id",
+  "target_service_id": "service_456",
+  "transaction_type": "patient_data_exchange",
+  "transaction_details": {
+    "patient_id": "pat_12345",
+    "data_types": ["vitals", "medications", "lab_results"],
+    "consent": {
+      "granted_by": "user_123",
+      "granted_at": "2025-05-04T08:00:00Z",
+      "expires_at": "2025-05-11T08:00:00Z",
+      "purpose": "second_opinion"
+    }
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Get Transaction Status</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/cross-app/transactions/{transaction_id}
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Cross-Domain Examples</h6>
+                    <p>Examples of transactions between Health Tech and other domains:</p>
+                    
+                    <ul class="nav nav-tabs" id="crossDomainTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="agriverse-tab" data-bs-toggle="tab" data-bs-target="#agriverse" type="button" role="tab" aria-controls="agriverse" aria-selected="true">Health Tech ↔ Agriverse</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="business-tab" data-bs-toggle="tab" data-bs-target="#business" type="button" role="tab" aria-controls="business" aria-selected="false">Health Tech ↔ Business</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="urban-tab" data-bs-toggle="tab" data-bs-target="#urban" type="button" role="tab" aria-controls="urban" aria-selected="false">Health Tech ↔ Urban & Cleantech</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom mb-4" id="crossDomainTabContent">
+                        <div class="tab-pane fade show active" id="agriverse" role="tabpanel" aria-labelledby="agriverse-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>POST /api/health-tech/cross-app/transactions
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "source_app_id": "your_health_app_id",
+  "source_user_id": "user_123",
+  "target_app_id": "agriverse_nutrition_app",
+  "target_service_id": "nutrition_analysis",
+  "transaction_type": "nutrition_consultation",
+  "transaction_details": {
+    "dietary_requirements": "low_sodium",
+    "medical_conditions": ["hypertension", "type2_diabetes"],
+    "consultation_type": "personalized_meal_plan"
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="business" role="tabpanel" aria-labelledby="business-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>POST /api/health-tech/cross-app/transactions
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "source_app_id": "your_health_app_id",
+  "source_user_id": "user_123",
+  "target_app_id": "business_payment_processor",
+  "target_service_id": "healthcare_payments",
+  "transaction_type": "insurance_claim_processing",
+  "transaction_details": {
+    "claim_amount": 850.00,
+    "currency": "USD",
+    "service_date": "2025-04-28",
+    "provider_npi": "1234567890",
+    "diagnosis_codes": ["J20.9", "R05"]
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="urban" role="tabpanel" aria-labelledby="urban-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>POST /api/health-tech/cross-app/transactions
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "source_app_id": "your_health_app_id",
+  "source_user_id": "user_123",
+  "target_app_id": "urban_environment_monitor",
+  "target_service_id": "air_quality_data",
+  "transaction_type": "environmental_health_data",
+  "transaction_details": {
+    "patient_location": {
+      "latitude": 37.7749,
+      "longitude": -122.4194
+    },
+    "data_types": ["pm25", "pollen_count", "air_quality_index"],
+    "time_period": {
+      "start": "2025-04-01T00:00:00Z",
+      "end": "2025-04-30T23:59:59Z"
+    }
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Webhooks -->
+            <div class="card shadow-sm mb-4" id="webhooks">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Webhooks</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Configure Webhooks</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>POST /api/health-tech/webhooks
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "url": "https://your-app.com/webhooks/health-tech",
+  "events": ["capability.result", "integration.status_change", "cross_app.transaction"],
+  "secret": "your_webhook_signing_secret"
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Webhook Signature Verification</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code># Python example
+import hmac
+import hashlib
+
+def verify_signature(signature, payload, secret):
+    computed_signature = hmac.new(
+        secret.encode('utf-8'),
+        payload,
+        hashlib.sha256
+    ).hexdigest()
+    
+    return hmac.compare_digest(computed_signature, signature)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="card shadow-sm mb-4" id="analytics">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Analytics</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Get Usage Statistics</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/analytics/usage?start_date=2025-04-01&end_date=2025-04-30
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Get Integration Statistics</h6>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>GET /api/health-tech/analytics/integrations/{integration_id}?start_date=2025-04-01&end_date=2025-04-30
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Handling -->
+            <div class="card shadow-sm mb-4" id="errors">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Error Handling</h5>
+                </div>
+                <div class="card-body">
+                    <p>All error responses follow a standard format:</p>
+                    
+                    <div class="bg-light p-3 mb-3 rounded">
+                        <pre class="mb-0"><code>{
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Human-readable error message",
+    "details": {
+      "field": "specific_field_with_error",
+      "reason": "Detailed explanation"
+    },
+    "request_id": "req_12345abcde"
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Common Error Codes</h6>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Error Code</th>
+                                    <th>HTTP Status</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>INVALID_API_KEY</code></td>
+                                    <td>401</td>
+                                    <td>The API key provided is invalid or has expired</td>
+                                </tr>
+                                <tr>
+                                    <td><code>INSUFFICIENT_PERMISSIONS</code></td>
+                                    <td>403</td>
+                                    <td>The API key doesn't have the required permissions</td>
+                                </tr>
+                                <tr>
+                                    <td><code>RESOURCE_NOT_FOUND</code></td>
+                                    <td>404</td>
+                                    <td>The requested resource was not found</td>
+                                </tr>
+                                <tr>
+                                    <td><code>INVALID_REQUEST</code></td>
+                                    <td>400</td>
+                                    <td>The request was malformed or invalid</td>
+                                </tr>
+                                <tr>
+                                    <td><code>RATE_LIMIT_EXCEEDED</code></td>
+                                    <td>429</td>
+                                    <td>You've exceeded the rate limit for this endpoint</td>
+                                </tr>
+                                <tr>
+                                    <td><code>SERVER_ERROR</code></td>
+                                    <td>500</td>
+                                    <td>An unexpected error occurred on our servers</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SDK Reference -->
+            <div class="card shadow-sm mb-4" id="sdks">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">SDK Reference</h5>
+                </div>
+                <div class="card-body">
+                    <h6 class="mb-3">Available SDKs</h6>
+                    
+                    <ul class="nav nav-tabs" id="sdkTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="java-tab" data-bs-toggle="tab" data-bs-target="#java" type="button" role="tab" aria-controls="java" aria-selected="false">Java</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom" id="sdkTabContent">
+                        <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>from health_tech_caas import HealthTechClient
+
+# Initialize the client
+client = HealthTechClient(api_key="YOUR_API_KEY")
+
+# Execute a capability
+result = client.execute_capability(
+    capability_id="cap_12345abcde",
+    input_data={
+        "image_url": "https://example.com/chest-xray.dcm",
+        "analysis_type": "pneumonia-detection"
+    }
+)
+
+# Initialize a cross-app transaction
+transaction = client.create_cross_app_transaction(
+    source_app_id="your_app_id",
+    source_user_id="user_123",
+    target_app_id="target_app_id",
+    target_service_id="service_456",
+    transaction_type="patient_data_exchange",
+    transaction_details={
+        "patient_id": "pat_12345",
+        "data_types": ["vitals", "medications", "lab_results"]
+    }
+)</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>const { HealthTechClient } = require('health-tech-caas');
+
+// Initialize the client
+const client = new HealthTechClient({ apiKey: 'YOUR_API_KEY' });
+
+// Execute a capability
+async function analyzeImage() {
+  const result = await client.executeCapability({
+    capabilityId: 'cap_12345abcde',
+    inputData: {
+      imageUrl: 'https://example.com/chest-xray.dcm',
+      analysisType: 'pneumonia-detection'
+    }
+  });
+  
+  console.log(result);
+}
+
+// Initialize a cross-app transaction
+async function createTransaction() {
+  const transaction = await client.createCrossAppTransaction({
+    sourceAppId: 'your_app_id',
+    sourceUserId: 'user_123',
+    targetAppId: 'target_app_id',
+    targetServiceId: 'service_456',
+    transactionType: 'patient_data_exchange',
+    transactionDetails: {
+      patientId: 'pat_12345',
+      dataTypes: ['vitals', 'medications', 'lab_results']
+    }
+  });
+  
+  console.log(transaction);
+}</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="java" role="tabpanel" aria-labelledby="java-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre class="mb-0"><code>import io.qnnex.healthtech.HealthTechClient;
+import io.qnnex.healthtech.models.*;
+
+public class HealthTechExample {
+  public static void main(String[] args) {
+    HealthTechClient client = new HealthTechClient("YOUR_API_KEY");
+    
+    // Execute a capability
+    CapabilityInput input = new CapabilityInput()
+        .withImageUrl("https://example.com/chest-xray.dcm")
+        .withAnalysisType("pneumonia-detection");
+    
+    CapabilityResult result = client.executeCapability("cap_12345abcde", input);
+    
+    // Initialize a cross-app transaction
+    CrossAppTransactionRequest request = new CrossAppTransactionRequest()
+        .withSourceAppId("your_app_id")
+        .withSourceUserId("user_123")
+        .withTargetAppId("target_app_id")
+        .withTargetServiceId("service_456")
+        .withTransactionType("patient_data_exchange")
+        .withTransactionDetails(
+            new HashMap<String, Object>() {{
+                put("patient_id", "pat_12345");
+                put("data_types", Arrays.asList("vitals", "medications", "lab_results"));
+            }}
+        );
+    
+    CrossAppTransaction transaction = client.createCrossAppTransaction(request);
+  }
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="d-flex justify-content-between">
+                        <a href="#" class="btn btn-outline-primary">View Full SDK Documentation</a>
+                        <a href="#" class="btn btn-primary">Download SDKs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

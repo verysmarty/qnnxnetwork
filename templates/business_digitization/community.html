@@ -1,0 +1,313 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Community</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization Community</h1>
+            <p class="lead">Connect with fellow users, share knowledge, and collaborate on digital transformation initiatives</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="me-4">
+                            <i class="bi bi-people-fill text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <div>
+                            <h2 class="mb-1">Join Our Growing Community</h2>
+                            <p class="mb-0 lead">Connect with over 50,000 professionals using Business Digitization capabilities</p>
+                        </div>
+                    </div>
+
+                    <p>The Business Digitization Community is a vibrant ecosystem of professionals, developers, and organizations sharing knowledge, best practices, and innovative solutions. By joining our community, you'll gain access to valuable resources, expertise, and networking opportunities that can accelerate your digital transformation journey.</p>
+
+                    <div class="row mb-4 mt-5">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="fs-4"><i class="bi bi-chat-square-text me-2 text-primary"></i> Discussion Forums</h3>
+                                    <p>Engage in discussions, ask questions, and share insights with community members across various topics and capability domains.</p>
+                                    <a href="/business-digitization/community/forums" class="btn btn-outline-primary">Browse Forums</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="fs-4"><i class="bi bi-code-square me-2 text-primary"></i> Code Samples</h3>
+                                    <p>Access and contribute to our library of code samples, integration examples, and reusable components.</p>
+                                    <a href="/business-digitization/community/code-samples" class="btn btn-outline-primary">Explore Code</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="fs-4"><i class="bi bi-calendar-event me-2 text-primary"></i> Events</h3>
+                                    <p>Participate in webinars, workshops, hackathons, and meetups focused on business digitization topics.</p>
+                                    <a href="/business-digitization/events" class="btn btn-outline-primary">View Events</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <h3 class="fs-4"><i class="bi bi-trophy me-2 text-primary"></i> Champions Program</h3>
+                                    <p>Join our recognition program for community leaders who contribute expertise and support fellow members.</p>
+                                    <a href="/business-digitization/community/champions" class="btn btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Community Highlights</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Top Discussion This Week</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Optimizing Process Automation Workflows for Scale</a></h5>
+                                    <p class="card-text">Community members share insights on designing scalable automation workflows that can handle increasing transaction volumes without performance degradation.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-chat"></i> 47 replies
+                                            <i class="bi bi-eye ms-3"></i> 314 views
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-primary">Join Discussion</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Featured Project</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Open Data Integration Toolkit</a></h5>
+                                    <p class="card-text">A community-built toolkit that simplifies integration with common open data sources for business intelligence capabilities, including data connectors and transformation tools.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-github"></i> 28 contributors
+                                            <i class="bi bi-star ms-3"></i> 156 stars
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-primary">View Project</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Latest Tutorial</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Implementing Secure API Authentication</a></h5>
+                                    <p class="card-text">A step-by-step guide to implementing secure authentication patterns for Business Digitization APIs, with code examples in multiple languages.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-person"></i> By Alex Chen
+                                            <i class="bi bi-calendar3 ms-3"></i> May 1, 2025
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-primary">Read Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Community Challenge</h5>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title"><a href="#">Low-Code Integration Contest</a></h5>
+                                    <p class="card-text">Participate in our monthly challenge to create the most innovative low-code integration using Business Digitization capabilities. Win prizes and recognition!</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-trophy"></i> 5 submissions
+                                            <i class="bi bi-clock ms-3"></i> 14 days left
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-primary">Enter Challenge</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Community Stats</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>Members</div>
+                        <div><strong>52,831</strong></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>Organizations</div>
+                        <div><strong>4,215</strong></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>Countries</div>
+                        <div><strong>87</strong></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>Forum Topics</div>
+                        <div><strong>16,729</strong></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>Open Source Projects</div>
+                        <div><strong>342</strong></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>Monthly Active Users</div>
+                        <div><strong>18,452</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Community Champions</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="/static/img/community/champion1.jpg" alt="Sarah Johnson" class="rounded-circle me-3" width="48" height="48">
+                        <div>
+                            <h6 class="mb-0">Sarah Johnson</h6>
+                            <div class="text-muted small">Process Automation Expert</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="/static/img/community/champion2.jpg" alt="Michael Chen" class="rounded-circle me-3" width="48" height="48">
+                        <div>
+                            <h6 class="mb-0">Michael Chen</h6>
+                            <div class="text-muted small">Integration Specialist</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center mb-3">
+                        <img src="/static/img/community/champion3.jpg" alt="Priya Sharma" class="rounded-circle me-3" width="48" height="48">
+                        <div>
+                            <h6 class="mb-0">Priya Sharma</h6>
+                            <div class="text-muted small">Business Intelligence Guru</div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/community/champions" class="btn btn-sm btn-outline-primary">View All Champions</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Upcoming Events</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">May</div>
+                                <div class="fw-bold">15</div>
+                            </div>
+                            <h6 class="mb-0">Webinar: E-Commerce Integration Best Practices</h6>
+                        </div>
+                        <p class="text-muted small mb-0">11:00 AM - 12:30 PM ET | Virtual</p>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">May</div>
+                                <div class="fw-bold">22</div>
+                            </div>
+                            <h6 class="mb-0">Hackathon: Build a Custom Capability in 24 Hours</h6>
+                        </div>
+                        <p class="text-muted small mb-0">Starts 9:00 AM ET | Virtual</p>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">Jun</div>
+                                <div class="fw-bold">08</div>
+                            </div>
+                            <h6 class="mb-0">User Group: Healthcare Digitization</h6>
+                        </div>
+                        <p class="text-muted small mb-0">2:00 PM - 4:00 PM ET | Virtual</p>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/events" class="btn btn-sm btn-outline-primary">View All Events</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Join the Conversation</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="https://github.com/qnnex-community" target="_blank" class="btn btn-outline-dark d-flex align-items-center justify-content-center">
+                            <i class="bi bi-github me-2"></i> GitHub
+                        </a>
+                        <a href="https://twitter.com/QnnexBD" target="_blank" class="btn btn-outline-primary d-flex align-items-center justify-content-center">
+                            <i class="bi bi-twitter me-2"></i> Twitter
+                        </a>
+                        <a href="https://linkedin.com/company/qnnex-business-digitization" target="_blank" class="btn btn-outline-primary d-flex align-items-center justify-content-center">
+                            <i class="bi bi-linkedin me-2"></i> LinkedIn
+                        </a>
+                        <a href="https://discord.gg/qnnexbd" target="_blank" class="btn btn-outline-primary d-flex align-items-center justify-content-center">
+                            <i class="bi bi-discord me-2"></i> Discord
+                        </a>
+                        <a href="https://www.youtube.com/c/QnnexBusinessDigitization" target="_blank" class="btn btn-outline-danger d-flex align-items-center justify-content-center">
+                            <i class="bi bi-youtube me-2"></i> YouTube
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Become a Community Member</h3>
+                            <p class="mb-md-0">Join our vibrant community today to connect with fellow professionals, share knowledge, and accelerate your digital transformation journey.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/community/register" class="btn btn-light">Sign Up Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

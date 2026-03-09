@@ -1,0 +1,1122 @@
+{% extends 'layout.html' %}
+
+{% block title %}Urban & Cleantech CaaS Technical Specification | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech CaaS <span class="text-primary">Technical Specification</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Version 1.0.0</span>
+                            <span class="text-muted">Last Updated: {{ now.strftime('%Y-%m-%d') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Documentation Navigation -->
+    <div class="row mb-4">
+        <div class="col-12 col-md-3 mb-4 mb-md-0">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Technical Specification</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="#overview" class="list-group-item list-group-item-action">1. Overview</a>
+                    <a href="#architecture" class="list-group-item list-group-item-action">2. Architecture</a>
+                    <a href="#components" class="list-group-item list-group-item-action">3. Core Components</a>
+                    <a href="#data-models" class="list-group-item list-group-item-action">4. Data Models</a>
+                    <a href="#apis" class="list-group-item list-group-item-action">5. API Specifications</a>
+                    <a href="#security" class="list-group-item list-group-item-action">6. Security Framework</a>
+                    <a href="#scalability" class="list-group-item list-group-item-action">7. Scalability & Performance</a>
+                    <a href="#integration" class="list-group-item list-group-item-action">8. Integration Points</a>
+                    <a href="#deployment" class="list-group-item list-group-item-action">9. Deployment Architecture</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/docs/integration/urban-cleantech" class="list-group-item list-group-item-action">Integration Guide</a>
+                    <a href="/docs/urban-cleantech/user-guide" class="list-group-item list-group-item-action">User Guide</a>
+                    <a href="/docs/api-gateway/integration" class="list-group-item list-group-item-action">API Gateway Integration</a>
+                    <a href="/docs/security" class="list-group-item list-group-item-action">Security Documentation</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-9">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Section 1: Overview -->
+                    <section id="overview" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">1. Overview</h2>
+                        
+                        <p class="lead">The Urban & Cleantech Capability as a Service (CaaS) is a comprehensive platform for delivering smart city technologies and cleantech solutions through standardized, secure interfaces.</p>
+                        
+                        <p>This technical specification provides a detailed description of the Urban & Cleantech CaaS architecture, components, interfaces, and implementation guidelines.</p>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.1 Purpose & Scope</h5>
+                                <p>The Urban & Cleantech CaaS serves as a modular, extensible framework for:</p>
+                                <ul>
+                                    <li>Providing smart city capabilities including computer vision, digital twins, and urban analytics as consumable services</li>
+                                    <li>Delivering cleantech solutions including energy management, environmental monitoring, and resource optimization</li>
+                                    <li>Enabling secure and standardized integration with third-party applications</li>
+                                    <li>Facilitating cross-domain interoperability across the Qnnex network</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.2 Key Features</h5>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-success rounded-circle">
+                                                <i class="fas fa-cubes text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Modular Capability Architecture</h6>
+                                                <p class="small mb-0">Plug-and-play capabilities that can be independently deployed, scaled, and updated.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-primary rounded-circle">
+                                                <i class="fas fa-lock text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Enterprise-Grade Security</h6>
+                                                <p class="small mb-0">Comprehensive security controls including encryption, authentication, and fine-grained authorization.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-info rounded-circle">
+                                                <i class="fas fa-exchange-alt text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Standardized Interfaces</h6>
+                                                <p class="small mb-0">Consistent API design across all capabilities with comprehensive documentation and client SDKs.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-warning rounded-circle">
+                                                <i class="fas fa-tachometer-alt text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">High Performance & Scalability</h6>
+                                                <p class="small mb-0">Architected for high throughput, low latency, and horizontal scalability to support demanding workloads.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-danger rounded-circle">
+                                                <i class="fas fa-chart-line text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Comprehensive Analytics</h6>
+                                                <p class="small mb-0">Built-in analytics and monitoring to provide insights into usage patterns and performance metrics.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="d-flex align-items-start mb-3">
+                                            <div class="p-2 me-3 bg-dark rounded-circle">
+                                                <i class="fas fa-plug text-white"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">Extensible Framework</h6>
+                                                <p class="small mb-0">Plugin architecture enabling third-party developers to build and deploy custom capabilities.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">1.3 Technical Foundations</h5>
+                                <p>The Urban & Cleantech CaaS is built on the following technical foundations:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Cloud-Native Architecture</h6>
+                                                <ul class="small mb-0">
+                                                    <li>Containerized microservices</li>
+                                                    <li>Kubernetes orchestration</li>
+                                                    <li>Infrastructure as code</li>
+                                                    <li>CI/CD pipeline integration</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Data Architecture</h6>
+                                                <ul class="small mb-0">
+                                                    <li>Multi-model database support</li>
+                                                    <li>Time-series optimization</li>
+                                                    <li>Stream processing</li>
+                                                    <li>Data lake integration</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Integration Framework</h6>
+                                                <ul class="small mb-0">
+                                                    <li>RESTful API design</li>
+                                                    <li>GraphQL support</li>
+                                                    <li>Event-driven architecture</li>
+                                                    <li>WebHook integration</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 2: Architecture -->
+                    <section id="architecture" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">2. Architecture</h2>
+                        
+                        <p>The Urban & Cleantech CaaS follows a layered, microservices architecture designed for scalability, reliability, and extensibility.</p>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.1 Architectural Layers</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-dark">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Layer</th>
+                                                <th>Components</th>
+                                                <th>Responsibilities</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Access Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>API Gateway</li>
+                                                        <li>Load Balancer</li>
+                                                        <li>CDN</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Request routing and load balancing</li>
+                                                        <li>Rate limiting and throttling</li>
+                                                        <li>API versioning</li>
+                                                        <li>DDoS protection</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Security Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Authentication Service</li>
+                                                        <li>Authorization Service</li>
+                                                        <li>Encryption Service</li>
+                                                        <li>WAF</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Identity verification</li>
+                                                        <li>Access control</li>
+                                                        <li>Data protection</li>
+                                                        <li>Threat detection</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Integration Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>API Management</li>
+                                                        <li>Event Bus</li>
+                                                        <li>Integration Adapters</li>
+                                                        <li>Protocol Translators</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>API lifecycle management</li>
+                                                        <li>Event distribution</li>
+                                                        <li>Protocol normalization</li>
+                                                        <li>Service discovery</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Service Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Urban & Cleantech Microservices</li>
+                                                        <li>Capability Modules</li>
+                                                        <li>Service Orchestrator</li>
+                                                        <li>Business Logic Controller</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Business logic implementation</li>
+                                                        <li>Service orchestration</li>
+                                                        <li>Transaction management</li>
+                                                        <li>Domain-specific processing</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Data Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Databases</li>
+                                                        <li>Data Access Services</li>
+                                                        <li>Caching Services</li>
+                                                        <li>Storage Services</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Data persistence</li>
+                                                        <li>Data retrieval</li>
+                                                        <li>Data transformation</li>
+                                                        <li>Cache management</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Operational Layer</strong></td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>Monitoring & Alerting</li>
+                                                        <li>Logging & Tracing</li>
+                                                        <li>Analytics Engine</li>
+                                                        <li>DevOps Tools</li>
+                                                    </ul>
+                                                </td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>System monitoring</li>
+                                                        <li>Performance tracking</li>
+                                                        <li>Log aggregation</li>
+                                                        <li>Usage analytics</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.2 Interaction Patterns</h5>
+                                <p>The Urban & Cleantech CaaS supports multiple interaction patterns to accommodate different integration scenarios:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Request-Response Pattern</h6>
+                                                <p class="small">Synchronous communication model where a client sends a request and waits for a response from the service.</p>
+                                                <p class="small"><strong>Use Cases:</strong> Direct API calls, real-time data retrieval, transactional operations</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Event-Driven Pattern</h6>
+                                                <p class="small">Asynchronous communication model where services communicate through events published to and consumed from an event bus.</p>
+                                                <p class="small"><strong>Use Cases:</strong> Real-time notifications, data streaming, loosely coupled service integration</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Publish-Subscribe Pattern</h6>
+                                                <p class="small">Broadcasting model where publishers emit events to topics and subscribers receive events from topics they're interested in.</p>
+                                                <p class="small"><strong>Use Cases:</strong> Notifications, broadcasting updates, multi-recipient communication</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Batch Processing Pattern</h6>
+                                                <p class="small">Bulk processing model for handling large volumes of data or operations as grouped transactions.</p>
+                                                <p class="small"><strong>Use Cases:</strong> Data imports, reports generation, resource-intensive operations</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">2.3 Qnnex Integration Architecture</h5>
+                                <p>The Urban & Cleantech CaaS is integrated with the core Qnnex infrastructure through the following components:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">QAP Integration</h6>
+                                                <p class="small">Integration with the Qnnex Application Provider (QAP) enables Urban & Cleantech capabilities to be discovered and consumed by applications in the Qnnex network.</p>
+                                                <ul class="small">
+                                                    <li>Capability registration</li>
+                                                    <li>Discovery interface</li>
+                                                    <li>Application context sharing</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">QPP Integration</h6>
+                                                <p class="small">Integration with the Qnnex Protocol Provider (QPP) enables standardized communication between Urban & Cleantech capabilities and other domain capabilities.</p>
+                                                <ul class="small">
+                                                    <li>Protocol adaptation</li>
+                                                    <li>Message transformation</li>
+                                                    <li>Transaction coordination</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Registry Integration</h6>
+                                                <p class="small">Integration with the Qnnex Registry enables the publication and discovery of Urban & Cleantech capabilities across the Qnnex network.</p>
+                                                <ul class="small">
+                                                    <li>Capability registration</li>
+                                                    <li>Service discovery</li>
+                                                    <li>Domain taxonomy</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 3: Core Components -->
+                    <section id="components" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">3. Core Components</h2>
+                        
+                        <p>The Urban & Cleantech CaaS consists of several core components that work together to provide smart city and cleantech capabilities:</p>
+
+                        <div class="accordion mb-4" id="componentsAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        3.1 Urban & Cleantech Gateway
+                                    </button>
+                                </h2>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#componentsAccordion">
+                                    <div class="accordion-body">
+                                        <p>The Gateway serves as the primary entry point for all interactions with the Urban & Cleantech CaaS:</p>
+                                        <ul>
+                                            <li><strong>Request Routing:</strong> Routes incoming requests to appropriate capability microservices</li>
+                                            <li><strong>Protocol Translation:</strong> Supports multiple protocols (REST, GraphQL, WebSocket)</li>
+                                            <li><strong>Traffic Management:</strong> Implements rate limiting, throttling, and load balancing</li>
+                                            <li><strong>API Management:</strong> Handles versioning, deprecation, and documentation</li>
+                                            <li><strong>Security Enforcement:</strong> Applies authentication, authorization, and encryption</li>
+                                        </ul>
+                                        <div class="card bg-light mt-3">
+                                            <div class="card-body">
+                                                <h6 class="card-title">Technical Implementation</h6>
+                                                <ul class="mb-0">
+                                                    <li><strong>Gateway Technology:</strong> Kong API Gateway with custom plugins</li>
+                                                    <li><strong>Deployment:</strong> Containerized deployment on Kubernetes</li>
+                                                    <li><strong>Scaling:</strong> Horizontal auto-scaling based on request volume</li>
+                                                    <li><strong>Resilience:</strong> Circuit breakers, retries, and fallback mechanisms</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        3.2 Smart City Services
+                                    </button>
+                                </h2>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#componentsAccordion">
+                                    <div class="accordion-body">
+                                        <p>The Smart City Services component provides urban technology capabilities through a collection of specialized microservices:</p>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Computer Vision Service</h6>
+                                                        <p class="small">Provides AI-powered computer vision capabilities for urban monitoring and analysis.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Video analytics pipeline</li>
+                                                            <li>Object detection and tracking</li>
+                                                            <li>Scene understanding</li>
+                                                            <li>Anomaly detection</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Digital Twin Service</h6>
+                                                        <p class="small">Provides virtual modeling and simulation capabilities for urban environments.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>3D city modeling</li>
+                                                            <li>Real-time data integration</li>
+                                                            <li>Scenario simulation</li>
+                                                            <li>Visualization engine</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Urban Analytics Service</h6>
+                                                        <p class="small">Provides data analytics and visualization for urban metrics and performance indicators.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Data aggregation</li>
+                                                            <li>Statistical analysis</li>
+                                                            <li>Trend identification</li>
+                                                            <li>Visualization generation</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Mobility Service</h6>
+                                                        <p class="small">Provides transportation and mobility management capabilities for smart cities.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Traffic flow analysis</li>
+                                                            <li>Route optimization</li>
+                                                            <li>Public transit integration</li>
+                                                            <li>Mobility-as-a-Service platform</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        3.3 Cleantech Services
+                                    </button>
+                                </h2>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#componentsAccordion">
+                                    <div class="accordion-body">
+                                        <p>The Cleantech Services component provides environmental and sustainability capabilities through a collection of specialized microservices:</p>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Energy Management Service</h6>
+                                                        <p class="small">Provides energy monitoring, management, and optimization capabilities.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Energy consumption tracking</li>
+                                                            <li>Demand forecasting</li>
+                                                            <li>Efficiency optimization</li>
+                                                            <li>Grid integration</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Environmental Monitoring Service</h6>
+                                                        <p class="small">Provides environmental data collection, analysis, and reporting capabilities.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Air quality monitoring</li>
+                                                            <li>Water quality tracking</li>
+                                                            <li>Noise level detection</li>
+                                                            <li>Pollution source identification</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Waste Management Service</h6>
+                                                        <p class="small">Provides waste collection, tracking, and optimization capabilities.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Waste container monitoring</li>
+                                                            <li>Collection route optimization</li>
+                                                            <li>Recycling analytics</li>
+                                                            <li>Circular economy tracking</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Carbon Management Service</h6>
+                                                        <p class="small">Provides carbon footprint calculation, tracking, and reduction capabilities.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Emissions calculation</li>
+                                                            <li>Carbon offset tracking</li>
+                                                            <li>Reduction recommendation</li>
+                                                            <li>Reporting & certification</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                        3.4 Energy Transaction Platform
+                                    </button>
+                                </h2>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#componentsAccordion">
+                                    <div class="accordion-body">
+                                        <p>The Energy Transaction Platform enables peer-to-peer energy trading and distributed energy resource management:</p>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">P2P Energy Trading Service</h6>
+                                                        <p class="small">Facilitates direct energy trading between producers and consumers.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Energy marketplace</li>
+                                                            <li>Bid/ask matching</li>
+                                                            <li>Smart contract execution</li>
+                                                            <li>Transaction settlement</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Microgrid Management Service</h6>
+                                                        <p class="small">Manages localized energy grids that can disconnect from the traditional grid.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Grid balancing</li>
+                                                            <li>Load forecasting</li>
+                                                            <li>Demand response</li>
+                                                            <li>Island mode operation</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Distributed Energy Resource (DER) Service</h6>
+                                                        <p class="small">Manages distributed energy generation and storage assets.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Resource registration</li>
+                                                            <li>Capacity management</li>
+                                                            <li>Production forecasting</li>
+                                                            <li>Storage optimization</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Energy Data Service</h6>
+                                                        <p class="small">Collects, processes, and analyzes energy production and consumption data.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Data ingestion pipeline</li>
+                                                            <li>Time-series processing</li>
+                                                            <li>Pattern recognition</li>
+                                                            <li>Reporting & visualization</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header" id="headingFive">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                        3.5 Integration Framework
+                                    </button>
+                                </h2>
+                                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#componentsAccordion">
+                                    <div class="accordion-body">
+                                        <p>The Integration Framework provides tools and services for integrating with the Urban & Cleantech CaaS:</p>
+                                        <div class="row g-4">
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">API Management Service</h6>
+                                                        <p class="small">Manages the lifecycle of APIs exposed by the Urban & Cleantech CaaS.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>API registry</li>
+                                                            <li>Documentation generation</li>
+                                                            <li>Versioning control</li>
+                                                            <li>Usage analytics</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Event Bus Service</h6>
+                                                        <p class="small">Facilitates asynchronous, event-driven communication between services.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Event publishing</li>
+                                                            <li>Subscription management</li>
+                                                            <li>Message persistence</li>
+                                                            <li>Delivery guarantees</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Adapter Service</h6>
+                                                        <p class="small">Provides protocol and format adapters for integration with external systems.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Protocol translation</li>
+                                                            <li>Format conversion</li>
+                                                            <li>Legacy system integration</li>
+                                                            <li>Custom connector framework</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="card h-100 bg-dark bg-opacity-25">
+                                                    <div class="card-body">
+                                                        <h6 class="card-title">Developer Portal Service</h6>
+                                                        <p class="small">Provides tools and resources for developers integrating with the Urban & Cleantech CaaS.</p>
+                                                        <ul class="small mb-0">
+                                                            <li>Documentation access</li>
+                                                            <li>API explorer</li>
+                                                            <li>SDK management</li>
+                                                            <li>Integration analytics</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Section 4: Data Models -->
+                    <section id="data-models" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">4. Data Models</h2>
+                        
+                        <p>The Urban & Cleantech CaaS uses standardized data models to ensure consistency and interoperability:</p>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.1 Core Domain Models</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-dark">
+                                        <thead class="table-dark">
+                                            <tr>
+                                                <th>Domain Model</th>
+                                                <th>Description</th>
+                                                <th>Key Attributes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>UCQnnexDomain</strong></td>
+                                                <td>Core domain model for Urban & Cleantech entities in the Qnnex network</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>domainId: UUID</li>
+                                                        <li>name: String</li>
+                                                        <li>description: String</li>
+                                                        <li>type: Enum (SMART_CITY, CLEANTECH)</li>
+                                                        <li>status: Enum (ACTIVE, INACTIVE)</li>
+                                                        <li>metadata: JSON</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>UCCapability</strong></td>
+                                                <td>Represents a specific capability provided by the Urban & Cleantech CaaS</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>capabilityId: UUID</li>
+                                                        <li>name: String</li>
+                                                        <li>description: String</li>
+                                                        <li>category: Enum</li>
+                                                        <li>version: String</li>
+                                                        <li>apiSpec: String (URL)</li>
+                                                        <li>schemas: Array[Schema]</li>
+                                                        <li>parameters: JSON</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>UCIntegration</strong></td>
+                                                <td>Represents an integration between a third-party application and the Urban & Cleantech CaaS</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>integrationId: UUID</li>
+                                                        <li>name: String</li>
+                                                        <li>appId: String</li>
+                                                        <li>capabilities: Array[UUID]</li>
+                                                        <li>status: Enum (ACTIVE, INACTIVE)</li>
+                                                        <li>apiKeys: Array[String]</li>
+                                                        <li>callbackUrls: Array[String]</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>UCLocation</strong></td>
+                                                <td>Represents a geographic location in the Urban & Cleantech domain</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>locationId: UUID</li>
+                                                        <li>name: String</li>
+                                                        <li>type: Enum (CITY, DISTRICT, BUILDING)</li>
+                                                        <li>coordinates: GeoJSON</li>
+                                                        <li>address: Address</li>
+                                                        <li>metadata: JSON</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>UCResource</strong></td>
+                                                <td>Represents a physical or virtual resource in the Urban & Cleantech domain</td>
+                                                <td>
+                                                    <ul class="mb-0">
+                                                        <li>resourceId: UUID</li>
+                                                        <li>name: String</li>
+                                                        <li>type: Enum</li>
+                                                        <li>status: Enum</li>
+                                                        <li>locationId: UUID</li>
+                                                        <li>attributes: JSON</li>
+                                                        <li>telemetry: Array[Measurement]</li>
+                                                    </ul>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.2 Smart City Data Models</h5>
+                                <p>Specialized data models for smart city capabilities:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCSmartCityData</h6>
+                                                <p class="small">Base model for smart city data entities.</p>
+                                                <ul class="small mb-0">
+                                                    <li>dataId: UUID</li>
+                                                    <li>cityId: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>source: String</li>
+                                                    <li>dataType: Enum</li>
+                                                    <li>value: Any</li>
+                                                    <li>metadata: JSON</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCDigitalTwin</h6>
+                                                <p class="small">Model for digital twin representations of physical urban entities.</p>
+                                                <ul class="small mb-0">
+                                                    <li>twinId: UUID</li>
+                                                    <li>physicalId: String</li>
+                                                    <li>name: String</li>
+                                                    <li>type: Enum</li>
+                                                    <li>model: String (URL)</li>
+                                                    <li>state: JSON</li>
+                                                    <li>history: Array[State]</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCTrafficData</h6>
+                                                <p class="small">Model for traffic flow and monitoring data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>trafficId: UUID</li>
+                                                    <li>locationId: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>vehicleCount: Integer</li>
+                                                    <li>averageSpeed: Float</li>
+                                                    <li>congestionLevel: Enum</li>
+                                                    <li>incidents: Array[Incident]</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCUrbanAnalytics</h6>
+                                                <p class="small">Model for urban analytics and metrics data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>analyticsId: UUID</li>
+                                                    <li>metric: String</li>
+                                                    <li>dimension: String</li>
+                                                    <li>value: Number</li>
+                                                    <li>unit: String</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>trend: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.3 Cleantech Data Models</h5>
+                                <p>Specialized data models for cleantech capabilities:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnergyData</h6>
+                                                <p class="small">Model for energy production and consumption data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>energyId: UUID</li>
+                                                    <li>resourceId: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>type: Enum (PRODUCTION, CONSUMPTION)</li>
+                                                    <li>value: Number</li>
+                                                    <li>unit: String</li>
+                                                    <li>source: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnvironmentalData</h6>
+                                                <p class="small">Model for environmental monitoring data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>environmentalId: UUID</li>
+                                                    <li>locationId: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>metric: Enum</li>
+                                                    <li>value: Number</li>
+                                                    <li>unit: String</li>
+                                                    <li>quality: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCWasteData</h6>
+                                                <p class="small">Model for waste management and recycling data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>wasteId: UUID</li>
+                                                    <li>containerOd: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>wasteType: Enum</li>
+                                                    <li>amount: Number</li>
+                                                    <li>unit: String</li>
+                                                    <li>fillLevel: Number</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCCarbonData</h6>
+                                                <p class="small">Model for carbon emissions and offset data.</p>
+                                                <ul class="small mb-0">
+                                                    <li>carbonId: UUID</li>
+                                                    <li>sourceId: UUID</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>type: Enum (EMISSION, OFFSET)</li>
+                                                    <li>amount: Number</li>
+                                                    <li>unit: String</li>
+                                                    <li>category: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card bg-dark bg-opacity-10 mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">4.4 Energy Transaction Data Models</h5>
+                                <p>Specialized data models for P2P energy transactions:</p>
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnergyMarket</h6>
+                                                <p class="small">Model for energy trading markets.</p>
+                                                <ul class="small mb-0">
+                                                    <li>marketId: UUID</li>
+                                                    <li>name: String</li>
+                                                    <li>location: GeoJSON</li>
+                                                    <li>status: Enum</li>
+                                                    <li>rules: JSON</li>
+                                                    <li>participants: Array[UUID]</li>
+                                                    <li>createdAt: DateTime</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnergyOffer</h6>
+                                                <p class="small">Model for energy sale offers.</p>
+                                                <ul class="small mb-0">
+                                                    <li>offerId: UUID</li>
+                                                    <li>sellerId: UUID</li>
+                                                    <li>marketId: UUID</li>
+                                                    <li>energyAmount: Number</li>
+                                                    <li>price: Number</li>
+                                                    <li>validUntil: DateTime</li>
+                                                    <li>status: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnergyTransaction</h6>
+                                                <p class="small">Model for completed energy transactions.</p>
+                                                <ul class="small mb-0">
+                                                    <li>transactionId: UUID</li>
+                                                    <li>offerId: UUID</li>
+                                                    <li>buyerId: UUID</li>
+                                                    <li>sellerId: UUID</li>
+                                                    <li>energyAmount: Number</li>
+                                                    <li>price: Number</li>
+                                                    <li>timestamp: DateTime</li>
+                                                    <li>status: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card h-100 bg-dark bg-opacity-25">
+                                            <div class="card-body">
+                                                <h6 class="card-title">UCEnergyDistribution</h6>
+                                                <p class="small">Model for energy distribution records.</p>
+                                                <ul class="small mb-0">
+                                                    <li>distributionId: UUID</li>
+                                                    <li>transactionId: UUID</li>
+                                                    <li>sourceId: UUID</li>
+                                                    <li>destinationId: UUID</li>
+                                                    <li>startTime: DateTime</li>
+                                                    <li>endTime: DateTime</li>
+                                                    <li>amount: Number</li>
+                                                    <li>status: Enum</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Placeholder for additional sections -->
+                    <section id="apis" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">5. API Specifications</h2>
+                        <p>Detailed API specifications for the Urban & Cleantech CaaS are available in the <a href="/urban-cleantech/documentation/api">API Reference</a> documentation.</p>
+                    </section>
+
+                    <section id="security" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">6. Security Framework</h2>
+                        <p>Comprehensive security controls and protocols are documented in the <a href="/docs/security">Security Documentation</a>.</p>
+                    </section>
+
+                    <section id="scalability" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">7. Scalability & Performance</h2>
+                        <p>Details on performance considerations and scalability architecture are available in the performance optimization guide.</p>
+                    </section>
+
+                    <section id="integration" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">8. Integration Points</h2>
+                        <p>Integration patterns and interfaces are documented in the <a href="/docs/integration/urban-cleantech">Integration Guide</a>.</p>
+                    </section>
+
+                    <section id="deployment" class="mb-5">
+                        <h2 class="border-bottom pb-2 mb-4">9. Deployment Architecture</h2>
+                        <p>Deployment configurations and infrastructure requirements are documented in the deployment guide.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Add any specific scripts for the documentation page here -->
+{% endblock %}

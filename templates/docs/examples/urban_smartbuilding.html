@@ -1,0 +1,97 @@
+{% extends "layout.html" %}
+
+{% block title %}Smart Building Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Smart Building</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Smart Building Management</h1>
+            <p class="lead text-muted">Monitor and control building systems for energy efficiency</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">C#</span>
+                <span class="badge bg-secondary">.NET Core</span>
+                <span class="badge bg-secondary">SQL Server</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>Build a smart building management system that monitors energy usage, controls HVAC systems, manages occupancy, and optimizes building operations through the Qnnex Urban & Cleantech platform.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Real-time energy monitoring</li>
+                        <li>HVAC control and optimization</li>
+                        <li>Occupancy tracking</li>
+                        <li>Lighting automation</li>
+                        <li>Maintenance scheduling</li>
+                        <li>Energy usage analytics</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">Monitor Energy Usage</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>public class BuildingService
+{
+    private readonly IQnnexClient _qnnex;
+    
+    public async Task&lt;EnergyReport&gt; GetEnergyUsage(string buildingId)
+    {
+        return await _qnnex.UrbanCleantech.Energy.GetUsage(
+            buildingId: buildingId,
+            period: TimePeriod.Last24Hours,
+            granularity: Granularity.Hourly
+        );
+    }
+    
+    public async Task OptimizeHVAC(string buildingId)
+    {
+        var occupancy = await _qnnex.UrbanCleantech.Occupancy.GetCurrent(buildingId);
+        var weather = await _qnnex.UrbanCleantech.Weather.GetForecast(buildingId);
+        
+        await _qnnex.UrbanCleantech.HVAC.Optimize(new OptimizeRequest
+        {
+            BuildingId = buildingId,
+            CurrentOccupancy = occupancy,
+            WeatherForecast = weather,
+            TargetComfort = ComfortLevel.Standard
+        });
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-smart-building.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-smart-building" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/integration/urban-cleantech" class="btn btn-outline-primary w-100 mb-2">Urban Cleantech Docs</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,494 @@
+{% extends "layout.html" %}
+
+{% block title %}Qnnex Capabilities Whitepaper | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Qnnex Capabilities</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Qnnex Capabilities</h1>
+            <p class="lead text-muted">Advancing Digital Transformation Through Open Network Protocols</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Table of Contents</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#executive-summary" class="list-group-item list-group-item-action">Executive Summary</a>
+                            <a href="#core-capabilities" class="list-group-item list-group-item-action">Core Platform Capabilities</a>
+                            <a href="#gateway-architecture" class="list-group-item list-group-item-action">Gateway Architecture</a>
+                            <a href="#sectoral-applications" class="list-group-item list-group-item-action">Sectoral Applications</a>
+                            <a href="#implementation-strategy" class="list-group-item list-group-item-action">Implementation Strategy</a>
+                            <a href="#conclusion" class="list-group-item list-group-item-action">Conclusion</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Downloads</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/static/download/docs/qnnex_capabilities_whitepaper.pdf" class="list-group-item list-group-item-action d-flex align-items-center" download>
+                                <i data-feather="download" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Download as PDF
+                            </a>
+                            <a href="/static/download/docs/protocol_specifications.pdf" class="list-group-item list-group-item-action d-flex align-items-center" download>
+                                <i data-feather="file-text" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Technical Specifications
+                            </a>
+                            <a href="/static/download/docs/implementation_handbook.pdf" class="list-group-item list-group-item-action d-flex align-items-center" download>
+                                <i data-feather="book" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Implementation Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="h3 mb-0" id="executive-summary">QNNEX: Advancing Digital Transformation in Pakistan</h2>
+                        <a href="/static/download/docs/qnnex_capabilities_whitepaper.pdf" class="btn btn-primary" download>
+                            <i data-feather="download" class="me-2" style="width: 18px; height: 18px;"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                    
+                    <div class="alert alert-info d-flex mt-4 mb-5">
+                        <div class="flex-shrink-0">
+                            <i data-feather="info" class="me-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="alert-heading h5">Key Highlights</h3>
+                            <ul class="mb-0">
+                                <li>High-performance architecture processing over 30,000 transactions per second</li>
+                                <li>Domain-specific implementations for agriculture, healthcare, business, and urban development</li>
+                                <li>Gateway architecture enabling seamless third-party application integration</li>
+                                <li>Sector-specific digital transformation strategies for Pakistan</li>
+                                <li>Phased implementation approach for maximum impact</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <section class="mb-5">
+                        <h3 class="h4 mb-4">Executive Summary</h3>
+                        <p>The Qnnex platform represents a significant advancement in open-source network protocol technology designed to accelerate digital transformation across critical sectors in Pakistan. With its decentralized architecture, high-performance capabilities (processing over 30,000 transactions per second), and domain-specific implementations, Qnnex provides the technological foundation needed to modernize key sectors including agriculture, healthcare, urban development, and business operations.</p>
+                        
+                        <p>This document outlines Qnnex's core capabilities, with special emphasis on its gateway architecture that enables third-party applications to seamlessly integrate with the platform. By implementing standardized communication protocols, Qnnex creates interoperable networks that break down existing silos between applications and services, fostering innovation and enhancing service delivery across sectors that are crucial to Pakistan's economic development.</p>
+                    </section>
+                    
+                    <section id="core-capabilities" class="mb-5">
+                        <h3 class="h4 mb-4">Core Platform Capabilities</h3>
+                        
+                        <h4 class="h5 mb-3">Architecture and Components</h4>
+                        <p>Qnnex is built on a modular, three-tiered architecture that consists of:</p>
+                        <ol>
+                            <li><strong>Query Application Provider (QAP)</strong>: Client-facing applications that enable end-users to discover, access, and utilize services across the network.</li>
+                            <li><strong>Query Provider Platform (QPP)</strong>: Service provider interfaces that expose capabilities and fulfill service requests from QAPs.</li>
+                            <li><strong>Registry</strong>: A central directory service that maintains participant information, manages authentication, and enables discovery across the network.</li>
+                        </ol>
+                        <p>This architecture is supported by a comprehensive set of common utilities, standardized protocols, and security frameworks that ensure reliable, secure, and efficient communication between all components.</p>
+                        
+                        <h4 class="h5 mb-3 mt-4">Technical Specifications</h4>
+                        <ul>
+                            <li><strong>Performance</strong>: Processes over 30,000 transactions per second with minimal latency</li>
+                            <li><strong>Scalability</strong>: Horizontally scalable architecture supporting millions of concurrent users</li>
+                            <li><strong>Security</strong>: End-to-end encryption, multi-factor authentication, and comprehensive audit logging</li>
+                            <li><strong>Availability</strong>: Designed for 99.99% uptime with fault-tolerant distributed systems</li>
+                            <li><strong>Interoperability</strong>: Standardized APIs and data formats enabling cross-platform integration</li>
+                            <li><strong>Open Standards</strong>: Built on open-source principles allowing community contribution and customization</li>
+                        </ul>
+                        
+                        <h4 class="h5 mb-3 mt-4">Domain-Specific Implementations</h4>
+                        <p>Qnnex has been adapted to address challenges in key sectors through specialized implementations:</p>
+                        <div class="row row-cols-1 row-cols-md-2 g-4">
+                            <div class="col">
+                                <div class="card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title d-flex align-items-center">
+                                            <i data-feather="sun" class="me-2 text-primary"></i>
+                                            Agriverse
+                                        </h5>
+                                        <p class="card-text">Agricultural domain implementation facilitating connections between farmers, distributors, retailers, and consumers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title d-flex align-items-center">
+                                            <i data-feather="heart" class="me-2 text-primary"></i>
+                                            Health Tech
+                                        </h5>
+                                        <p class="card-text">Healthcare domain implementation connecting patients, providers, insurers, and medical suppliers.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title d-flex align-items-center">
+                                            <i data-feather="briefcase" class="me-2 text-primary"></i>
+                                            Business Digitization
+                                        </h5>
+                                        <p class="card-text">Commerce domain implementation streamlining operations for businesses of all sizes.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 bg-light">
+                                    <div class="card-body">
+                                        <h5 class="card-title d-flex align-items-center">
+                                            <i data-feather="home" class="me-2 text-primary"></i>
+                                            Urban & Cleantech
+                                        </h5>
+                                        <p class="card-text">Smart city domain implementation integrating urban infrastructure, services, and environmental monitoring.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="gateway-architecture" class="mb-5">
+                        <h3 class="h4 mb-4">Gateway Architecture: Enabling Third-Party Integration</h3>
+                        <p>The Qnnex Gateway architecture represents the platform's most powerful capability for enabling digital transformation in Pakistan. It provides a standardized mechanism for third-party applications to connect with and leverage the capabilities of the Qnnex network.</p>
+                        
+                        <h4 class="h5 mb-3 mt-4">Gateway Components and Functionality</h4>
+                        <p>The Gateway consists of several key components:</p>
+                        <div class="table-responsive mb-4">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Component</th>
+                                        <th>Function</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Core Gateway</strong></td>
+                                        <td>Central component managing configuration, authentication, service discovery, and traffic management.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Connector Framework</strong></td>
+                                        <td>Adapters for various protocols and systems, enabling integration with legacy and modern applications.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Data Processing Engine</strong></td>
+                                        <td>Real-time processing of data streams with transformation, aggregation, and normalization capabilities.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Event Bus</strong></td>
+                                        <td>Message broker facilitating asynchronous communication between components.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Security Module</strong></td>
+                                        <td>Enforces security policies and manages authentication across integrated systems.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Management Console</strong></td>
+                                        <td>Web-based interface for configuration, monitoring, and administration.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <h4 class="h5 mb-3 mt-4">Integration Methods</h4>
+                        <p>The Gateway supports multiple integration approaches to accommodate different technical requirements:</p>
+                        <ul class="mb-4">
+                            <li><strong>Platform Plugins</strong>: Pre-built extensions for popular platforms (e.g., Shopify, Magento, WooCommerce for e-commerce)</li>
+                            <li><strong>API Integration</strong>: Direct REST and GraphQL API access for custom implementations</li>
+                            <li><strong>SDKs</strong>: Language-specific software development kits for Python, JavaScript, Java, and other languages</li>
+                            <li><strong>Middleware Connectors</strong>: Integration with legacy systems through specialized adapters</li>
+                            <li><strong>Managed Integration</strong>: Professional services option for complex integration requirements</li>
+                        </ul>
+                        
+                        <h4 class="h5 mb-3 mt-4">Real-World Example: Urban & Cleantech Integration</h4>
+                        <p>The Urban & Cleantech implementation of Qnnex demonstrates the Gateway's capabilities through its Smart City module, which enables:</p>
+                        
+                        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                            <div class="col">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="truck" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h6">Traffic Management</h5>
+                                        <p class="mb-0">Integration with traffic signals, sensors, and surveillance systems to optimize traffic flow and reduce congestion in Pakistan's major cities like Karachi, Lahore, and Islamabad.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="trash" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h6">Waste Management</h5>
+                                        <p class="mb-0">Connection with smart waste bins and collection vehicles to optimize routes and schedules, particularly valuable for densely populated urban areas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="sun" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h6">Smart Lighting</h5>
+                                        <p class="mb-0">Control of street lighting infrastructure to reduce energy consumption while maintaining safety and security.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="d-flex">
+                                    <div class="flex-shrink-0">
+                                        <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 48px; height: 48px;">
+                                            <i data-feather="activity" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 ms-3">
+                                        <h5 class="h6">Environmental Monitoring</h5>
+                                        <p class="mb-0">Integration with air quality, noise, and water quality sensors to track and improve environmental conditions.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p>In a practical implementation in Pakistan, the Smart City module could connect municipal systems in Lahore with private service providers, enabling:</p>
+                        <ul>
+                            <li>Real-time traffic optimization reducing commute times by up to 25%</li>
+                            <li>Waste collection cost reduction of 30-40% through optimized routing</li>
+                            <li>Energy savings of 50-60% through smart lighting management</li>
+                            <li>Coordinated emergency response across multiple agencies</li>
+                        </ul>
+                    </section>
+                    
+                    <section id="sectoral-applications" class="mb-5">
+                        <h3 class="h4 mb-4">Sectoral Applications and Digital Transformation for Pakistan</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h4 class="h5 mb-0 d-flex align-items-center">
+                                    <i data-feather="sun" class="me-2 text-primary"></i>
+                                    Agriculture Sector
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Agriculture contributes approximately 24% to Pakistan's GDP and employs nearly 38% of the labor force. Qnnex's Agriverse implementation can significantly transform this sector by:</p>
+                                <ol>
+                                    <li><strong>Supply Chain Integration</strong>: Connecting farmers directly with processors, distributors, and retailers to reduce intermediaries and improve price transparency.</li>
+                                    <li><strong>Market Access</strong>: Enabling small-scale farmers to access broader markets, including export opportunities, through digital platforms.</li>
+                                    <li><strong>Advisory Services</strong>: Integrating weather data, soil information, and agricultural best practices to provide targeted advice to farmers.</li>
+                                    <li><strong>Financial Inclusion</strong>: Connecting farmers with financial institutions for credit, insurance, and payment services.</li>
+                                </ol>
+                                <div class="bg-light p-3 rounded">
+                                    <h5 class="h6">Example Integration</h5>
+                                    <p class="mb-0">A third-party farm management application could integrate with Qnnex to access weather forecasts, market prices, and logistics services while also connecting farmers with input suppliers and buyers.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h4 class="h5 mb-0 d-flex align-items-center">
+                                    <i data-feather="heart" class="me-2 text-primary"></i>
+                                    Healthcare Sector
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Pakistan's healthcare system faces challenges in accessibility, affordability, and quality. The Health Tech implementation of Qnnex addresses these by:</p>
+                                <ol>
+                                    <li><strong>Patient Information Exchange</strong>: Secure sharing of medical records between healthcare providers while maintaining privacy.</li>
+                                    <li><strong>Telemedicine Integration</strong>: Connecting remote patients with healthcare providers through standardized protocols.</li>
+                                    <li><strong>Supply Chain Optimization</strong>: Ensuring availability of medicines and equipment through integrated inventory management.</li>
+                                    <li><strong>Insurance Processing</strong>: Streamlining claims processing and verification between providers and insurers.</li>
+                                </ol>
+                                <div class="bg-light p-3 rounded">
+                                    <h5 class="h6">Example Integration</h5>
+                                    <p class="mb-0">A hospital management system could integrate with Qnnex to connect with pharmacies, laboratories, insurance providers, and patient-facing mobile applications, creating a comprehensive healthcare ecosystem.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h4 class="h5 mb-0 d-flex align-items-center">
+                                    <i data-feather="briefcase" class="me-2 text-primary"></i>
+                                    Business Digitization
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>MSMEs (Micro, Small, and Medium Enterprises) represent over 90% of businesses in Pakistan but often lack digital capabilities. Qnnex's Business Digitization implementation enables:</p>
+                                <ol>
+                                    <li><strong>E-commerce Enablement</strong>: Allowing businesses to sell through multiple channels with integrated inventory and order management.</li>
+                                    <li><strong>Payment Integration</strong>: Connecting with various payment providers to offer multiple payment options to customers.</li>
+                                    <li><strong>Logistics Coordination</strong>: Linking businesses with courier services and tracking systems for efficient delivery.</li>
+                                    <li><strong>Business Services Access</strong>: Providing access to accounting, taxation, and legal services through the platform.</li>
+                                </ol>
+                                <div class="bg-light p-3 rounded">
+                                    <h5 class="h6">Example Integration</h5>
+                                    <p class="mb-0">A small retailer's point-of-sale system could integrate with Qnnex to connect with e-commerce platforms, payment processors, delivery services, and accounting software, dramatically reducing the complexity of digital operations.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <h4 class="h5 mb-0 d-flex align-items-center">
+                                    <i data-feather="home" class="me-2 text-primary"></i>
+                                    Urban Development and Environment
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <p>Pakistan's rapid urbanization presents challenges in infrastructure management and environmental sustainability. The Urban & Cleantech implementation addresses these through:</p>
+                                <ol>
+                                    <li><strong>Infrastructure Monitoring</strong>: Connecting various sensors and systems to monitor the condition of roads, bridges, and buildings.</li>
+                                    <li><strong>Resource Optimization</strong>: Integrating water, electricity, and gas systems for efficient resource allocation.</li>
+                                    <li><strong>Environmental Protection</strong>: Monitoring and managing air quality, water quality, and waste disposal.</li>
+                                    <li><strong>Citizen Services</strong>: Streamlining access to government services and information.</li>
+                                </ol>
+                                <div class="bg-light p-3 rounded">
+                                    <h5 class="h6">Example Integration</h5>
+                                    <p class="mb-0">A municipal service application could integrate with Qnnex to connect citizens with various government departments, utility services, and emergency response systems, improving service delivery and citizen satisfaction.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="implementation-strategy" class="mb-5">
+                        <h3 class="h4 mb-4">Implementation Strategy for Pakistan</h3>
+                        <p>To maximize the impact of Qnnex in Pakistan, a phased implementation approach is recommended:</p>
+                        
+                        <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h4 class="h5 mb-3 d-flex align-items-center">
+                                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">1</div>
+                                            Phase 1: Core Infrastructure
+                                        </h4>
+                                        <ul class="mb-0">
+                                            <li>Establish Qnnex infrastructure in major urban centers</li>
+                                            <li>Develop and adapt domain-specific implementations for Pakistan's context</li>
+                                            <li>Create integration guidelines and documentation for local developers</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h4 class="h5 mb-3 d-flex align-items-center">
+                                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">2</div>
+                                            Phase 2: Ecosystem Building
+                                        </h4>
+                                        <ul class="mb-0">
+                                            <li>Onboard key government departments and large service providers</li>
+                                            <li>Develop sector-specific reference applications</li>
+                                            <li>Train local developers and system integrators</li>
+                                            <li>Establish governance frameworks for network operation</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100 border-0 shadow-sm">
+                                    <div class="card-body">
+                                        <h4 class="h5 mb-3 d-flex align-items-center">
+                                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">3</div>
+                                            Phase 3: Expansion and Innovation
+                                        </h4>
+                                        <ul class="mb-0">
+                                            <li>Extend the network to secondary cities and rural areas</li>
+                                            <li>Support startups developing innovative applications on Qnnex</li>
+                                            <li>Integrate with international standards and networks</li>
+                                            <li>Develop cross-domain applications to address complex challenges</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                    <section id="conclusion">
+                        <h3 class="h4 mb-4">Conclusion</h3>
+                        <p>Qnnex represents a transformative platform for Pakistan's digital future, offering the technological foundation needed to address challenges across multiple sectors. Through its Gateway architecture, it enables seamless integration of third-party applications, breaking down silos and creating interoperable ecosystems.</p>
+                        
+                        <p>For Pakistan specifically, Qnnex offers a pathway to leapfrog traditional development stages and implement cutting-edge digital infrastructure that addresses the country's unique challenges. By fostering digital innovation and integration across agriculture, healthcare, business, and urban development, Qnnex can contribute significantly to economic growth, improved service delivery, and enhanced quality of life for Pakistan's citizens.</p>
+                        
+                        <p>The open, standardized nature of Qnnex makes it particularly well-suited to Pakistan's development context, allowing for customization to local needs while maintaining compatibility with global systems. As Pakistan continues its digital transformation journey, platforms like Qnnex will be essential in creating the connected, efficient, and innovative ecosystems needed for sustainable development in the 21st century.</p>
+                        
+                        <div class="text-center mt-5">
+                            <a href="/static/download/docs/qnnex_capabilities_whitepaper.pdf" class="btn btn-lg btn-primary" download>
+                                <i data-feather="download" class="me-2" style="width: 18px; height: 18px;"></i>
+                                Download Complete Whitepaper
+                            </a>
+                        </div>
+                    </section>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-3">Need Additional Information?</h2>
+                    <p class="mb-4">Our team is available to provide more details about Qnnex capabilities and implementation strategies.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="/contact" class="btn btn-primary">Contact Our Team</a>
+                        <a href="/schedule-consultation" class="btn btn-outline-primary">Schedule Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (!targetElement) return;
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    });
+</script>
+{% endblock %}

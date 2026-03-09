@@ -1,0 +1,370 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - NLP Dashboard{% endblock %}
+
+{% block head %}
+<style>
+  .entity-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin: 0 5px;
+  }
+  .entity-person {
+    background-color: rgba(75, 192, 192, 0.2);
+    color: var(--bs-info);
+    border: 1px solid var(--bs-info);
+  }
+  .entity-location {
+    background-color: rgba(153, 102, 255, 0.2);
+    color: var(--bs-purple);
+    border: 1px solid var(--bs-purple);
+  }
+  .entity-organization {
+    background-color: rgba(255, 159, 64, 0.2);
+    color: var(--bs-warning);
+    border: 1px solid var(--bs-warning);
+  }
+  .entity-other {
+    background-color: rgba(201, 203, 207, 0.2);
+    color: var(--bs-secondary);
+    border: 1px solid var(--bs-secondary);
+  }
+  .sentiment-chart {
+    height: 100px;
+  }
+  .chat-message {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+  }
+  .user-message {
+    background-color: var(--bs-primary);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 5px;
+  }
+  .bot-message {
+    background-color: var(--bs-dark);
+    border: 1px solid var(--bs-secondary);
+    margin-right: auto;
+    border-bottom-left-radius: 5px;
+  }
+  #chat-container {
+    height: 300px;
+    overflow-y: auto;
+  }
+  #input-container {
+    position: relative;
+  }
+  #chat-input {
+    border-radius: 20px;
+    padding-right: 50px;
+  }
+  #send-button {
+    position: absolute;
+    right: 10px;
+    top: 5px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">NLP Dashboard</li>
+        </ol>
+      </nav>
+      <h2>Qnnex NLP Services</h2>
+      <p class="lead">Natural Language Processing for the Qnnex platform network</p>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <!-- Text Analysis Tool -->
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="card-title">Text Analysis</h5>
+        </div>
+        <div class="card-body">
+          <form id="analyze-form">
+            <div class="mb-3">
+              <label for="analysis-text" class="form-label">Enter text to analyze</label>
+              <textarea class="form-control" id="analysis-text" rows="4" placeholder="Enter a paragraph or sentence to analyze sentiment and entities..."></textarea>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary">Analyze Text</button>
+            </div>
+          </form>
+          
+          <div id="analysis-results" class="mt-4" style="display: none;">
+            <h6>Analysis Results:</h6>
+            
+            <div class="mt-3">
+              <h6>Sentiment Analysis</h6>
+              <div class="progress mb-2" style="height: 25px;">
+                <div class="progress-bar bg-success" id="positive-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">Positive: 0%</div>
+              </div>
+              <div class="progress mb-2" style="height: 25px;">
+                <div class="progress-bar bg-info" id="neutral-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">Neutral: 0%</div>
+              </div>
+              <div class="progress mb-3" style="height: 25px;">
+                <div class="progress-bar bg-danger" id="negative-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">Negative: 0%</div>
+              </div>
+            </div>
+            
+            <div class="mt-4">
+              <h6>Entity Recognition</h6>
+              <div id="entity-results">
+                <p class="text-muted">No entities detected.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <!-- Conversational Interface -->
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="card-title">Qnnex Assistant</h5>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <div id="chat-container" class="mb-3 flex-grow-1">
+            <div class="chat-message bot-message">
+              Hello! I'm the Qnnex Assistant. How can I help you with the Qnnex platform today?
+            </div>
+          </div>
+          <div id="input-container">
+            <input type="text" class="form-control" id="chat-input" placeholder="Type your message here...">
+            <button id="send-button" class="btn btn-primary">
+              <i data-feather="send"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="card-title">NLP Integration Capabilities</h5>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-6">
+              <h6 class="mb-3">Text Analysis Features</h6>
+              <ul class="list-group mb-4">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Sentiment Analysis
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Entity Recognition
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Text Classification
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Language Detection
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <h6 class="mb-3">Conversational AI Features</h6>
+              <ul class="list-group mb-4">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Intent Recognition
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Interactive Dialog
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Context Management
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Language Understanding
+                  <span class="badge bg-success rounded-pill">Available</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Integration Note</h5>
+        <p>This dashboard demonstrates NLP integration capabilities with Qnnex network data. In a production environment, this would connect to advanced language models.</p>
+        <p>For integration examples with other NLP services, see the <a href="/docs/integration/nlp" class="alert-link">NLP Integration Documentation</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Initialize the feather icons
+  feather.replace();
+  
+  // Set up analyze form submission
+  document.getElementById('analyze-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const text = document.getElementById('analysis-text').value.trim();
+    
+    if (text) {
+      analyzeText(text);
+    }
+  });
+  
+  // Set up chat functionality
+  document.getElementById('send-button').addEventListener('click', sendMessage);
+  document.getElementById('chat-input').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      sendMessage();
+    }
+  });
+});
+
+function analyzeText(text) {
+  fetch('/integration/nlp/api/analyze', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ text: text })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      displayAnalysisResults(data.analysis);
+    } else {
+      console.error('Analysis error:', data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
+function displayAnalysisResults(analysis) {
+  // Display sentiment analysis
+  const sentiment = analysis.sentiment;
+  document.getElementById('positive-bar').style.width = (sentiment.positive * 100) + '%';
+  document.getElementById('positive-bar').textContent = 'Positive: ' + Math.round(sentiment.positive * 100) + '%';
+  document.getElementById('positive-bar').setAttribute('aria-valuenow', Math.round(sentiment.positive * 100));
+  
+  document.getElementById('neutral-bar').style.width = (sentiment.neutral * 100) + '%';
+  document.getElementById('neutral-bar').textContent = 'Neutral: ' + Math.round(sentiment.neutral * 100) + '%';
+  document.getElementById('neutral-bar').setAttribute('aria-valuenow', Math.round(sentiment.neutral * 100));
+  
+  document.getElementById('negative-bar').style.width = (sentiment.negative * 100) + '%';
+  document.getElementById('negative-bar').textContent = 'Negative: ' + Math.round(sentiment.negative * 100) + '%';
+  document.getElementById('negative-bar').setAttribute('aria-valuenow', Math.round(sentiment.negative * 100));
+  
+  // Display entity recognition
+  const entityResults = document.getElementById('entity-results');
+  const entities = analysis.entities;
+  
+  if (entities && entities.length > 0) {
+    let entitiesHtml = '<div class="p-3 border rounded">';
+    const text = document.getElementById('analysis-text').value;
+    
+    entitiesHtml += '<p>' + text + '</p>';
+    entitiesHtml += '<div class="mt-2">';
+    
+    entities.forEach(entity => {
+      const entityClass = 'entity-' + entity.type.toLowerCase();
+      entitiesHtml += `<span class="entity-tag ${entityClass}">${entity.text} (${entity.type})</span>`;
+    });
+    
+    entitiesHtml += '</div></div>';
+    entityResults.innerHTML = entitiesHtml;
+  } else {
+    entityResults.innerHTML = '<p class="text-muted">No entities detected.</p>';
+  }
+  
+  // Show the results section
+  document.getElementById('analysis-results').style.display = 'block';
+}
+
+function sendMessage() {
+  const inputElement = document.getElementById('chat-input');
+  const message = inputElement.value.trim();
+  
+  if (!message) return;
+  
+  // Clear input
+  inputElement.value = '';
+  
+  // Add user message to chat
+  addMessageToChat(message, 'user');
+  
+  // Send message to API
+  fetch('/integration/nlp/chat', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ 
+      message: message,
+      context: [] // In a real app, you'd maintain conversation context
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      // Add bot response to chat
+      addMessageToChat(data.response, 'bot');
+    } else {
+      console.error('Chat error:', data.message);
+      addMessageToChat('Sorry, I encountered an error processing your request.', 'bot');
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    addMessageToChat('Sorry, I encountered an error processing your request.', 'bot');
+  });
+}
+
+function addMessageToChat(message, sender) {
+  const chatContainer = document.getElementById('chat-container');
+  const messageElement = document.createElement('div');
+  messageElement.className = `chat-message ${sender}-message`;
+  messageElement.textContent = message;
+  
+  chatContainer.appendChild(messageElement);
+  
+  // Scroll to bottom
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+</script>
+{% endblock %}

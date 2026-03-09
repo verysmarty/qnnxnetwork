@@ -1,0 +1,302 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - ML Predictions Dashboard{% endblock %}
+
+{% block head %}
+<style>
+  .prediction-card {
+    transition: transform 0.3s;
+  }
+  .prediction-card:hover {
+    transform: translateY(-5px);
+  }
+  .recommend-item {
+    border-left: 3px solid var(--bs-primary);
+    padding-left: 15px;
+    margin-bottom: 15px;
+  }
+  .score-bar {
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">ML Dashboard</li>
+        </ol>
+      </nav>
+      <h2>Qnnex Machine Learning Services</h2>
+      <p class="lead">Predictive analytics and intelligent recommendations</p>
+    </div>
+  </div>
+
+  <!-- Domain Selection -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Select Domain for Predictions</h5>
+          <div class="btn-group mt-2" role="group" aria-label="Domain selection">
+            <input type="radio" class="btn-check" name="domain" id="domain-retail" value="retail" checked>
+            <label class="btn btn-outline-primary" for="domain-retail">Retail</label>
+            
+            <input type="radio" class="btn-check" name="domain" id="domain-mobility" value="mobility">
+            <label class="btn btn-outline-primary" for="domain-mobility">Mobility</label>
+            
+            <input type="radio" class="btn-check" name="domain" id="domain-food" value="food">
+            <label class="btn btn-outline-primary" for="domain-food">Food</label>
+          </div>
+          <button id="generate-prediction" class="btn btn-primary ms-3">Generate Prediction</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prediction Results -->
+  <div class="row mb-4" id="predictions-section" style="display: none;">
+    <div class="col-12">
+      <h3>Predictions</h3>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card prediction-card h-100 text-bg-primary">
+            <div class="card-body text-center">
+              <h5 class="card-title">Forecasted Transactions</h5>
+              <div class="display-4 my-3" id="forecasted-transactions">0</div>
+              <p class="card-text">Next 30 days</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card prediction-card h-100 text-bg-success">
+            <div class="card-body text-center">
+              <h5 class="card-title">Projected Growth</h5>
+              <div class="display-4 my-3" id="projected-growth">0%</div>
+              <p class="card-text">Month-over-month</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <div class="card prediction-card h-100" id="anomaly-card">
+            <div class="card-body text-center">
+              <h5 class="card-title">Anomaly Score</h5>
+              <div class="display-4 my-3" id="anomaly-score">0.00</div>
+              <p class="card-text" id="anomaly-status">Normal activity</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="row mb-4" id="recommendations-section" style="display: none;">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title">Personalized Recommendations</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-4">Based on transaction patterns and user behavior, the following recommendations are generated:</p>
+          <div id="recommendations-list">
+            <!-- Recommendations will be populated here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML Model Information -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="accordion" id="mlModelAccordion">
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+              Demand Forecasting Model
+            </button>
+          </h2>
+          <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#mlModelAccordion">
+            <div class="accordion-body">
+              <p>The demand forecasting model uses time series analysis and machine learning algorithms to predict future transaction volumes based on historical patterns, seasonality, and external factors.</p>
+              <p>Key features:</p>
+              <ul>
+                <li>Time series decomposition</li>
+                <li>Seasonal trend analysis</li>
+                <li>External factor incorporation</li>
+                <li>Multi-step ahead forecasting</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="headingTwo">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+              Recommendation Engine
+            </button>
+          </h2>
+          <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#mlModelAccordion">
+            <div class="accordion-body">
+              <p>The recommendation engine combines collaborative filtering and content-based approaches to provide personalized recommendations based on user behavior and item characteristics.</p>
+              <p>Techniques used:</p>
+              <ul>
+                <li>Matrix factorization</li>
+                <li>Item-to-item collaborative filtering</li>
+                <li>Content similarity analysis</li>
+                <li>Hybrid recommendation system</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header" id="headingThree">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+              Anomaly Detection System
+            </button>
+          </h2>
+          <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#mlModelAccordion">
+            <div class="accordion-body">
+              <p>The anomaly detection system identifies unusual patterns or outliers in transaction data that may indicate fraud, system issues, or market changes.</p>
+              <p>Detection methods:</p>
+              <ul>
+                <li>Isolation Forest algorithm</li>
+                <li>Statistical outlier detection</li>
+                <li>Deep learning autoencoders</li>
+                <li>Real-time streaming analytics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Integration Note</h5>
+        <p>This dashboard demonstrates ML integration capabilities with Qnnex network data. In a production environment, this would connect to your trained machine learning models.</p>
+        <p>For integration examples with other ML platforms, see the <a href="/docs/integration/ml" class="alert-link">ML Integration Documentation</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Set up event listener for prediction button
+  document.getElementById('generate-prediction').addEventListener('click', function() {
+    const selectedDomain = document.querySelector('input[name="domain"]:checked').value;
+    generatePrediction(selectedDomain);
+    generateRecommendations(selectedDomain);
+  });
+  
+  // Trigger initial prediction for retail
+  document.getElementById('generate-prediction').click();
+});
+
+function generatePrediction(domain) {
+  // Call prediction API
+  fetch('/integration/ml/api/predict', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ domain: domain })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      displayPredictions(data.prediction);
+      document.getElementById('predictions-section').style.display = 'block';
+    } else {
+      console.error('Error:', data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
+function generateRecommendations(domain) {
+  // Call recommendations API
+  fetch('/integration/ml/recommend', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ 
+      domain: domain,
+      user_id: 'user123' // In a real app, this would be the actual user ID
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.status === 'success') {
+      displayRecommendations(data.recommendations);
+      document.getElementById('recommendations-section').style.display = 'block';
+    } else {
+      console.error('Error:', data.message);
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+  });
+}
+
+function displayPredictions(prediction) {
+  // Update prediction cards
+  document.getElementById('forecasted-transactions').textContent = prediction.forecasted_transactions;
+  document.getElementById('projected-growth').textContent = (prediction.projected_growth * 100).toFixed(1) + '%';
+  document.getElementById('anomaly-score').textContent = prediction.anomaly_score.toFixed(2);
+  
+  // Set anomaly card color based on score
+  const anomalyCard = document.getElementById('anomaly-card');
+  const anomalyStatus = document.getElementById('anomaly-status');
+  
+  if (prediction.anomaly_score < 0.03) {
+    anomalyCard.className = 'card prediction-card h-100 text-bg-info';
+    anomalyStatus.textContent = 'Normal activity';
+  } else if (prediction.anomaly_score < 0.07) {
+    anomalyCard.className = 'card prediction-card h-100 text-bg-warning';
+    anomalyStatus.textContent = 'Unusual patterns detected';
+  } else {
+    anomalyCard.className = 'card prediction-card h-100 text-bg-danger';
+    anomalyStatus.textContent = 'Significant anomalies detected';
+  }
+}
+
+function displayRecommendations(recommendations) {
+  const recommendationsContainer = document.getElementById('recommendations-list');
+  recommendationsContainer.innerHTML = ''; // Clear previous recommendations
+  
+  recommendations.forEach(item => {
+    const scorePercentage = Math.round(item.score * 100);
+    const recommendItem = document.createElement('div');
+    recommendItem.className = 'recommend-item';
+    recommendItem.innerHTML = `
+      <div class="d-flex justify-content-between align-items-center">
+        <h5 class="mb-1">${item.name}</h5>
+        <span class="badge bg-primary">${scorePercentage}%</span>
+      </div>
+      <p class="mb-1">Item ID: ${item.id}</p>
+      <div class="progress score-bar">
+        <div class="progress-bar bg-primary" role="progressbar" style="width: ${scorePercentage}%" 
+             aria-valuenow="${scorePercentage}" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    `;
+    recommendationsContainer.appendChild(recommendItem);
+  });
+}
+</script>
+{% endblock %}

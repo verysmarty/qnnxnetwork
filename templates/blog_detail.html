@@ -1,0 +1,282 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{ blog.title }} - Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row">
+    <!-- Main content -->
+    <div class="col-lg-8">
+      <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/blogs">Blogs</a></li>
+          <li class="breadcrumb-item"><a href="/blogs?category={{ blog.category }}">{{ blog.category }}</a></li>
+          <li class="breadcrumb-item active" aria-current="page">{{ blog.title }}</li>
+        </ol>
+      </nav>
+    
+      <article>
+        <h1 class="mb-3">{{ blog.title }}</h1>
+        
+        <div class="d-flex align-items-center text-muted mb-4">
+          <div class="me-3">
+            <i data-feather="user" class="me-1"></i> {{ blog.author }}
+          </div>
+          <div class="me-3">
+            <i data-feather="calendar" class="me-1"></i> {{ blog.created_at.strftime('%B %d, %Y') }}
+          </div>
+          <div>
+            <i data-feather="eye" class="me-1"></i> {{ blog.views }} views
+          </div>
+        </div>
+        
+        {% if blog.cover_image %}
+        <div class="mb-4">
+          <img src="{{ url_for('static', filename=blog.cover_image) }}" class="img-fluid rounded" alt="{{ blog.title }}">
+        </div>
+        {% endif %}
+        
+        <div class="blog-content mb-5">
+          {{ blog.content|safe }}
+        </div>
+        
+        <div class="d-flex justify-content-between align-items-center border-top border-bottom py-3 my-5">
+          <div>
+            <span class="badge bg-primary me-2">{{ blog.category }}</span>
+          </div>
+          <div>
+            <a href="#" class="btn btn-sm btn-outline-secondary me-2"><i data-feather="share-2" class="me-1"></i>Share</a>
+            <a href="#" class="btn btn-sm btn-outline-primary"><i data-feather="bookmark" class="me-1"></i>Bookmark</a>
+          </div>
+        </div>
+        
+        <div class="mb-5">
+          <h4>About the Author</h4>
+          <div class="card">
+            <div class="card-body">
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 64px; height: 64px;">
+                    <i data-feather="user" style="width: 32px; height: 32px;"></i>
+                  </div>
+                </div>
+                <div class="ms-3">
+                  <h5>{{ blog.author }}</h5>
+                  <p class="text-muted mb-0">Expert in {{ blog.category }} technologies at the Quest Program. Passionate about creating interoperable digital frameworks and standards.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-5">
+          <h4>Comments</h4>
+          <div class="card">
+            <div class="card-body">
+              <div class="mb-4">
+                <form>
+                  <div class="mb-3">
+                    <label for="commentArea" class="form-label">Leave a comment</label>
+                    <textarea class="form-control" id="commentArea" rows="3"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+              </div>
+              
+              <div class="d-flex mb-4">
+                <div class="flex-shrink-0">
+                  <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i data-feather="user" style="width: 20px; height: 20px;"></i>
+                  </div>
+                </div>
+                <div class="ms-3">
+                  <div class="fw-bold">Sarah Amir</div>
+                  <div class="text-muted small mb-2">3 days ago</div>
+                  <p>Great article! The integration of Qnnex with different domains is really promising. I'm particularly interested in how this will impact agricultural supply chains.</p>
+                </div>
+              </div>
+              
+              <div class="d-flex">
+                <div class="flex-shrink-0">
+                  <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                    <i data-feather="user" style="width: 20px; height: 20px;"></i>
+                  </div>
+                </div>
+                <div class="ms-3">
+                  <div class="fw-bold">Muhammad Farhan</div>
+                  <div class="text-muted small mb-2">5 days ago</div>
+                  <p>I'd like to see more technical details on how the Qnnex architecture handles security across domains. Are there any plans to publish a more detailed technical paper on this?</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+    
+    <!-- Sidebar -->
+    <div class="col-lg-4">
+      <div class="position-sticky" style="top: 2rem;">
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="mb-0">Table of Contents</h5>
+          </div>
+          <div class="card-body">
+            <nav id="toc" class="small">
+              <ul class="list-unstyled mb-0">
+                {% if blog.id == 1 %}
+                <li class="mb-2"><a href="#" class="text-decoration-none">Introduction</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">The Vision Behind Qnnex</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Technical Architecture</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Real-World Applications</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Getting Started with Qnnex</a></li>
+                <li><a href="#" class="text-decoration-none">The Road Ahead</a></li>
+                {% elif blog.id == 2 %}
+                <li class="mb-2"><a href="#" class="text-decoration-none">The Genesis of Quest</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Seven Domains of Innovation</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Implementation Approach</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Economic and Social Impact</a></li>
+                <li><a href="#" class="text-decoration-none">Join the Quest Journey</a></li>
+                {% elif blog.id == 3 %}
+                <li class="mb-2"><a href="#" class="text-decoration-none">The Agricultural Data Challenge</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Bridging Agriculture and Digital Commerce</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Technical Implementation</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Real-World Applications</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Impact and Benefits</a></li>
+                <li><a href="#" class="text-decoration-none">Future Directions</a></li>
+                {% else %}
+                <li class="mb-2"><a href="#" class="text-decoration-none">Introduction</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Key Concepts</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Technical Details</a></li>
+                <li class="mb-2"><a href="#" class="text-decoration-none">Implementation</a></li>
+                <li><a href="#" class="text-decoration-none">Conclusion</a></li>
+                {% endif %}
+              </ul>
+            </nav>
+          </div>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="mb-0">Related Articles</h5>
+          </div>
+          <div class="card-body">
+            {% if related_blogs %}
+              {% for related in related_blogs %}
+                <div class="d-flex mb-3">
+                  <div class="flex-shrink-0">
+                    {% if related.cover_image %}
+                      <div class="rounded" style="width: 80px; height: 60px; background-image: url({{ url_for('static', filename=related.cover_image) }}); background-size: cover; background-position: center;"></div>
+                    {% else %}
+                      <div class="rounded bg-secondary d-flex align-items-center justify-content-center" style="width: 80px; height: 60px;">
+                        <i data-feather="file-text" class="text-white"></i>
+                      </div>
+                    {% endif %}
+                  </div>
+                  <div class="ms-3">
+                    <a href="{{ url_for('blog_detail', blog_id=related.id) }}" class="text-decoration-none">
+                      <h6 class="mb-1">{{ related.title }}</h6>
+                    </a>
+                    <div class="small text-muted">{{ related.created_at.strftime('%B %d, %Y') }}</div>
+                  </div>
+                </div>
+              {% endfor %}
+            {% else %}
+              <p class="text-muted mb-0">No related articles found.</p>
+            {% endif %}
+          </div>
+        </div>
+        
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="mb-0">Categories</h5>
+          </div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap gap-2">
+              <a href="{{ url_for('blogs', category='Qnnex') }}" class="btn btn-sm {% if blog.category == 'Qnnex' %}btn-primary{% else %}btn-outline-primary{% endif %}">Qnnex</a>
+              <a href="{{ url_for('blogs', category='Quest') }}" class="btn btn-sm {% if blog.category == 'Quest' %}btn-primary{% else %}btn-outline-primary{% endif %}">Quest</a>
+              <a href="{{ url_for('blogs', category='Agriverse') }}" class="btn btn-sm {% if blog.category == 'Agriverse' %}btn-primary{% else %}btn-outline-primary{% endif %}">Agriverse</a>
+              <a href="{{ url_for('blogs', category='Technical') }}" class="btn btn-sm {% if blog.category == 'Technical' %}btn-primary{% else %}btn-outline-primary{% endif %}">Technical</a>
+              <a href="{{ url_for('blogs', category='Business') }}" class="btn btn-sm {% if blog.category == 'Business' %}btn-primary{% else %}btn-outline-primary{% endif %}">Business</a>
+              <a href="{{ url_for('blogs', category='Case-Studies') }}" class="btn btn-sm {% if blog.category == 'Case-Studies' %}btn-primary{% else %}btn-outline-primary{% endif %}">Case Studies</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="card-header">
+            <h5 class="mb-0">Newsletter</h5>
+          </div>
+          <div class="card-body">
+            <p class="text-muted">Stay updated with the latest articles and insights about Qnnex and the Quest Program.</p>
+            <form>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Your email address">
+              </div>
+              <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Related posts in full width -->
+<div class="container mt-5 mb-5">
+  <h3 class="mb-4">You might also like</h3>
+  <div class="row">
+    {% if related_blogs %}
+      {% for related in related_blogs %}
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            {% if related.cover_image %}
+              <img src="{{ url_for('static', filename=related.cover_image) }}" class="card-img-top" alt="{{ related.title }}">
+            {% else %}
+              <div class="bg-secondary text-white p-5 text-center">
+                <i data-feather="file-text" style="width: 48px; height: 48px;"></i>
+              </div>
+            {% endif %}
+            <div class="card-body">
+              <div class="small text-muted mb-2">{{ related.category }} • {{ related.created_at.strftime('%B %d, %Y') }}</div>
+              <h5 class="card-title">{{ related.title }}</h5>
+              <p class="card-text">{{ related.summary[:100] }}{% if related.summary|length > 100 %}...{% endif %}</p>
+              <a href="{{ url_for('blog_detail', blog_id=related.id) }}" class="btn btn-outline-primary">Read Article</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12 text-center">
+        <p>No related articles available.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize feather icons
+    if (typeof feather !== 'undefined') {
+      feather.replace();
+    }
+    
+    // Add smooth scrolling to TOC links (optional enhancement)
+    document.querySelectorAll('#toc a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        // Simple placeholder behavior for demo purposes
+        document.querySelectorAll('#toc a').forEach(a => {
+          a.classList.remove('text-primary', 'fw-bold');
+        });
+        
+        this.classList.add('text-primary', 'fw-bold');
+      });
+    });
+  });
+</script>
+{% endblock %}

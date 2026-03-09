@@ -1,0 +1,384 @@
+{% extends "layout.html" %}
+
+{% block title %}Natural Language Processing Integration Documentation{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+            <li class="breadcrumb-item"><a href="/docs/integration">Integration</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Natural Language Processing</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1>Natural Language Processing Integration</h1>
+            <p class="lead">Integrate advanced NLP capabilities into your applications with Qnnex NLP CaaS</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top" style="top: 100px;">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">NLP Capabilities</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Guide</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+                <a href="#sdk" class="list-group-item list-group-item-action">SDK Resources</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-body">
+                    <h2 class="card-title">Overview</h2>
+                    <p>The Qnnex Natural Language Processing Capability as a Service (NLP CaaS) provides access to powerful language models and text analysis capabilities through standardized APIs.</p>
+                    
+                    <p>Our NLP services enable you to:</p>
+                    <ul>
+                        <li>Process and analyze text data at scale</li>
+                        <li>Extract insights from unstructured text</li>
+                        <li>Build conversational interfaces and chatbots</li>
+                        <li>Translate content between languages</li>
+                        <li>Generate human-quality text for various applications</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="capabilities">
+                <div class="card-body">
+                    <h2 class="card-title">NLP Capabilities</h2>
+                    
+                    <div class="list-group mb-3">
+                        <div class="list-group-item">
+                            <h5>Sentiment Analysis</h5>
+                            <p>Determine the emotional tone behind text to understand customer opinions and feedback.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h5>Entity Recognition</h5>
+                            <p>Identify and classify named entities in text (people, organizations, locations, etc.)</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h5>Text Classification</h5>
+                            <p>Categorize text documents into predefined classes or topics.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h5>Language Translation</h5>
+                            <p>Translate text between 100+ languages with high accuracy.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h5>Text Generation</h5>
+                            <p>Generate human-like text for content creation, summarization, and conversational AI.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h5>Question Answering</h5>
+                            <p>Extract answers from documents based on specific questions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-body">
+                    <h2 class="card-title">Integration Guide</h2>
+                    
+                    <h4 class="mt-3">1. Setup Your Environment</h4>
+                    <div class="bg-light p-3 rounded mb-3">
+                        <pre><code># Install the Qnnex NLP SDK
+pip install qnnex-nlp
+
+# Configure your environment
+export QNNEX_API_KEY=your_api_key
+export QNNEX_NLP_ENDPOINT=https://api.qnnex.io/nlp</code></pre>
+                    </div>
+                    
+                    <h4 class="mt-3">2. Initialize the NLP Client</h4>
+                    <div class="bg-light p-3 rounded mb-3">
+                        <pre><code>from qnnex_nlp import NLPClient
+
+# Initialize the client
+nlp_client = NLPClient(
+    api_key="your_api_key",  # Or use environment variable
+    domain="your_domain"
+)</code></pre>
+                    </div>
+                    
+                    <h4 class="mt-3">3. Use NLP Services</h4>
+                    <div class="bg-light p-3 rounded mb-3">
+                        <pre><code># Sentiment Analysis
+sentiment = nlp_client.analyze_sentiment(
+    text="I absolutely love the new features in this application!"
+)
+print(f"Sentiment: {sentiment.label}, Score: {sentiment.score}")
+
+# Entity Recognition
+entities = nlp_client.extract_entities(
+    text="Apple Inc. is planning to open a new office in New York City next year."
+)
+for entity in entities:
+    print(f"Entity: {entity.text}, Type: {entity.type}, Confidence: {entity.confidence}")</code></pre>
+                    </div>
+                    
+                    <h4 class="mt-3">4. Advanced NLP Tasks</h4>
+                    <div class="bg-light p-3 rounded mb-3">
+                        <pre><code># Text Generation
+generated_text = nlp_client.generate_text(
+    prompt="Write a product description for an eco-friendly water bottle:",
+    max_tokens=150,
+    temperature=0.7
+)
+print(generated_text)
+
+# Translation
+translated = nlp_client.translate(
+    text="Hello, how are you today?",
+    source_language="en",
+    target_language="fr"
+)
+print(f"Translated: {translated}")</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-reference">
+                <div class="card-body">
+                    <h2 class="card-title">API Reference</h2>
+                    
+                    <h4>Base URL</h4>
+                    <p><code>https://api.qnnex.io/nlp</code></p>
+                    
+                    <h4>Authentication</h4>
+                    <p>All requests require an API key passed in the <code>X-Api-Key</code> header.</p>
+                    
+                    <h4>Endpoints</h4>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/sentiment</code></td>
+                                <td>POST</td>
+                                <td>Analyze sentiment of text</td>
+                            </tr>
+                            <tr>
+                                <td><code>/entities</code></td>
+                                <td>POST</td>
+                                <td>Extract named entities from text</td>
+                            </tr>
+                            <tr>
+                                <td><code>/classify</code></td>
+                                <td>POST</td>
+                                <td>Classify text into categories</td>
+                            </tr>
+                            <tr>
+                                <td><code>/translate</code></td>
+                                <td>POST</td>
+                                <td>Translate text between languages</td>
+                            </tr>
+                            <tr>
+                                <td><code>/generate</code></td>
+                                <td>POST</td>
+                                <td>Generate text based on a prompt</td>
+                            </tr>
+                            <tr>
+                                <td><code>/summarize</code></td>
+                                <td>POST</td>
+                                <td>Create a summary of longer text</td>
+                            </tr>
+                            <tr>
+                                <td><code>/answer</code></td>
+                                <td>POST</td>
+                                <td>Extract answers from text based on questions</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="examples">
+                <div class="card-body">
+                    <h2 class="card-title">Examples</h2>
+                    
+                    <div class="nav nav-tabs mb-3" id="example-tabs" role="tablist">
+                        <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                        <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                        <button class="nav-link" id="curl-tab" data-bs-toggle="tab" data-bs-target="#curl" type="button" role="tab" aria-controls="curl" aria-selected="false">cURL</button>
+                    </div>
+                    
+                    <div class="tab-content" id="example-content">
+                        <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre><code>from qnnex_nlp import NLPClient
+
+# Initialize client
+client = NLPClient(api_key="your_api_key")
+
+# Customer feedback analysis example
+def analyze_customer_feedback(feedback):
+    # Analyze sentiment
+    sentiment = client.analyze_sentiment(text=feedback)
+    
+    # Extract entities
+    entities = client.extract_entities(text=feedback)
+    
+    # Classify feedback category
+    categories = client.classify_text(
+        text=feedback,
+        categories=["UI/UX", "Performance", "Features", "Pricing", "Support"]
+    )
+    
+    # Generate a response based on the feedback
+    response_prompt = f"Write a friendly customer service response to this feedback: {feedback}"
+    response = client.generate_text(prompt=response_prompt, max_tokens=150)
+    
+    return {
+        "sentiment": sentiment,
+        "entities": entities,
+        "category": categories[0].label,
+        "suggested_response": response
+    }
+
+# Example usage
+feedback = "I've been using your app for 3 months now and love the interface, but it's been running slowly since the last update."
+analysis = analyze_customer_feedback(feedback)
+print(f"Sentiment: {analysis['sentiment'].label}")
+print(f"Category: {analysis['category']}")
+print(f"Suggested Response: {analysis['suggested_response']}")
+</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre><code>// Import the Qnnex NLP client
+const { NLPClient } = require('qnnex-nlp');
+
+// Initialize client
+const client = new NLPClient({
+  apiKey: 'your_api_key'
+});
+
+// Multilingual content management example
+async function translateContent(content, targetLanguages) {
+  const translations = {};
+  
+  // Translate to all target languages
+  for (const language of targetLanguages) {
+    translations[language] = await client.translate({
+      text: content,
+      source_language: 'en',
+      target_language: language
+    });
+  }
+  
+  // Generate SEO descriptions for each translation
+  const seoDescriptions = {};
+  for (const [language, translation] of Object.entries(translations)) {
+    const prompt = `Generate a compelling SEO meta description in ${language} for this content: ${translation.substring(0, 100)}...`;
+    
+    seoDescriptions[language] = await client.generateText({
+      prompt: prompt,
+      max_tokens: 160,
+      temperature: 0.7
+    });
+  }
+  
+  return {
+    original: content,
+    translations: translations,
+    seoDescriptions: seoDescriptions
+  };
+}
+
+// Example usage
+const productDescription = "Our eco-friendly water bottle is made from sustainable materials and keeps your drinks cold for 24 hours or hot for 12 hours.";
+const targetLanguages = ['es', 'fr', 'de', 'ja'];
+
+translateContent(productDescription, targetLanguages)
+  .then(result => console.log(result))
+  .catch(error => console.error('Error:', error));
+</code></pre>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="curl" role="tabpanel" aria-labelledby="curl-tab">
+                            <div class="bg-light p-3 rounded">
+                                <pre><code># Sentiment Analysis
+curl -X POST \
+  "https://api.qnnex.io/nlp/sentiment" \
+  -H "X-Api-Key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "I absolutely love the new features in this application!"
+  }'
+
+# Entity Extraction
+curl -X POST \
+  "https://api.qnnex.io/nlp/entities" \
+  -H "X-Api-Key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "text": "Apple Inc. is planning to open a new office in New York City next year."
+  }'
+
+# Text Generation
+curl -X POST \
+  "https://api.qnnex.io/nlp/generate" \
+  -H "X-Api-Key: your_api_key" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "prompt": "Write a product description for an eco-friendly water bottle:",
+    "max_tokens": 150,
+    "temperature": 0.7
+  }'
+</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="sdk">
+                <div class="card-body">
+                    <h2 class="card-title">SDK Resources</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Python SDK</h5>
+                                    <p class="card-text">The official Python SDK for Qnnex NLP provides a simple interface for integrating natural language processing capabilities into your Python applications.</p>
+                                    <a href="/download/nlp-python-sdk" class="btn btn-primary">Download SDK</a>
+                                    <a href="/docs/integration/nlp/python" class="btn btn-link">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">JavaScript SDK</h5>
+                                    <p class="card-text">The official JavaScript SDK for Qnnex NLP enables integration with web applications and Node.js services.</p>
+                                    <a href="/download/nlp-js-sdk" class="btn btn-primary">Download SDK</a>
+                                    <a href="/docs/integration/nlp/javascript" class="btn btn-link">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <h4>Need help?</h4>
+                <p>Contact our support team at <a href="mailto:support@qnnex.io">support@qnnex.io</a> or join our <a href="/community">community forum</a> to get assistance from our engineers and other developers.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

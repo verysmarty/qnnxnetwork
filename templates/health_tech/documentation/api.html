@@ -1,0 +1,210 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/health-tech">Health Tech</a></li>
+                    <li class="breadcrumb-item"><a href="/health-tech/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Documentation</li>
+                </ol>
+            </nav>
+            <h1>Health Tech API Documentation</h1>
+            <p class="lead">Complete reference for integrating with Health Tech capabilities</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card bg-dark text-white">
+                <div class="card-body">
+                    <h2>API Overview</h2>
+                    <p>The Health Tech API allows you to integrate healthcare capabilities into your applications while maintaining compliance with healthcare standards and regulations. Our API follows RESTful principles and includes special considerations for healthcare data security and privacy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="activity" class="me-2 text-danger"></i>Patient Data</h3>
+                    <p class="card-text">Securely access and manage patient health records, demographics, and medical history with full HIPAA compliance.</p>
+                    <a href="/health-tech/api/patient-data" class="btn btn-danger">View Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="calendar" class="me-2 text-primary"></i>Appointments</h3>
+                    <p class="card-text">Schedule, manage, and track healthcare appointments across providers and facilities.</p>
+                    <a href="/health-tech/api/appointments" class="btn btn-primary">View Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="clipboard" class="me-2 text-success"></i>Clinical Data</h3>
+                    <p class="card-text">Access standardized clinical data including lab results, medications, allergies, and procedures.</p>
+                    <a href="/health-tech/api/clinical-data" class="btn btn-success">View Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="file-text" class="me-2 text-info"></i>Claims & Billing</h3>
+                    <p class="card-text">Process insurance claims, manage billing information, and handle payment processing.</p>
+                    <a href="/health-tech/api/claims-billing" class="btn btn-info">View Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="users" class="me-2 text-warning"></i>Provider Directory</h3>
+                    <p class="card-text">Access detailed information about healthcare providers, specialties, facilities, and availability.</p>
+                    <a href="/health-tech/api/provider-directory" class="btn btn-warning">View Documentation</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h3 class="card-title"><i data-feather="shield" class="me-2 text-secondary"></i>Compliance</h3>
+                    <p class="card-text">Tools for ensuring healthcare data security, privacy compliance, and audit logging.</p>
+                    <a href="/health-tech/api/compliance" class="btn btn-secondary">View Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Healthcare Standards Support</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our API supports the following healthcare data standards:</p>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="card border-0 h-100">
+                                <div class="card-body text-center">
+                                    <h4 class="mb-3">FHIR</h4>
+                                    <p class="mb-0">Fast Healthcare Interoperability Resources standard for healthcare data exchange.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card border-0 h-100">
+                                <div class="card-body text-center">
+                                    <h4 class="mb-3">HL7 v2</h4>
+                                    <p class="mb-0">Health Level 7 version 2 messaging standard for clinical data.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card border-0 h-100">
+                                <div class="card-body text-center">
+                                    <h4 class="mb-3">DICOM</h4>
+                                    <p class="mb-0">Digital Imaging and Communications in Medicine standard for medical images.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card border-0 h-100">
+                                <div class="card-body text-center">
+                                    <h4 class="mb-3">X12</h4>
+                                    <p class="mb-0">EDI X12 standards for healthcare claims and billing.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="mb-0">Security & Compliance</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our Health Tech API is designed with security and compliance as top priorities:</p>
+                    <ul>
+                        <li><strong>HIPAA Compliance</strong> - All data handling follows HIPAA requirements for protected health information (PHI).</li>
+                        <li><strong>End-to-End Encryption</strong> - All data in transit and at rest is encrypted.</li>
+                        <li><strong>Access Controls</strong> - Granular permission controls based on user roles and scopes.</li>
+                        <li><strong>Audit Logging</strong> - Comprehensive audit trails for all data access and modifications.</li>
+                        <li><strong>Two-Factor Authentication</strong> - Enhanced security for sensitive operations.</li>
+                    </ul>
+                    <p>For more details on security features, see our <a href="/health-tech/documentation/security">Security Documentation</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">API Reference</h3>
+                </div>
+                <div class="card-body">
+                    <p>Browse our complete API reference documentation, including all endpoints, parameters, request/response formats, and error codes.</p>
+                    <a href="/health-tech/api-reference" class="btn btn-primary">View API Reference</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="mb-0">SDK Documentation</h3>
+                </div>
+                <div class="card-body">
+                    <p>Our SDKs provide easy integration of Health Tech capabilities into your applications across multiple programming languages and frameworks.</p>
+                    <a href="/health-tech/documentation/sdk" class="btn btn-primary">View SDK Documentation</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <h3>Need Additional Support?</h3>
+                            <p class="mb-0">Our team of healthcare technology experts is ready to assist you with any questions or implementation challenges.</p>
+                        </div>
+                        <div class="col-md-3 text-center text-md-end">
+                            <a href="/health-tech/support" class="btn btn-primary">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize Feather icons
+        feather.replace();
+    });
+</script>
+{% endblock %}

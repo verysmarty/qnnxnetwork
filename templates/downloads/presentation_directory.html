@@ -1,0 +1,195 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Presentation Downloads</li>
+                </ol>
+            </nav>
+            <h1>Presentation Downloads</h1>
+            <p class="lead">Access presentation materials and slide decks for introducing Qnnex Platform</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <div class="col-md-8">
+            <!-- PowerPoint Presentations -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>PowerPoint Presentations</h3>
+                </div>
+                <div class="card-body">
+                    <div class="list-group mb-4">
+                        <a href="/download/presentations/agriverse_caas_overview.pptx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Agriverse CaaS Overview</strong>
+                                <p class="mb-0 text-muted small">High-level introduction to the platform and its capabilities</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">PPTX</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_technical_deep_dive.pptx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Technical Deep Dive</strong>
+                                <p class="mb-0 text-muted small">Detailed technical exploration of the platform architecture</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">PPTX</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_business_value.pptx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Business Value & ROI</strong>
+                                <p class="mb-0 text-muted small">Business case and return on investment analysis</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">PPTX</span>
+                        </a>
+                        <a href="/download/presentations/qnnex_platform_overview.pptx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Qnnex Platform Overview</strong>
+                                <p class="mb-0 text-muted small">Core platform features and architecture</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">PPTX</span>
+                        </a>
+                        <a href="/download/presentations/qnnex_integration_guide.pptx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Qnnex Integration Guide</strong>
+                                <p class="mb-0 text-muted small">Step-by-step integration guidance</p>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">PPTX</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Materials -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Additional Materials</h3>
+                </div>
+                <div class="card-body">
+                    <div class="list-group mb-4">
+                        <a href="/download/presentations/agriverse_caas_demo_script.docx" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Demo Script</strong>
+                                <p class="mb-0 text-muted small">Guided demonstration script for platform presentations</p>
+                            </div>
+                            <span class="badge bg-info rounded-pill">DOCX</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_one_pager.pdf" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>One-Page Overview</strong>
+                                <p class="mb-0 text-muted small">Concise one-page platform summary</p>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">PDF</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_whitepaper.pdf" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Technical Whitepaper</strong>
+                                <p class="mb-0 text-muted small">In-depth technical whitepaper</p>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">PDF</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <!-- PDF Presentation Versions -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>PDF Presentations</h3>
+                </div>
+                <div class="card-body">
+                    <p>The same presentations in PDF format for universal compatibility</p>
+                    <div class="list-group mb-4">
+                        <a href="/download/presentations/agriverse_caas_overview.pdf" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Agriverse CaaS Overview (PDF)</strong>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">PDF</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_technical_deep_dive.pdf" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Technical Deep Dive (PDF)</strong>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">PDF</span>
+                        </a>
+                        <a href="/download/presentations/agriverse_caas_business_value.pdf" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Business Value & ROI (PDF)</strong>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">PDF</span>
+                        </a>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="/download/presentation-pdf" class="btn btn-outline-primary">View All PDF Presentations</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Packages -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Complete Packages</h3>
+                </div>
+                <div class="card-body">
+                    <div class="list-group mb-4">
+                        <a href="/download/presentations/agriverse_caas_all_presentations.zip" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>All Presentations Package</strong>
+                                <p class="mb-0 text-muted small">All presentations in both PPTX and PDF formats</p>
+                            </div>
+                            <span class="badge bg-success rounded-pill">ZIP</span>
+                        </a>
+                        <a href="/download/presentation_materials.tar.gz" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <strong>Complete Presentation Archive</strong>
+                                <p class="mb-0 text-muted small">All presentations, demos, and materials</p>
+                            </div>
+                            <span class="badge bg-danger rounded-pill">TAR.GZ</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Resources -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3>Related Resources</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        <li class="list-group-item">
+                            <a href="/agriverse-caas/documentation" class="text-decoration-none">
+                                <i data-feather="book" class="me-2"></i> Documentation
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/docs" class="text-decoration-none">
+                                <i data-feather="file-text" class="me-2"></i> Documentation Downloads
+                            </a>
+                        </li>
+                        <li class="list-group-item">
+                            <a href="/download/code" class="text-decoration-none">
+                                <i data-feather="code" class="me-2"></i> Code Downloads
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        feather.replace();
+    });
+</script>
+{% endblock %}

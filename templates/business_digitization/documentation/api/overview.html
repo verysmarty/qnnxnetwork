@@ -1,0 +1,593 @@
+{% extends "layout.html" %}
+
+{% block title %}API Overview | Business Digitization Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Overview</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Business Digitization API Overview</h1>
+            <p class="lead text-muted">A comprehensive guide to the Business Digitization API endpoints and features</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="/business-digitization/documentation/api/overview" class="list-group-item list-group-item-action active">API Reference</a>
+                            <a href="/business-digitization/documentation/api/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/business-digitization/documentation/api/rate-limits" class="list-group-item list-group-item-action">Rate Limits</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">API Categories</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#document-management" class="list-group-item list-group-item-action">Document Management</a>
+                            <a href="#workflow-automation" class="list-group-item list-group-item-action">Workflow Automation</a>
+                            <a href="#data-integration" class="list-group-item list-group-item-action">Data Integration</a>
+                            <a href="#user-management" class="list-group-item list-group-item-action">User Management</a>
+                            <a href="#analytics" class="list-group-item list-group-item-action">Analytics</a>
+                            <a href="#e-commerce" class="list-group-item list-group-item-action">E-Commerce</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Business Digitization API</h2>
+                    <p>The Business Digitization API provides a comprehensive set of endpoints to enable digital transformation across your organization. Built on REST principles, our API allows you to integrate document processing, workflow automation, data synchronization, and analytics capabilities into your applications.</p>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i data-feather="info" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5">API Base URL</h3>
+                                <p class="mb-0">All API requests should be made to: <code>https://api.qnnex.io/v1/business-digitization</code></p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="document-management" class="mt-5 pt-2">
+                        <h3 class="h4 mb-3">Document Management API</h3>
+                        <p>The Document Management API provides endpoints for uploading, processing, and managing documents in your Business Digitization platform.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/documents</code></td>
+                                        <td>GET</td>
+                                        <td>List all documents with pagination and filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve a specific document by ID</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents</code></td>
+                                        <td>POST</td>
+                                        <td>Upload and process a new document</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update document metadata</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents/{id}</code></td>
+                                        <td>DELETE</td>
+                                        <td>Delete a document</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents/{id}/process</code></td>
+                                        <td>POST</td>
+                                        <td>Process an existing document with OCR and data extraction</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/documents/{id}/download</code></td>
+                                        <td>GET</td>
+                                        <td>Download a document in its original or processed format</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/documents" class="btn btn-outline-primary">View Document API Reference</a>
+                        </div>
+                    </div>
+                    
+                    <div id="workflow-automation" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Workflow Automation API</h3>
+                        <p>The Workflow Automation API allows you to create, manage, and monitor business processes and workflows.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/workflows</code></td>
+                                        <td>GET</td>
+                                        <td>List all workflow definitions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflows/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve a specific workflow definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflows</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new workflow definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflows/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update a workflow definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflows/{id}</code></td>
+                                        <td>DELETE</td>
+                                        <td>Delete a workflow definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflow-instances</code></td>
+                                        <td>GET</td>
+                                        <td>List all workflow instances with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflow-instances/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve details of a specific workflow instance</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflows/{id}/start</code></td>
+                                        <td>POST</td>
+                                        <td>Start a new workflow instance from a definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflow-instances/{id}/tasks</code></td>
+                                        <td>GET</td>
+                                        <td>List all tasks in a workflow instance</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/workflow-instances/{id}/tasks/{taskId}/complete</code></td>
+                                        <td>POST</td>
+                                        <td>Complete a task in a workflow instance</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/workflows" class="btn btn-outline-primary">View Workflow API Reference</a>
+                        </div>
+                    </div>
+                    
+                    <div id="data-integration" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Data Integration API</h3>
+                        <p>The Data Integration API enables you to synchronize and exchange data between different systems and applications.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/integrations</code></td>
+                                        <td>GET</td>
+                                        <td>List all configured integrations</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve details of a specific integration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new integration configuration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update an integration configuration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations/{id}</code></td>
+                                        <td>DELETE</td>
+                                        <td>Delete an integration configuration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations/{id}/sync</code></td>
+                                        <td>POST</td>
+                                        <td>Trigger a manual data synchronization</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/integrations/{id}/history</code></td>
+                                        <td>GET</td>
+                                        <td>View the synchronization history for an integration</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/webhooks</code></td>
+                                        <td>GET</td>
+                                        <td>List all webhook configurations</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/webhooks</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new webhook configuration</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/integrations" class="btn btn-outline-primary">View Integration API Reference</a>
+                        </div>
+                    </div>
+                    
+                    <div id="user-management" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">User Management API</h3>
+                        <p>The User Management API allows you to manage users, roles, and permissions in your Business Digitization platform.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/users</code></td>
+                                        <td>GET</td>
+                                        <td>List all users with pagination and filtering</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/users/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve details of a specific user</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/users</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new user account</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/users/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update a user's information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/users/{id}</code></td>
+                                        <td>DELETE</td>
+                                        <td>Delete a user account</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/roles</code></td>
+                                        <td>GET</td>
+                                        <td>List all available roles</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/roles</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new role with specific permissions</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/users/{id}/roles</code></td>
+                                        <td>PUT</td>
+                                        <td>Assign roles to a user</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/users" class="btn btn-outline-primary">View User Management API Reference</a>
+                        </div>
+                    </div>
+                    
+                    <div id="analytics" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Analytics API</h3>
+                        <p>The Analytics API provides access to business performance metrics, usage statistics, and custom reports.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/analytics/dashboard</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve summary metrics for dashboard displays</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/analytics/reports</code></td>
+                                        <td>GET</td>
+                                        <td>List all available report templates</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/analytics/reports/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Generate a report using a specific template</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/analytics/reports</code></td>
+                                        <td>POST</td>
+                                        <td>Create a custom report definition</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/analytics/metrics</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve specific metrics with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/analytics/usage</code></td>
+                                        <td>GET</td>
+                                        <td>View platform usage statistics</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/analytics" class="btn btn-outline-primary">View Analytics API Reference</a>
+                        </div>
+                    </div>
+                    
+                    <div id="e-commerce" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">E-Commerce API</h3>
+                        <p>The E-Commerce API provides endpoints for managing products, orders, customers, and payments in your digital commerce operations.</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/commerce/products</code></td>
+                                        <td>GET</td>
+                                        <td>List all products with filtering and pagination</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/products/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve details of a specific product</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/products</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new product</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/orders</code></td>
+                                        <td>GET</td>
+                                        <td>List all orders with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/orders/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Retrieve details of a specific order</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/orders</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new order</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/orders/{id}/status</code></td>
+                                        <td>PUT</td>
+                                        <td>Update an order's status</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/customers</code></td>
+                                        <td>GET</td>
+                                        <td>List all customers</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/commerce/payments</code></td>
+                                        <td>POST</td>
+                                        <td>Process a payment</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="mt-3 text-end">
+                            <a href="/business-digitization/documentation/api/commerce" class="btn btn-outline-primary">View E-Commerce API Reference</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h4 mb-3">API Response Format</h2>
+                    <p>All API responses follow a consistent format with standard HTTP status codes:</p>
+                    
+                    <div class="bg-light p-3 rounded mb-3">
+                        <pre class="mb-0"><code>// Success response (200 OK)
+{
+  "success": true,
+  "data": {
+    // Resource-specific data
+  },
+  "meta": {
+    "pagination": {
+      "page": 1,
+      "per_page": 25,
+      "total": 100,
+      "total_pages": 4
+    }
+  }
+}
+
+// Error response (4xx or 5xx)
+{
+  "success": false,
+  "error": {
+    "code": "validation_error",
+    "message": "A descriptive error message",
+    "details": [
+      {
+        "field": "email",
+        "message": "Must be a valid email address"
+      }
+    ]
+  }
+}</code></pre>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-2">Common HTTP Status Codes</h3>
+                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">200 OK</h4>
+                                    <p class="card-text small mb-0">The request was successful.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">201 Created</h4>
+                                    <p class="card-text small mb-0">The resource was successfully created.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">400 Bad Request</h4>
+                                    <p class="card-text small mb-0">The request was invalid or malformed.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">401 Unauthorized</h4>
+                                    <p class="card-text small mb-0">Authentication is required.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">403 Forbidden</h4>
+                                    <p class="card-text small mb-0">No permission to access the resource.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">404 Not Found</h4>
+                                    <p class="card-text small mb-0">The requested resource doesn't exist.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">429 Too Many Requests</h4>
+                                    <p class="card-text small mb-0">Rate limit exceeded.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h6">500 Internal Server Error</h4>
+                                    <p class="card-text small mb-0">An error occurred on the server.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h2 class="h4 mb-3">Ready to Start Building?</h2>
+                            <p class="mb-md-0">Explore our interactive API reference or download the complete API specification.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/documentation/api/interactive" class="btn btn-primary me-2">Interactive Reference</a>
+                            <a href="/business-digitization/documentation/api/openapi.json" class="btn btn-outline-primary">Download OpenAPI</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

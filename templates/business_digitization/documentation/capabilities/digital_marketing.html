@@ -1,0 +1,1181 @@
+{% extends "layout.html" %}
+
+{% block title %}Digital Marketing Documentation | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Digital Marketing</li>
+                </ol>
+            </nav>
+            <h1>Digital Marketing</h1>
+            <p class="lead">Advanced marketing automation and campaign management capabilities integrated with the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top pt-3">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#features" class="list-group-item list-group-item-action">Key Features</a>
+                <a href="#channels" class="list-group-item list-group-item-action">Marketing Channels</a>
+                <a href="#analytics" class="list-group-item list-group-item-action">Analytics & Optimization</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Options</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/user-guide">User Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api-reference">API Reference</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/capabilities/digital-marketing">Digital Marketing Capability</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Overview</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Digital Marketing capability within the Business Digitization domain provides comprehensive tools and services for creating, managing, and optimizing marketing campaigns across multiple channels. Built on the Qnnex protocol framework, this capability enables businesses to engage customers with personalized, data-driven marketing strategies.</p>
+                    
+                    <p>Our digital marketing solutions integrate seamlessly with other Qnnex capabilities, allowing businesses to deliver consistent customer experiences throughout the entire customer journey.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Benefits:</strong>
+                        <ul class="mb-0">
+                            <li>Create and manage multi-channel marketing campaigns from a central platform</li>
+                            <li>Leverage customer data for personalized marketing experiences</li>
+                            <li>Track and analyze marketing performance with comprehensive analytics</li>
+                            <li>Automate marketing workflows to improve efficiency and effectiveness</li>
+                            <li>Integrate marketing activities with other business systems and data sources</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="features">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Key Features</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="mail" class="me-2"></i>Email Marketing</h5>
+                                    <ul>
+                                        <li>Drag-and-drop email template builder</li>
+                                        <li>Dynamic content personalization</li>
+                                        <li>A/B testing and optimization</li>
+                                        <li>Automated drip campaigns</li>
+                                        <li>Deliverability monitoring and management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="smartphone" class="me-2"></i>Mobile Marketing</h5>
+                                    <ul>
+                                        <li>SMS campaign management</li>
+                                        <li>Push notification capabilities</li>
+                                        <li>Mobile app engagement tracking</li>
+                                        <li>Location-based targeting</li>
+                                        <li>QR code and NFC integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="globe" class="me-2"></i>Social Media Marketing</h5>
+                                    <ul>
+                                        <li>Cross-platform campaign management</li>
+                                        <li>Social media content scheduling</li>
+                                        <li>Social listening and sentiment analysis</li>
+                                        <li>Influencer campaign tracking</li>
+                                        <li>Social media advertising integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="target" class="me-2"></i>Marketing Automation</h5>
+                                    <ul>
+                                        <li>Behavior-triggered workflows</li>
+                                        <li>Lead scoring and qualification</li>
+                                        <li>Customer journey mapping</li>
+                                        <li>Multi-step campaign automation</li>
+                                        <li>Cross-channel automation rules</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="bar-chart-2" class="me-2"></i>Analytics & Reporting</h5>
+                                    <ul>
+                                        <li>Real-time campaign performance metrics</li>
+                                        <li>Multi-channel attribution modeling</li>
+                                        <li>Customer segment performance analysis</li>
+                                        <li>Custom report builder</li>
+                                        <li>ROI and conversion tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="users" class="me-2"></i>Audience Management</h5>
+                                    <ul>
+                                        <li>Advanced customer segmentation</li>
+                                        <li>Dynamic audience lists</li>
+                                        <li>Behavioral targeting</li>
+                                        <li>Look-alike audience creation</li>
+                                        <li>Data enrichment capabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="channels">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Marketing Channels</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Digital Marketing capability supports multiple marketing channels with specialized features for each:</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Channel</th>
+                                    <th>Key Capabilities</th>
+                                    <th>Integration Options</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Email</td>
+                                    <td>
+                                        <ul>
+                                            <li>HTML email builder</li>
+                                            <li>List management</li>
+                                            <li>Deliverability optimization</li>
+                                            <li>Compliance management</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>SMTP relay</li>
+                                            <li>ESP integration</li>
+                                            <li>Custom mail servers</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Social Media</td>
+                                    <td>
+                                        <ul>
+                                            <li>Multi-platform publishing</li>
+                                            <li>Content calendar</li>
+                                            <li>Engagement tracking</li>
+                                            <li>Advertising management</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Platform APIs</li>
+                                            <li>Ad management tools</li>
+                                            <li>Social listening platforms</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>SMS/Mobile</td>
+                                    <td>
+                                        <ul>
+                                            <li>Text message campaigns</li>
+                                            <li>MMS support</li>
+                                            <li>Short codes and long codes</li>
+                                            <li>Push notifications</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>SMS gateways</li>
+                                            <li>Mobile app SDKs</li>
+                                            <li>FCM/APNS integration</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Search</td>
+                                    <td>
+                                        <ul>
+                                            <li>SEO monitoring</li>
+                                            <li>SEM campaign management</li>
+                                            <li>Keyword optimization</li>
+                                            <li>Landing page testing</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>Search engine APIs</li>
+                                            <li>Ad platform integrations</li>
+                                            <li>Analytics tools</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Display/Programmatic</td>
+                                    <td>
+                                        <ul>
+                                            <li>Banner ad management</li>
+                                            <li>Retargeting campaigns</li>
+                                            <li>Audience targeting</li>
+                                            <li>Creative optimization</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>DSP integrations</li>
+                                            <li>Ad exchanges</li>
+                                            <li>DMP connections</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Content Marketing</td>
+                                    <td>
+                                        <ul>
+                                            <li>Blog management</li>
+                                            <li>Content distribution</li>
+                                            <li>Content performance tracking</li>
+                                            <li>SEO optimization</li>
+                                        </ul>
+                                    </td>
+                                    <td>
+                                        <ul>
+                                            <li>CMS integration</li>
+                                            <li>Content distribution networks</li>
+                                            <li>Social sharing tools</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5">Cross-Channel Campaign Management</h3>
+                    <p>The Digital Marketing capability excels at coordinating marketing efforts across multiple channels:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Unified Campaign Planning</h5>
+                                    <p>Create integrated campaigns with consistent messaging and timing across all channels from a single interface.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Coordinated Customer Journeys</h5>
+                                    <p>Design customer journeys that seamlessly transition between channels based on customer behavior and preferences.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Channel Optimization</h5>
+                                    <p>Automatically prioritize channels based on customer engagement patterns and conversion data.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cross-Channel Attribution</h5>
+                                    <p>Track customer interactions across channels to understand the complete customer journey and attribution.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="analytics">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Analytics & Optimization</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Performance Measurement</h3>
+                    <p>The Digital Marketing capability provides comprehensive analytics to measure and optimize campaign performance:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Campaign Metrics</h5>
+                                    <ul>
+                                        <li>Impressions and reach</li>
+                                        <li>Engagement rates</li>
+                                        <li>Click-through rates</li>
+                                        <li>Conversion metrics</li>
+                                        <li>Cost per acquisition</li>
+                                        <li>Return on ad spend</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Attribution Models</h5>
+                                    <ul>
+                                        <li>First-touch attribution</li>
+                                        <li>Last-touch attribution</li>
+                                        <li>Linear attribution</li>
+                                        <li>Time-decay attribution</li>
+                                        <li>Position-based attribution</li>
+                                        <li>Data-driven attribution</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">Optimization Capabilities</h3>
+                    <p>Our platform includes powerful tools to continuously improve marketing performance:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Testing & Experimentation</h5>
+                                    <ul>
+                                        <li>A/B testing framework</li>
+                                        <li>Multivariate testing</li>
+                                        <li>Split audience testing</li>
+                                        <li>Statistical significance calculation</li>
+                                        <li>Test result visualization</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">AI-Driven Optimization</h5>
+                                    <ul>
+                                        <li>Predictive audience targeting</li>
+                                        <li>Content optimization recommendations</li>
+                                        <li>Automated bid management</li>
+                                        <li>Send time optimization</li>
+                                        <li>Personalization algorithms</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">Reporting & Visualization</h3>
+                    <p>Make data-driven decisions with flexible reporting tools:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Dashboard Builder</h5>
+                                    <ul>
+                                        <li>Customizable data widgets</li>
+                                        <li>Real-time data updates</li>
+                                        <li>Role-based dashboard access</li>
+                                        <li>Mobile-optimized views</li>
+                                        <li>Export and sharing options</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Advanced Reporting</h5>
+                                    <ul>
+                                        <li>Custom report templates</li>
+                                        <li>Scheduled report delivery</li>
+                                        <li>Cross-channel reporting</li>
+                                        <li>Funnel analysis</li>
+                                        <li>Cohort analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Integration Options</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Digital Marketing capability integrates seamlessly with other systems and platforms:</p>
+                    
+                    <h3 class="fs-5">Built-in Qnnex Platform Integrations</h3>
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">CRM Integration</h5>
+                                    <p class="card-text">Synchronize customer data between marketing campaigns and your CRM system</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/crm-integration" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">E-Commerce</h5>
+                                    <p class="card-text">Connect marketing activities with your online store for seamless customer experiences</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/ecommerce-solutions" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Analytics Platform</h5>
+                                    <p class="card-text">Integrate marketing data with business intelligence for comprehensive insights</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/capabilities/business-intelligence" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">Third-Party Platform Integrations</h3>
+                    <p>Connect with popular marketing platforms and services:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Supported Platforms</th>
+                                    <th>Integration Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Email Service Providers</td>
+                                    <td>Mailchimp, SendGrid, Campaign Monitor, HubSpot</td>
+                                    <td>API integration, SMTP relay</td>
+                                </tr>
+                                <tr>
+                                    <td>Social Media Platforms</td>
+                                    <td>Facebook, Instagram, Twitter, LinkedIn, TikTok</td>
+                                    <td>Platform APIs, social connectors</td>
+                                </tr>
+                                <tr>
+                                    <td>Advertising Platforms</td>
+                                    <td>Google Ads, Facebook Ads, LinkedIn Ads, TikTok Ads</td>
+                                    <td>API integration, conversion tracking</td>
+                                </tr>
+                                <tr>
+                                    <td>Analytics Tools</td>
+                                    <td>Google Analytics, Adobe Analytics, Mixpanel</td>
+                                    <td>Tracking integration, data import/export</td>
+                                </tr>
+                                <tr>
+                                    <td>Content Management</td>
+                                    <td>WordPress, Drupal, Contentful, Adobe Experience Manager</td>
+                                    <td>CMS connectors, webhooks</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Custom Integration Options</h3>
+                    <p>Extend the Digital Marketing capability with custom integrations:</p>
+                    <ul>
+                        <li><strong>REST API:</strong> Comprehensive API for custom application integration</li>
+                        <li><strong>Webhooks:</strong> Event-based integration with external systems</li>
+                        <li><strong>Data Import/Export:</strong> Batch processing for large data sets</li>
+                        <li><strong>Custom Connectors:</strong> Purpose-built integrations for specialized platforms</li>
+                        <li><strong>SDK Integration:</strong> Embed marketing functionality in custom applications</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="implementation">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Implementation Guide</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Implementation Process</h3>
+                    
+                    <div class="accordion" id="implementationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Phase 1: Strategy & Planning
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Define marketing goals and objectives</li>
+                                        <li>Identify target audiences and channels</li>
+                                        <li>Map customer journeys and touchpoints</li>
+                                        <li>Determine data requirements and sources</li>
+                                        <li>Develop success metrics and KPIs</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Digital marketing strategy document and implementation roadmap
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Phase 2: Technical Setup
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Configure Qnnex Digital Marketing environment</li>
+                                        <li>Set up user accounts and permissions</li>
+                                        <li>Establish integrations with data sources</li>
+                                        <li>Connect marketing channels and platforms</li>
+                                        <li>Implement tracking and analytics capabilities</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Configured marketing platform with integrations
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Phase 3: Content & Campaign Setup
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Design templates and creative assets</li>
+                                        <li>Develop audience segments and lists</li>
+                                        <li>Create automation workflows and triggers</li>
+                                        <li>Configure campaign delivery settings</li>
+                                        <li>Set up testing and optimization parameters</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Ready-to-launch campaigns and content library
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Phase 4: Testing & Optimization
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Conduct user acceptance testing</li>
+                                        <li>Perform end-to-end campaign testing</li>
+                                        <li>Validate analytics and reporting</li>
+                                        <li>Test integration points and data flows</li>
+                                        <li>Optimize based on initial results</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Validated marketing system with test results
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Phase 5: Launch & Ongoing Management
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Launch initial campaigns</li>
+                                        <li>Monitor performance and engagement</li>
+                                        <li>Implement continuous optimization</li>
+                                        <li>Develop regular reporting cadence</li>
+                                        <li>Provide training and support for marketing team</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Active marketing program with performance metrics
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Implementation Timeline</h3>
+                    <p>Typical implementation timeframes vary based on complexity:</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Implementation Type</th>
+                                    <th>Estimated Timeline</th>
+                                    <th>Key Considerations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic Implementation</td>
+                                    <td>3-6 weeks</td>
+                                    <td>Single channel focus with limited integrations</td>
+                                </tr>
+                                <tr>
+                                    <td>Standard Implementation</td>
+                                    <td>6-10 weeks</td>
+                                    <td>Multi-channel with moderate automation and integration</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise Implementation</td>
+                                    <td>12-16 weeks</td>
+                                    <td>Complex multi-channel with extensive integration and custom workflows</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="case-studies">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Case Studies</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Retail Chain Transformation</h5>
+                                    <p class="card-text">A national retail chain implemented our Digital Marketing capability to unify their online and offline marketing efforts.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Disconnected marketing channels</li>
+                                        <li>Inconsistent customer messaging</li>
+                                        <li>Limited visibility into campaign performance</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Integrated multi-channel marketing platform</li>
+                                        <li>Unified customer data platform</li>
+                                        <li>Automated customer journey workflows</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>46% increase in email engagement</li>
+                                        <li>32% improvement in marketing ROI</li>
+                                        <li>28% reduction in customer acquisition cost</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/retail-marketing" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">B2B Technology Provider</h5>
+                                    <p class="card-text">A B2B SaaS company transformed their lead generation and nurturing process using our Digital Marketing capability.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Long and complex sales cycles</li>
+                                        <li>Manual lead qualification processes</li>
+                                        <li>Poor marketing and sales alignment</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Integrated marketing automation with CRM</li>
+                                        <li>Behavior-based lead scoring system</li>
+                                        <li>Personalized content journeys by industry and role</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>53% increase in marketing qualified leads</li>
+                                        <li>42% reduction in sales cycle length</li>
+                                        <li>67% improvement in lead-to-opportunity conversion</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/b2b-marketing" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/case-studies?capability=digital-marketing" class="btn btn-primary">View All Digital Marketing Case Studies</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-reference">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">API Reference</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Digital Marketing capability exposes the following API endpoints:</p>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Campaign APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/marketing/v1/campaigns</code></td>
+                                        <td>GET</td>
+                                        <td>List campaigns with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/campaigns/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed campaign information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/campaigns</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new campaign</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/campaigns/{id}/activate</code></td>
+                                        <td>POST</td>
+                                        <td>Activate a campaign</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/campaigns/{id}/pause</code></td>
+                                        <td>POST</td>
+                                        <td>Pause an active campaign</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Audience APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/marketing/v1/audiences</code></td>
+                                        <td>GET</td>
+                                        <td>List audience segments</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/audiences/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get audience segment details</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/audiences</code></td>
+                                        <td>POST</td>
+                                        <td>Create an audience segment</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/audiences/{id}/members</code></td>
+                                        <td>GET</td>
+                                        <td>List audience segment members</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/audiences/{id}/members</code></td>
+                                        <td>POST</td>
+                                        <td>Add members to an audience segment</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Content APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/marketing/v1/content/templates</code></td>
+                                        <td>GET</td>
+                                        <td>List content templates</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/content/templates/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get template details</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/content/templates</code></td>
+                                        <td>POST</td>
+                                        <td>Create a content template</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/content/messages</code></td>
+                                        <td>POST</td>
+                                        <td>Create and send a message</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/marketing/v1/content/assets</code></td>
+                                        <td>GET</td>
+                                        <td>List digital assets</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <p><strong>Full API Documentation:</strong> For complete API details including request/response schemas, authentication, and additional endpoints, visit the <a href="/business-digitization/documentation/api-reference#marketing">Digital Marketing API Reference</a>.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3 class="fs-5">API Implementation Example</h3>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                            <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                                <pre><code>import requests
+
+# Configuration
+base_url = "https://api.qnnex.io/business-digitization/marketing"
+api_key = "YOUR_API_KEY"
+
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": f"Bearer {api_key}"
+}
+
+# Example: Create a marketing campaign
+def create_campaign(campaign_data):
+    response = requests.post(
+        f"{base_url}/v1/campaigns",
+        headers=headers,
+        json=campaign_data
+    )
+    
+    if response.status_code == 201:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example: Create an audience segment
+def create_audience(audience_data):
+    response = requests.post(
+        f"{base_url}/v1/audiences",
+        headers=headers,
+        json=audience_data
+    )
+    
+    if response.status_code == 201:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example usage
+new_audience = {
+    "name": "High-Value Customers",
+    "description": "Customers with lifetime value over $1000",
+    "filter_criteria": {
+        "operator": "AND",
+        "conditions": [
+            {
+                "field": "lifetime_value",
+                "operator": "greater_than",
+                "value": 1000
+            },
+            {
+                "field": "last_purchase_date",
+                "operator": "within_days",
+                "value": 90
+            }
+        ]
+    }
+}
+
+created_audience = create_audience(new_audience)
+
+new_campaign = {
+    "name": "Summer Promotion 2025",
+    "type": "email",
+    "status": "draft",
+    "audience_id": created_audience["id"],
+    "schedule": {
+        "start_date": "2025-06-01T09:00:00Z",
+        "end_date": "2025-06-30T23:59:59Z",
+        "time_zone": "Asia/Karachi"
+    },
+    "content": {
+        "subject": "Summer Savings Just for You!",
+        "template_id": "template_summer_2025",
+        "personalization": {
+            "first_name": "{{customer.first_name}}",
+            "recommended_products": "{{recommendations.top_3}}"
+        }
+    }
+}
+
+created_campaign = create_campaign(new_campaign)</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                                <pre><code>// Configuration
+const baseUrl = 'https://api.qnnex.io/business-digitization/marketing';
+const apiKey = 'YOUR_API_KEY';
+
+const headers = {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${apiKey}`
+};
+
+// Example: Create a marketing campaign
+async function createCampaign(campaignData) {
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/campaigns`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(campaignData)
+      }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example: Create an audience segment
+async function createAudience(audienceData) {
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/audiences`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(audienceData)
+      }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example usage
+const newAudience = {
+  name: 'High-Value Customers',
+  description: 'Customers with lifetime value over $1000',
+  filter_criteria: {
+    operator: 'AND',
+    conditions: [
+      {
+        field: 'lifetime_value',
+        operator: 'greater_than',
+        value: 1000
+      },
+      {
+        field: 'last_purchase_date',
+        operator: 'within_days',
+        value: 90
+      }
+    ]
+  }
+};
+
+createAudience(newAudience).then(createdAudience => {
+  if (createdAudience) {
+    const newCampaign = {
+      name: 'Summer Promotion 2025',
+      type: 'email',
+      status: 'draft',
+      audience_id: createdAudience.id,
+      schedule: {
+        start_date: '2025-06-01T09:00:00Z',
+        end_date: '2025-06-30T23:59:59Z',
+        time_zone: 'Asia/Karachi'
+      },
+      content: {
+        subject: 'Summer Savings Just for You!',
+        template_id: 'template_summer_2025',
+        personalization: {
+          first_name: '{{customer.first_name}}',
+          recommended_products: '{{recommendations.top_3}}'
+        }
+      }
+    };
+    
+    return createCampaign(newCampaign);
+  }
+}).then(createdCampaign => {
+  console.log('Created campaign:', createdCampaign);
+});</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('.list-group-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Update active state
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Add active class to current section based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.card');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

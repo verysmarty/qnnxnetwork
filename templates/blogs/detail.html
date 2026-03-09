@@ -1,0 +1,88 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="{{ url_for('blogs') }}">Blogs</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{{ blog.title }}</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-9">
+        <div class="card mb-4">
+            <div class="card-body">
+                <h1 class="mb-3">{{ blog.title }}</h1>
+                <p class="text-muted">Published on {{ blog.created_at.strftime("%B %d, %Y") if blog.created_at else "Unknown date" }}</p>
+                
+                <div class="blog-content">
+                    {% for paragraph in paragraphs %}
+                        {% if paragraph.startswith('## ') %}
+                            <h2 class="mt-4 mb-3">{{ paragraph[3:] }}</h2>
+                        {% elif paragraph.startswith('### ') %}
+                            <h3 class="mt-4 mb-3">{{ paragraph[4:] }}</h3>
+                        {% elif paragraph.startswith('* ') %}
+                            <ul class="mb-3">
+                                <li>{{ paragraph[2:] }}</li>
+                            </ul>
+                        {% else %}
+                            <p class="mb-3">{{ paragraph }}</p>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-5">
+                    <a href="{{ url_for('blogs') }}" class="btn btn-outline-primary">
+                        <i data-feather="arrow-left" class="me-1"></i> Back to Blogs
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3">
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Share This Article</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <button class="btn btn-outline-primary">
+                        <i data-feather="twitter" class="me-1"></i> Twitter
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i data-feather="linkedin" class="me-1"></i> LinkedIn
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i data-feather="facebook" class="me-1"></i> Facebook
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i data-feather="mail" class="me-1"></i> Email
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div class="card-header">
+                <h5>Related Articles</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    {% for related in related_blogs %}
+                    <li class="mb-3">
+                        <a href="{{ url_for('blog_detail', blog_id=related.id) }}">{{ related.title }}</a>
+                        <small class="d-block text-muted">{{ related.date }}</small>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

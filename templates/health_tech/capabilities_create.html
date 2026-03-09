@@ -1,0 +1,196 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech - Create Capability{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="display-5 mb-4">Register New Health Tech Capability</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">About Health Tech Capabilities</h5>
+                    <p class="card-text">Health Tech Capabilities as a Service (CaaS) enables third-party healthcare applications to utilize specialized services through the Qnnex protocol. Register your capability here to make it available to the healthcare ecosystem.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Capability Details</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="capabilityName" class="form-label">Capability Name</label>
+                                <input type="text" class="form-control" id="capabilityName" placeholder="e.g., Medical Image Analysis" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="capabilityVersion" class="form-label">Version</label>
+                                <input type="text" class="form-control" id="capabilityVersion" placeholder="e.g., 1.0.0" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="capabilityDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="capabilityDescription" rows="3" placeholder="Detailed description of what your capability does" required></textarea>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="capabilityCategory" class="form-label">Category</label>
+                                <select class="form-select" id="capabilityCategory" required>
+                                    <option value="" selected disabled>Select a category</option>
+                                    <option value="AI_VISION">AI - Computer Vision</option>
+                                    <option value="AI_ML">AI - Machine Learning</option>
+                                    <option value="AI_NLP">AI - NLP</option>
+                                    <option value="IOT">IoT Gateway</option>
+                                    <option value="BLOCKCHAIN">Blockchain</option>
+                                    <option value="DIGITAL_TWIN">Digital Twin</option>
+                                    <option value="AR">Augmented Reality</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="capabilityType" class="form-label">Capability Type</label>
+                                <input type="text" class="form-control" id="capabilityType" placeholder="e.g., Diagnostic, Monitoring, Analysis">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="providerName" class="form-label">Provider Name</label>
+                                <input type="text" class="form-control" id="providerName" placeholder="Your organization name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="providerContact" class="form-label">Provider Contact</label>
+                                <input type="email" class="form-control" id="providerContact" placeholder="Contact email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="certificationStatus" class="form-label">Certification Status</label>
+                                <select class="form-select" id="certificationStatus" required>
+                                    <option value="PROVISIONAL" selected>Provisional</option>
+                                    <option value="CERTIFIED">Certified</option>
+                                    <option value="EXPERIMENTAL">Experimental</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="protocol" class="form-label">Protocol</label>
+                                <select class="form-select" id="protocol" required>
+                                    <option value="REST" selected>REST</option>
+                                    <option value="GRPC">gRPC</option>
+                                    <option value="GRAPHQL">GraphQL</option>
+                                    <option value="FHIR">FHIR</option>
+                                    <option value="HL7">HL7</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4 mb-3">Technical Details</h5>
+                        
+                        <div class="mb-3">
+                            <label for="inputSchema" class="form-label">Input Schema (JSON)</label>
+                            <textarea class="form-control" id="inputSchema" rows="4" placeholder='{"type": "object", "properties": {...}}' required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="outputSchema" class="form-label">Output Schema (JSON)</label>
+                            <textarea class="form-control" id="outputSchema" rows="4" placeholder='{"type": "object", "properties": {...}}' required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="examples" class="form-label">Example Requests/Responses (JSON)</label>
+                            <textarea class="form-control" id="examples" rows="4" placeholder='[{"request": {...}, "response": {...}}]'></textarea>
+                        </div>
+                        
+                        <h5 class="mt-4 mb-3">Performance & Pricing</h5>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label for="averageLatency" class="form-label">Average Latency (ms)</label>
+                                <input type="number" class="form-control" id="averageLatency" placeholder="e.g., 150">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="slaPercentage" class="form-label">SLA Percentage</label>
+                                <input type="number" class="form-control" id="slaPercentage" placeholder="e.g., 99.9" step="0.1" min="0" max="100">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="maxRequestsPerMinute" class="form-label">Max Requests/Minute</label>
+                                <input type="number" class="form-control" id="maxRequestsPerMinute" placeholder="e.g., 1000">
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="pricingModel" class="form-label">Pricing Model</label>
+                                <select class="form-select" id="pricingModel">
+                                    <option value="PAY_PER_USE" selected>Pay Per Use</option>
+                                    <option value="SUBSCRIPTION">Subscription</option>
+                                    <option value="TIERED">Tiered</option>
+                                    <option value="FREE">Free</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="pricingDetails" class="form-label">Pricing Details</label>
+                                <textarea class="form-control" id="pricingDetails" rows="3" placeholder="Describe your pricing structure"></textarea>
+                            </div>
+                        </div>
+                        
+                        <h5 class="mt-4 mb-3">Compliance & Tags</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Compliance Certifications</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="HIPAA" id="complianceHIPAA">
+                                <label class="form-check-label" for="complianceHIPAA">
+                                    HIPAA Compliant
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="GDPR" id="complianceGDPR">
+                                <label class="form-check-label" for="complianceGDPR">
+                                    GDPR Compliant
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="ISO27001" id="complianceISO">
+                                <label class="form-check-label" for="complianceISO">
+                                    ISO 27001 Certified
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="FDA" id="complianceFDA">
+                                <label class="form-check-label" for="complianceFDA">
+                                    FDA Approved
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="tags" class="form-label">Tags (comma separated)</label>
+                            <input type="text" class="form-control" id="tags" placeholder="e.g., ai, radiology, diagnostic">
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="activeStatus" checked>
+                            <label class="form-check-label" for="activeStatus">Activate capability immediately</label>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <button type="button" class="btn btn-secondary me-md-2">Save as Draft</button>
+                            <button type="submit" class="btn btn-primary">Register Capability</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

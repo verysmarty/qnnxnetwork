@@ -1,0 +1,166 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization CaaS - Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+                    <li class="breadcrumb-item active">Business Digitization CaaS</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h1 class="display-4 mb-3">
+                <i data-feather="briefcase" class="me-3" style="width: 48px; height: 48px; color: #f39c12;"></i>
+                Business Digitization CaaS
+            </h1>
+            <p class="lead text-muted">Transform your business with our comprehensive Capability as a Service platform</p>
+            <div class="badge bg-warning text-dark me-2">Flagship Feature</div>
+            <div class="badge bg-info">NEW</div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-warning">
+                <div class="card-body text-center">
+                    <i data-feather="shopping-cart" class="mb-3" style="width: 48px; height: 48px; color: #f39c12;"></i>
+                    <h5 class="card-title">E-commerce Suite</h5>
+                    <p class="card-text text-muted">Complete online business presence with advanced selling tools, multi-channel integration, and inventory management</p>
+                    <a href="/business-digitization/capabilities/ecommerce" class="btn btn-outline-warning">Explore</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-success">
+                <div class="card-body text-center">
+                    <i data-feather="trending-up" class="mb-3" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                    <h5 class="card-title">Business Intelligence</h5>
+                    <p class="card-text text-muted">Data-driven insights with customer analytics, predictive forecasting, and performance dashboards</p>
+                    <a href="/business-digitization/capabilities/business-intelligence" class="btn btn-outline-success">Explore</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-primary">
+                <div class="card-body text-center">
+                    <i data-feather="users" class="mb-3" style="width: 48px; height: 48px; color: #3498db;"></i>
+                    <h5 class="card-title">CRM Integration</h5>
+                    <p class="card-text text-muted">Seamless customer relationship management with lead tracking, automation, and analytics</p>
+                    <a href="/business-digitization/capabilities/crm" class="btn btn-outline-primary">Explore</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-info">
+                <div class="card-body text-center">
+                    <i data-feather="target" class="mb-3" style="width: 48px; height: 48px; color: #17a2b8;"></i>
+                    <h5 class="card-title">Digital Marketing</h5>
+                    <p class="card-text text-muted">Comprehensive marketing automation with SEO tools, social media integration, and campaign analytics</p>
+                    <a href="/business-digitization/capabilities/digital-marketing" class="btn btn-outline-info">Explore</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-danger">
+                <div class="card-body text-center">
+                    <i data-feather="shield" class="mb-3" style="width: 48px; height: 48px; color: #e74c3c;"></i>
+                    <h5 class="card-title">Cybersecurity</h5>
+                    <p class="card-text text-muted">Enterprise-grade security with threat detection, compliance management, and data protection</p>
+                    <a href="/business-digitization/capabilities/cybersecurity" class="btn btn-outline-danger">Explore</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-dark border-secondary">
+                <div class="card-body text-center">
+                    <i data-feather="settings" class="mb-3" style="width: 48px; height: 48px; color: #6c757d;"></i>
+                    <h5 class="card-title">Process Automation</h5>
+                    <p class="card-text text-muted">Streamline operations with workflow automation, document processing, and integration APIs</p>
+                    <a href="/business-digitization/capabilities/automation" class="btn btn-outline-secondary">Explore</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i data-feather="zap" class="me-2"></i>Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-2">
+                            <a href="/integration/business-digitization/gateway" class="btn btn-outline-light w-100">
+                                <i data-feather="server" class="me-2"></i>Gateway
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/business-digitization/api-keys" class="btn btn-outline-light w-100">
+                                <i data-feather="key" class="me-2"></i>API Keys
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/business-digitization/documentation" class="btn btn-outline-light w-100">
+                                <i data-feather="book" class="me-2"></i>Documentation
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <a href="/business-digitization/contact" class="btn btn-outline-light w-100">
+                                <i data-feather="help-circle" class="me-2"></i>Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="check-circle" class="me-2 text-success"></i>Benefits</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i data-feather="check" class="text-success me-2"></i>Reduce operational costs by up to 40%</li>
+                        <li class="mb-2"><i data-feather="check" class="text-success me-2"></i>Accelerate digital transformation</li>
+                        <li class="mb-2"><i data-feather="check" class="text-success me-2"></i>Unified platform for all business needs</li>
+                        <li class="mb-2"><i data-feather="check" class="text-success me-2"></i>Enterprise-grade security and compliance</li>
+                        <li class="mb-2"><i data-feather="check" class="text-success me-2"></i>24/7 support and maintenance</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-4">
+            <div class="card bg-dark h-100">
+                <div class="card-header">
+                    <h5 class="mb-0"><i data-feather="book-open" class="me-2 text-info"></i>Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="/business-digitization/documentation/api" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>API Documentation</a></li>
+                        <li class="mb-2"><a href="/business-digitization/documentation/sdk" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>SDK & Libraries</a></li>
+                        <li class="mb-2"><a href="/business-digitization/documentation/guides/developer-guide" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>Developer Guide</a></li>
+                        <li class="mb-2"><a href="/business-digitization/documentation/case-studies" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>Case Studies</a></li>
+                        <li class="mb-2"><a href="/business-digitization/user-guide" class="text-decoration-none"><i data-feather="chevron-right" class="me-2"></i>User Guide</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

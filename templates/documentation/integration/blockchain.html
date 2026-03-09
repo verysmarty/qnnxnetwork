@@ -1,0 +1,476 @@
+{% extends 'layout.html' %}
+
+{% block title %}Blockchain Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Documentation Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('docs_integration_index') }}" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="{{ url_for('docs_integration_agriverse') }}" class="list-group-item list-group-item-action">Agriverse</a>
+                    <a href="{{ url_for('docs_integration_health_tech') }}" class="list-group-item list-group-item-action">Health Tech</a>
+                    <a href="{{ url_for('docs_integration_business_digitization') }}" class="list-group-item list-group-item-action">Business Digitization</a>
+                    <a href="{{ url_for('docs_bi_integration') }}" class="list-group-item list-group-item-action">Business Intelligence</a>
+                    <a href="{{ url_for('docs_blockchain_integration') }}" class="list-group-item list-group-item-action active">Blockchain</a>
+                    <a href="{{ url_for('docs_ml_integration') }}" class="list-group-item list-group-item-action">Machine Learning</a>
+                    <a href="{{ url_for('docs_nlp_integration') }}" class="list-group-item list-group-item-action">NLP</a>
+                    <a href="{{ url_for('docs_payments_integration') }}" class="list-group-item list-group-item-action">Payments</a>
+                    <a href="{{ url_for('docs_credit_integration') }}" class="list-group-item list-group-item-action">Credit</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Blockchain Integration</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Integrate blockchain technology with the Qnnex platform to enable secure, transparent, and immutable transaction records.</p>
+                    
+                    <div class="alert alert-primary">
+                        <i class="bi bi-info-circle me-2"></i> The Qnnex blockchain integration provides a unified interface to multiple blockchain protocols, allowing developers to implement blockchain solutions without deep technical expertise in specific blockchain implementations.
+                    </div>
+                    
+                    <h3 class="mt-4">Overview</h3>
+                    <p>The Qnnex Blockchain Integration allows you to:</p>
+                    <ul>
+                        <li>Record immutable transaction history across domains</li>
+                        <li>Implement smart contracts for automated business logic</li>
+                        <li>Establish verifiable digital identity and provenance</li>
+                        <li>Create trustless interactions between parties</li>
+                        <li>Implement decentralized governance mechanisms</li>
+                        <li>Track assets and establish ownership</li>
+                    </ul>
+                    
+                    <h3 class="mt-4">Supported Blockchain Protocols</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Ethereum</h5>
+                                    <p class="card-text">Smart contract platform with wide ecosystem support.</p>
+                                    <span class="badge bg-success">Production Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Hyperledger Fabric</h5>
+                                    <p class="card-text">Enterprise-grade permissioned blockchain framework.</p>
+                                    <span class="badge bg-success">Production Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Corda</h5>
+                                    <p class="card-text">Designed for financial and regulated markets.</p>
+                                    <span class="badge bg-success">Production Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Polkadot</h5>
+                                    <p class="card-text">Multi-chain network enabling cross-blockchain transfers.</p>
+                                    <span class="badge bg-warning">Beta</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Solana</h5>
+                                    <p class="card-text">High-performance blockchain with fast transaction processing.</p>
+                                    <span class="badge bg-warning">Beta</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Algorand</h5>
+                                    <p class="card-text">Pure proof-of-stake blockchain with high security.</p>
+                                    <span class="badge bg-info">Coming Soon</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Architecture</h3>
+                    <p>The Qnnex Blockchain Integration is built on a layered architecture:</p>
+                    
+                    <div class="card mb-4 mt-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Blockchain Abstraction Layer</h5>
+                                    <p>Provides a unified API that abstracts the complexities of specific blockchain implementations. This enables developers to build blockchain applications without deep knowledge of the underlying blockchain protocols.</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Protocol Adapters</h5>
+                                    <p>Connect to specific blockchain networks (Ethereum, Hyperledger Fabric, etc.) and handle the protocol-specific details of transaction submission, smart contract deployment, and event monitoring.</p>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Smart Contract Manager</h5>
+                                    <p>Manages the deployment, upgrading, and interaction with smart contracts across different blockchain platforms. Provides templates for common smart contract patterns.</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Identity and Key Management</h5>
+                                    <p>Securely manages cryptographic identities and keys required for blockchain interactions, with support for hardware security modules (HSMs) and multi-signature schemes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Integration Patterns</h3>
+                    <p>The Qnnex platform supports several blockchain integration patterns for different use cases:</p>
+                    
+                    <div class="accordion mt-3 mb-4" id="blockchainPatterns">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Immutable Audit Trail
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#blockchainPatterns">
+                                <div class="accordion-body">
+                                    <p>Record cryptographic proof of transactions and events on the blockchain to create a tamper-evident audit trail.</p>
+                                    <h6>Key Features:</h6>
+                                    <ul>
+                                        <li>Cryptographic hashing of transaction data</li>
+                                        <li>Timestamping of events</li>
+                                        <li>Selective disclosure of data</li>
+                                        <li>Off-chain data storage with on-chain verification</li>
+                                    </ul>
+                                    <h6>Common Use Cases:</h6>
+                                    <ul>
+                                        <li>Supply chain provenance tracking</li>
+                                        <li>Regulatory compliance</li>
+                                        <li>Data integrity verification</li>
+                                        <li>Change history tracking</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Smart Contract Automation
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#blockchainPatterns">
+                                <div class="accordion-body">
+                                    <p>Implement business logic as smart contracts that automatically execute when predefined conditions are met.</p>
+                                    <h6>Key Features:</h6>
+                                    <ul>
+                                        <li>Pre-built smart contract templates</li>
+                                        <li>Multi-party approval workflows</li>
+                                        <li>Conditional execution based on external data</li>
+                                        <li>Contract upgradeability</li>
+                                    </ul>
+                                    <h6>Common Use Cases:</h6>
+                                    <ul>
+                                        <li>Automated payments</li>
+                                        <li>Escrow services</li>
+                                        <li>Revenue sharing</li>
+                                        <li>Conditional asset transfers</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Digital Asset Management
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#blockchainPatterns">
+                                <div class="accordion-body">
+                                    <p>Create, track, and transfer digital assets with verifiable ownership and provenance.</p>
+                                    <h6>Key Features:</h6>
+                                    <ul>
+                                        <li>Asset tokenization</li>
+                                        <li>Fractional ownership</li>
+                                        <li>Asset metadata management</li>
+                                        <li>Transfer restrictions and compliance rules</li>
+                                    </ul>
+                                    <h6>Common Use Cases:</h6>
+                                    <ul>
+                                        <li>Supply chain inventory tracking</li>
+                                        <li>Digital certificates and credentials</li>
+                                        <li>Intellectual property rights management</li>
+                                        <li>Tokenized real-world assets</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Decentralized Identity
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#blockchainPatterns">
+                                <div class="accordion-body">
+                                    <p>Implement self-sovereign identity solutions that give users control over their digital identities and credentials.</p>
+                                    <h6>Key Features:</h6>
+                                    <ul>
+                                        <li>Decentralized identifiers (DIDs)</li>
+                                        <li>Verifiable credentials</li>
+                                        <li>Zero-knowledge proofs</li>
+                                        <li>Selective disclosure</li>
+                                    </ul>
+                                    <h6>Common Use Cases:</h6>
+                                    <ul>
+                                        <li>Digital identity verification</li>
+                                        <li>Credential issuance and verification</li>
+                                        <li>Access control</li>
+                                        <li>Reputation systems</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Implementation Guide</h3>
+                    <p>Follow these steps to integrate blockchain capabilities with your Qnnex application:</p>
+                    
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="mb-3">Step 1: Select a Blockchain Integration Pattern</h5>
+                            <p>Choose the integration pattern that best matches your use case requirements (audit trail, smart contracts, asset management, etc.).</p>
+                            
+                            <h5 class="mb-3 mt-4">Step 2: Choose a Blockchain Protocol</h5>
+                            <p>Select the blockchain protocol that best fits your requirements for performance, privacy, and consensus mechanism.</p>
+                            
+                            <h5 class="mb-3 mt-4">Step 3: Configure the Blockchain Connection</h5>
+                            <p>Configure the connection to the blockchain network through the Qnnex Admin Portal or API:</p>
+                            <pre class="bg-light p-3 rounded"><code>// Example API call to configure a blockchain connection
+POST /api/v1/blockchain/connections
+{
+  "name": "MyEthereumConnection",
+  "protocol": "ethereum",
+  "network_type": "testnet", // or "mainnet", "private"
+  "endpoint_url": "https://goerli.infura.io/v3/YOUR_API_KEY",
+  "auth": {
+    "type": "api_key",
+    "api_key": "YOUR_API_KEY"
+  }
+}</code></pre>
+                            
+                            <h5 class="mb-3 mt-4">Step 4: Set Up Key Management</h5>
+                            <p>Configure secure key management for blockchain transactions:</p>
+                            <pre class="bg-light p-3 rounded"><code>// Example API call to configure key management
+POST /api/v1/blockchain/keys
+{
+  "name": "ServiceAccount1",
+  "connection_id": "MyEthereumConnection",
+  "key_type": "ethereum_account",
+  "storage_type": "vault", // or "hsm", "file"
+  "permissions": ["sign_transactions", "deploy_contracts"]
+}</code></pre>
+                            
+                            <h5 class="mb-3 mt-4">Step 5: Deploy Smart Contracts (if needed)</h5>
+                            <p>Deploy smart contracts to implement your business logic:</p>
+                            <pre class="bg-light p-3 rounded"><code>// Example API call to deploy a smart contract
+POST /api/v1/blockchain/contracts
+{
+  "name": "AssetTracker",
+  "connection_id": "MyEthereumConnection",
+  "contract_type": "asset_tracker", // or custom type
+  "version": "1.0",
+  "constructor_parameters": {
+    "admin_address": "0x1234567890abcdef1234567890abcdef12345678",
+    "asset_name": "AgriProduce"
+  }
+}</code></pre>
+                            
+                            <h5 class="mb-3 mt-4">Step 6: Integrate with Your Application</h5>
+                            <p>Use the Qnnex Blockchain API to interact with the blockchain from your application:</p>
+                            <pre class="bg-light p-3 rounded"><code>// Example API call to record a transaction on the blockchain
+POST /api/v1/blockchain/transactions
+{
+  "connection_id": "MyEthereumConnection",
+  "contract_id": "AssetTracker",
+  "function_name": "recordTransfer",
+  "parameters": {
+    "asset_id": "12345",
+    "from": "FarmA",
+    "to": "DistributorB",
+    "timestamp": 1650000000,
+    "metadata": {
+      "quantity": "1000kg",
+      "quality_score": 95
+    }
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Domain-Specific Blockchain Use Cases</h3>
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Agriverse</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Supply Chain Traceability:</strong> Track agricultural products from farm to consumer</li>
+                                        <li><strong>Certification Verification:</strong> Verify organic, fair trade, or sustainability certifications</li>
+                                        <li><strong>Carbon Credit Trading:</strong> Tokenize and trade carbon credits from sustainable farming practices</li>
+                                        <li><strong>Crop Insurance:</strong> Automate payouts based on verified weather data</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Health Tech</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Patient Consent Management:</strong> Record and verify patient consent for data sharing</li>
+                                        <li><strong>Medical Credential Verification:</strong> Verify healthcare provider credentials</li>
+                                        <li><strong>Clinical Trial Integrity:</strong> Ensure tamper-proof clinical trial data</li>
+                                        <li><strong>Pharmaceutical Supply Chain:</strong> Track medicines from manufacturer to patient</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Business Digitization</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Digital Contracts:</strong> Self-executing contracts for business agreements</li>
+                                        <li><strong>Invoice Factoring:</strong> Tokenize invoices for faster financing</li>
+                                        <li><strong>Asset Tokenization:</strong> Fractional ownership of business assets</li>
+                                        <li><strong>Supply Chain Finance:</strong> Trigger payments based on verified delivery</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Urban & Cleantech</h5>
+                                </div>
+                                <div class="card-body">
+                                    <ul>
+                                        <li><strong>Energy Trading:</strong> Peer-to-peer renewable energy trading</li>
+                                        <li><strong>Waste Management:</strong> Track and verify waste recycling and disposal</li>
+                                        <li><strong>Emission Trading:</strong> Carbon credit marketplace</li>
+                                        <li><strong>Smart City Governance:</strong> Decentralized decision-making for city resources</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Security Considerations</h3>
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Smart Contract Security</h5>
+                                    <ul>
+                                        <li>Use audited contract templates when possible</li>
+                                        <li>Implement formal verification for critical contracts</li>
+                                        <li>Follow security best practices for the chosen blockchain</li>
+                                        <li>Implement circuit breakers and emergency stop mechanisms</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Key Management</h5>
+                                    <ul>
+                                        <li>Use hardware security modules (HSMs) for production keys</li>
+                                        <li>Implement multi-signature schemes for high-value operations</li>
+                                        <li>Regularly rotate keys when possible</li>
+                                        <li>Implement secure backup and recovery procedures</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Data Privacy</h5>
+                                    <ul>
+                                        <li>Store sensitive data off-chain with on-chain references</li>
+                                        <li>Use zero-knowledge proofs for private verification</li>
+                                        <li>Implement access controls for blockchain data</li>
+                                        <li>Ensure compliance with data protection regulations</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5 class="mb-3">Operational Security</h5>
+                                    <ul>
+                                        <li>Implement continuous monitoring for blockchain operations</li>
+                                        <li>Maintain secure development practices</li>
+                                        <li>Conduct regular security assessments</li>
+                                        <li>Develop incident response procedures</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="mt-4">Resources</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Documentation</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#">Blockchain API Reference</a></li>
+                                        <li class="list-group-item"><a href="#">Smart Contract Templates Guide</a></li>
+                                        <li class="list-group-item"><a href="#">Security Best Practices</a></li>
+                                        <li class="list-group-item"><a href="#">Domain-Specific Integration Guides</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">Tools and SDKs</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item"><a href="#">Blockchain Explorer</a></li>
+                                        <li class="list-group-item"><a href="#">Smart Contract Development Kit</a></li>
+                                        <li class="list-group-item"><a href="#">Key Management Tools</a></li>
+                                        <li class="list-group-item"><a href="#">Integration Test Harness</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,238 @@
+{% extends 'layout.html' %}
+
+{% block title %}API Gateway - Qnnex{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/docs/api-gateway" class="list-group-item list-group-item-action active">Overview</a>
+                    <a href="/docs/api-gateway/integration" class="list-group-item list-group-item-action">Integration Guide</a>
+                    <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                    <a href="/docs/api-gateway/rate-limiting" class="list-group-item list-group-item-action">Rate Limiting</a>
+                    <a href="/docs/api-gateway/monitoring" class="list-group-item list-group-item-action">Monitoring</a>
+                    <a href="/docs/api-gateway/security" class="list-group-item list-group-item-action">Security</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Resources</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/api/docs" class="list-group-item list-group-item-action">API Reference</a>
+                    <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK Documentation</a>
+                    <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                    <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h3 mb-0">Qnnex API Gateway</h1>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <p class="mb-0">The Qnnex API Gateway is a central component that provides unified access to all Qnnex services and capabilities across different domains.</p>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">What is the API Gateway?</h2>
+                    <p>The Qnnex API Gateway is a unified entry point for all API requests to the Qnnex platform. It handles routing, authentication, authorization, rate limiting, and request/response transformation, allowing developers to seamlessly interact with the platform's capabilities across domains.</p>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Unified Access</h3>
+                                    <p class="card-text">Access all Qnnex capabilities through a single, consistent interface, regardless of the underlying implementation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Cross-Domain Functionality</h3>
+                                    <p class="card-text">Seamlessly integrate with multiple domains like Health Tech, Agriverse, Business Digitization, and Urban & Cleantech.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Security & Compliance</h3>
+                                    <p class="card-text">Built-in security features including authentication, authorization, and encryption to protect data and ensure compliance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Monitoring & Analytics</h3>
+                                    <p class="card-text">Comprehensive monitoring and analytics to track API usage, performance, and health.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Key Features</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Request Routing</td>
+                                    <td>Directs API requests to the appropriate backend services</td>
+                                </tr>
+                                <tr>
+                                    <td>Authentication</td>
+                                    <td>Supports various authentication methods including API keys, OAuth 2.0, and JWT</td>
+                                </tr>
+                                <tr>
+                                    <td>Authorization</td>
+                                    <td>Fine-grained access control to API resources</td>
+                                </tr>
+                                <tr>
+                                    <td>Rate Limiting</td>
+                                    <td>Protects backend services from excessive traffic</td>
+                                </tr>
+                                <tr>
+                                    <td>Request/Response Transformation</td>
+                                    <td>Modifies requests and responses to match required formats</td>
+                                </tr>
+                                <tr>
+                                    <td>Caching</td>
+                                    <td>Improves performance by caching frequently requested data</td>
+                                </tr>
+                                <tr>
+                                    <td>Circuit Breaking</td>
+                                    <td>Prevents cascading failures across services</td>
+                                </tr>
+                                <tr>
+                                    <td>Logging & Monitoring</td>
+                                    <td>Tracks API usage and performance metrics</td>
+                                </tr>
+                                <tr>
+                                    <td>API Analytics</td>
+                                    <td>Provides insights on API usage patterns</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Architecture</h2>
+                    <p>The Qnnex API Gateway is built on a modern, microservices-based architecture designed for high performance, reliability, and scalability.</p>
+                    
+                    <div class="text-center my-4">
+                        <img src="/static/images/api_gateway_architecture.svg" alt="API Gateway Architecture" class="img-fluid rounded shadow-sm" style="max-width: 700px;">
+                    </div>
+
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h3 class="h5">Technical Specifications</h3>
+                            <ul>
+                                <li><strong>Throughput:</strong> 30,000+ transactions per second</li>
+                                <li><strong>Latency:</strong> &lt;50ms average response time</li>
+                                <li><strong>Availability:</strong> 99.99% uptime SLA</li>
+                                <li><strong>Scalability:</strong> Horizontally scalable architecture</li>
+                                <li><strong>Protocol Support:</strong> HTTP/HTTPS, WebSockets, gRPC</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="h5">Deployment Options</h3>
+                            <ul>
+                                <li><strong>Cloud-Hosted:</strong> Fully managed by Qnnex</li>
+                                <li><strong>Self-Hosted:</strong> Deploy in your own infrastructure</li>
+                                <li><strong>Hybrid:</strong> Combination of cloud and on-premises components</li>
+                                <li><strong>Multi-Region:</strong> Deploy across multiple geographic regions</li>
+                                <li><strong>Containerized:</strong> Kubernetes-ready deployment</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Getting Started</h2>
+                    <p>To start using the Qnnex API Gateway, follow these steps:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <div class="display-4 mb-3">1</div>
+                                    <h3 class="h5">Register</h3>
+                                    <p>Create a developer account and register your application</p>
+                                    <a href="/signup" class="btn btn-outline-primary btn-sm">Register Now</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <div class="display-4 mb-3">2</div>
+                                    <h3 class="h5">Integrate</h3>
+                                    <p>Follow our integration guide to connect to the API Gateway</p>
+                                    <a href="/docs/api-gateway/integration" class="btn btn-outline-primary btn-sm">View Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <div class="display-4 mb-3">3</div>
+                                    <h3 class="h5">Develop</h3>
+                                    <p>Start building applications using Qnnex capabilities</p>
+                                    <a href="/docs/examples" class="btn btn-outline-primary btn-sm">View Examples</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Documentation</h2>
+                    <p>Explore our comprehensive documentation to learn more about the API Gateway:</p>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a href="/docs/api-gateway/integration" class="btn btn-outline-primary">Integration Guide</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a href="/docs/api-gateway/authentication" class="btn btn-outline-primary">Authentication Guide</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a href="/docs/api-gateway/rate-limiting" class="btn btn-outline-primary">Rate Limiting Documentation</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-grid">
+                                <a href="/docs/api-gateway/security" class="btn btn-outline-primary">Security Documentation</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Support</h2>
+                    <p>If you need assistance with the API Gateway, our support team is here to help:</p>
+                    <ul>
+                        <li>Email: <a href="mailto:support@qnnex.com">support@qnnex.com</a></li>
+                        <li>Developer Forum: <a href="https://community.qnnex.com">https://community.qnnex.com</a></li>
+                        <li>API Status: <a href="/status">https://status.qnnex.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,796 @@
+{% extends "layout.html" %}
+
+{% block title %}Integration Examples | Agriverse Documentation | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush bg-dark">
+                        <a href="/docs" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                        <a href="/docs/getting-started" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Getting Started</a>
+                        <a href="/docs/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Authentication</a>
+                        <a href="/docs/api-reference" class="list-group-item list-group-item-action bg-dark text-light border-secondary">API Reference</a>
+                        <a href="/docs/tutorials" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Tutorials</a>
+                        <a href="/docs/agriverse" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Agriverse</a>
+                        <div class="ms-3">
+                            <a href="/docs/agriverse/overview" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                            <a href="/docs/agriverse/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Authentication</a>
+                            <a href="/docs/agriverse/integration-examples" class="list-group-item list-group-item-action bg-dark text-primary border-secondary fw-bold">Integration Examples</a>
+                            <a href="/docs/agriverse/satellite-imagery-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Satellite Imagery API</a>
+                            <a href="/docs/agriverse/disease-detection-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Disease Detection API</a>
+                            <a href="/docs/agriverse/precision-irrigation" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Precision Irrigation API</a>
+                            <a href="/docs/agriverse/yield-prediction-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Yield Prediction API</a>
+                            <a href="/docs/agriverse/weather-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Weather Forecasting API</a>
+                            <a href="/docs/agriverse/supply-chain-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Supply Chain API</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                        <li class="breadcrumb-item"><a href="/docs/agriverse">Agriverse</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Integration Examples</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <h1 class="mb-4">Agriverse CaaS Integration Examples</h1>
+            <p class="lead mb-4">Explore real-world integration examples for Agriverse Capabilities-as-a-Service (CaaS), with ready-to-use code samples across multiple programming languages and use cases.</p>
+
+            <div class="alert alert-info mb-4">
+                <h5><i class="bi bi-info-circle me-2"></i>Before you begin</h5>
+                <p class="mb-1">Make sure you have:</p>
+                <ul>
+                    <li>Created an account on the <a href="/agriverse-caas/developer-portal" class="alert-link">Agriverse Developer Portal</a></li>
+                    <li>Obtained your API credentials from the <a href="/agriverse-caas/developer-portal/account" class="alert-link">Developer Portal Account Settings</a></li>
+                    <li>Reviewed the <a href="/docs/agriverse/authentication" class="alert-link">Authentication</a> documentation</li>
+                </ul>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="integrationTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active text-light" id="example1-tab" data-bs-toggle="tab" data-bs-target="#example1" type="button" role="tab" aria-controls="example1" aria-selected="true">Farm Management Dashboard</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="example2-tab" data-bs-toggle="tab" data-bs-target="#example2" type="button" role="tab" aria-controls="example2" aria-selected="false">Mobile Disease Scanner</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="example3-tab" data-bs-toggle="tab" data-bs-target="#example3" type="button" role="tab" aria-controls="example3" aria-selected="false">Smart Irrigation System</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="integrationTabsContent">
+                        <div class="tab-pane fade show active" id="example1" role="tabpanel" aria-labelledby="example1-tab">
+                            <h4 class="mb-3">Farm Management Dashboard Integration</h4>
+                            <p>This example demonstrates how to create a comprehensive farm management dashboard that integrates multiple Agriverse CaaS capabilities to provide a unified view of farm operations.</p>
+                            
+                            <h5 class="mt-4 mb-3">Technologies Used</h5>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="badge bg-primary">Satellite Imagery API</span>
+                                <span class="badge bg-primary">Weather Forecasting API</span>
+                                <span class="badge bg-primary">Yield Prediction API</span>
+                                <span class="badge bg-secondary">React.js</span>
+                                <span class="badge bg-secondary">Node.js</span>
+                                <span class="badge bg-secondary">Chart.js</span>
+                                <span class="badge bg-secondary">Leaflet Maps</span>
+                            </div>
+                            
+                            <h5 class="mt-4 mb-3">Implementation Overview</h5>
+                            <ol>
+                                <li class="mb-2">Set up a React.js frontend with Leaflet for map visualization</li>
+                                <li class="mb-2">Create a Node.js backend to handle API calls to Agriverse CaaS</li>
+                                <li class="mb-2">Implement satellite imagery visualization with NDVI overlays</li>
+                                <li class="mb-2">Add weather forecast widgets with 7-day predictions</li>
+                                <li class="mb-2">Integrate yield prediction charts based on field health and weather data</li>
+                            </ol>
+                            
+                            <h5 class="mt-4 mb-3">Code Samples</h5>
+                            <ul class="nav nav-tabs mb-3" id="codeTabs1" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active text-light" id="react-tab" data-bs-toggle="tab" data-bs-target="#reactCode" type="button" role="tab" aria-controls="reactCode" aria-selected="true">React (Frontend)</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="node-tab" data-bs-toggle="tab" data-bs-target="#nodeCode" type="button" role="tab" aria-controls="nodeCode" aria-selected="false">Node.js (Backend)</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="codeTabsContent1">
+                                <div class="tab-pane fade show active" id="reactCode" role="tabpanel" aria-labelledby="react-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// src/components/FarmDashboard.jsx
+import React, { useState, useEffect } from 'react';
+import { MapContainer, TileLayer, GeoJSON } from 'react-leaflet';
+import NDVIOverlay from './NDVIOverlay';
+import WeatherWidget from './WeatherWidget';
+import YieldPredictionChart from './YieldPredictionChart';
+import { fetchFieldData, fetchWeatherData, fetchYieldPrediction } from '../api';
+
+const FarmDashboard = ({ farmId }) => {
+  const [fieldData, setFieldData] = useState(null);
+  const [weatherData, setWeatherData] = useState(null);
+  const [yieldData, setYieldData] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadDashboardData = async () => {
+      try {
+        setLoading(true);
+        
+        // Fetch field boundaries and NDVI data from Satellite Imagery API
+        const fields = await fetchFieldData(farmId);
+        setFieldData(fields);
+        
+        // Fetch 7-day weather forecast from Weather API
+        const weather = await fetchWeatherData(fields.location);
+        setWeatherData(weather);
+        
+        // Fetch yield predictions based on current conditions
+        const predictions = await fetchYieldPrediction(farmId);
+        setYieldData(predictions);
+        
+      } catch (error) {
+        console.error('Error loading dashboard data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    loadDashboardData();
+  }, [farmId]);
+
+  if (loading) return <div>Loading dashboard data...</div>;
+
+  return (
+    <div className="farm-dashboard">
+      <div className="row">
+        <div className="col-md-8">
+          <div className="card mb-4">
+            <div className="card-header">Field Health Map</div>
+            <div className="card-body">
+              <MapContainer
+                center={fieldData.center}
+                zoom={15}
+                style={{ height: '400px', width: '100%' }}
+              >
+                <TileLayer
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  attribution='&copy; OpenStreetMap contributors'
+                />
+                <GeoJSON data={fieldData.boundaries} />
+                <NDVIOverlay data={fieldData.ndviData} />
+              </MapContainer>
+            </div>
+          </div>
+        </div>
+        <div className="col-md-4">
+          <WeatherWidget data={weatherData} />
+          <div className="card mt-4">
+            <div className="card-header">Yield Prediction</div>
+            <div className="card-body">
+              <YieldPredictionChart data={yieldData} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FarmDashboard;</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="nodeCode" role="tabpanel" aria-labelledby="node-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// src/api/index.js
+const axios = require('axios');
+const { generateAuthToken } = require('./auth');
+
+// Base URL for Agriverse CaaS APIs
+const AGRIVERSE_API_BASE = 'https://api.agriverse.example.com/v1';
+
+// Create authenticated API client
+const agriverseClient = axios.create({
+  baseURL: AGRIVERSE_API_BASE,
+  timeout: 10000
+});
+
+// Request interceptor for adding auth token
+agriverseClient.interceptors.request.use(async (config) => {
+  const token = await generateAuthToken();
+  config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+// Fetch field data including boundaries and NDVI information
+exports.fetchFieldData = async (farmId) => {
+  try {
+    // Get field boundaries
+    const { data: fieldBoundaries } = await agriverseClient.get(`/fields/${farmId}/boundaries`);
+    
+    // Get latest NDVI data for the farm
+    const { data: ndviData } = await agriverseClient.get(`/satellite-analysis/ndvi`, {
+      params: {
+        farm_id: farmId,
+        date: 'latest'
+      }
+    });
+    
+    // Calculate center point for map display
+    const center = calculateFieldCenter(fieldBoundaries.features);
+    
+    return {
+      boundaries: fieldBoundaries,
+      ndviData: ndviData,
+      center: center,
+      location: {
+        lat: center[0],
+        lng: center[1]
+      }
+    };
+  } catch (error) {
+    console.error('Error fetching field data:', error);
+    throw error;
+  }
+};
+
+// Fetch weather forecast data for the given location
+exports.fetchWeatherData = async (location) => {
+  try {
+    const { data } = await agriverseClient.get('/weather/forecast', {
+      params: {
+        lat: location.lat,
+        lng: location.lng,
+        days: 7
+      }
+    });
+    
+    return data.forecast;
+  } catch (error) {
+    console.error('Error fetching weather data:', error);
+    throw error;
+  }
+};
+
+// Fetch yield prediction data
+exports.fetchYieldPrediction = async (farmId) => {
+  try {
+    const { data } = await agriverseClient.get('/yield/predict', {
+      params: {
+        farm_id: farmId
+      }
+    });
+    
+    return data.predictions;
+  } catch (error) {
+    console.error('Error fetching yield prediction:', error);
+    throw error;
+  }
+};
+
+// Helper function to calculate center point of field
+function calculateFieldCenter(features) {
+  // Implementation depends on your GeoJSON structure
+  // This is a simplified example
+  const feature = features[0];
+  const coords = feature.geometry.coordinates[0];
+  
+  let latSum = 0;
+  let lngSum = 0;
+  let count = 0;
+  
+  coords.forEach(coord => {
+    latSum += coord[1];
+    lngSum += coord[0];
+    count++;
+  });
+  
+  return [latSum / count, lngSum / count];
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <h5 class="mt-4 mb-3">Live Example</h5>
+                            <div class="mb-3">
+                                <a href="/agriverse-caas/examples/farm-management" class="btn btn-primary">View Farm Management Dashboard Example</a>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="example2" role="tabpanel" aria-labelledby="example2-tab">
+                            <h4 class="mb-3">Mobile Disease Scanner Application</h4>
+                            <p>This example shows how to build a mobile application that uses the Crop Disease Detection API to identify plant diseases from smartphone photos.</p>
+                            
+                            <h5 class="mt-4 mb-3">Technologies Used</h5>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="badge bg-primary">Disease Detection API</span>
+                                <span class="badge bg-primary">Weather Forecasting API</span>
+                                <span class="badge bg-secondary">React Native</span>
+                                <span class="badge bg-secondary">Expo</span>
+                                <span class="badge bg-secondary">AWS S3 (image storage)</span>
+                            </div>
+                            
+                            <h5 class="mt-4 mb-3">Implementation Overview</h5>
+                            <ol>
+                                <li class="mb-2">Create a React Native mobile app with camera access</li>
+                                <li class="mb-2">Implement image capture and preprocessing functionality</li>
+                                <li class="mb-2">Send captured images to Agriverse Disease Detection API</li>
+                                <li class="mb-2">Display detection results with disease information</li>
+                                <li class="mb-2">Add treatment recommendations based on API response</li>
+                            </ol>
+                            
+                            <h5 class="mt-4 mb-3">Code Samples</h5>
+                            <pre class="bg-dark text-light p-3 rounded mb-4"><code>// src/screens/DiseaseScannerScreen.js
+import React, { useState, useRef } from 'react';
+import { View, Text, TouchableOpacity, Image, StyleSheet, Alert } from 'react-native';
+import { Camera } from 'expo-camera';
+import * as ImageManipulator from 'expo-image-manipulator';
+import { detectDisease } from '../api/agriverseApi';
+
+const DiseaseScannerScreen = () => {
+  const [hasPermission, setHasPermission] = useState(null);
+  const [isCameraReady, setIsCameraReady] = useState(false);
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [detectionResult, setDetectionResult] = useState(null);
+  const cameraRef = useRef(null);
+  
+  useEffect(() => {
+    (async () => {
+      const { status } = await Camera.requestCameraPermissionsAsync();
+      setHasPermission(status === 'granted');
+    })();
+  }, []);
+
+  const onCameraReady = () => {
+    setIsCameraReady(true);
+  };
+
+  const takePicture = async () => {
+    if (!isCameraReady || isAnalyzing) return;
+    
+    try {
+      setIsAnalyzing(true);
+      setDetectionResult(null);
+      
+      // Take photo with camera
+      const photo = await cameraRef.current.takePictureAsync();
+      
+      // Resize and compress the image for faster upload
+      const processedImage = await ImageManipulator.manipulateAsync(
+        photo.uri,
+        [{ resize: { width: 1024 } }],
+        { compress: 0.8, format: ImageManipulator.SaveFormat.JPEG }
+      );
+      
+      // Convert image to base64 for API submission
+      const base64Image = await FileSystem.readAsStringAsync(processedImage.uri, {
+        encoding: FileSystem.EncodingType.Base64,
+      });
+      
+      // Send image to Agriverse Disease Detection API
+      const result = await detectDisease(base64Image);
+      
+      // Update state with detection results
+      setDetectionResult(result);
+    } catch (error) {
+      Alert.alert('Error', 'Failed to analyze image. Please try again.');
+      console.error('Disease detection error:', error);
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
+
+  if (hasPermission === null) {
+    return <View><Text>Requesting camera permission...</Text></View>;
+  }
+  
+  if (hasPermission === false) {
+    return <View><Text>No access to camera</Text></View>;
+  }
+
+  return (
+    <View style={styles.container}>
+      {!detectionResult ? (
+        <>
+          <Camera
+            ref={cameraRef}
+            style={styles.camera}
+            type={Camera.Constants.Type.back}
+            onCameraReady={onCameraReady}
+            ratio="16:9"
+          >
+            <View style={styles.overlay}>
+              <View style={styles.scanFrame} />
+            </View>
+          </Camera>
+          <View style={styles.controls}>
+            <TouchableOpacity 
+              style={[styles.captureButton, isAnalyzing && styles.disabledButton]} 
+              onPress={takePicture}
+              disabled={isAnalyzing}
+            >
+              {isAnalyzing ? (
+                <Text style={styles.buttonText}>Analyzing...</Text>
+              ) : (
+                <Text style={styles.buttonText}>Capture & Analyze</Text>
+              )}
+            </TouchableOpacity>
+          </View>
+        </>
+      ) : (
+        <View style={styles.resultContainer}>
+          <Text style={styles.resultTitle}>
+            {detectionResult.diseaseDetected ? 'Disease Detected' : 'Healthy Plant'}
+          </Text>
+          
+          {detectionResult.diseaseDetected && (
+            <>
+              <Text style={styles.diseaseName}>{detectionResult.diseaseName}</Text>
+              <Text style={styles.confidence}>
+                Confidence: {(detectionResult.confidence * 100).toFixed(1)}%
+              </Text>
+              <Image 
+                source={{ uri: detectionResult.imageUrl }} 
+                style={styles.resultImage} 
+              />
+              <Text style={styles.sectionTitle}>About this disease:</Text>
+              <Text style={styles.description}>{detectionResult.description}</Text>
+              
+              <Text style={styles.sectionTitle}>Recommended Treatment:</Text>
+              <View style={styles.treatmentContainer}>
+                {detectionResult.treatments.map((treatment, index) => (
+                  <View key={index} style={styles.treatmentItem}>
+                    <Text style={styles.treatmentTitle}>{treatment.name}</Text>
+                    <Text style={styles.treatmentDesc}>{treatment.description}</Text>
+                  </View>
+                ))}
+              </View>
+            </>
+          )}
+          
+          <TouchableOpacity 
+            style={styles.backButton} 
+            onPress={() => setDetectionResult(null)}
+          >
+            <Text style={styles.buttonText}>Scan Another Plant</Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+};
+
+// Styles not shown for brevity
+
+export default DiseaseScannerScreen;</code></pre>
+                            
+                            <h5 class="mt-4 mb-3">Live Example</h5>
+                            <div class="mb-3">
+                                <a href="/agriverse-caas/examples/disease-scanner" class="btn btn-primary">View Disease Scanner Example</a>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="example3" role="tabpanel" aria-labelledby="example3-tab">
+                            <h4 class="mb-3">Smart Irrigation System Integration</h4>
+                            <p>This example demonstrates how to build a smart irrigation controller that uses the Precision Irrigation API to optimize water usage based on weather forecasts, soil conditions, and crop needs.</p>
+                            
+                            <h5 class="mt-4 mb-3">Technologies Used</h5>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <span class="badge bg-primary">Precision Irrigation API</span>
+                                <span class="badge bg-primary">Weather Forecasting API</span>
+                                <span class="badge bg-secondary">Python</span>
+                                <span class="badge bg-secondary">Raspberry Pi</span>
+                                <span class="badge bg-secondary">IoT Sensors</span>
+                            </div>
+                            
+                            <h5 class="mt-4 mb-3">Implementation Overview</h5>
+                            <ol>
+                                <li class="mb-2">Set up a Raspberry Pi with Python to control irrigation valves</li>
+                                <li class="mb-2">Connect soil moisture sensors and weather station to the system</li>
+                                <li class="mb-2">Integrate with Agriverse Precision Irrigation API</li>
+                                <li class="mb-2">Implement scheduling based on API recommendations</li>
+                                <li class="mb-2">Create a web dashboard to monitor and control the system</li>
+                            </ol>
+                            
+                            <h5 class="mt-4 mb-3">Code Samples</h5>
+                            <pre class="bg-dark text-light p-3 rounded mb-4"><code>#!/usr/bin/env python3
+# irrigation_controller.py
+
+import time
+import json
+import requests
+import RPi.GPIO as GPIO
+from datetime import datetime, timedelta
+import logging
+from config import AGRIVERSE_API_KEY, FIELD_ID, ZONE_IDS
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    filename='irrigation_controller.log'
+)
+logger = logging.getLogger('irrigation_controller')
+
+# API endpoints
+AGRIVERSE_BASE_URL = "https://api.agriverse.example.com/v1"
+IRRIGATION_API = f"{AGRIVERSE_BASE_URL}/irrigation"
+WEATHER_API = f"{AGRIVERSE_BASE_URL}/weather"
+
+# GPIO pin configuration for valve control
+VALVE_PINS = {
+    "zone1": 17,
+    "zone2": 18,
+    "zone3": 27,
+    "zone4": 22
+}
+
+# Initialize GPIO
+def setup_gpio():
+    GPIO.setmode(GPIO.BCM)
+    for pin in VALVE_PINS.values():
+        GPIO.setup(pin, GPIO.OUT)
+        GPIO.output(pin, GPIO.LOW)  # Ensure valves are closed on startup
+
+# Clean up GPIO on exit
+def cleanup_gpio():
+    GPIO.cleanup()
+
+# Authenticate with Agriverse API
+def get_auth_headers():
+    return {
+        "Authorization": f"Bearer {AGRIVERSE_API_KEY}",
+        "Content-Type": "application/json"
+    }
+
+# Get irrigation schedule recommendation from Agriverse API
+def get_irrigation_schedule():
+    try:
+        # Get current soil moisture data from sensors
+        soil_moisture_data = read_soil_moisture_sensors()
+        
+        # Request irrigation recommendation
+        response = requests.post(
+            f"{IRRIGATION_API}/schedule",
+            headers=get_auth_headers(),
+            json={
+                "field_id": FIELD_ID,
+                "zones": [{"zone_id": zone_id, "current_moisture": moisture} 
+                         for zone_id, moisture in soil_moisture_data.items()],
+                "include_forecast": True
+            }
+        )
+        
+        if response.status_code == 200:
+            data = response.json()
+            logger.info(f"Received irrigation schedule: {data}")
+            return data
+        else:
+            logger.error(f"Failed to get irrigation schedule: {response.text}")
+            return None
+            
+    except Exception as e:
+        logger.error(f"Error getting irrigation schedule: {str(e)}")
+        return None
+
+# Read soil moisture from connected sensors
+def read_soil_moisture_sensors():
+    # In a real implementation, this would read from actual sensors
+    # For this example, we're simulating sensor readings
+    return {
+        zone_id: simulate_moisture_reading(zone_id)
+        for zone_id in ZONE_IDS
+    }
+
+def simulate_moisture_reading(zone_id):
+    # Simulate different moisture levels for different zones
+    # In a real implementation, this would read from physical sensors
+    base_levels = {
+        "zone1": 0.35,  # 35% moisture
+        "zone2": 0.42,
+        "zone3": 0.28,
+        "zone4": 0.38
+    }
+    
+    # Add some randomness to simulate changing conditions
+    import random
+    variation = random.uniform(-0.05, 0.05)
+    
+    return max(0, min(1, base_levels.get(zone_id, 0.3) + variation))
+
+# Control irrigation valves based on schedule
+def execute_irrigation_schedule(schedule):
+    if not schedule or "zones" not in schedule:
+        logger.warning("No valid irrigation schedule to execute")
+        return
+    
+    for zone in schedule["zones"]:
+        zone_id = zone["zone_id"]
+        duration = zone["duration_minutes"]
+        
+        if duration > 0:
+            pin = VALVE_PINS.get(zone_id)
+            if pin:
+                logger.info(f"Irrigating {zone_id} for {duration} minutes")
+                
+                # Open valve
+                GPIO.output(pin, GPIO.HIGH)
+                
+                # Wait for the specified duration
+                time.sleep(duration * 60)
+                
+                # Close valve
+                GPIO.output(pin, GPIO.LOW)
+                
+                logger.info(f"Finished irrigating {zone_id}")
+            else:
+                logger.error(f"Unknown zone ID: {zone_id}")
+        else:
+            logger.info(f"No irrigation needed for {zone_id}")
+
+# Main controller loop
+def main():
+    try:
+        setup_gpio()
+        logger.info("Irrigation controller started")
+        
+        while True:
+            # Get irrigation schedule
+            schedule = get_irrigation_schedule()
+            
+            if schedule:
+                # Execute the schedule
+                execute_irrigation_schedule(schedule)
+                
+                # Wait until next scheduled check (e.g., 3 hours)
+                next_check = schedule.get("next_check_hours", 3)
+                logger.info(f"Next check in {next_check} hours")
+                time.sleep(next_check * 3600)
+            else:
+                # If failed to get schedule, retry after 15 minutes
+                logger.info("Will retry in 15 minutes")
+                time.sleep(15 * 60)
+                
+    except KeyboardInterrupt:
+        logger.info("Controller stopped by user")
+    except Exception as e:
+        logger.error(f"Unexpected error: {str(e)}")
+    finally:
+        cleanup_gpio()
+        logger.info("Irrigation controller stopped")
+
+if __name__ == "__main__":
+    main()</code></pre>
+                            
+                            <h5 class="mt-4 mb-3">Live Example</h5>
+                            <div class="mb-3">
+                                <a href="/agriverse-caas/examples/smart-irrigation" class="btn btn-primary">View Smart Irrigation Example</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Language-Specific SDKs</h5>
+                </div>
+                <div class="card-body">
+                    <p>For simplified integration, Agriverse CaaS provides official SDKs for the following languages:</p>
+                    <div class="row mb-3">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 bg-dark text-light border-secondary">
+                                <div class="card-body">
+                                    <h5 class="card-title">JavaScript SDK</h5>
+                                    <p class="card-text">For Node.js and browser applications</p>
+                                    <pre class="bg-dark text-light p-2 rounded"><code>npm install @agriverse/sdk</code></pre>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/sdk/javascript" class="btn btn-sm btn-outline-info">Documentation</a>
+                                    <a href="https://github.com/agriverse/agriverse-js-sdk" class="btn btn-sm btn-outline-secondary">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 bg-dark text-light border-secondary">
+                                <div class="card-body">
+                                    <h5 class="card-title">Python SDK</h5>
+                                    <p class="card-text">For Python applications and scripts</p>
+                                    <pre class="bg-dark text-light p-2 rounded"><code>pip install agriverse-sdk</code></pre>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/sdk/python" class="btn btn-sm btn-outline-info">Documentation</a>
+                                    <a href="https://github.com/agriverse/agriverse-python-sdk" class="btn btn-sm btn-outline-secondary">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100 bg-dark text-light border-secondary">
+                                <div class="card-body">
+                                    <h5 class="card-title">Java SDK</h5>
+                                    <p class="card-text">For Java and Android applications</p>
+                                    <pre class="bg-dark text-light p-2 rounded"><code>implementation 'com.agriverse:sdk:1.2.3'</code></pre>
+                                </div>
+                                <div class="card-footer bg-dark border-secondary">
+                                    <a href="/docs/agriverse/sdk/java" class="btn btn-sm btn-outline-info">Documentation</a>
+                                    <a href="https://github.com/agriverse/agriverse-java-sdk" class="btn btn-sm btn-outline-secondary">GitHub</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Additional Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h6>Integration Tutorials</h6>
+                            <ul class="list-group list-group-flush bg-dark">
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="/docs/tutorials/agriverse/satellite-imagery-visualization" class="text-info">Satellite Imagery Visualization Tutorial</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="/docs/tutorials/agriverse/crop-disease-detection" class="text-info">Building a Crop Disease Detection App</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="/docs/tutorials/agriverse/weather-integration" class="text-info">Weather Data Integration Guide</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="/docs/tutorials/agriverse/supply-chain-tracking" class="text-info">Implementing Supply Chain Tracking</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h6>Sample Applications</h6>
+                            <ul class="list-group list-group-flush bg-dark">
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="https://github.com/agriverse/farm-dashboard-demo" class="text-info">Farm Dashboard (React.js)</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="https://github.com/agriverse/mobile-crop-scanner" class="text-info">Crop Scanner App (React Native)</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="https://github.com/agriverse/smart-irrigation-controller" class="text-info">Smart Irrigation Controller (Python)</a>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <a href="https://github.com/agriverse/blockchain-supply-chain" class="text-info">Blockchain Supply Chain Tracker (Node.js)</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-secondary mb-5">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-chat-dots fs-4 me-3"></i>
+                    <div>
+                        <h5 class="mb-1">Need help with integration?</h5>
+                        <p class="mb-2">Our team is available to assist you with any integration challenges.</p>
+                        <a href="/agriverse-caas/contact" class="btn btn-sm btn-outline-info">Contact Support</a>
+                        <a href="/agriverse-caas/developer-portal" class="btn btn-sm btn-outline-secondary ms-2">Visit Developer Portal</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // Code highlighting and tab control would go here in production
+  console.log('Integration examples page loaded');
+</script>
+{% endblock %}

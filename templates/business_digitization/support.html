@@ -1,0 +1,339 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Support</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization Support</h1>
+            <p class="lead">Get expert assistance and resources for your Business Digitization implementation</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-headset text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3>Technical Support</h3>
+                    <p class="mb-4">Get help with technical issues, troubleshooting, and implementation challenges</p>
+                    <a href="#support-ticket" class="btn btn-primary">Create Support Ticket</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-book text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3>Documentation</h3>
+                    <p class="mb-4">Browse comprehensive guides, tutorials, API references, and best practices</p>
+                    <a href="/business-digitization/documentation" class="btn btn-primary">View Documentation</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center py-5">
+                    <div class="mb-4">
+                        <i class="bi bi-people text-primary" style="font-size: 3rem;"></i>
+                    </div>
+                    <h3>Community</h3>
+                    <p class="mb-4">Connect with other users, share experiences, and find community-driven solutions</p>
+                    <a href="/business-digitization/community" class="btn btn-primary">Join Community</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-8">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Support Plans</h2>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th class="text-center">Standard Support</th>
+                                    <th class="text-center">Business Support</th>
+                                    <th class="text-center">Enterprise Support</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Response Time</td>
+                                    <td class="text-center">Within 24 hours</td>
+                                    <td class="text-center">Within 8 hours</td>
+                                    <td class="text-center">Within 2 hours</td>
+                                </tr>
+                                <tr>
+                                    <td>Support Channels</td>
+                                    <td class="text-center">Email, Portal</td>
+                                    <td class="text-center">Email, Portal, Phone</td>
+                                    <td class="text-center">Email, Portal, Phone, Dedicated Slack</td>
+                                </tr>
+                                <tr>
+                                    <td>Hours of Operation</td>
+                                    <td class="text-center">Business Hours</td>
+                                    <td class="text-center">Extended Business Hours</td>
+                                    <td class="text-center">24/7</td>
+                                </tr>
+                                <tr>
+                                    <td>Technical Contacts</td>
+                                    <td class="text-center">1</td>
+                                    <td class="text-center">3</td>
+                                    <td class="text-center">Unlimited</td>
+                                </tr>
+                                <tr>
+                                    <td>Technical Account Manager</td>
+                                    <td class="text-center"><i class="bi bi-x text-danger"></i></td>
+                                    <td class="text-center"><i class="bi bi-x text-danger"></i></td>
+                                    <td class="text-center"><i class="bi bi-check text-success"></i></td>
+                                </tr>
+                                <tr>
+                                    <td>Training Credits</td>
+                                    <td class="text-center">None</td>
+                                    <td class="text-center">5 hours/month</td>
+                                    <td class="text-center">10 hours/month</td>
+                                </tr>
+                                <tr>
+                                    <td>Implementation Guidance</td>
+                                    <td class="text-center">Basic</td>
+                                    <td class="text-center">Advanced</td>
+                                    <td class="text-center">Expert</td>
+                                </tr>
+                                <tr>
+                                    <td>Included with</td>
+                                    <td class="text-center">Developer Plan</td>
+                                    <td class="text-center">Business Plan</td>
+                                    <td class="text-center">Enterprise Plan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="mt-3 mb-0 text-muted">Support plans are included with their respective subscription tiers. For standalone support plans or custom support arrangements, please <a href="/business-digitization/contact">contact our sales team</a>.</p>
+                </div>
+            </div>
+            
+            <div class="card mb-4" id="support-ticket">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Create Support Ticket</h2>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="account" class="form-label">Account ID</label>
+                                <input type="text" class="form-control" id="account" placeholder="Optional">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="priority" class="form-label">Priority</label>
+                                <select class="form-select" id="priority" required>
+                                    <option value="">Select priority</option>
+                                    <option value="low">Low - General question</option>
+                                    <option value="medium">Medium - Issue affecting functionality</option>
+                                    <option value="high">High - Critical service disruption</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" required>
+                                <option value="">Select category</option>
+                                <option value="api">API Integration</option>
+                                <option value="capability">Capability Implementation</option>
+                                <option value="authentication">Authentication & Security</option>
+                                <option value="billing">Billing & Subscription</option>
+                                <option value="performance">Performance Issues</option>
+                                <option value="deployment">Deployment Assistance</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="subject" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" rows="5" required></textarea>
+                            <div class="form-text">Please provide as much detail as possible, including error messages, steps to reproduce, and any troubleshooting steps already taken.</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="attachments" class="form-label">Attachments</label>
+                            <input class="form-control" type="file" id="attachments" multiple>
+                            <div class="form-text">You can attach screenshots, logs, or any relevant files (max 5 files, 10MB each).</div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="reset" class="btn btn-outline-secondary">Clear Form</button>
+                            <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Contact Information</h3>
+                </div>
+                <div class="card-body">
+                    <p><strong>Business Hours Support:</strong></p>
+                    <p>Monday-Friday, 9:00 AM - 6:00 PM ET</p>
+                    
+                    <p><strong>Enterprise Support:</strong></p>
+                    <p>24/7 for critical issues</p>
+                    
+                    <p><strong>Phone Support:</strong></p>
+                    <p><a href="tel:+18001234567">+1 (800) 123-4567</a><br>
+                    (Business & Enterprise plans only)</p>
+                    
+                    <p><strong>Email Support:</strong></p>
+                    <p><a href="mailto:support@qnnex.io">support@qnnex.io</a></p>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Self-Service Resources</h3>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-file-earmark-text me-3 text-primary"></i>
+                        <a href="/business-digitization/documentation/guides/user-guide">User Guide</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-code-square me-3 text-primary"></i>
+                        <a href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-book me-3 text-primary"></i>
+                        <a href="/business-digitization/documentation/api-reference">API Reference</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-question-circle me-3 text-primary"></i>
+                        <a href="/business-digitization/documentation/faq">Frequently Asked Questions</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-play-circle me-3 text-primary"></i>
+                        <a href="/business-digitization/training/video-tutorials">Video Tutorials</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Common Issues</h3>
+                </div>
+                <div class="accordion" id="commonIssuesAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                API Authentication Errors
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#commonIssuesAccordion">
+                            <div class="accordion-body">
+                                <p>If you're experiencing API authentication errors:</p>
+                                <ol>
+                                    <li>Verify that your API key is active in the <a href="/business-digitization/api-keys">API Keys</a> section</li>
+                                    <li>Ensure you're using the correct authentication header format</li>
+                                    <li>Check if your API key has the necessary permissions</li>
+                                    <li>Verify that you haven't exceeded your rate limits</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Integration Connection Issues
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#commonIssuesAccordion">
+                            <div class="accordion-body">
+                                <p>For integration connection problems:</p>
+                                <ol>
+                                    <li>Verify that the integration credentials are correct</li>
+                                    <li>Check if the external service is operational</li>
+                                    <li>Look for firewall or network restrictions</li>
+                                    <li>Ensure your integration configuration is properly set up</li>
+                                    <li>Check the integration logs for specific error messages</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                Webhook Delivery Failures
+                            </button>
+                        </h2>
+                        <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#commonIssuesAccordion">
+                            <div class="accordion-body">
+                                <p>If webhooks aren't being delivered:</p>
+                                <ol>
+                                    <li>Ensure your webhook endpoint is publicly accessible</li>
+                                    <li>Verify that your endpoint returns a 2xx status code</li>
+                                    <li>Check the webhook logs in your dashboard</li>
+                                    <li>Make sure your server can handle the payload size</li>
+                                    <li>Verify that your endpoint supports the HTTPS protocol</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Need Expert Implementation Help?</h3>
+                            <p class="mb-md-0">Our professional services team can assist with custom implementations, migrations, and complex integrations. Get personalized guidance and technical expertise to accelerate your digital transformation journey.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/services/professional-services" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

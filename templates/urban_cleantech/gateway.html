@@ -1,0 +1,232 @@
+{% extends "layout.html" %}
+
+{% block title %}Urban & Cleantech Gateway | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech <span class="text-primary">Gateway</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Gateway Status: Operational</span>
+                            <span class="text-muted">Last Checked: {{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gateway Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Gateway Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="lead">The Urban & Cleantech Gateway provides a unified interface for accessing smart city, environmental, and clean technology capabilities.</p>
+                            <p>This gateway serves as the central integration point for all applications connecting to our urban and cleantech capabilities. It provides:</p>
+                            <ul>
+                                <li>API request routing and load balancing</li>
+                                <li>Security and authentication</li>
+                                <li>Request validation and rate limiting</li>
+                                <li>Monitoring and analytics</li>
+                                <li>Version management</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/urban-cleantech/documentation/gateway" class="btn btn-primary">Gateway Documentation</a>
+                                <a href="/urban-cleantech/api-keys" class="btn btn-outline-secondary ms-2">Manage API Keys</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark bg-opacity-10">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gateway Endpoint</h5>
+                                    <div class="bg-dark text-light p-3 rounded mb-3">
+                                        <code>https://api.qnnex.io/urban-cleantech/v1</code>
+                                    </div>
+                                    <h6>Health Status</h6>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>API Gateway</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Authentication</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Database</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted">Current Latency</span>
+                                        <span class="badge bg-success">37ms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gateway Services -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Gateway Services</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-city text-primary me-2"></i>
+                                        Smart City
+                                    </h5>
+                                    <p class="card-text">Smart infrastructure, urban mobility, city services, and management capabilities for modern urban environments.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /smart-city</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/gateway/smart-city" class="btn btn-sm btn-outline-primary">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-leaf text-success me-2"></i>
+                                        Cleantech
+                                    </h5>
+                                    <p class="card-text">Environmental monitoring, pollution control, waste management, and sustainability solutions.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /cleantech</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/gateway/cleantech" class="btn btn-sm btn-outline-success">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-microchip text-warning me-2"></i>
+                                        Sensors
+                                    </h5>
+                                    <p class="card-text">IoT sensors, data collection, processing, and analytics for urban and environmental monitoring.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/integration/urban-cleantech/gateway/sensors" class="btn btn-sm btn-outline-warning">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-bolt text-danger me-2"></i>
+                                        Energy
+                                    </h5>
+                                    <p class="card-text">Renewable energy, smart grid, energy efficiency, and distributed energy resource management.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /energy</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/gateway/energy" class="btn btn-sm btn-outline-danger">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-bar text-info me-2"></i>
+                                        Analytics
+                                    </h5>
+                                    <p class="card-text">Data processing, visualization, insights, and predictive analytics for urban and cleantech data.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /analytics</div>
+                                        <div><strong>Methods:</strong> GET</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/gateway/analytics" class="btn btn-sm btn-outline-info">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-cubes text-dark me-2"></i>
+                                        Blockchain
+                                    </h5>
+                                    <p class="card-text">Distributed ledger technologies for transparent, secure urban and cleantech transactions.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /blockchain</div>
+                                        <div><strong>Methods:</strong> GET, POST</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/gateway/blockchain" class="btn btn-sm btn-outline-dark">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation Guide -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-dark bg-opacity-10">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8 mb-3 mb-md-0">
+                            <h3>Ready to Implement?</h3>
+                            <p class="mb-0">Get started with our comprehensive documentation, sample code, and developer resources to integrate Urban & Cleantech capabilities into your applications.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/urban-cleantech/documentation" class="btn btn-primary">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

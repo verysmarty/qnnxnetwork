@@ -1,0 +1,302 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Case Studies{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">Case Studies</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">12 Success Stories</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Case Study -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Featured Case Study</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <img src="https://via.placeholder.com/800x600.png?text=MedConnect+AI+Case+Study" class="img-fluid rounded" alt="MedConnect AI Case Study">
+                        </div>
+                        <div class="col-lg-8">
+                            <h3 class="mb-3">MedConnect AI: Revolutionizing Telemedicine with Cross-App Transactions</h3>
+                            <div class="mb-3">
+                                <span class="badge bg-primary me-2">Telemedicine</span>
+                                <span class="badge bg-info me-2">AI Diagnostics</span>
+                                <span class="badge bg-success">Cross-App Transactions</span>
+                            </div>
+                            <p class="lead">MedConnect AI increased their diagnostic accuracy by 37% and reduced patient wait times by 62% by implementing Health Tech's cross-app transaction capabilities.</p>
+                            <p>When MedConnect AI needed to connect their telemedicine platform with multiple diagnostic services, pharmacy systems, and payment processors, they turned to the Health Tech CaaS platform. The implementation of cross-app transactions allowed them to create a seamless experience for both patients and healthcare providers.</p>
+                            
+                            <div class="row mt-4 mb-3">
+                                <div class="col-md-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center">
+                                            <h1 class="display-4 text-primary">37%</h1>
+                                            <p class="card-text">Increased diagnostic accuracy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center">
+                                            <h1 class="display-4 text-success">62%</h1>
+                                            <p class="card-text">Reduced patient wait times</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card bg-light">
+                                        <div class="card-body text-center">
+                                            <h1 class="display-4 text-info">3.2M</h1>
+                                            <p class="card-text">Cross-app transactions processed</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <a href="#" class="btn btn-primary">Read Full Case Study</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Case Study Categories -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Browse by Category</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="#" class="btn btn-outline-primary">All Case Studies</a>
+                        <a href="#" class="btn btn-outline-secondary">Patient Monitoring</a>
+                        <a href="#" class="btn btn-outline-secondary">Medical AI</a>
+                        <a href="#" class="btn btn-outline-secondary">Healthcare E-commerce</a>
+                        <a href="#" class="btn btn-outline-secondary">Patient Relations</a>
+                        <a href="#" class="btn btn-outline-secondary">Healthcare Analytics</a>
+                        <a href="#" class="btn btn-outline-secondary">Cybersecurity</a>
+                        <a href="#" class="btn btn-outline-success">Cross-App Transactions</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-App Transaction Case Studies -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="fas fa-exchange-alt me-2"></i> Cross-App Transaction Success Stories</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://via.placeholder.com/80x80.png?text=HM" class="rounded-circle me-3" alt="HealthMetrics Logo">
+                                        <div>
+                                            <h5 class="mb-1">HealthMetrics: Patient Data Exchange Revolution</h5>
+                                            <div>
+                                                <span class="badge bg-primary me-1">Patient Monitoring</span>
+                                                <span class="badge bg-info">Data Exchange</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>HealthMetrics implemented a cross-app patient data exchange system that allowed secure sharing of vital health metrics with specialized diagnostic applications, improving diagnosis speed by 42%.</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-chart-line text-success me-1"></i>
+                                            <span>4.2M patient records securely shared</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Case Study</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://via.placeholder.com/80x80.png?text=CP" class="rounded-circle me-3" alt="CarePharm Logo">
+                                        <div>
+                                            <h5 class="mb-1">CarePharm: Healthcare E-commerce Integration</h5>
+                                            <div>
+                                                <span class="badge bg-primary me-1">E-commerce</span>
+                                                <span class="badge bg-info">Pharmacy</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>CarePharm integrated their pharmacy system with multiple health tracking apps using Health Tech's cross-app transaction capabilities, resulting in 58% higher medication adherence rates.</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-shopping-cart text-success me-1"></i>
+                                            <span>245,000 monthly prescriptions processed</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Case Study</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://via.placeholder.com/80x80.png?text=MI" class="rounded-circle me-3" alt="MedInsure Logo">
+                                        <div>
+                                            <h5 class="mb-1">MedInsure: Streamlining Insurance Verification</h5>
+                                            <div>
+                                                <span class="badge bg-primary me-1">Insurance</span>
+                                                <span class="badge bg-info">Claims Processing</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>MedInsure revolutionized their claims processing by implementing cross-app transactions between healthcare providers and insurance systems, reducing processing time by 74%.</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-file-invoice-dollar text-success me-1"></i>
+                                            <span>$1.2B in claims processed annually</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Case Study</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <img src="https://via.placeholder.com/80x80.png?text=NH" class="rounded-circle me-3" alt="NutriHealth Logo">
+                                        <div>
+                                            <h5 class="mb-1">NutriHealth: Cross-Domain Integration Success</h5>
+                                            <div>
+                                                <span class="badge bg-primary me-1">Cross-Domain</span>
+                                                <span class="badge bg-info">Agriverse</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p>NutriHealth connected their healthcare nutrition app with Agriverse's food safety and quality systems, creating a seamless farm-to-patient tracking system that improved dietary management by 53%.</p>
+                                    <hr>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-utensils text-success me-1"></i>
+                                            <span>875,000 users with personalized nutrition plans</span>
+                                        </div>
+                                        <a href="#" class="btn btn-sm btn-outline-primary">View Case Study</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- More Case Studies -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">More Success Stories</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Organization</th>
+                                    <th>Category</th>
+                                    <th>Challenge</th>
+                                    <th>Solution</th>
+                                    <th>Results</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/40x40.png?text=HC" class="rounded-circle me-2" alt="HealthCore">
+                                            <span>HealthCore</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-primary">Patient Monitoring</span></td>
+                                    <td>Remote patient monitoring at scale</td>
+                                    <td>Implemented IoT device integration</td>
+                                    <td>89% reduction in hospital readmissions</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/40x40.png?text=MD" class="rounded-circle me-2" alt="MedDiagnostics">
+                                            <span>MedDiagnostics</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Medical AI</span></td>
+                                    <td>Improving radiological image analysis</td>
+                                    <td>AI vision integration for diagnostic support</td>
+                                    <td>42% increase in early detection rate</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/40x40.png?text=CS" class="rounded-circle me-2" alt="CareShield">
+                                            <span>CareShield</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-warning">Cybersecurity</span></td>
+                                    <td>HIPAA-compliant data protection</td>
+                                    <td>Implemented healthcare cybersecurity framework</td>
+                                    <td>Zero data breaches since implementation</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/40x40.png?text=HR" class="rounded-circle me-2" alt="HealthReach">
+                                            <span>HealthReach</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-info">Analytics</span></td>
+                                    <td>Population health data analysis</td>
+                                    <td>Healthcare analytics integration</td>
+                                    <td>326 identified health trends in underserved areas</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="#" class="btn btn-outline-primary">View All Case Studies</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

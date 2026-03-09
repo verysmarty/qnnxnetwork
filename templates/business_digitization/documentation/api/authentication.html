@@ -1,0 +1,261 @@
+{% extends "layout.html" %}
+
+{% block title %}API Authentication | Business Digitization Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Authentication</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Business Digitization API Authentication</h1>
+            <p class="lead text-muted">Secure your API requests to the Business Digitization platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="/business-digitization/documentation/api/overview" class="list-group-item list-group-item-action">API Reference</a>
+                            <a href="/business-digitization/documentation/api/authentication" class="list-group-item list-group-item-action active">Authentication</a>
+                            <a href="/business-digitization/documentation/api/rate-limits" class="list-group-item list-group-item-action">Rate Limits</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">On This Page</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#api-keys" class="list-group-item list-group-item-action">API Keys</a>
+                            <a href="#oauth" class="list-group-item list-group-item-action">OAuth 2.0</a>
+                            <a href="#jwt" class="list-group-item list-group-item-action">JWT Authentication</a>
+                            <a href="#best-practices" class="list-group-item list-group-item-action">Best Practices</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Authentication Methods</h2>
+                    <p>The Business Digitization API supports several authentication methods to secure your API requests. Choose the method that best fits your application's requirements.</p>
+                    
+                    <div id="api-keys" class="mt-5 pt-2">
+                        <h3 class="h4 mb-3">API Key Authentication</h3>
+                        <p>API key authentication is the simplest method for authenticating your requests. Each API key is associated with a specific project and has defined permissions.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Obtaining an API Key</h4>
+                        <p>You can generate API keys from your Business Digitization dashboard:</p>
+                        <ol>
+                            <li>Log in to your Business Digitization account</li>
+                            <li>Navigate to <a href="/business-digitization/api-keys">API Keys</a> in the dashboard</li>
+                            <li>Click "Create New API Key"</li>
+                            <li>Provide a name for your key and select the appropriate permissions</li>
+                            <li>Copy and securely store your API key (it will only be shown once)</li>
+                        </ol>
+                        
+                        <h4 class="h5 mt-4 mb-2">Using API Keys</h4>
+                        <p>Include your API key in the <code>Authorization</code> header of your HTTP requests:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>curl -X GET \
+  "https://api.qnnex.io/v1/business-digitization/documents" \
+  -H "Authorization: ApiKey YOUR_API_KEY" \
+  -H "Content-Type: application/json"</code></pre>
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <h4 class="h5">Security Warning</h4>
+                            <p class="mb-0">Never expose your API keys in client-side code. Always make API requests from your server.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="oauth" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">OAuth 2.0 Authentication</h3>
+                        <p>For applications that need to access user-specific data, we recommend using OAuth 2.0. This allows users to grant your application permission to access their data without sharing their credentials.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">OAuth 2.0 Flow</h4>
+                        <ol>
+                            <li>Register your application in the <a href="/business-digitization/oauth-apps">OAuth Applications</a> section</li>
+                            <li>Obtain your client ID and client secret</li>
+                            <li>Redirect users to our authorization URL</li>
+                            <li>Receive an authorization code</li>
+                            <li>Exchange the code for an access token</li>
+                            <li>Use the access token to make API requests</li>
+                        </ol>
+                        
+                        <h4 class="h5 mt-4 mb-2">Step 1: Redirect to Authorization URL</h4>
+                        <p>Redirect your users to the following URL:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>https://auth.qnnex.io/oauth/authorize?
+client_id=YOUR_CLIENT_ID&
+redirect_uri=YOUR_REDIRECT_URI&
+response_type=code&
+scope=read:documents write:documents&
+state=SECURE_RANDOM_STATE</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Step 2: Exchange Code for Access Token</h4>
+                        <p>After the user authorizes your application, they will be redirected to your redirect URI with an authorization code. Exchange this code for an access token:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>curl -X POST \
+  "https://auth.qnnex.io/oauth/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "client_id=YOUR_CLIENT_ID&
+client_secret=YOUR_CLIENT_SECRET&
+grant_type=authorization_code&
+code=AUTHORIZATION_CODE&
+redirect_uri=YOUR_REDIRECT_URI"</code></pre>
+                        </div>
+                        
+                        <p>The response will include an access token, refresh token, and expiration information:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>{
+  "access_token": "ACCESS_TOKEN",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "refresh_token": "REFRESH_TOKEN",
+  "scope": "read:documents write:documents"
+}</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Step 3: Use Access Token</h4>
+                        <p>Include the access token in the <code>Authorization</code> header of your API requests:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>curl -X GET \
+  "https://api.qnnex.io/v1/business-digitization/documents" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json"</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="jwt" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">JWT Authentication</h3>
+                        <p>For machine-to-machine authentication or microservices architecture, we support JWT-based authentication.</p>
+                        
+                        <h4 class="h5 mt-4 mb-2">Generating JWT Tokens</h4>
+                        <p>To generate a JWT token:</p>
+                        <ol>
+                            <li>Create a JWT payload with your claims</li>
+                            <li>Sign the payload with your private key</li>
+                            <li>Include the token in your requests</li>
+                        </ol>
+                        
+                        <p>Example JWT payload:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>{
+  "iss": "YOUR_CLIENT_ID",
+  "sub": "USER_ID",
+  "aud": "https://api.qnnex.io",
+  "exp": 1670000000,
+  "iat": 1668000000,
+  "jti": "UNIQUE_TOKEN_ID"
+}</code></pre>
+                        </div>
+                        
+                        <h4 class="h5 mt-4 mb-2">Using JWT Tokens</h4>
+                        <p>Include the JWT token in the <code>Authorization</code> header of your API requests:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>curl -X GET \
+  "https://api.qnnex.io/v1/business-digitization/documents" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json"</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="best-practices" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Security Best Practices</h3>
+                        <ul>
+                            <li><strong>Store Credentials Securely:</strong> Never hardcode credentials in your source code. Use environment variables or a secure secret management system.</li>
+                            <li><strong>Implement Token Rotation:</strong> Regularly rotate API keys and refresh OAuth tokens to limit the impact of potential leaks.</li>
+                            <li><strong>Use HTTPS:</strong> Always use HTTPS for API requests to ensure data is encrypted in transit.</li>
+                            <li><strong>Implement Proper Error Handling:</strong> Handle authentication errors gracefully in your application.</li>
+                            <li><strong>Apply Principle of Least Privilege:</strong> Request only the permissions your application needs.</li>
+                            <li><strong>Monitor Usage:</strong> Regularly review API usage logs to detect unusual activity.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">SDKs with Built-in Authentication</h2>
+                </div>
+                <div class="card-body p-4">
+                    <p>Our official SDKs handle authentication automatically, so you don't have to manage tokens manually:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <h3 class="h6">JavaScript</h3>
+                            <div class="bg-light p-2 rounded">
+                                <pre class="mb-0"><code>const { BusinessDigitization } = require('@qnnex/sdk');
+
+const client = new BusinessDigitization({
+  apiKey: 'YOUR_API_KEY'
+});</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h3 class="h6">Python</h3>
+                            <div class="bg-light p-2 rounded">
+                                <pre class="mb-0"><code>from qnnex import BusinessDigitization
+
+client = BusinessDigitization(
+  api_key='YOUR_API_KEY'
+)</code></pre>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <h3 class="h6">Java</h3>
+                            <div class="bg-light p-2 rounded">
+                                <pre class="mb-0"><code>import io.qnnex.BusinessDigitization;
+
+BusinessDigitization client = 
+  BusinessDigitization.builder()
+  .apiKey("YOUR_API_KEY")
+  .build();</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/sdks" class="btn btn-outline-primary">View All SDKs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

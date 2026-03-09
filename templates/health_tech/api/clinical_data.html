@@ -1,0 +1,226 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Clinical Data API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Clinical Data API</h1>
+    <p class="lead">Access standardized clinical data including lab results, vital signs, medications, and medical conditions with FHIR-compatible APIs.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Clinical Data API provides secure access to comprehensive clinical information using standardized healthcare data formats. Enable applications to retrieve, analyze, and share clinical data while ensuring interoperability between healthcare systems.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>FHIR-compatible data structures</li>
+                <li>Comprehensive clinical data access</li>
+                <li>Secure data transmission</li>
+                <li>Data normalization across systems</li>
+                <li>Terminology service integration</li>
+                <li>Fine-grained data permissions</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/observations</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve patient observations (vital signs, lab results)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/medications</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List patient medications</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/conditions</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get patient health conditions and problems</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/allergies</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve patient allergies</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/diagnostic-reports</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get patient diagnostic reports</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/procedures</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve patient procedures</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/immunizations</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get patient immunization history</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patients/{id}/care-plans</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve patient care plans</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/terminology/code-lookup</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Look up and translate medical codes (SNOMED, LOINC, RxNorm)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X GET \
+  https://api.qnnex.health/api/v1/patients/12345/observations?category=vital-signs \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "resourceType": "Bundle",
+  "type": "searchset",
+  "total": 2,
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-12345",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8867-4",
+              "display": "Heart rate"
+            }
+          ],
+          "text": "Heart rate"
+        },
+        "subject": {
+          "reference": "Patient/12345"
+        },
+        "effectiveDateTime": "2025-04-25T10:30:00Z",
+        "valueQuantity": {
+          "value": 72,
+          "unit": "beats/minute",
+          "system": "http://unitsofmeasure.org",
+          "code": "/min"
+        }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Observation",
+        "id": "obs-12346",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/observation-category",
+                "code": "vital-signs",
+                "display": "Vital Signs"
+              }
+            ]
+          }
+        ],
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "8480-6",
+              "display": "Systolic blood pressure"
+            }
+          ],
+          "text": "Systolic blood pressure"
+        },
+        "subject": {
+          "reference": "Patient/12345"
+        },
+        "effectiveDateTime": "2025-04-25T10:30:00Z",
+        "valueQuantity": {
+          "value": 120,
+          "unit": "mmHg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mm[Hg]"
+        }
+      }
+    }
+  ]
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Health Data Capability</h5>
+                            <p class="card-text">Explore our comprehensive health data services and analytics.</p>
+                            <a href="/health-tech/capabilities/health-data" class="btn btn-outline-primary">Explore Health Data</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Health Analytics</h5>
+                            <p class="card-text">Leverage clinical data insights with advanced analytics tools.</p>
+                            <a href="/health-tech/capabilities/health-analytics" class="btn btn-outline-primary">View Health Analytics</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,1356 @@
+{% extends "layout.html" %}
+
+{% block title %}ROI Guide | White Papers | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/white-papers">White Papers</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">ROI Guide</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Qnnex ROI Guide</h1>
+            <p class="lead text-muted">Measuring the Return on Investment for Your Qnnex Implementation</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">On This Page</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#introduction" class="list-group-item list-group-item-action">Introduction</a>
+                            <a href="#key-metrics" class="list-group-item list-group-item-action">Key ROI Metrics</a>
+                            <a href="#investment-factors" class="list-group-item list-group-item-action">Investment Factors</a>
+                            <a href="#revenue-impacts" class="list-group-item list-group-item-action">Revenue Impacts</a>
+                            <a href="#cost-savings" class="list-group-item list-group-item-action">Cost Savings</a>
+                            <a href="#roi-formula" class="list-group-item list-group-item-action">ROI Formula & Calculation</a>
+                            <a href="#timeline" class="list-group-item list-group-item-action">ROI Timeline</a>
+                            <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                            <a href="#roi-calculator" class="list-group-item list-group-item-action">ROI Calculator</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Related Resources</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation/white-papers/implementation-best-practices" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="check-square" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Implementation Best Practices
+                            </a>
+                            <a href="/business-digitization/case-studies" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="briefcase" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Case Studies
+                            </a>
+                            <a href="/business-digitization/documentation/white-papers/digital-transformation" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="refresh-cw" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Digital Transformation Guide
+                            </a>
+                            <a href="/business-digitization/contact" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="message-square" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Speak to a Consultant
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-center">
+                    <a href="/downloads/white-papers/qnnex-roi-guide.pdf" class="btn btn-outline-primary">
+                        <i data-feather="download" class="me-2" style="width: 16px; height: 16px;"></i>Download PDF
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4" id="introduction">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Introduction</h2>
+                    <p>Digital transformation initiatives represent significant investments for organizations of all sizes. Measuring the return on investment (ROI) is crucial for justifying these investments and ensuring they deliver the expected business value. This guide provides a comprehensive framework for calculating and tracking the ROI of your Qnnex platform implementation.</p>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">About This Guide</h4>
+                                <p class="mb-0">This ROI guide is designed for business decision-makers, project managers, and financial analysts who need to evaluate the business impact of implementing the Qnnex platform. It provides a structured approach to measuring both tangible and intangible benefits of your digital transformation initiative.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">The Value of ROI Measurement</h3>
+                    <p>Calculating ROI for your Qnnex implementation serves several important purposes:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body text-center">
+                                    <i data-feather="check-circle" class="text-primary mb-3" style="width: 40px; height: 40px;"></i>
+                                    <h4 class="h6">Justify Investment</h4>
+                                    <p class="small text-muted mb-0">Demonstrate the financial value of the Qnnex platform to stakeholders and decision-makers</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body text-center">
+                                    <i data-feather="trending-up" class="text-primary mb-3" style="width: 40px; height: 40px;"></i>
+                                    <h4 class="h6">Track Performance</h4>
+                                    <p class="small text-muted mb-0">Measure ongoing performance against expectations and identify areas for improvement</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body text-center">
+                                    <i data-feather="map" class="text-primary mb-3" style="width: 40px; height: 40px;"></i>
+                                    <h4 class="h6">Guide Strategy</h4>
+                                    <p class="small text-muted mb-0">Inform future investment decisions and digital transformation initiatives</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <blockquote class="blockquote bg-light p-4 rounded">
+                        <p class="mb-0">"Understanding the financial impact of digital transformation isn't just about calculating costs versus revenue—it's about quantifying how technology investments create new business capabilities and competitive advantages."</p>
+                        <footer class="blockquote-footer mt-2">Dr. Sarah Chen, <cite title="Source">Digital Transformation Economics: A Practical Framework</cite></footer>
+                    </blockquote>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="key-metrics">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Key ROI Metrics</h2>
+                    <p>When measuring the ROI of your Qnnex implementation, several key metrics should be considered. These metrics can be categorized into direct financial impacts, operational efficiencies, and strategic benefits.</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Category</th>
+                                    <th>Metric</th>
+                                    <th>Description</th>
+                                    <th>Measurement Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="3" class="align-middle">Revenue Impact</td>
+                                    <td>Increased Sales</td>
+                                    <td>Additional revenue generated through expanded market reach</td>
+                                    <td>Compare sales before and after implementation, accounting for other factors</td>
+                                </tr>
+                                <tr>
+                                    <td>Market Expansion</td>
+                                    <td>Revenue from new markets or customer segments</td>
+                                    <td>Track revenue from previously untapped markets</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Retention</td>
+                                    <td>Revenue preserved by improved customer experiences</td>
+                                    <td>Measure changes in customer lifetime value and churn rates</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="4" class="align-middle">Cost Reduction</td>
+                                    <td>Operational Efficiency</td>
+                                    <td>Labor and resource savings from automated processes</td>
+                                    <td>Calculate labor hours saved × average hourly cost</td>
+                                </tr>
+                                <tr>
+                                    <td>Integration Costs</td>
+                                    <td>Reduced costs for system integration and maintenance</td>
+                                    <td>Compare integration costs before and after Qnnex</td>
+                                </tr>
+                                <tr>
+                                    <td>Infrastructure Savings</td>
+                                    <td>Reduced IT infrastructure and support costs</td>
+                                    <td>Calculate eliminated hardware, software, and support costs</td>
+                                </tr>
+                                <tr>
+                                    <td>Error Reduction</td>
+                                    <td>Cost savings from reduced errors and exceptions</td>
+                                    <td>Measure error rate reduction × average cost per error</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3" class="align-middle">Strategic Value</td>
+                                    <td>Time to Market</td>
+                                    <td>Value of faster product/service launches</td>
+                                    <td>Measure reduction in launch time × estimated value per day</td>
+                                </tr>
+                                <tr>
+                                    <td>Business Agility</td>
+                                    <td>Value of faster response to market changes</td>
+                                    <td>Assess through business case analysis of specific instances</td>
+                                </tr>
+                                <tr>
+                                    <td>Innovation Capacity</td>
+                                    <td>Increased capacity for innovation</td>
+                                    <td>Measure new initiatives enabled by the platform</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="alert-triangle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Measurement Challenges</h4>
+                                <p class="mb-0">Some benefits are more difficult to quantify than others. For strategic values like increased innovation or business agility, consider using proxy metrics or qualitative assessments supported by specific examples and business cases.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="investment-factors">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Investment Factors</h2>
+                    <p>To calculate ROI accurately, you must account for all costs associated with implementing and maintaining the Qnnex platform. The following are the key investment factors to consider:</p>
+                    
+                    <div class="accordion mb-4" id="investmentAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Implementation Costs
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#investmentAccordion">
+                                <div class="accordion-body">
+                                    <p>These are one-time costs associated with the initial setup and deployment of the Qnnex platform:</p>
+                                    <ul>
+                                        <li><strong>Platform Licensing:</strong> Initial licensing fees or subscription costs</li>
+                                        <li><strong>Professional Services:</strong> Costs for implementation services, consulting, and project management</li>
+                                        <li><strong>Integration Development:</strong> Custom development costs for integrating with existing systems</li>
+                                        <li><strong>Data Migration:</strong> Costs associated with transferring data to the new platform</li>
+                                        <li><strong>Infrastructure Setup:</strong> Any hardware or cloud infrastructure costs</li>
+                                        <li><strong>Testing and Validation:</strong> Quality assurance and user acceptance testing costs</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Operational Costs
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#investmentAccordion">
+                                <div class="accordion-body">
+                                    <p>These are ongoing costs required to operate and maintain the Qnnex platform:</p>
+                                    <ul>
+                                        <li><strong>Subscription Fees:</strong> Recurring platform subscription or licensing fees</li>
+                                        <li><strong>Infrastructure:</strong> Ongoing cloud hosting or server maintenance costs</li>
+                                        <li><strong>Support and Maintenance:</strong> Technical support, updates, and maintenance costs</li>
+                                        <li><strong>Administration:</strong> Personnel costs for platform administration and management</li>
+                                        <li><strong>Transaction Fees:</strong> Any per-transaction fees associated with platform usage</li>
+                                        <li><strong>Bandwidth and Storage:</strong> Costs that scale with platform usage</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Personnel Costs
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#investmentAccordion">
+                                <div class="accordion-body">
+                                    <p>These are costs related to the human resources required for implementation and operation:</p>
+                                    <ul>
+                                        <li><strong>Internal Project Team:</strong> Salaries and time allocation of staff assigned to the implementation</li>
+                                        <li><strong>Training:</strong> Costs for training staff on how to use and maintain the platform</li>
+                                        <li><strong>Change Management:</strong> Resources dedicated to managing organizational change</li>
+                                        <li><strong>Ongoing Skill Development:</strong> Continued education and training for platform evolution</li>
+                                        <li><strong>New Roles:</strong> New positions created to support the platform</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Opportunity Costs
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#investmentAccordion">
+                                <div class="accordion-body">
+                                    <p>These are indirect costs that represent the value of alternative investments or activities forgone:</p>
+                                    <ul>
+                                        <li><strong>Resource Allocation:</strong> Diversion of resources from other projects or initiatives</li>
+                                        <li><strong>Transition Period:</strong> Temporary productivity decreases during implementation</li>
+                                        <li><strong>Learning Curve:</strong> Reduced efficiency while staff become proficient with the new system</li>
+                                        <li><strong>Business Disruption:</strong> Any impact on operations during transition</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Investment Tracking Template</h3>
+                    <p>Use this template to track all investment costs associated with your Qnnex implementation:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Cost Category</th>
+                                    <th>Item</th>
+                                    <th>Initial Cost</th>
+                                    <th>Annual Cost</th>
+                                    <th>3-Year Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="3" class="align-middle">Implementation</td>
+                                    <td>Platform Licensing</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Professional Services</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Integration Development</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="3" class="align-middle">Operational</td>
+                                    <td>Subscription Fees</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Infrastructure</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Support and Maintenance</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Personnel</td>
+                                    <td>Internal Project Team</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Training</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" class="text-end"><strong>Total Investment</strong></td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="revenue-impacts">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Revenue Impacts</h2>
+                    <p>The Qnnex platform can drive revenue growth through multiple channels. This section outlines the primary ways in which Qnnex can positively impact your revenue streams.</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="globe" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Expanded Market Reach</h3>
+                                    </div>
+                                    <p>Qnnex enables you to connect with new markets and customer segments:</p>
+                                    <ul>
+                                        <li>Integration with multiple sales channels and marketplaces</li>
+                                        <li>Access to network effects across the Qnnex ecosystem</li>
+                                        <li>Reduced barriers to entering new geographic markets</li>
+                                        <li>Ability to serve previously inaccessible customer segments</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Track sales from new markets, channels, or customer segments that were not accessible before Qnnex implementation. Compare growth rates in new vs. existing markets.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="shopping-cart" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Increased Conversion Rates</h3>
+                                    </div>
+                                    <p>Qnnex improves the customer experience, leading to higher conversion rates:</p>
+                                    <ul>
+                                        <li>Streamlined purchasing processes</li>
+                                        <li>Personalized customer experiences</li>
+                                        <li>Improved product discoverability</li>
+                                        <li>Enhanced trust through standardized interfaces</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Compare pre- and post-implementation conversion rates at different stages of the funnel. Calculate the value of increased conversions based on average order value.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="repeat" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Customer Retention & Loyalty</h3>
+                                    </div>
+                                    <p>Qnnex helps improve customer retention through better experiences:</p>
+                                    <ul>
+                                        <li>Consistent experience across touchpoints</li>
+                                        <li>Improved service delivery and support</li>
+                                        <li>Enhanced customer engagement</li>
+                                        <li>Reduced friction in repeat purchases</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Track changes in customer retention rates, repeat purchase frequency, and customer lifetime value. Calculate the revenue impact of extended customer relationships.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="package" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">New Product Opportunities</h3>
+                                    </div>
+                                    <p>Qnnex enables the development and delivery of new products and services:</p>
+                                    <ul>
+                                        <li>Faster time-to-market for new offerings</li>
+                                        <li>Ability to bundle products and services in new ways</li>
+                                        <li>Access to complementary products across the network</li>
+                                        <li>Enhanced ability to test and iterate on new concepts</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Track revenue from new products or services enabled by the Qnnex platform. Measure reduction in time-to-market and its impact on revenue capture.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Revenue Impact Estimation</h3>
+                    <p>Use this framework to estimate the revenue impact of your Qnnex implementation:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Revenue Driver</th>
+                                    <th>Metric</th>
+                                    <th>Pre-Qnnex</th>
+                                    <th>Post-Qnnex</th>
+                                    <th>Change</th>
+                                    <th>Annual Impact</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Market Expansion</td>
+                                    <td>New Market Sales</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>New Channel Sales</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Conversion Improvement</td>
+                                    <td>Conversion Rate (%)</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Average Order Value</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Customer Retention</td>
+                                    <td>Retention Rate (%)</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer Lifetime Value</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">New Products</td>
+                                    <td>New Product Revenue</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Time-to-Market Savings</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="text-end"><strong>Total Revenue Impact</strong></td>
+                                    <td>$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="cost-savings">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Cost Savings</h2>
+                    <p>The Qnnex platform can generate significant cost savings across multiple areas of your business operations. This section outlines the key areas where cost reductions can be realized.</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="settings" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Operational Efficiency</h3>
+                                    </div>
+                                    <p>Qnnex streamlines operations through automation and standardization:</p>
+                                    <ul>
+                                        <li>Reduced manual data entry and processing</li>
+                                        <li>Automated workflow management</li>
+                                        <li>Standardized business processes</li>
+                                        <li>Decreased administrative overhead</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Calculate labor hours saved per process × average labor cost. Measure reduction in processing time and associated costs.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="link" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Integration Cost Reduction</h3>
+                                    </div>
+                                    <p>Qnnex reduces costs associated with system integration and maintenance:</p>
+                                    <ul>
+                                        <li>Decreased custom integration development</li>
+                                        <li>Reduced maintenance of point-to-point integrations</li>
+                                        <li>Simplified partner onboarding</li>
+                                        <li>Centralized integration management</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Compare pre- and post-implementation costs for development, maintenance, and management of integrations. Calculate savings from retired legacy systems.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="server" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Infrastructure Savings</h3>
+                                    </div>
+                                    <p>Qnnex enables optimization of IT infrastructure and resources:</p>
+                                    <ul>
+                                        <li>Reduced hardware and software requirements</li>
+                                        <li>Lower maintenance and support costs</li>
+                                        <li>Optimized resource utilization</li>
+                                        <li>Decreased energy consumption</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Calculate cost differences between previous infrastructure and Qnnex-enabled infrastructure. Include hardware, software, maintenance, and support cost reductions.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="alert-triangle" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Error Reduction</h3>
+                                    </div>
+                                    <p>Qnnex minimizes errors and their associated costs:</p>
+                                    <ul>
+                                        <li>Decreased data entry and processing errors</li>
+                                        <li>Reduced order fulfillment mistakes</li>
+                                        <li>Lower exception handling costs</li>
+                                        <li>Minimized compliance and regulatory issues</li>
+                                    </ul>
+                                    <div class="bg-light p-3 rounded">
+                                        <h4 class="h6">Measurement Approach:</h4>
+                                        <p class="small mb-0">Compare error rates before and after implementation × average cost per error. Include direct costs (corrections) and indirect costs (customer satisfaction impact).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Cost Savings Estimation</h3>
+                    <p>Use this framework to estimate the cost savings from your Qnnex implementation:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Cost Category</th>
+                                    <th>Metric</th>
+                                    <th>Pre-Qnnex</th>
+                                    <th>Post-Qnnex</th>
+                                    <th>Change</th>
+                                    <th>Annual Savings</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Operational Efficiency</td>
+                                    <td>Process Labor Hours</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Administrative Overhead</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Integration</td>
+                                    <td>Integration Development</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Integration Maintenance</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Infrastructure</td>
+                                    <td>Hardware/Software Costs</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>IT Support Costs</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td rowspan="2" class="align-middle">Error Reduction</td>
+                                    <td>Error Rate (%)</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>%</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td>Exception Handling Costs</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                    <td>$</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="text-end"><strong>Total Cost Savings</strong></td>
+                                    <td>$</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rest of content including ROI formula, timeline, case studies and calculator -->
+            <div class="card border-0 shadow-sm mb-4" id="roi-formula">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">ROI Formula & Calculation</h2>
+                    <p>Return on Investment (ROI) provides a standardized way to measure the financial benefits of your Qnnex implementation relative to its costs. This section explains how to calculate ROI for your project.</p>
+                    
+                    <div class="bg-light p-4 rounded text-center mb-4">
+                        <h3 class="h5 mb-3">ROI Formula</h3>
+                        <div class="d-inline-block border border-2 border-primary rounded px-5 py-3">
+                            <strong class="h4">ROI (%) = ((Total Benefits - Total Costs) / Total Costs) × 100</strong>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Components of the ROI Calculation</h3>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Description</th>
+                                    <th>Calculation Method</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Total Benefits</td>
+                                    <td>The sum of all financial gains resulting from the Qnnex implementation</td>
+                                    <td>Revenue Increases + Cost Savings + Productivity Gains</td>
+                                </tr>
+                                <tr>
+                                    <td>Total Costs</td>
+                                    <td>The sum of all expenses related to implementing and maintaining Qnnex</td>
+                                    <td>Implementation Costs + Operational Costs + Personnel Costs</td>
+                                </tr>
+                                <tr>
+                                    <td>Net Benefit</td>
+                                    <td>The overall financial impact of the Qnnex implementation</td>
+                                    <td>Total Benefits - Total Costs</td>
+                                </tr>
+                                <tr>
+                                    <td>ROI Percentage</td>
+                                    <td>The return relative to the investment, expressed as a percentage</td>
+                                    <td>(Net Benefit / Total Costs) × 100</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Sample ROI Calculation</h3>
+                    <p>Here's an example of how to calculate ROI for a Qnnex implementation:</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Year 1</th>
+                                    <th>Year 2</th>
+                                    <th>Year 3</th>
+                                    <th>3-Year Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="table-secondary"><strong>Benefits</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Revenue Increases</td>
+                                    <td>$250,000</td>
+                                    <td>$400,000</td>
+                                    <td>$500,000</td>
+                                    <td>$1,150,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Cost Savings</td>
+                                    <td>$150,000</td>
+                                    <td>$200,000</td>
+                                    <td>$220,000</td>
+                                    <td>$570,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Benefits</strong></td>
+                                    <td>$400,000</td>
+                                    <td>$600,000</td>
+                                    <td>$720,000</td>
+                                    <td>$1,720,000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="table-secondary"><strong>Costs</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Implementation Costs</td>
+                                    <td>$400,000</td>
+                                    <td>$0</td>
+                                    <td>$0</td>
+                                    <td>$400,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Operational Costs</td>
+                                    <td>$80,000</td>
+                                    <td>$100,000</td>
+                                    <td>$100,000</td>
+                                    <td>$280,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Personnel Costs</td>
+                                    <td>$120,000</td>
+                                    <td>$80,000</td>
+                                    <td>$80,000</td>
+                                    <td>$280,000</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total Costs</strong></td>
+                                    <td>$600,000</td>
+                                    <td>$180,000</td>
+                                    <td>$180,000</td>
+                                    <td>$960,000</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="5" class="table-secondary"><strong>ROI Calculation</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Net Benefit</td>
+                                    <td>-$200,000</td>
+                                    <td>$420,000</td>
+                                    <td>$540,000</td>
+                                    <td>$760,000</td>
+                                </tr>
+                                <tr>
+                                    <td>Cumulative Net Benefit</td>
+                                    <td>-$200,000</td>
+                                    <td>$220,000</td>
+                                    <td>$760,000</td>
+                                    <td>$760,000</td>
+                                </tr>
+                                <tr>
+                                    <td>ROI</td>
+                                    <td>-33.3%</td>
+                                    <td>233.3%</td>
+                                    <td>300.0%</td>
+                                    <td>79.2%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="alert alert-success">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="check-circle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Three-Year ROI</h4>
+                                <p class="mb-0">In this example, the three-year ROI is 79.2%, indicating that for every dollar invested in the Qnnex implementation, the organization received the original investment plus an additional $0.79 in benefits. The breakeven point occurs during Year 2, when the cumulative net benefit becomes positive.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="timeline">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">ROI Timeline</h2>
+                    <p>Understanding the timing of costs and benefits is crucial for accurate ROI analysis. This section outlines a typical timeline for realizing returns from a Qnnex implementation.</p>
+                    
+                    <div class="timeline position-relative pb-4 mb-4">
+                        <div class="timeline-item">
+                            <div class="timeline-point bg-primary"></div>
+                            <div class="timeline-content">
+                                <h3 class="h5">Implementation Phase (0-6 months)</h3>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h4 class="h6">Costs:</h4>
+                                        <ul class="small mb-3">
+                                            <li>Platform licensing and setup</li>
+                                            <li>Integration development</li>
+                                            <li>Professional services</li>
+                                            <li>Training and change management</li>
+                                        </ul>
+                                        <h4 class="h6">Benefits:</h4>
+                                        <ul class="small mb-0">
+                                            <li>Minimal immediate returns</li>
+                                            <li>Early efficiency gains in pilot areas</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-point bg-primary"></div>
+                            <div class="timeline-content">
+                                <h3 class="h5">Early Adoption (6-12 months)</h3>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h4 class="h6">Costs:</h4>
+                                        <ul class="small mb-3">
+                                            <li>Ongoing platform subscription</li>
+                                            <li>Integration refinements</li>
+                                            <li>Additional training and support</li>
+                                        </ul>
+                                        <h4 class="h6">Benefits:</h4>
+                                        <ul class="small mb-0">
+                                            <li>Initial operational efficiencies</li>
+                                            <li>Early cost savings from simplified processes</li>
+                                            <li>Beginning of market expansion benefits</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-point bg-primary"></div>
+                            <div class="timeline-content">
+                                <h3 class="h5">Growth Phase (12-24 months)</h3>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h4 class="h6">Costs:</h4>
+                                        <ul class="small mb-3">
+                                            <li>Platform subscription</li>
+                                            <li>Scaling resources</li>
+                                            <li>Additional capabilities and extensions</li>
+                                        </ul>
+                                        <h4 class="h6">Benefits:</h4>
+                                        <ul class="small mb-0">
+                                            <li>Significant operational cost reductions</li>
+                                            <li>Substantial revenue growth from new channels</li>
+                                            <li>Improved customer retention and satisfaction</li>
+                                            <li>Enhanced ability to launch new products</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-point bg-primary"></div>
+                            <div class="timeline-content">
+                                <h3 class="h5">Optimization Phase (24-36 months)</h3>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <h4 class="h6">Costs:</h4>
+                                        <ul class="small mb-3">
+                                            <li>Platform subscription</li>
+                                            <li>Continuous improvement initiatives</li>
+                                            <li>Advanced capabilities and analytics</li>
+                                        </ul>
+                                        <h4 class="h6">Benefits:</h4>
+                                        <ul class="small mb-0">
+                                            <li>Maximum operational efficiency</li>
+                                            <li>Full realization of market expansion</li>
+                                            <li>Strategic value from improved agility</li>
+                                            <li>Innovation benefits from platform capabilities</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-5 mb-3">Breakeven Analysis</h3>
+                    <p>A breakeven analysis identifies when the cumulative benefits of your Qnnex implementation equal or exceed the cumulative costs. This is a critical milestone in your ROI timeline.</p>
+                    
+                    <div class="bg-light p-4 rounded mb-4">
+                        <h4 class="h6 mb-3">Typical Breakeven Timeline:</h4>
+                        <ul class="mb-3">
+                            <li><strong>Small implementations:</strong> 9-15 months</li>
+                            <li><strong>Medium implementations:</strong> 12-18 months</li>
+                            <li><strong>Enterprise implementations:</strong> 18-24 months</li>
+                        </ul>
+                        <p class="small mb-0"><strong>Note:</strong> Actual breakeven timing depends on implementation complexity, scope, and how effectively the platform is leveraged for business value.</p>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="alert-triangle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Key Considerations</h4>
+                                <p class="mb-0">When analyzing your ROI timeline, account for these factors that can impact the timing of returns:</p>
+                                <ul class="mb-0">
+                                    <li>Implementation approach (phased vs. all-at-once)</li>
+                                    <li>Organizational readiness and change management effectiveness</li>
+                                    <li>Integration complexity with existing systems</li>
+                                    <li>Market and competitive factors affecting revenue growth</li>
+                                    <li>Seasonal business variations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="case-studies">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Case Studies</h2>
+                    <p>The following case studies illustrate how organizations across different industries have achieved significant ROI from their Qnnex implementations.</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="h5 mb-0">Retail: Global Fashion Retailer</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="badge bg-success">3-Year ROI: 215%</span>
+                                        <span class="badge bg-info">Breakeven: 14 months</span>
+                                    </div>
+                                    <h4 class="h6 mb-3">Implementation Scope:</h4>
+                                    <ul class="small mb-3">
+                                        <li>E-commerce integration across 12 markets</li>
+                                        <li>Inventory and supply chain optimization</li>
+                                        <li>Omnichannel customer experience</li>
+                                    </ul>
+                                    <h4 class="h6 mb-3">Key Results:</h4>
+                                    <ul class="small mb-3">
+                                        <li>24% increase in online sales</li>
+                                        <li>32% reduction in integration maintenance costs</li>
+                                        <li>18% improvement in inventory turnover</li>
+                                        <li>45% faster time-to-market for new products</li>
+                                    </ul>
+                                    <a href="/business-digitization/case-studies/retail-fashion" class="btn btn-sm btn-outline-primary mt-2">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="h5 mb-0">Manufacturing: Industrial Equipment</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="badge bg-success">3-Year ROI: 178%</span>
+                                        <span class="badge bg-info">Breakeven: 16 months</span>
+                                    </div>
+                                    <h4 class="h6 mb-3">Implementation Scope:</h4>
+                                    <ul class="small mb-3">
+                                        <li>Supply chain integration with 75+ suppliers</li>
+                                        <li>Dealer and distributor network connectivity</li>
+                                        <li>Parts and service management</li>
+                                    </ul>
+                                    <h4 class="h6 mb-3">Key Results:</h4>
+                                    <ul class="small mb-3">
+                                        <li>36% reduction in order processing time</li>
+                                        <li>22% decrease in inventory carrying costs</li>
+                                        <li>17% improvement in supplier on-time delivery</li>
+                                        <li>28% increase in aftermarket parts sales</li>
+                                    </ul>
+                                    <a href="/business-digitization/case-studies/manufacturing-equipment" class="btn btn-sm btn-outline-primary mt-2">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="h5 mb-0">Healthcare: Medical Supplies Distributor</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="badge bg-success">3-Year ROI: 145%</span>
+                                        <span class="badge bg-info">Breakeven: 19 months</span>
+                                    </div>
+                                    <h4 class="h6 mb-3">Implementation Scope:</h4>
+                                    <ul class="small mb-3">
+                                        <li>Hospital and clinic ordering integration</li>
+                                        <li>Manufacturer supply chain connectivity</li>
+                                        <li>Regulatory compliance management</li>
+                                    </ul>
+                                    <h4 class="h6 mb-3">Key Results:</h4>
+                                    <ul class="small mb-3">
+                                        <li>42% reduction in order processing errors</li>
+                                        <li>26% decrease in fulfillment cycle time</li>
+                                        <li>19% improvement in inventory accuracy</li>
+                                        <li>31% reduction in compliance reporting effort</li>
+                                    </ul>
+                                    <a href="/business-digitization/case-studies/healthcare-distribution" class="btn btn-sm btn-outline-primary mt-2">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="h5 mb-0">Financial Services: Regional Bank</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between mb-3">
+                                        <span class="badge bg-success">3-Year ROI: 192%</span>
+                                        <span class="badge bg-info">Breakeven: 15 months</span>
+                                    </div>
+                                    <h4 class="h6 mb-3">Implementation Scope:</h4>
+                                    <ul class="small mb-3">
+                                        <li>Digital banking services integration</li>
+                                        <li>Partner financial product offerings</li>
+                                        <li>Customer onboarding and service automation</li>
+                                    </ul>
+                                    <h4 class="h6 mb-3">Key Results:</h4>
+                                    <ul class="small mb-3">
+                                        <li>38% increase in digital service adoption</li>
+                                        <li>27% reduction in customer onboarding time</li>
+                                        <li>31% improvement in cross-selling effectiveness</li>
+                                        <li>22% decrease in service delivery costs</li>
+                                    </ul>
+                                    <a href="/business-digitization/case-studies/financial-banking" class="btn btn-sm btn-outline-primary mt-2">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="/business-digitization/case-studies" class="btn btn-outline-primary">
+                            <i data-feather="briefcase" class="me-2" style="width: 16px; height: 16px;"></i>View All Case Studies
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="roi-calculator">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">ROI Calculator</h2>
+                    <p>Use our interactive ROI calculator to estimate the potential return on investment for your Qnnex implementation.</p>
+                    
+                    <div class="bg-light p-4 rounded mb-4 text-center">
+                        <h3 class="h5 mb-3">Interactive ROI Tool</h3>
+                        <p>Our comprehensive ROI calculator allows you to input your specific business parameters and receive a detailed analysis of your potential returns.</p>
+                        <a href="/business-digitization/roi-calculator" class="btn btn-primary">
+                            <i data-feather="calculator" class="me-2" style="width: 16px; height: 16px;"></i>Access ROI Calculator
+                        </a>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Quick ROI Estimator</h3>
+                    <p>For a quick estimate of your potential ROI, provide the following information:</p>
+                    
+                    <form class="mb-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <h4 class="h6 mb-3">Business Information</h4>
+                                <div class="mb-3">
+                                    <label for="industry" class="form-label">Industry</label>
+                                    <select class="form-select" id="industry">
+                                        <option selected>Select your industry</option>
+                                        <option value="retail">Retail</option>
+                                        <option value="manufacturing">Manufacturing</option>
+                                        <option value="healthcare">Healthcare</option>
+                                        <option value="financial">Financial Services</option>
+                                        <option value="logistics">Logistics & Transportation</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="companySize" class="form-label">Company Size</label>
+                                    <select class="form-select" id="companySize">
+                                        <option selected>Select company size</option>
+                                        <option value="small">Small (< 50 employees)</option>
+                                        <option value="medium">Medium (50-500 employees)</option>
+                                        <option value="large">Large (501-5,000 employees)</option>
+                                        <option value="enterprise">Enterprise (5,000+ employees)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="annualRevenue" class="form-label">Annual Revenue (USD)</label>
+                                    <select class="form-select" id="annualRevenue">
+                                        <option selected>Select annual revenue</option>
+                                        <option value="upto1m">< $1 million</option>
+                                        <option value="1mto10m">$1 million - $10 million</option>
+                                        <option value="10mto100m">$10 million - $100 million</option>
+                                        <option value="100mto1b">$100 million - $1 billion</option>
+                                        <option value="over1b">$1 billion+</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h4 class="h6 mb-3">Implementation Scope</h4>
+                                <div class="mb-3">
+                                    <label for="impScope" class="form-label">Implementation Scope</label>
+                                    <select class="form-select" id="impScope">
+                                        <option selected>Select implementation scope</option>
+                                        <option value="basic">Basic (Single domain/capability)</option>
+                                        <option value="standard">Standard (Multiple domains/capabilities)</option>
+                                        <option value="comprehensive">Comprehensive (Enterprise-wide)</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="primaryGoal" class="form-label">Primary Goal</label>
+                                    <select class="form-select" id="primaryGoal">
+                                        <option selected>Select primary goal</option>
+                                        <option value="efficiency">Operational Efficiency</option>
+                                        <option value="growth">Revenue Growth</option>
+                                        <option value="experience">Customer Experience</option>
+                                        <option value="innovation">Innovation & Agility</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="timeline" class="form-label">Implementation Timeline</label>
+                                    <select class="form-select" id="timeline">
+                                        <option selected>Select timeline</option>
+                                        <option value="quick">Quick (< 3 months)</option>
+                                        <option value="standard">Standard (3-6 months)</option>
+                                        <option value="phased">Phased (6-12 months)</option>
+                                        <option value="enterprise">Enterprise (12+ months)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 text-center">
+                                <button type="button" class="btn btn-primary px-4">Calculate Estimate</button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Need a Detailed ROI Analysis?</h4>
+                                <p class="mb-0">For a comprehensive ROI analysis tailored to your specific business needs, <a href="/business-digitization/contact">contact our team</a> to schedule a consultation with a Qnnex ROI specialist.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h2 class="h3 mb-3">Ready to Calculate Your Qnnex ROI?</h2>
+                    <p class="mb-4">Contact our team for a personalized ROI analysis and discover how Qnnex can transform your business.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="/business-digitization/contact" class="btn btn-primary">Contact Us</a>
+                        <a href="/business-digitization/schedule-consultation" class="btn btn-outline-primary">Schedule Consultation</a>
+                        <a href="/downloads/white-papers/qnnex-roi-guide.pdf" class="btn btn-outline-secondary">Download ROI Guide</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add custom styles for the timeline
+        const style = document.createElement('style');
+        style.textContent = `
+            .timeline {
+                position: relative;
+                padding-left: 30px;
+            }
+            .timeline::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 15px;
+                height: 100%;
+                width: 2px;
+                background-color: #dee2e6;
+            }
+            .timeline-item {
+                position: relative;
+                margin-bottom: 30px;
+            }
+            .timeline-item:last-child {
+                margin-bottom: 0;
+            }
+            .timeline-point {
+                position: absolute;
+                left: -30px;
+                top: 0;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                z-index: 1;
+            }
+            .timeline-content {
+                padding-bottom: 10px;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

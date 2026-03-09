@@ -1,0 +1,130 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Code Downloads</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">Download sample code, SDKs, and reference implementations for Qnnex Platform.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Downloads</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Agriverse Python SDK</h5>
+                                    <p class="card-text">Python SDK for integrating with Agriverse CaaS capabilities, including satellite imagery analysis, agricultural AI models, and weather intelligence.</p>
+                                    <div class="badge bg-info text-white mb-2">Latest: v2.3.0</div>
+                                    <ul class="list-unstyled mb-3">
+                                        <li><i data-feather="check" class="text-success me-2"></i> NDVI/EVI calculation</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Field boundary detection</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Crop health monitoring</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Weather forecasting</li>
+                                    </ul>
+                                    <a href="/download/code/agriverse-python-sdk.zip" class="btn btn-primary">
+                                        <i data-feather="download" class="me-1"></i> Download Python SDK
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Agriverse JavaScript SDK</h5>
+                                    <p class="card-text">JavaScript SDK for web and Node.js applications integrating with Agriverse CaaS capabilities, with support for browsers and server-side applications.</p>
+                                    <div class="badge bg-info text-white mb-2">Latest: v2.2.0</div>
+                                    <ul class="list-unstyled mb-3">
+                                        <li><i data-feather="check" class="text-success me-2"></i> Interactive maps</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Field visualization</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Data dashboards</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Weather widgets</li>
+                                    </ul>
+                                    <a href="/download/code/agriverse-javascript-sdk.zip" class="btn btn-primary">
+                                        <i data-feather="download" class="me-1"></i> Download JavaScript SDK
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Complete SDK Package</h5>
+                                    <p class="card-text">Comprehensive package containing all Agriverse CaaS SDKs, including Python, JavaScript, Java, and C# implementations, along with sample applications and documentation.</p>
+                                    <div class="badge bg-info text-white mb-2">Latest: v2.3.0</div>
+                                    <ul class="list-unstyled mb-3">
+                                        <li><i data-feather="check" class="text-success me-2"></i> All language SDKs</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Sample applications</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Complete documentation</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Integration examples</li>
+                                    </ul>
+                                    <a href="/download/code/agriverse_caas_sdks_complete.zip" class="btn btn-primary">
+                                        <i data-feather="download" class="me-1"></i> Download Complete Package
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Qnnex Reference Implementation</h5>
+                                    <p class="card-text">Reference implementation of the Qnnex Platform, including QAP, QPP, and Registry components, with examples for each integration domain.</p>
+                                    <div class="badge bg-info text-white mb-2">Latest: v3.1.0</div>
+                                    <ul class="list-unstyled mb-3">
+                                        <li><i data-feather="check" class="text-success me-2"></i> QAP implementation</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> QPP implementation</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Registry implementation</li>
+                                        <li><i data-feather="check" class="text-success me-2"></i> Domain integrations</li>
+                                    </ul>
+                                    <a href="#" class="btn btn-secondary disabled">
+                                        <i data-feather="download" class="me-1"></i> Coming Soon
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Other Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <a href="/download/docs" class="btn btn-outline-primary w-100">
+                                <i data-feather="file-text" class="me-2"></i> Documentation
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/download/presentation" class="btn btn-outline-primary w-100">
+                                <i data-feather="monitor" class="me-2"></i> Presentations
+                            </a>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <a href="/download/qnnex-pdf" class="btn btn-outline-primary w-100">
+                                <i data-feather="book" class="me-2"></i> Qnnex PDF Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

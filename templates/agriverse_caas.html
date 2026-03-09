@@ -1,0 +1,555 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card text-white bg-dark">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-7">
+                            <h1 class="display-4 mb-4">Agriverse Capability as a Service</h1>
+                            <p class="lead mb-4">Leverage advanced agricultural technology through standardized APIs without building complex infrastructure</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="/agriverse-caas/capabilities" class="btn btn-primary">Explore Capabilities</a>
+                                <a href="/agriverse-caas/documentation" class="btn btn-outline-light">View Documentation</a>
+                            </div>
+                        </div>
+                        <div class="col-lg-5 text-center d-none d-lg-block">
+                            <img src="/static/images/agriverse-caas-hero.svg" alt="Agriverse CaaS" class="img-fluid" style="max-height: 250px;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Benefits Section -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">Key Benefits</h2>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i data-feather="zap" style="width: 48px; height: 48px; color: #2ecc71;"></i>
+                    </div>
+                    <h5 class="card-title">Rapid Integration</h5>
+                    <p class="card-text">Integrate agricultural capabilities into your applications in days, not months</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i data-feather="sliders" style="width: 48px; height: 48px; color: #3498db;"></i>
+                    </div>
+                    <h5 class="card-title">Scalable Architecture</h5>
+                    <p class="card-text">Scale from prototype to production with infrastructure that grows with your needs</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i data-feather="dollar-sign" style="width: 48px; height: 48px; color: #9b59b6;"></i>
+                    </div>
+                    <h5 class="card-title">Cost Efficiency</h5>
+                    <p class="card-text">Pay only for what you use with no infrastructure costs or long-term commitments</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3 mb-4">
+            <div class="card h-100">
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        <i data-feather="shield" style="width: 48px; height: 48px; color: #e74c3c;"></i>
+                    </div>
+                    <h5 class="card-title">Enterprise Security</h5>
+                    <p class="card-text">Bank-grade security with data encryption, compliance, and granular access controls</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Capabilities Overview -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">Agricultural Capabilities</h2>
+            <p class="lead">Access advanced agricultural technology through standardized APIs</p>
+        </div>
+        
+        <!-- Satellite Imagery Analysis -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="eye" class="me-3" style="width: 32px; height: 32px; color: #3498db;"></i>
+                        <h4 class="card-title mb-0">Satellite Imagery Analysis</h4>
+                    </div>
+                    <p class="card-text">Process and analyze agricultural fields using multi-spectral satellite imagery for crop health monitoring, boundary detection, and zone management.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">NDVI</span>
+                        <span class="badge bg-success me-1">EVI</span>
+                        <span class="badge bg-success me-1">Crop Health</span>
+                        <span class="badge bg-success me-1">Zone Management</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=satellite_imagery" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Agricultural AI -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="cpu" class="me-3" style="width: 32px; height: 32px; color: #9b59b6;"></i>
+                        <h4 class="card-title mb-0">Agricultural AI</h4>
+                    </div>
+                    <p class="card-text">Leverage machine learning models specialized for agricultural applications, including crop disease detection, yield prediction, and classification.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Disease Detection</span>
+                        <span class="badge bg-success me-1">Yield Prediction</span>
+                        <span class="badge bg-success me-1">Crop Classification</span>
+                        <span class="badge bg-success me-1">Weed Detection</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=agricultural_ai" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Weather Intelligence -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="cloud" class="me-3" style="width: 32px; height: 32px; color: #2ecc71;"></i>
+                        <h4 class="card-title mb-0">Weather Intelligence</h4>
+                    </div>
+                    <p class="card-text">Access hyperlocal agricultural weather forecasting and analysis, including field-specific forecasts, growing degree days, and frost risk assessment.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Forecasting</span>
+                        <span class="badge bg-success me-1">Growing Degree Days</span>
+                        <span class="badge bg-success me-1">Frost Risk</span>
+                        <span class="badge bg-success me-1">Drought Monitoring</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=weather_intelligence" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Geospatial Services -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="map" class="me-3" style="width: 32px; height: 32px; color: #e74c3c;"></i>
+                        <h4 class="card-title mb-0">Geospatial Services</h4>
+                    </div>
+                    <p class="card-text">Process and visualize location-based agricultural data, including field mapping, soil property analysis, and zone delineation for variable rate applications.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Field Mapping</span>
+                        <span class="badge bg-success me-1">Soil Analysis</span>
+                        <span class="badge bg-success me-1">Elevation Modeling</span>
+                        <span class="badge bg-success me-1">Drainage Analysis</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=geospatial_services" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Business Solutions -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">Business Solutions</h2>
+            <p class="lead">Complete business capabilities for the agricultural sector</p>
+        </div>
+        
+        <!-- E-commerce Solutions -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="shopping-cart" class="me-3" style="width: 32px; height: 32px; color: #3498db;"></i>
+                        <h4 class="card-title mb-0">E-commerce Solutions</h4>
+                    </div>
+                    <p class="card-text">Complete digital marketplace platform for agricultural products with multi-channel selling, inventory management, and payment processing.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Digital Marketplace</span>
+                        <span class="badge bg-success me-1">Multi-channel</span>
+                        <span class="badge bg-success me-1">Inventory Management</span>
+                        <span class="badge bg-success me-1">Payment Processing</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=ecommerce" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CRM & Customer Management -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="users" class="me-3" style="width: 32px; height: 32px; color: #9b59b6;"></i>
+                        <h4 class="card-title mb-0">CRM & Customer Management</h4>
+                    </div>
+                    <p class="card-text">Comprehensive customer relationship management tools specialized for agricultural businesses to improve customer acquisition and retention.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Customer Tracking</span>
+                        <span class="badge bg-success me-1">Sales Pipeline</span>
+                        <span class="badge bg-success me-1">Marketing Integration</span>
+                        <span class="badge bg-success me-1">Account Verification</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=crm" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Business Intelligence -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="bar-chart-2" class="me-3" style="width: 32px; height: 32px; color: #2ecc71;"></i>
+                        <h4 class="card-title mb-0">Business Intelligence</h4>
+                    </div>
+                    <p class="card-text">Advanced analytics and data visualization tools for agricultural business metrics, market trends, and financial performance.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Data Visualization</span>
+                        <span class="badge bg-success me-1">Market Analysis</span>
+                        <span class="badge bg-success me-1">Financial Metrics</span>
+                        <span class="badge bg-success me-1">Performance Tracking</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=business_intelligence" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Cybersecurity -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <div class="d-flex align-items-center mb-3">
+                        <i data-feather="shield" class="me-3" style="width: 32px; height: 32px; color: #e74c3c;"></i>
+                        <h4 class="card-title mb-0">Cybersecurity</h4>
+                    </div>
+                    <p class="card-text">Comprehensive security solutions for agricultural business data protection, compliance, and threat prevention.</p>
+                    <div class="mt-3">
+                        <span class="badge bg-success me-1">Data Protection</span>
+                        <span class="badge bg-success me-1">Compliance</span>
+                        <span class="badge bg-success me-1">Threat Detection</span>
+                        <span class="badge bg-success me-1">Identity Verification</span>
+                    </div>
+                    <div class="d-grid gap-2 mt-3">
+                        <a href="/agriverse-caas/capabilities?category=cybersecurity" class="btn btn-outline-primary btn-sm">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Testimonials -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">What Our Customers Say</h2>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-light">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;"></i>
+                    </div>
+                    <p class="card-text fst-italic">"Agriverse CaaS allowed us to add advanced satellite imagery analysis to our farm management app in just two weeks. Our customers love the insights they're getting!"</p>
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <span class="text-white fw-bold">JD</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-0">John Deere</h6>
+                            <small class="text-muted">CTO, FarmTech Solutions</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-light">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;"></i>
+                    </div>
+                    <p class="card-text fst-italic">"The Agricultural AI capabilities have transformed our crop monitoring. We're detecting diseases days earlier than before, saving our customers thousands in potential crop losses."</p>
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <span class="text-white fw-bold">SM</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-0">Sarah Miller</h6>
+                            <small class="text-muted">Product Lead, AgriGuard</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 bg-light">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star" style="width: 16px; height: 16px; color: #f1c40f;" class="me-1"></i>
+                        <i data-feather="star-half" style="width: 16px; height: 16px; color: #f1c40f;"></i>
+                    </div>
+                    <p class="card-text fst-italic">"The pay-per-use model made it possible for our startup to offer premium features without major upfront investments. Agriverse CaaS has been a game-changer for us."</p>
+                    <div class="d-flex align-items-center">
+                        <div class="flex-shrink-0">
+                            <div class="avatar bg-info rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                                <span class="text-white fw-bold">RJ</span>
+                            </div>
+                        </div>
+                        <div class="flex-grow-1 ms-3">
+                            <h6 class="mb-0">Robert Jackson</h6>
+                            <small class="text-muted">CEO, FieldView Innovations</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Integration Options -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">Integration Options</h2>
+            <p class="lead">Multiple ways to integrate with Agriverse CaaS</p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">REST API</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Direct integration with our RESTful APIs for maximum flexibility and control.</p>
+                    <div class="card bg-dark text-white mb-3">
+                        <div class="card-body">
+                            <pre class="mb-0"><code>POST /v1/satellite-analysis
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "field_id": "12345",
+  "indices": ["NDVI", "EVI"]
+}</code></pre>
+                        </div>
+                    </div>
+                    <p class="card-text">Comprehensive API documentation with examples for all endpoints.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/agriverse-caas/documentation" class="btn btn-outline-primary btn-sm d-block">API Documentation</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">SDK Libraries</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Language-specific SDKs for simplified integration into your applications.</p>
+                    <div class="card bg-dark text-white mb-3">
+                        <div class="card-body">
+                            <pre class="mb-0"><code># Python SDK
+from agriverse import AgriverseClient
+
+client = AgriverseClient(api_key='YOUR_KEY')
+result = client.satellite.analyze_field(
+    field_id="12345",
+    indices=["NDVI", "EVI"]
+)</code></pre>
+                        </div>
+                    </div>
+                    <p class="card-text">Available for Python, JavaScript, Java, and .NET platforms.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/agriverse-caas/documentation" class="btn btn-outline-primary btn-sm d-block">SDK Guides</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Qnnex Network</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Discover and consume capabilities through the Qnnex network protocol.</p>
+                    <div class="card bg-dark text-white mb-3">
+                        <div class="card-body">
+                            <pre class="mb-0"><code>// Qnnex Protocol
+const capabilities = await qnnexClient.search({
+  domain: "agriculture",
+  category: "satellite_imagery"
+});
+
+const result = await qnnexClient.execute(
+  capabilities[0].id,
+  { field_id: "12345" }
+);</code></pre>
+                        </div>
+                    </div>
+                    <p class="card-text">Seamless integration with the broader Qnnex ecosystem.</p>
+                </div>
+                <div class="card-footer">
+                    <a href="/agriverse-qnnex-integration" class="btn btn-outline-primary btn-sm d-block">Qnnex Integration</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pricing Overview -->
+    <div class="row mb-5">
+        <div class="col-md-12 mb-4">
+            <h2 class="border-bottom pb-2">Flexible Pricing</h2>
+            <p class="lead">Choose the pricing model that works for you</p>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Pay-Per-Use</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="display-6">$0.05</span>
+                        <small class="text-muted">/ API call</small>
+                    </div>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">No minimum commitment</li>
+                        <li class="list-group-item">Volume discounts available</li>
+                        <li class="list-group-item">Pay only for what you use</li>
+                        <li class="list-group-item">Monthly billing</li>
+                        <li class="list-group-item">All capabilities available</li>
+                    </ul>
+                    <div class="d-grid">
+                        <a href="/signup" class="btn btn-primary">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Subscription</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="display-6">$299</span>
+                        <small class="text-muted">/ month</small>
+                    </div>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">10,000 API calls included</li>
+                        <li class="list-group-item">$0.03 per additional call</li>
+                        <li class="list-group-item">Predictable monthly cost</li>
+                        <li class="list-group-item">Priority support</li>
+                        <li class="list-group-item">All capabilities available</li>
+                    </ul>
+                    <div class="d-grid">
+                        <a href="/signup" class="btn btn-success">Subscribe Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Enterprise</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="display-6">Custom</span>
+                        <small class="text-muted">pricing</small>
+                    </div>
+                    <ul class="list-group list-group-flush mb-4">
+                        <li class="list-group-item">Volume-based pricing</li>
+                        <li class="list-group-item">Annual contracts available</li>
+                        <li class="list-group-item">Dedicated support manager</li>
+                        <li class="list-group-item">Custom SLAs available</li>
+                        <li class="list-group-item">Private capability development</li>
+                    </ul>
+                    <div class="d-grid">
+                        <a href="/contact" class="btn btn-info">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Getting Started CTA -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-dark text-white">
+                <div class="card-body p-5 text-center">
+                    <h2 class="mb-3">Ready to Get Started?</h2>
+                    <p class="lead mb-4">Create your account today and start exploring Agriverse CaaS capabilities.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="/signup" class="btn btn-primary btn-lg">Create Free Account</a>
+                        <a href="/contact" class="btn btn-outline-light btn-lg">Talk to Sales</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

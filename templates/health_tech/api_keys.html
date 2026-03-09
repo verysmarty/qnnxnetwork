@@ -1,0 +1,189 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech API Keys{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="display-5 mb-4">Health Tech API Keys</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Manage API Keys</h5>
+                    <p class="card-text">Create and manage API keys for accessing Health Tech CaaS capabilities. API keys are used to authenticate requests to the Health Tech CaaS API.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Your API Keys</h5>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createApiKeyModal">Create New API Key</button>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Key Name</th>
+                                    <th>Created</th>
+                                    <th>Last Used</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Primary API Key</td>
+                                    <td>2025-01-15</td>
+                                    <td>2025-04-26 17:23:45</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-danger">Revoke</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Development Key</td>
+                                    <td>2025-02-03</td>
+                                    <td>2025-04-25 09:12:33</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-danger">Revoke</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Testing Environment</td>
+                                    <td>2025-03-12</td>
+                                    <td>2025-04-10 14:45:22</td>
+                                    <td><span class="badge bg-warning text-dark">Expiring Soon</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                        <button class="btn btn-sm btn-outline-primary">Renew</button>
+                                        <button class="btn btn-sm btn-outline-danger">Revoke</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Legacy API Key</td>
+                                    <td>2024-11-05</td>
+                                    <td>2025-03-15 10:22:18</td>
+                                    <td><span class="badge bg-danger">Revoked</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-secondary">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">API Key Usage</h5>
+                </div>
+                <div class="card-body">
+                    <p>Total API calls (last 30 days): <strong>3,278</strong></p>
+                    <p>Average calls per day: <strong>109</strong></p>
+                    <p>Peak usage time: <strong>09:00 - 12:00 UTC</strong></p>
+                    <div class="text-center mt-4">
+                        <img src="https://via.placeholder.com/450x250?text=API+Usage+Graph" alt="API Usage Graph" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">API Key Security</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Best Practices</h6>
+                    <ul>
+                        <li>Never share your API keys with unauthorized users</li>
+                        <li>Store your API keys securely - never store them in code repositories</li>
+                        <li>Rotate your keys periodically (recommended: every 90 days)</li>
+                        <li>Use different API keys for different environments (development, testing, production)</li>
+                        <li>Set appropriate rate limits and permissions for each key</li>
+                    </ul>
+                    <h6 class="mt-4">Security Features</h6>
+                    <p>All API keys are encrypted at rest and transmitted securely. API access is logged and monitored for suspicious activity.</p>
+                    <div class="alert alert-info mt-3">
+                        <i class="bi bi-info-circle me-2"></i>
+                        Need help with API key management? Contact our <a href="/health-tech/support">support team</a>.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create API Key Modal -->
+<div class="modal fade" id="createApiKeyModal" tabindex="-1" aria-labelledby="createApiKeyModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createApiKeyModalLabel">Create New API Key</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="keyName" class="form-label">Key Name</label>
+                        <input type="text" class="form-control" id="keyName" placeholder="e.g., Production API Key">
+                    </div>
+                    <div class="mb-3">
+                        <label for="keyExpiration" class="form-label">Expiration</label>
+                        <select class="form-select" id="keyExpiration">
+                            <option value="30">30 Days</option>
+                            <option value="90" selected>90 Days</option>
+                            <option value="180">180 Days</option>
+                            <option value="365">365 Days</option>
+                            <option value="0">Never Expires</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="keyPermissions" class="form-label">Permissions</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="permRead" checked>
+                            <label class="form-check-label" for="permRead">
+                                Read Access
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="permWrite" checked>
+                            <label class="form-check-label" for="permWrite">
+                                Write Access
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="" id="permAdmin">
+                            <label class="form-check-label" for="permAdmin">
+                                Admin Access
+                            </label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="keyRateLimit" class="form-label">Rate Limit (requests per minute)</label>
+                        <input type="number" class="form-control" id="keyRateLimit" value="60">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary">Create API Key</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

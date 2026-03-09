@@ -1,0 +1,1093 @@
+{% extends "layout.html" %}
+
+{% block title %}System Operations Guide - Qnnex Platform{% endblock %}
+
+{% block head %}
+<style>
+    .tech-card {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.85em;
+        font-weight: 500;
+    }
+    .status-critical { background: #dc3545; color: white; }
+    .status-high { background: #fd7e14; color: white; }
+    .status-medium { background: #ffc107; color: black; }
+    .status-low { background: #28a745; color: white; }
+    .runbook-step {
+        background: rgba(102, 126, 234, 0.1);
+        border-left: 4px solid #667eea;
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    .code-block {
+        background: #1e1e2e;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.9em;
+        overflow-x: auto;
+    }
+    .metric-card {
+        text-align: center;
+        padding: 20px;
+        border-radius: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+            <li class="breadcrumb-item active">System Operations Guide</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i data-feather="server" class="me-3"></i>System Operations Guide</h1>
+            <p class="lead">Comprehensive operations runbook for managing, securing, and maintaining the Qnnex Platform.</p>
+            <div class="alert alert-warning">
+                <i data-feather="alert-triangle" class="me-2"></i>
+                This guide contains sensitive operational procedures. Access should be restricted to authorized operations personnel only.
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment Overview -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="grid" class="me-2"></i>1. Environment Architecture</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-primary mb-4">1.1 Environment Inventory</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Environment</th>
+                                <th>Purpose</th>
+                                <th>URL Pattern</th>
+                                <th>Access Level</th>
+                                <th>Backup Frequency</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-success">Production</span></td>
+                                <td>Live customer traffic</td>
+                                <td>api.qnnex.pk, www.qnnex.pk</td>
+                                <td>Restricted (L3+)</td>
+                                <td>Every 4 hours</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-warning">Staging</span></td>
+                                <td>Pre-production testing</td>
+                                <td>staging.qnnex.pk</td>
+                                <td>Development (L2+)</td>
+                                <td>Daily</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-info">Development</span></td>
+                                <td>Feature development</td>
+                                <td>dev.qnnex.pk, *.preview.qnnex.pk</td>
+                                <td>All developers</td>
+                                <td>Weekly</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-secondary">DR Site</span></td>
+                                <td>Disaster recovery</td>
+                                <td>dr.qnnex.pk (failover)</td>
+                                <td>Restricted (L4+)</td>
+                                <td>Real-time replication</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-primary mb-4 mt-5">1.2 Network Architecture</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="globe" class="me-2 text-success"></i>Public Zone</h5>
+                                <ul class="small">
+                                    <li>Load Balancer (HAProxy/ALB)</li>
+                                    <li>CDN Edge (CloudFront/Cloudflare)</li>
+                                    <li>WAF (Web Application Firewall)</li>
+                                    <li>DDoS Protection</li>
+                                </ul>
+                                <p class="text-muted small">CIDR: 10.0.0.0/24</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="box" class="me-2 text-warning"></i>Application Zone</h5>
+                                <ul class="small">
+                                    <li>Kubernetes Cluster (EKS/GKE)</li>
+                                    <li>API Gateway (Kong)</li>
+                                    <li>Application Pods</li>
+                                    <li>Service Mesh (Istio/Linkerd)</li>
+                                </ul>
+                                <p class="text-muted small">CIDR: 10.0.1.0/24</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card">
+                                <h5><i data-feather="database" class="me-2 text-danger"></i>Data Zone</h5>
+                                <ul class="small">
+                                    <li>PostgreSQL (Primary + Replicas)</li>
+                                    <li>Redis Cluster</li>
+                                    <li>Kafka Cluster</li>
+                                    <li>Object Storage (S3)</li>
+                                </ul>
+                                <p class="text-muted small">CIDR: 10.0.2.0/24</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-primary mb-4 mt-5">1.3 Access Control Matrix</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Role</th>
+                                <th>Production</th>
+                                <th>Staging</th>
+                                <th>Development</th>
+                                <th>Secrets</th>
+                                <th>Database</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>L1 - Developer</td>
+                                <td><i data-feather="x" class="text-danger"></i></td>
+                                <td><i data-feather="eye" class="text-warning"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="x" class="text-danger"></i></td>
+                                <td><i data-feather="x" class="text-danger"></i></td>
+                            </tr>
+                            <tr>
+                                <td>L2 - Senior Developer</td>
+                                <td><i data-feather="eye" class="text-warning"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="x" class="text-danger"></i></td>
+                                <td><i data-feather="eye" class="text-warning"></i></td>
+                            </tr>
+                            <tr>
+                                <td>L3 - DevOps Engineer</td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="eye" class="text-warning"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                            </tr>
+                            <tr>
+                                <td>L4 - Platform Admin</td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                                <td><i data-feather="check" class="text-success"></i></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-muted"><i data-feather="check" class="text-success"></i> Full Access | <i data-feather="eye" class="text-warning"></i> Read Only | <i data-feather="x" class="text-danger"></i> No Access</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deployment Runbooks -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="upload-cloud" class="me-2"></i>2. Deployment Runbooks</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success mb-4">2.1 Standard Deployment Procedure</h4>
+                    
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-primary me-2">Step 1</span>Pre-Deployment Checks</h5>
+                        <div class="code-block">
+<pre># Check current deployment status
+kubectl get deployments -n qnnex-prod
+
+# Verify all pods are healthy
+kubectl get pods -n qnnex-prod | grep -v Running
+
+# Check pending migrations
+flask db current
+flask db heads
+
+# Verify CI/CD pipeline passed
+gh run list --workflow=ci.yml --limit=1</pre>
+                        </div>
+                    </div>
+
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-primary me-2">Step 2</span>Create Deployment Snapshot</h5>
+                        <div class="code-block">
+<pre># Create database backup before deployment
+pg_dump $DATABASE_URL > backup_$(date +%Y%m%d_%H%M%S).sql
+
+# Tag current deployment for rollback
+kubectl annotate deployment qnnex-api -n qnnex-prod \
+  kubernetes.io/change-cause="Pre-deployment snapshot v$(date +%Y%m%d)"
+
+# Create rollback point
+kubectl rollout history deployment/qnnex-api -n qnnex-prod</pre>
+                        </div>
+                    </div>
+
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-primary me-2">Step 3</span>Execute Deployment</h5>
+                        <div class="code-block">
+<pre># Deploy using Helm
+helm upgrade qnnex-platform ./k8s/helm/qnnex \
+  --namespace qnnex-prod \
+  --values ./k8s/helm/values-prod.yaml \
+  --set image.tag=${NEW_VERSION} \
+  --atomic \
+  --timeout 10m
+
+# Or using kubectl for simple deployments
+kubectl set image deployment/qnnex-api \
+  qnnex-api=ghcr.io/qnnex/platform:${NEW_VERSION} \
+  -n qnnex-prod
+
+# Run database migrations
+kubectl exec -it deploy/qnnex-api -n qnnex-prod -- flask db upgrade</pre>
+                        </div>
+                    </div>
+
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-primary me-2">Step 4</span>Post-Deployment Verification</h5>
+                        <div class="code-block">
+<pre># Wait for rollout to complete
+kubectl rollout status deployment/qnnex-api -n qnnex-prod
+
+# Verify new pods are running
+kubectl get pods -n qnnex-prod -l app=qnnex-api
+
+# Check application health
+curl -s https://api.qnnex.pk/health | jq .
+
+# Run smoke tests
+./scripts/smoke-tests.sh production
+
+# Verify metrics in Grafana
+# Dashboard: Qnnex Production Overview</pre>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">2.2 Rollback Procedure</h4>
+                    <div class="alert alert-danger">
+                        <i data-feather="alert-triangle" class="me-2"></i>
+                        <strong>Critical:</strong> Only authorized L3+ personnel can execute production rollbacks. Document all rollback decisions in the incident channel.
+                    </div>
+                    <div class="code-block">
+<pre># Immediate rollback to previous version
+kubectl rollout undo deployment/qnnex-api -n qnnex-prod
+
+# Rollback to specific revision
+kubectl rollout undo deployment/qnnex-api -n qnnex-prod --to-revision=5
+
+# Rollback database migration (if needed)
+kubectl exec -it deploy/qnnex-api -n qnnex-prod -- flask db downgrade
+
+# Verify rollback success
+kubectl rollout status deployment/qnnex-api -n qnnex-prod
+curl -s https://api.qnnex.pk/health | jq .version</pre>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">2.3 Blue-Green Deployment</h4>
+                    <div class="code-block">
+<pre># Deploy to green environment
+kubectl apply -f k8s/overlays/green/ -n qnnex-prod
+
+# Wait for green deployment to be ready
+kubectl rollout status deployment/qnnex-api-green -n qnnex-prod
+
+# Run smoke tests against green
+./scripts/smoke-tests.sh green.api.qnnex.pk
+
+# Switch traffic to green
+kubectl patch service qnnex-api -n qnnex-prod \
+  -p '{"spec":{"selector":{"version":"green"}}}'
+
+# Verify traffic switch
+curl -s https://api.qnnex.pk/health | jq .deployment
+
+# Scale down blue (keep for quick rollback)
+kubectl scale deployment/qnnex-api-blue --replicas=1 -n qnnex-prod</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monitoring & Observability -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="activity" class="me-2"></i>3. Monitoring & Observability</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-info mb-4">3.1 Key Metrics & SLIs</h4>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="metric-card bg-success">
+                                <h5>Availability</h5>
+                                <h2>99.99%</h2>
+                                <small>SLO Target</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card bg-warning">
+                                <h5>Latency (P99)</h5>
+                                <h2>&lt;200ms</h2>
+                                <small>API Response Time</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card bg-info">
+                                <h5>Error Rate</h5>
+                                <h2>&lt;0.1%</h2>
+                                <small>5xx Errors</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="metric-card bg-primary">
+                                <h5>Throughput</h5>
+                                <h2>30K TPS</h2>
+                                <small>Peak Capacity</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-info mb-4 mt-5">3.2 Monitoring Stack</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Tool</th>
+                                <th>Purpose</th>
+                                <th>Dashboard URL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Metrics</td>
+                                <td>Prometheus + Grafana</td>
+                                <td>Time-series metrics, alerting</td>
+                                <td>grafana.qnnex.pk</td>
+                            </tr>
+                            <tr>
+                                <td>Logging</td>
+                                <td>Loki + Grafana</td>
+                                <td>Centralized log aggregation</td>
+                                <td>grafana.qnnex.pk/explore</td>
+                            </tr>
+                            <tr>
+                                <td>Tracing</td>
+                                <td>Jaeger</td>
+                                <td>Distributed request tracing</td>
+                                <td>jaeger.qnnex.pk</td>
+                            </tr>
+                            <tr>
+                                <td>APM</td>
+                                <td>OpenTelemetry</td>
+                                <td>Application performance</td>
+                                <td>Integrated with Grafana</td>
+                            </tr>
+                            <tr>
+                                <td>Uptime</td>
+                                <td>Pingdom/UptimeRobot</td>
+                                <td>External availability</td>
+                                <td>status.qnnex.pk</td>
+                            </tr>
+                            <tr>
+                                <td>Incidents</td>
+                                <td>PagerDuty</td>
+                                <td>On-call alerting</td>
+                                <td>qnnex.pagerduty.com</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">3.3 Critical Alerts</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Alert</th>
+                                <th>Severity</th>
+                                <th>Threshold</th>
+                                <th>Response Time</th>
+                                <th>Escalation</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>API Down</td>
+                                <td><span class="status-badge status-critical">P1 Critical</span></td>
+                                <td>Health check fails 3x</td>
+                                <td>5 minutes</td>
+                                <td>Immediate page</td>
+                            </tr>
+                            <tr>
+                                <td>Database Connection Failed</td>
+                                <td><span class="status-badge status-critical">P1 Critical</span></td>
+                                <td>0 connections</td>
+                                <td>5 minutes</td>
+                                <td>Immediate page</td>
+                            </tr>
+                            <tr>
+                                <td>High Error Rate</td>
+                                <td><span class="status-badge status-high">P2 High</span></td>
+                                <td>&gt;1% 5xx errors</td>
+                                <td>15 minutes</td>
+                                <td>On-call engineer</td>
+                            </tr>
+                            <tr>
+                                <td>High Latency</td>
+                                <td><span class="status-badge status-high">P2 High</span></td>
+                                <td>P99 &gt;500ms for 5min</td>
+                                <td>15 minutes</td>
+                                <td>On-call engineer</td>
+                            </tr>
+                            <tr>
+                                <td>Disk Space Low</td>
+                                <td><span class="status-badge status-medium">P3 Medium</span></td>
+                                <td>&gt;85% used</td>
+                                <td>1 hour</td>
+                                <td>Ticket creation</td>
+                            </tr>
+                            <tr>
+                                <td>Certificate Expiring</td>
+                                <td><span class="status-badge status-medium">P3 Medium</span></td>
+                                <td>&lt;14 days</td>
+                                <td>24 hours</td>
+                                <td>Ticket creation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">3.4 Log Analysis Queries</h4>
+                    <div class="code-block">
+<pre># View error logs for last hour (Loki)
+{namespace="qnnex-prod"} |= "ERROR" | json | line_format "{{.message}}"
+
+# Find slow API requests (&gt;1s)
+{namespace="qnnex-prod", app="qnnex-api"} 
+  | json 
+  | response_time_ms > 1000 
+  | line_format "{{.method}} {{.path}} {{.response_time_ms}}ms"
+
+# Track specific user's requests
+{namespace="qnnex-prod"} | json | user_id="user_12345"
+
+# Count errors by endpoint
+sum by (path) (
+  count_over_time(
+    {namespace="qnnex-prod"} |= "ERROR" | json [1h]
+  )
+)</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="shield" class="me-2"></i>4. Security & Compliance</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">4.1 Security Architecture</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Network Security</h5>
+                            <ul>
+                                <li><strong>TLS 1.3:</strong> All external communications</li>
+                                <li><strong>mTLS:</strong> Service-to-service (Istio)</li>
+                                <li><strong>WAF:</strong> OWASP Core Rule Set</li>
+                                <li><strong>DDoS Protection:</strong> CloudFlare/AWS Shield</li>
+                                <li><strong>VPN:</strong> WireGuard for admin access</li>
+                                <li><strong>Zero Trust:</strong> Tailscale/Cloudflare Access</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Application Security</h5>
+                            <ul>
+                                <li><strong>Authentication:</strong> JWT + OAuth 2.0</li>
+                                <li><strong>Authorization:</strong> RBAC with fine-grained permissions</li>
+                                <li><strong>Secrets:</strong> HashiCorp Vault</li>
+                                <li><strong>Encryption:</strong> AES-256-GCM at rest</li>
+                                <li><strong>API Security:</strong> Rate limiting, API keys</li>
+                                <li><strong>Audit Logging:</strong> All sensitive operations</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">4.2 Secrets Management</h4>
+                    <div class="code-block">
+<pre># Access Vault secrets (using vault CLI)
+export VAULT_ADDR="https://vault.qnnex.pk"
+vault login -method=oidc
+
+# Read a secret
+vault kv get secret/qnnex/production/database
+
+# List secrets
+vault kv list secret/qnnex/production/
+
+# Rotate a secret (creates new version)
+vault kv put secret/qnnex/production/api-key key="new-api-key-value"
+
+# Kubernetes integration (External Secrets Operator)
+kubectl get externalsecrets -n qnnex-prod
+kubectl describe externalsecret database-credentials -n qnnex-prod</pre>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">4.3 Security Incident Response</h4>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 1</span>Detection & Triage</h5>
+                        <ul>
+                            <li>Identify the scope and severity of the incident</li>
+                            <li>Notify Security Lead and Incident Commander</li>
+                            <li>Create incident channel: #inc-YYYYMMDD-brief-description</li>
+                            <li>Start incident timeline documentation</li>
+                        </ul>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 2</span>Containment</h5>
+                        <ul>
+                            <li>Isolate affected systems if necessary</li>
+                            <li>Block suspicious IPs/accounts</li>
+                            <li>Preserve evidence (logs, memory dumps)</li>
+                            <li>Revoke compromised credentials immediately</li>
+                        </ul>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 3</span>Eradication & Recovery</h5>
+                        <ul>
+                            <li>Remove malicious code/access</li>
+                            <li>Patch vulnerabilities</li>
+                            <li>Rotate all potentially compromised secrets</li>
+                            <li>Restore from clean backups if needed</li>
+                            <li>Verify system integrity before restoration</li>
+                        </ul>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 4</span>Post-Incident</h5>
+                        <ul>
+                            <li>Complete incident report within 48 hours</li>
+                            <li>Conduct blameless post-mortem</li>
+                            <li>Implement preventive measures</li>
+                            <li>Update security runbooks</li>
+                            <li>Notify affected parties if required by law</li>
+                        </ul>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">4.4 Compliance Checklist</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Requirement</th>
+                                <th>Standard</th>
+                                <th>Frequency</th>
+                                <th>Owner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Vulnerability Scanning</td>
+                                <td>CIS Benchmarks</td>
+                                <td>Weekly</td>
+                                <td>Security Team</td>
+                            </tr>
+                            <tr>
+                                <td>Penetration Testing</td>
+                                <td>OWASP Top 10</td>
+                                <td>Quarterly</td>
+                                <td>External Vendor</td>
+                            </tr>
+                            <tr>
+                                <td>Access Review</td>
+                                <td>SOC 2 Type II</td>
+                                <td>Monthly</td>
+                                <td>IT Admin</td>
+                            </tr>
+                            <tr>
+                                <td>Backup Testing</td>
+                                <td>ISO 27001</td>
+                                <td>Monthly</td>
+                                <td>DevOps</td>
+                            </tr>
+                            <tr>
+                                <td>DR Drill</td>
+                                <td>Business Continuity</td>
+                                <td>Quarterly</td>
+                                <td>Platform Team</td>
+                            </tr>
+                            <tr>
+                                <td>Security Training</td>
+                                <td>Internal Policy</td>
+                                <td>Annually</td>
+                                <td>All Staff</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Operations -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="database" class="me-2"></i>5. Database Operations</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-warning mb-4">5.1 Database Cluster Architecture</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5>Primary</h5>
+                                <p class="text-success">db-primary.qnnex.internal</p>
+                                <small>Read/Write</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5>Replica 1</h5>
+                                <p class="text-info">db-replica-1.qnnex.internal</p>
+                                <small>Read Only</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5>Replica 2</h5>
+                                <p class="text-info">db-replica-2.qnnex.internal</p>
+                                <small>Read Only</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">5.2 Backup & Recovery</h4>
+                    <div class="code-block">
+<pre># Manual backup (pg_dump)
+pg_dump -Fc -h db-primary.qnnex.internal -U qnnex_admin qnnex_production \
+  > backup_$(date +%Y%m%d_%H%M%S).dump
+
+# Restore from backup
+pg_restore -h db-primary.qnnex.internal -U qnnex_admin -d qnnex_production \
+  --clean --if-exists backup_20240115_120000.dump
+
+# Point-in-time recovery (requires WAL archiving)
+# 1. Stop PostgreSQL
+# 2. Restore base backup
+# 3. Configure recovery.conf with target time
+# 4. Start PostgreSQL for recovery
+
+# Verify backup integrity
+pg_restore --list backup_20240115_120000.dump | head -20</pre>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">5.3 Database Maintenance</h4>
+                    <div class="code-block">
+<pre># Analyze and vacuum (run during low traffic)
+VACUUM ANALYZE;
+
+# Check table sizes
+SELECT 
+  schemaname,
+  tablename,
+  pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) as total_size
+FROM pg_tables
+WHERE schemaname = 'public'
+ORDER BY pg_total_relation_size(schemaname||'.'||tablename) DESC
+LIMIT 10;
+
+# Check index usage
+SELECT 
+  schemaname,
+  tablename,
+  indexname,
+  idx_scan,
+  idx_tup_read,
+  idx_tup_fetch
+FROM pg_stat_user_indexes
+ORDER BY idx_scan ASC
+LIMIT 10;
+
+# Check for long-running queries
+SELECT 
+  pid,
+  now() - pg_stat_activity.query_start AS duration,
+  query,
+  state
+FROM pg_stat_activity
+WHERE (now() - pg_stat_activity.query_start) > interval '5 minutes'
+  AND state != 'idle';
+
+# Kill a long-running query (use with caution)
+SELECT pg_terminate_backend(pid);</pre>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">5.4 Connection Pool Settings</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Setting</th>
+                                <th>Value</th>
+                                <th>Environment</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>max_connections</td>
+                                <td>500</td>
+                                <td>Production</td>
+                                <td>PostgreSQL setting</td>
+                            </tr>
+                            <tr>
+                                <td>pool_size</td>
+                                <td>20</td>
+                                <td>All</td>
+                                <td>SQLAlchemy pool</td>
+                            </tr>
+                            <tr>
+                                <td>pool_recycle</td>
+                                <td>300 (5 min)</td>
+                                <td>All</td>
+                                <td>Connection refresh</td>
+                            </tr>
+                            <tr>
+                                <td>pool_pre_ping</td>
+                                <td>True</td>
+                                <td>All</td>
+                                <td>Health check before use</td>
+                            </tr>
+                            <tr>
+                                <td>pool_timeout</td>
+                                <td>30</td>
+                                <td>All</td>
+                                <td>Wait for connection</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disaster Recovery -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="alert-octagon" class="me-2"></i>6. Disaster Recovery</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">6.1 Recovery Objectives</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="tech-card text-center">
+                                <h5>RTO (Recovery Time Objective)</h5>
+                                <h2 class="text-warning">4 Hours</h2>
+                                <p>Maximum acceptable downtime</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="tech-card text-center">
+                                <h5>RPO (Recovery Point Objective)</h5>
+                                <h2 class="text-danger">15 Minutes</h2>
+                                <p>Maximum acceptable data loss</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">6.2 DR Scenarios</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Scenario</th>
+                                <th>Impact</th>
+                                <th>Response</th>
+                                <th>Recovery Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Single Pod Failure</td>
+                                <td>Low</td>
+                                <td>Kubernetes auto-restart</td>
+                                <td>&lt;2 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Node Failure</td>
+                                <td>Medium</td>
+                                <td>Pod rescheduling</td>
+                                <td>&lt;10 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>AZ Outage</td>
+                                <td>High</td>
+                                <td>Failover to other AZs</td>
+                                <td>&lt;30 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Region Outage</td>
+                                <td>Critical</td>
+                                <td>DR site activation</td>
+                                <td>&lt;4 hours</td>
+                            </tr>
+                            <tr>
+                                <td>Database Corruption</td>
+                                <td>Critical</td>
+                                <td>Point-in-time recovery</td>
+                                <td>&lt;2 hours</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-danger mb-4 mt-5">6.3 DR Failover Procedure</h4>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 1</span>Declare Disaster</h5>
+                        <ul>
+                            <li>Incident Commander declares disaster event</li>
+                            <li>Notify all stakeholders via PagerDuty</li>
+                            <li>Update status page to "Major Outage"</li>
+                        </ul>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 2</span>Activate DR Site</h5>
+                        <div class="code-block">
+<pre># Promote DR database to primary
+pg_ctl promote -D /var/lib/postgresql/data
+
+# Update DNS to point to DR site
+aws route53 change-resource-record-sets \
+  --hosted-zone-id Z1234567890 \
+  --change-batch file://dr-dns-failover.json
+
+# Scale up DR Kubernetes cluster
+kubectl scale deployment --all --replicas=3 -n qnnex-prod</pre>
+                        </div>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 3</span>Verify DR Site</h5>
+                        <ul>
+                            <li>Run smoke tests against DR site</li>
+                            <li>Verify database replication status</li>
+                            <li>Check all critical integrations</li>
+                            <li>Monitor error rates and latency</li>
+                        </ul>
+                    </div>
+                    <div class="runbook-step">
+                        <h5><span class="badge bg-danger me-2">Step 4</span>Communicate Recovery</h5>
+                        <ul>
+                            <li>Update status page to "Degraded" then "Operational"</li>
+                            <li>Notify customers of restoration</li>
+                            <li>Schedule post-incident review</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cost Management -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="dollar-sign" class="me-2"></i>7. Cost Management</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success mb-4">7.1 Monthly Cost Breakdown</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Category</th>
+                                <th>Service</th>
+                                <th>Monthly Cost (Est.)</th>
+                                <th>Optimization Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Compute</td>
+                                <td>Kubernetes (EKS/GKE)</td>
+                                <td>$3,000 - $5,000</td>
+                                <td>Use spot instances for non-critical</td>
+                            </tr>
+                            <tr>
+                                <td>Database</td>
+                                <td>PostgreSQL (RDS/Cloud SQL)</td>
+                                <td>$1,500 - $3,000</td>
+                                <td>Reserved instances save 40%</td>
+                            </tr>
+                            <tr>
+                                <td>Caching</td>
+                                <td>Redis (ElastiCache)</td>
+                                <td>$300 - $600</td>
+                                <td>Right-size based on usage</td>
+                            </tr>
+                            <tr>
+                                <td>Storage</td>
+                                <td>S3/GCS + EBS</td>
+                                <td>$500 - $1,000</td>
+                                <td>Lifecycle policies for old data</td>
+                            </tr>
+                            <tr>
+                                <td>Networking</td>
+                                <td>Data transfer + NAT</td>
+                                <td>$400 - $800</td>
+                                <td>Use VPC endpoints</td>
+                            </tr>
+                            <tr>
+                                <td>Monitoring</td>
+                                <td>CloudWatch/Datadog</td>
+                                <td>$200 - $500</td>
+                                <td>Self-hosted Prometheus</td>
+                            </tr>
+                            <tr class="table-success">
+                                <td colspan="2"><strong>Total Estimated</strong></td>
+                                <td><strong>$6,000 - $11,000</strong></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-success mb-4 mt-5">7.2 Cost Optimization Strategies</h4>
+                    <ul>
+                        <li><strong>Reserved Instances:</strong> Commit to 1-year reserved for predictable workloads (30-40% savings)</li>
+                        <li><strong>Spot Instances:</strong> Use for batch processing and non-critical workloads (60-80% savings)</li>
+                        <li><strong>Right-sizing:</strong> Regular review of instance utilization</li>
+                        <li><strong>Auto-scaling:</strong> Scale down during off-peak hours</li>
+                        <li><strong>Data lifecycle:</strong> Archive old data to cheaper storage tiers</li>
+                        <li><strong>Multi-cloud:</strong> Consider egress costs when designing architecture</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- On-Call Procedures -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="phone" class="me-2"></i>8. On-Call Procedures</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-info mb-4">8.1 On-Call Rotation</h4>
+                    <ul>
+                        <li><strong>Primary:</strong> First responder, handles all alerts</li>
+                        <li><strong>Secondary:</strong> Backup if primary unreachable (15 min escalation)</li>
+                        <li><strong>Manager:</strong> Escalation for P1 incidents</li>
+                        <li><strong>Rotation:</strong> Weekly, handoff on Monday 9 AM</li>
+                    </ul>
+
+                    <h4 class="text-info mb-4 mt-5">8.2 Escalation Matrix</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Severity</th>
+                                <th>Response Time</th>
+                                <th>Escalation</th>
+                                <th>Communication</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="status-badge status-critical">P1 Critical</span></td>
+                                <td>5 minutes</td>
+                                <td>Immediate to Engineering Manager</td>
+                                <td>#incident-critical + PagerDuty</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge status-high">P2 High</span></td>
+                                <td>15 minutes</td>
+                                <td>30 min to Senior Engineer</td>
+                                <td>#incident-high + Slack</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge status-medium">P3 Medium</span></td>
+                                <td>1 hour</td>
+                                <td>Next business day</td>
+                                <td>#alerts + Email</td>
+                            </tr>
+                            <tr>
+                                <td><span class="status-badge status-low">P4 Low</span></td>
+                                <td>Next business day</td>
+                                <td>Weekly review</td>
+                                <td>Ticket only</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">8.3 Handoff Checklist</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Outgoing On-Call</h5>
+                            <ul>
+                                <li>Document all active incidents</li>
+                                <li>Note any ongoing issues or investigations</li>
+                                <li>Update runbooks with new learnings</li>
+                                <li>Scheduled maintenance windows</li>
+                                <li>Any known upcoming risks</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Incoming On-Call</h5>
+                            <ul>
+                                <li>Review handoff notes</li>
+                                <li>Check current system health</li>
+                                <li>Verify PagerDuty notifications work</li>
+                                <li>Review recent deployments</li>
+                                <li>Check scheduled maintenance windows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <a href="/documentation" class="btn btn-primary btn-lg me-2">
+                <i data-feather="arrow-left" class="me-2"></i>Back to Documentation
+            </a>
+            <a href="/docs/architects" class="btn btn-info btn-lg me-2">
+                <i data-feather="layers" class="me-2"></i>Architects Guide
+            </a>
+            <a href="/docs/developers" class="btn btn-success btn-lg">
+                <i data-feather="code" class="me-2"></i>Developer Guide
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,121 @@
+{% extends "layout.html" %}
+
+{% block title %}Getting Started | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Getting Started</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Getting Started with Qnnex</h1>
+            <p class="lead text-muted">Learn how to implement and use the Qnnex platform in your projects</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/getting-started" class="list-group-item list-group-item-action active">Getting Started</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK</a>
+                            <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                            <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Welcome to Qnnex</h2>
+                    <p>Qnnex is an open-source network protocol platform designed to accelerate digital transformation across various sectors. This guide will help you get started with implementing and using Qnnex in your projects.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">Overview</h3>
+                    <p>Qnnex provides a standardized way for applications to communicate and share data across domains. The platform consists of three main components:</p>
+                    <ul>
+                        <li><strong>Query Application Provider (QAP)</strong>: Client-facing applications that enable end-users to discover and access services</li>
+                        <li><strong>Query Provider Platform (QPP)</strong>: Service provider interfaces that expose capabilities and fulfill service requests</li>
+                        <li><strong>Registry</strong>: A central directory that manages authentication and enables discovery</li>
+                    </ul>
+                    
+                    <h3 class="h4 mt-5 mb-3">Installation</h3>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code># Clone the repository
+git clone https://github.com/qnnex/qnnex-core.git
+cd qnnex-core
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev</code></pre>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Quick Start</h3>
+                    <p>Follow these steps to set up a basic Qnnex implementation:</p>
+                    <ol>
+                        <li>Create an account on the <a href="/signup">Qnnex Platform</a></li>
+                        <li>Generate API keys in your <a href="/profile">account dashboard</a></li>
+                        <li>Choose an integration method (API, SDK, or Plugin)</li>
+                        <li>Follow the implementation guide for your chosen method</li>
+                        <li>Test your integration using the sandbox environment</li>
+                    </ol>
+                    
+                    <h3 class="h4 mt-5 mb-3">Next Steps</h3>
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-3">Authentication</h4>
+                                    <p>Learn how to authenticate with the Qnnex API Gateway.</p>
+                                    <a href="/docs/api-gateway/authentication" class="btn btn-sm btn-outline-primary">View Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-3">SDK</h4>
+                                    <p>Use our software development kits for easier integration.</p>
+                                    <a href="/docs/sdk" class="btn btn-sm btn-outline-primary">View SDKs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-3">Examples</h4>
+                                    <p>Explore practical examples of Qnnex implementations.</p>
+                                    <a href="/docs/examples" class="btn btn-sm btn-outline-primary">View Examples</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

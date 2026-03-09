@@ -1,0 +1,111 @@
+{% extends "layout.html" %}
+
+{% block title %}Glossary - Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active">Glossary</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 mb-3"><i data-feather="book" class="me-3"></i>Qnnex Glossary</h1>
+            <p class="lead text-muted">Definitions of key terms and concepts used in the Qnnex Platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card bg-dark mb-4">
+                <div class="card-header"><h4 class="mb-0">A - C</h4></div>
+                <div class="card-body">
+                    <dl>
+                        <dt>API Gateway</dt>
+                        <dd class="text-muted mb-3">A server that acts as an API front-end, receiving API requests, enforcing throttling and security policies, passing requests to the back-end service, and then returning the response.</dd>
+                        
+                        <dt>Beckn Protocol</dt>
+                        <dd class="text-muted mb-3">An open protocol for decentralized commerce networks. It defines a set of specifications that enable interoperability between various digital commerce platforms.</dd>
+                        
+                        <dt>CaaS (Capability as a Service)</dt>
+                        <dd class="text-muted mb-3">A model where specific capabilities (like agricultural analysis or health tech features) are provided as modular, API-accessible services that can be consumed by applications.</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card bg-dark mb-4">
+                <div class="card-header"><h4 class="mb-0">D - G</h4></div>
+                <div class="card-body">
+                    <dl>
+                        <dt>Domain</dt>
+                        <dd class="text-muted mb-3">A specific vertical or sector within the Qnnex network (e.g., Agriculture, Health Tech, Business Digitization, Urban & Cleantech).</dd>
+                        
+                        <dt>Discovery</dt>
+                        <dd class="text-muted mb-3">The process by which buyer applications find and identify available services and products from seller applications through the Registry.</dd>
+                        
+                        <dt>Gateway</dt>
+                        <dd class="text-muted mb-3">An entry point into a domain-specific network that handles authentication, routing, and protocol translation.</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card bg-dark mb-4">
+                <div class="card-header"><h4 class="mb-0">Q - R</h4></div>
+                <div class="card-body">
+                    <dl>
+                        <dt>QAP (Qnnex Application Platform)</dt>
+                        <dd class="text-muted mb-3">The consumer-facing component of the Qnnex Platform. QAP applications initiate search, select, init, and confirm requests to QPPs.</dd>
+                        
+                        <dt>QPP (Qnnex Provider Platform)</dt>
+                        <dd class="text-muted mb-3">The provider-facing component of the Qnnex Platform. QPP applications respond to requests from QAPs with catalogs, quotes, and order confirmations.</dd>
+                        
+                        <dt>Qnnex Protocol</dt>
+                        <dd class="text-muted mb-3">The standardized communication protocol used across the Qnnex network, based on Beckn specifications, enabling interoperability between diverse platforms.</dd>
+                        
+                        <dt>Registry</dt>
+                        <dd class="text-muted mb-3">The central directory service that manages network participants, enabling QAPs and QPPs to discover and connect with each other.</dd>
+                        
+                        <dt>Raast</dt>
+                        <dd class="text-muted mb-3">Pakistan's instant payment system operated by the State Bank of Pakistan, enabling real-time digital payments between different banks and payment service providers.</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <div class="card bg-dark mb-4">
+                <div class="card-header"><h4 class="mb-0">S - Z</h4></div>
+                <div class="card-body">
+                    <dl>
+                        <dt>Sandbox</dt>
+                        <dd class="text-muted mb-3">A testing environment that mimics the production environment, allowing developers to test their integrations without affecting live data.</dd>
+                        
+                        <dt>Service Mesh</dt>
+                        <dd class="text-muted mb-3">A dedicated infrastructure layer for handling service-to-service communication, providing features like load balancing, encryption, and observability.</dd>
+                        
+                        <dt>Transaction</dt>
+                        <dd class="text-muted mb-3">A complete commerce flow from search to fulfillment, including all the messages exchanged between QAP and QPP.</dd>
+                        
+                        <dt>TPS (Transactions Per Second)</dt>
+                        <dd class="text-muted mb-3">A measure of the platform's capacity, indicating how many transactions can be processed per second. Qnnex targets 30,000+ TPS at scale.</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center">
+            <a href="/documentation" class="btn btn-primary">
+                <i data-feather="arrow-left" class="me-2"></i>Back to Documentation
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agriverse - Satellite Imagery Monitoring</title>
+    <link rel="stylesheet" href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css">
+    <style>
+        .chart-container {
+            height: 300px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        }
+        .status-badge {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        .status-active {
+            background-color: #0dcaf0;
+        }
+        .status-completed {
+            background-color: #198754;
+        }
+        .status-failed {
+            background-color: #dc3545;
+        }
+        .alert-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .header-banner {
+            background-color: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body data-bs-theme="dark">
+    <div class="container py-4">
+        <div class="header-banner">
+            <h1 class="mb-3">Satellite Imagery Monitoring</h1>
+            <p class="lead">Monitor the performance and health of the satellite imagery processing system.</p>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-info mb-3" role="alert">
+                    <h4 class="alert-heading">Authentication Required</h4>
+                    <p>Please enter your admin JWT token to access the monitoring dashboard.</p>
+                    <div class="input-group">
+                        <input type="text" id="jwtToken" class="form-control" placeholder="JWT Token">
+                        <button class="btn btn-outline-secondary" type="button" id="loginBtn">Log In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="dashboardContent" style="display: none;">
+            <div class="row mb-4">
+                <div class="col-lg-3">
+                    <div class="card metric-card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Processing Tasks</h5>
+                            <div class="display-4" id="totalTasksMetric">-</div>
+                            <div class="text-muted">Total Tasks</div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="activeTasksMetric">-</div>
+                                    <div class="small text-muted">Active</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="completedTasksMetric">-</div>
+                                    <div class="small text-muted">Completed</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="failedTasksMetric">-</div>
+                                    <div class="small text-muted">Failed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="card metric-card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Performance</h5>
+                            <div class="display-4" id="successRateMetric">-</div>
+                            <div class="text-muted">Success Rate</div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="h4 mb-0" id="avgProcessingTimeMetric">-</div>
+                                    <div class="small text-muted">Avg. Time (s)</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="h4 mb-0" id="avgTaskSizeMetric">-</div>
+                                    <div class="small text-muted">Avg. Size (MB)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="card metric-card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">System Resources</h5>
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="display-4" id="cpuMetric">-</div>
+                                    <div class="text-muted">CPU Usage</div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="display-4" id="memoryMetric">-</div>
+                                    <div class="text-muted">Memory</div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div>
+                                <div class="h4 mb-0" id="diskMetric">-</div>
+                                <div class="small text-muted">Disk Usage</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <div class="card metric-card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">Storage</h5>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="display-4" id="totalStorageMetric">-</div>
+                                    <div class="text-muted">Total Storage Usage</div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="hotStorageMetric">-</div>
+                                    <div class="small text-muted">Hot</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="warmStorageMetric">-</div>
+                                    <div class="small text-muted">Warm</div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="h4 mb-0" id="coldStorageMetric">-</div>
+                                    <div class="small text-muted">Cold</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-4">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">System Metrics</h5>
+                            <div>
+                                <button type="button" class="btn btn-sm btn-outline-primary" id="refreshChartsBtn">Refresh</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs mb-3" id="metricsTab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="cpu-tab" data-bs-toggle="tab" data-bs-target="#cpu-tab-pane" type="button" role="tab" aria-controls="cpu-tab-pane" aria-selected="true">CPU</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="memory-tab" data-bs-toggle="tab" data-bs-target="#memory-tab-pane" type="button" role="tab" aria-controls="memory-tab-pane" aria-selected="false">Memory</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="disk-tab" data-bs-toggle="tab" data-bs-target="#disk-tab-pane" type="button" role="tab" aria-controls="disk-tab-pane" aria-selected="false">Disk</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="processing-tab" data-bs-toggle="tab" data-bs-target="#processing-tab-pane" type="button" role="tab" aria-controls="processing-tab-pane" aria-selected="false">Processing</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="metricsTabContent">
+                                <div class="tab-pane fade show active" id="cpu-tab-pane" role="tabpanel" aria-labelledby="cpu-tab" tabindex="0">
+                                    <div class="chart-container">
+                                        <canvas id="cpuChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="memory-tab-pane" role="tabpanel" aria-labelledby="memory-tab" tabindex="0">
+                                    <div class="chart-container">
+                                        <canvas id="memoryChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="disk-tab-pane" role="tabpanel" aria-labelledby="disk-tab" tabindex="0">
+                                    <div class="chart-container">
+                                        <canvas id="diskChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="processing-tab-pane" role="tabpanel" aria-labelledby="processing-tab" tabindex="0">
+                                    <div class="chart-container">
+                                        <canvas id="processingChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Recent Alerts</h5>
+                            <div>
+                                <button type="button" class="btn btn-sm btn-outline-danger" id="clearAlertsBtn">Clear All</button>
+                            </div>
+                        </div>
+                        <div class="card-body alert-container" id="alertsContainer">
+                            <p class="text-muted">No alerts found</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">Recent Processing Tasks</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                            <th>Task ID</th>
+                                            <th>Image</th>
+                                            <th>Status</th>
+                                            <th>Processing Time</th>
+                                            <th>Start Time</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tasksTableBody">
+                                        <tr>
+                                            <td colspan="6" class="text-center">No tasks found</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task Details Modal -->
+    <div class="modal fade" id="taskDetailsModal" tabindex="-1" aria-labelledby="taskDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="taskDetailsModalLabel">Task Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Task Information</h6>
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr>
+                                        <th>Task ID</th>
+                                        <td id="modalTaskId"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Status</th>
+                                        <td id="modalStatus"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Image Path</th>
+                                        <td id="modalImagePath"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Start Time</th>
+                                        <td id="modalStartTime"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>End Time</th>
+                                        <td id="modalEndTime"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Processing Time</th>
+                                        <td id="modalProcessingTime"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Step Metrics</h6>
+                            <div class="chart-container">
+                                <canvas id="stepTimesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6>Step Status</h6>
+                            <div id="stepStatusContainer"></div>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h6>Error Details</h6>
+                            <div id="errorDetailsContainer" class="p-3 bg-dark rounded">
+                                <p class="text-muted">No errors reported</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reference for Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements - Login
+            const jwtTokenInput = document.getElementById('jwtToken');
+            const loginBtn = document.getElementById('loginBtn');
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            // DOM Elements - Charts
+            const cpuChart = document.getElementById('cpuChart');
+            const memoryChart = document.getElementById('memoryChart');
+            const diskChart = document.getElementById('diskChart');
+            const processingChart = document.getElementById('processingChart');
+            const refreshChartsBtn = document.getElementById('refreshChartsBtn');
+            
+            // DOM Elements - Metrics
+            const totalTasksMetric = document.getElementById('totalTasksMetric');
+            const activeTasksMetric = document.getElementById('activeTasksMetric');
+            const completedTasksMetric = document.getElementById('completedTasksMetric');
+            const failedTasksMetric = document.getElementById('failedTasksMetric');
+            const successRateMetric = document.getElementById('successRateMetric');
+            const avgProcessingTimeMetric = document.getElementById('avgProcessingTimeMetric');
+            const avgTaskSizeMetric = document.getElementById('avgTaskSizeMetric');
+            const cpuMetric = document.getElementById('cpuMetric');
+            const memoryMetric = document.getElementById('memoryMetric');
+            const diskMetric = document.getElementById('diskMetric');
+            const totalStorageMetric = document.getElementById('totalStorageMetric');
+            const hotStorageMetric = document.getElementById('hotStorageMetric');
+            const warmStorageMetric = document.getElementById('warmStorageMetric');
+            const coldStorageMetric = document.getElementById('coldStorageMetric');
+            
+            // DOM Elements - Alerts
+            const alertsContainer = document.getElementById('alertsContainer');
+            const clearAlertsBtn = document.getElementById('clearAlertsBtn');
+            
+            // DOM Elements - Tasks
+            const tasksTableBody = document.getElementById('tasksTableBody');
+            
+            // DOM Elements - Modal
+            const taskDetailsModal = new bootstrap.Modal(document.getElementById('taskDetailsModal'));
+            const modalTaskId = document.getElementById('modalTaskId');
+            const modalStatus = document.getElementById('modalStatus');
+            const modalImagePath = document.getElementById('modalImagePath');
+            const modalStartTime = document.getElementById('modalStartTime');
+            const modalEndTime = document.getElementById('modalEndTime');
+            const modalProcessingTime = document.getElementById('modalProcessingTime');
+            const stepTimesChart = document.getElementById('stepTimesChart');
+            const stepStatusContainer = document.getElementById('stepStatusContainer');
+            const errorDetailsContainer = document.getElementById('errorDetailsContainer');
+            
+            // Chart instances
+            let cpuChartInstance = null;
+            let memoryChartInstance = null;
+            let diskChartInstance = null;
+            let processingChartInstance = null;
+            let stepTimesChartInstance = null;
+            
+            // State
+            let jwtToken = '';
+            let systemMetrics = [];
+            let dashboardData = null;
+            
+            // Event Listeners
+            loginBtn.addEventListener('click', login);
+            refreshChartsBtn.addEventListener('click', loadDashboard);
+            clearAlertsBtn.addEventListener('click', clearAlerts);
+            
+            // Functions
+            function login() {
+                jwtToken = jwtTokenInput.value.trim();
+                
+                if (!jwtToken) {
+                    alert('Please enter a JWT token');
+                    return;
+                }
+                
+                // Verify token
+                fetch('/imagery-monitoring/metrics/summary', {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Show dashboard
+                    dashboardContent.style.display = 'block';
+                    
+                    // Load dashboard data
+                    loadDashboard();
+                    
+                    // Schedule periodic refresh
+                    setInterval(loadDashboard, 30000);
+                })
+                .catch(error => {
+                    console.error('Authentication error:', error);
+                    alert('Authentication failed. Please check your JWT token and ensure you have admin privileges.');
+                });
+            }
+            
+            function loadDashboard() {
+                // Fetch dashboard data
+                fetch('/imagery-monitoring/monitoring/dashboard', {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    dashboardData = data;
+                    
+                    // Update metrics
+                    updateMetrics(data);
+                    
+                    // Update charts
+                    updateCharts(data);
+                    
+                    // Update alerts
+                    updateAlerts(data);
+                    
+                    // Update tasks
+                    updateTasks(data);
+                })
+                .catch(error => {
+                    console.error('Error loading dashboard:', error);
+                });
+            }
+            
+            function updateMetrics(data) {
+                const summary = data.summary;
+                const taskMetrics = summary.task_metrics;
+                const systemMetrics = summary.system_metrics;
+                const storageStats = data.storage_stats;
+                
+                // Update task metrics
+                totalTasksMetric.textContent = taskMetrics.total_tasks;
+                activeTasksMetric.textContent = taskMetrics.active_tasks;
+                completedTasksMetric.textContent = taskMetrics.completed_tasks;
+                failedTasksMetric.textContent = taskMetrics.failed_tasks;
+                
+                // Update performance metrics
+                successRateMetric.textContent = (taskMetrics.success_rate * 100).toFixed(1) + '%';
+                avgProcessingTimeMetric.textContent = taskMetrics.avg_processing_time ? taskMetrics.avg_processing_time.toFixed(1) : '-';
+                avgTaskSizeMetric.textContent = taskMetrics.avg_task_size ? (taskMetrics.avg_task_size / (1024 * 1024)).toFixed(1) : '-';
+                
+                // Update system metrics
+                cpuMetric.textContent = systemMetrics.cpu_percent ? systemMetrics.cpu_percent.toFixed(1) + '%' : '-';
+                memoryMetric.textContent = systemMetrics.memory_percent ? systemMetrics.memory_percent.toFixed(1) + '%' : '-';
+                diskMetric.textContent = systemMetrics.disk_percent ? systemMetrics.disk_percent.toFixed(1) + '%' : '-';
+                
+                // Update storage metrics
+                if (storageStats && storageStats.overall) {
+                    const totalGB = storageStats.overall.total_size_gb;
+                    totalStorageMetric.textContent = totalGB ? totalGB.toFixed(2) + ' GB' : '-';
+                    
+                    if (storageStats.tiers) {
+                        hotStorageMetric.textContent = storageStats.tiers.hot ? storageStats.tiers.hot.usage_gb.toFixed(2) + ' GB' : '-';
+                        warmStorageMetric.textContent = storageStats.tiers.warm ? storageStats.tiers.warm.usage_gb.toFixed(2) + ' GB' : '-';
+                        coldStorageMetric.textContent = storageStats.tiers.cold ? storageStats.tiers.cold.usage_gb.toFixed(2) + ' GB' : '-';
+                    }
+                }
+            }
+            
+            function updateCharts(data) {
+                const systemMetricsData = data.system_metrics || [];
+                
+                // Process data for charts
+                const timestamps = systemMetricsData.map(m => new Date(m.timestamp).toLocaleTimeString());
+                
+                // Prepare CPU data
+                const cpuData = systemMetricsData.map(m => m.cpu_percent);
+                updateOrCreateChart('cpuChart', cpuChartInstance, 'CPU Usage (%)', timestamps, cpuData, 'line', 'rgba(54, 162, 235, 0.5)');
+                
+                // Prepare Memory data
+                const memoryData = systemMetricsData.map(m => m.memory_percent);
+                updateOrCreateChart('memoryChart', memoryChartInstance, 'Memory Usage (%)', timestamps, memoryData, 'line', 'rgba(255, 99, 132, 0.5)');
+                
+                // Prepare Disk data
+                const diskData = systemMetricsData.map(m => m.disk_percent);
+                updateOrCreateChart('diskChart', diskChartInstance, 'Disk Usage (%)', timestamps, diskData, 'line', 'rgba(75, 192, 192, 0.5)');
+                
+                // Prepare Processing data
+                // This would normally be a chart of task completion times
+                // But for now, let's just show the task count over time
+                const taskCountData = Array(timestamps.length).fill(data.summary.task_metrics.total_tasks);
+                updateOrCreateChart('processingChart', processingChartInstance, 'Total Tasks', timestamps, taskCountData, 'line', 'rgba(153, 102, 255, 0.5)');
+            }
+            
+            function updateOrCreateChart(chartId, chartInstance, label, labels, data, type, backgroundColor) {
+                const ctx = document.getElementById(chartId).getContext('2d');
+                
+                // Destroy existing chart if it exists
+                if (chartInstance) {
+                    chartInstance.destroy();
+                }
+                
+                // Create new chart
+                const newChart = new Chart(ctx, {
+                    type: type,
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: label,
+                            data: data,
+                            backgroundColor: backgroundColor,
+                            borderColor: backgroundColor.replace('0.5', '1'),
+                            borderWidth: 1,
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+                
+                // Update chart reference
+                if (chartId === 'cpuChart') {
+                    cpuChartInstance = newChart;
+                } else if (chartId === 'memoryChart') {
+                    memoryChartInstance = newChart;
+                } else if (chartId === 'diskChart') {
+                    diskChartInstance = newChart;
+                } else if (chartId === 'processingChart') {
+                    processingChartInstance = newChart;
+                }
+                
+                return newChart;
+            }
+            
+            function updateAlerts(data) {
+                const alerts = data.alerts || [];
+                
+                if (alerts.length === 0) {
+                    alertsContainer.innerHTML = '<p class="text-muted">No alerts found</p>';
+                    return;
+                }
+                
+                // Clear container
+                alertsContainer.innerHTML = '';
+                
+                // Add alerts
+                alerts.forEach(alert => {
+                    const alertDiv = document.createElement('div');
+                    const alertClass = getAlertClass(alert.level);
+                    alertDiv.className = `alert ${alertClass} mb-2`;
+                    
+                    const timestamp = new Date(alert.timestamp).toLocaleString();
+                    
+                    alertDiv.innerHTML = `
+                        <div class="d-flex w-100 justify-content-between">
+                            <h6 class="mb-1">${alert.source}</h6>
+                            <small>${timestamp}</small>
+                        </div>
+                        <p class="mb-1">${alert.message}</p>
+                    `;
+                    
+                    alertsContainer.appendChild(alertDiv);
+                });
+            }
+            
+            function getAlertClass(level) {
+                switch (level) {
+                    case 'INFO':
+                        return 'alert-info';
+                    case 'WARNING':
+                        return 'alert-warning';
+                    case 'ERROR':
+                        return 'alert-danger';
+                    case 'CRITICAL':
+                        return 'alert-danger';
+                    default:
+                        return 'alert-secondary';
+                }
+            }
+            
+            function updateTasks(data) {
+                const tasks = data.recent_tasks || [];
+                
+                if (tasks.length === 0) {
+                    tasksTableBody.innerHTML = '<tr><td colspan="6" class="text-center">No tasks found</td></tr>';
+                    return;
+                }
+                
+                // Clear table
+                tasksTableBody.innerHTML = '';
+                
+                // Add tasks
+                tasks.forEach(task => {
+                    const row = document.createElement('tr');
+                    
+                    // Format processing time
+                    let processingTime = '-';
+                    if (task.processing_time) {
+                        processingTime = task.processing_time.toFixed(2) + ' s';
+                    }
+                    
+                    // Format start time
+                    let startTime = '-';
+                    if (task.start_time) {
+                        startTime = new Date(task.start_time).toLocaleString();
+                    }
+                    
+                    // Get status badge class
+                    const statusBadgeClass = getStatusBadgeClass(task.status);
+                    
+                    row.innerHTML = `
+                        <td>${task.task_id.substring(0, 8)}...</td>
+                        <td>${getFileName(task.image_path)}</td>
+                        <td><span class="badge ${statusBadgeClass}">${task.status}</span></td>
+                        <td>${processingTime}</td>
+                        <td>${startTime}</td>
+                        <td>
+                            <button type="button" class="btn btn-sm btn-outline-info view-task-btn" data-task-id="${task.task_id}">
+                                View Details
+                            </button>
+                        </td>
+                    `;
+                    
+                    tasksTableBody.appendChild(row);
+                });
+                
+                // Add event listeners to view task buttons
+                document.querySelectorAll('.view-task-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const taskId = this.getAttribute('data-task-id');
+                        viewTaskDetails(taskId);
+                    });
+                });
+            }
+            
+            function getFileName(path) {
+                if (!path) return '-';
+                return path.split('/').pop();
+            }
+            
+            function getStatusBadgeClass(status) {
+                switch (status) {
+                    case 'PENDING':
+                        return 'bg-secondary';
+                    case 'PROCESSING':
+                        return 'bg-primary';
+                    case 'COMPLETED':
+                        return 'bg-success';
+                    case 'FAILED':
+                        return 'bg-danger';
+                    case 'CANCELLED':
+                        return 'bg-warning';
+                    default:
+                        return 'bg-secondary';
+                }
+            }
+            
+            function viewTaskDetails(taskId) {
+                // Fetch task details
+                fetch(`/imagery-monitoring/metrics/tasks?task_id=${taskId}`, {
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(task => {
+                    // Update modal content
+                    modalTaskId.textContent = task.task_id;
+                    modalStatus.textContent = task.status;
+                    modalImagePath.textContent = task.image_path;
+                    modalStartTime.textContent = task.start_time ? new Date(task.start_time).toLocaleString() : '-';
+                    modalEndTime.textContent = task.end_time ? new Date(task.end_time).toLocaleString() : '-';
+                    modalProcessingTime.textContent = task.processing_time ? task.processing_time.toFixed(2) + ' s' : '-';
+                    
+                    // Update error details
+                    if (task.error) {
+                        errorDetailsContainer.innerHTML = `<pre class="text-danger mb-0">${task.error}</pre>`;
+                    } else {
+                        errorDetailsContainer.innerHTML = '<p class="text-muted">No errors reported</p>';
+                    }
+                    
+                    // Update step status
+                    updateStepStatus(task.step_statuses);
+                    
+                    // Update step times chart
+                    updateStepTimesChart(task.step_times);
+                    
+                    // Show modal
+                    taskDetailsModal.show();
+                })
+                .catch(error => {
+                    console.error('Error fetching task details:', error);
+                    alert('Error fetching task details');
+                });
+            }
+            
+            function updateStepStatus(stepStatuses) {
+                if (!stepStatuses || Object.keys(stepStatuses).length === 0) {
+                    stepStatusContainer.innerHTML = '<p class="text-muted">No step status information available</p>';
+                    return;
+                }
+                
+                // Clear container
+                stepStatusContainer.innerHTML = '';
+                
+                // Create step status display
+                const statusTable = document.createElement('table');
+                statusTable.className = 'table table-sm table-bordered';
+                
+                // Create table header
+                const thead = document.createElement('thead');
+                thead.innerHTML = '<tr><th>Step</th><th>Status</th></tr>';
+                statusTable.appendChild(thead);
+                
+                // Create table body
+                const tbody = document.createElement('tbody');
+                
+                for (const [step, status] of Object.entries(stepStatuses)) {
+                    const row = document.createElement('tr');
+                    const statusBadgeClass = getStatusBadgeClass(status);
+                    
+                    row.innerHTML = `
+                        <td>${step}</td>
+                        <td><span class="badge ${statusBadgeClass}">${status}</span></td>
+                    `;
+                    
+                    tbody.appendChild(row);
+                }
+                
+                statusTable.appendChild(tbody);
+                stepStatusContainer.appendChild(statusTable);
+            }
+            
+            function updateStepTimesChart(stepTimes) {
+                if (!stepTimes || Object.keys(stepTimes).length === 0) {
+                    if (stepTimesChartInstance) {
+                        stepTimesChartInstance.destroy();
+                        stepTimesChartInstance = null;
+                    }
+                    return;
+                }
+                
+                // Prepare data
+                const steps = Object.keys(stepTimes);
+                const times = Object.values(stepTimes).map(t => t / 1000); // Convert ms to seconds
+                
+                // Destroy existing chart if it exists
+                if (stepTimesChartInstance) {
+                    stepTimesChartInstance.destroy();
+                }
+                
+                // Create new chart
+                const ctx = stepTimesChart.getContext('2d');
+                stepTimesChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: steps,
+                        datasets: [{
+                            label: 'Processing Time (s)',
+                            data: times,
+                            backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Time (seconds)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function clearAlerts() {
+                // Confirm alert clear
+                if (!confirm('Are you sure you want to clear all alerts?')) {
+                    return;
+                }
+                
+                // Clear alerts
+                fetch('/imagery-monitoring/alerts/clear', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${jwtToken}`
+                    }
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Update alerts container
+                    alertsContainer.innerHTML = '<p class="text-muted">No alerts found</p>';
+                })
+                .catch(error => {
+                    console.error('Error clearing alerts:', error);
+                    alert('Error clearing alerts');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

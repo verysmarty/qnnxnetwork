@@ -1,0 +1,367 @@
+{% extends "layout.html" %}
+
+{% block title %}Qnnex Health Tech CaaS Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>Health Tech CaaS Integration</h1>
+            <p class="lead">Healthcare technology capabilities provided as modular, API-first services for seamless integration into healthcare applications and platforms.</p>
+            <div class="badge bg-info text-white mb-2">NEW</div> <span class="small text-light">Added with platform version 1.1.0</span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">Key Capabilities</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Integration Architecture</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="overview">Overview</h2>
+                    <p>The Qnnex Health Tech CaaS integration enables healthcare applications to access advanced healthcare technology capabilities through standardized APIs, reducing development time and complexity while adhering to healthcare security and compliance standards.</p>
+                    
+                    <p>The Health Tech CaaS integration provides:</p>
+                    <ul>
+                        <li>Access to healthcare-specific technology services without building complex infrastructure</li>
+                        <li>Modular capabilities that comply with healthcare data standards and regulations</li>
+                        <li>Secure, scalable access to medical imaging, telehealth, and health analytics tools</li>
+                        <li>Standardized interfaces compatible with existing healthcare information systems</li>
+                        <li>HIPAA-compliant data handling and security protocols</li>
+                        <li>Usage-based pricing model for flexible and cost-effective implementation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="capabilities">Key Capabilities</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Medical Imaging AI</h5>
+                                    <ul>
+                                        <li>Diagnostic image analysis</li>
+                                        <li>Radiology report generation</li>
+                                        <li>Pathology image processing</li>
+                                        <li>3D medical image reconstruction</li>
+                                        <li>Decision support for diagnosis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Remote Patient Monitoring</h5>
+                                    <ul>
+                                        <li>IoT device integration</li>
+                                        <li>Real-time vital sign monitoring</li>
+                                        <li>Anomaly detection and alerts</li>
+                                        <li>Patient compliance tracking</li>
+                                        <li>Trend analysis and reporting</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Telehealth Services</h5>
+                                    <ul>
+                                        <li>Secure video consultation</li>
+                                        <li>Digital waiting room management</li>
+                                        <li>E-prescription integration</li>
+                                        <li>Session recording and documentation</li>
+                                        <li>Clinical workflow integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Health Analytics Platform</h5>
+                                    <ul>
+                                        <li>Population health analytics</li>
+                                        <li>Clinical outcomes measurement</li>
+                                        <li>Predictive health modeling</li>
+                                        <li>Quality of care assessment</li>
+                                        <li>Healthcare cost analysis</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Clinical Decision Support</h5>
+                                    <ul>
+                                        <li>Evidence-based treatment recommendations</li>
+                                        <li>Drug interaction checking</li>
+                                        <li>Clinical pathway automation</li>
+                                        <li>Risk stratification</li>
+                                        <li>Medical literature integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>Healthcare Data Interoperability</h5>
+                                    <ul>
+                                        <li>FHIR API implementation</li>
+                                        <li>HL7 message processing</li>
+                                        <li>DICOM image handling</li>
+                                        <li>EHR/EMR integration</li>
+                                        <li>Health information exchange</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="architecture">Integration Architecture</h2>
+                    <p>The Health Tech CaaS integration uses a layered architecture designed for healthcare compliance:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Secure API Gateway Layer</h5>
+                                    <p>HIPAA-compliant entry point for all capability requests, handling authentication, authorization, and request routing.</p>
+                                    <ul>
+                                        <li>Healthcare-grade security enforcement</li>
+                                        <li>Request/response transformation</li>
+                                        <li>Comprehensive access logging and auditing</li>
+                                        <li>Rate limiting and quota management</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Healthcare Capability Services Layer</h5>
+                                    <p>The core services implementing healthcare-specific capabilities and functionality.</p>
+                                    <ul>
+                                        <li>Modular healthcare microservices</li>
+                                        <li>Clinical workflow orchestration</li>
+                                        <li>Healthcare standards implementation</li>
+                                        <li>Medical device integration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Protected Health Information Layer</h5>
+                                    <p>Secure data management layer handling protected health information with strict privacy controls.</p>
+                                    <ul>
+                                        <li>Encrypted data storage and transmission</li>
+                                        <li>Data masking and de-identification</li>
+                                        <li>Consent management and access controls</li>
+                                        <li>Audit trail and breach detection</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>Healthcare Interoperability Layer</h5>
+                                    <p>Handles integration with healthcare systems and standards-based data exchange.</p>
+                                    <ul>
+                                        <li>FHIR API compatibility</li>
+                                        <li>HL7/DICOM/X12 protocol support</li>
+                                        <li>Integration with medical registries</li>
+                                        <li>Healthcare coding system translation (ICD, CPT, SNOMED)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="api-reference">API Reference</h2>
+                    <p>The Health Tech CaaS integration provides the following API endpoints:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/health-tech/v1/capabilities</code></td>
+                                    <td>GET</td>
+                                    <td>List all available healthcare capabilities</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/capabilities/{capability_id}</code></td>
+                                    <td>GET</td>
+                                    <td>Get details for a specific healthcare capability</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/capabilities/{capability_id}/invoke</code></td>
+                                    <td>POST</td>
+                                    <td>Invoke a specific healthcare capability</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/imaging/analyze</code></td>
+                                    <td>POST</td>
+                                    <td>Submit medical images for AI analysis</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/telehealth/sessions</code></td>
+                                    <td>GET, POST</td>
+                                    <td>Manage telehealth consultation sessions</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/monitoring/devices</code></td>
+                                    <td>GET, POST</td>
+                                    <td>Register and manage remote monitoring devices</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/monitoring/readings</code></td>
+                                    <td>GET, POST</td>
+                                    <td>Access or submit patient monitoring data</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/analytics/reports</code></td>
+                                    <td>GET, POST</td>
+                                    <td>Generate or access healthcare analytics reports</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/health-tech/v1/fhir</code></td>
+                                    <td>GET, POST, PUT, DELETE</td>
+                                    <td>FHIR-compliant API for healthcare data access</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3">For detailed parameter information and response formats, refer to the <a href="/health-tech/documentation/api">API Documentation</a>.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="implementation">Implementation Guide</h2>
+                    <p>Follow these steps to implement the Health Tech CaaS integration with your Qnnex deployment:</p>
+                    
+                    <ol>
+                        <li>
+                            <h5>Prerequisites</h5>
+                            <ul>
+                                <li>Valid Qnnex Platform account with Health Tech CaaS access</li>
+                                <li>API key with appropriate healthcare data permissions</li>
+                                <li>HIPAA Business Associate Agreement (BAA) if handling PHI</li>
+                                <li>Compliance with relevant healthcare regulations in your jurisdiction</li>
+                                <li>Network connectivity to the Qnnex API endpoints via secure channel</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Installation</h5>
+                            <ol>
+                                <li>Register your healthcare application in the Health Tech CaaS dashboard</li>
+                                <li>Generate API keys with the appropriate healthcare data scope</li>
+                                <li>Install the official Qnnex Health SDK for your programming language</li>
+                                <li>Implement the required security and privacy controls in your application</li>
+                                <li>Configure your application to connect to the Health Tech CaaS gateway endpoint</li>
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>Configuration</h5>
+                            <ul>
+                                <li>Set up secure environment variables for API keys and gateway URLs</li>
+                                <li>Configure OAuth2 authentication with appropriate scopes</li>
+                                <li>Set up secure webhook endpoints for receiving health events</li>
+                                <li>Implement proper error handling and audit logging for healthcare compliance</li>
+                                <li>Configure data retention policies according to healthcare regulations</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Customization</h5>
+                            <ul>
+                                <li>Define which Health Tech capabilities your application will use</li>
+                                <li>Implement clinical workflows using the available capabilities</li>
+                                <li>Design appropriate user interfaces for healthcare professional users</li>
+                                <li>Set up patient consent management if applicable</li>
+                                <li>Configure analytics to track usage and clinical outcomes</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="examples">Examples</h2>
+                    
+                    <h5>Example 1: Listing Available Healthcare Capabilities</h5>
+                    <pre class="bg-light p-3">
+curl -X GET \
+  https://api.qnnex.io/health-tech/v1/capabilities \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY'
+                    </pre>
+                    
+                    <h5>Example 2: Submitting a Medical Image for Analysis</h5>
+                    <pre class="bg-light p-3">
+curl -X POST \
+  https://api.qnnex.io/health-tech/v1/imaging/analyze \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY' \
+  -d '{
+    "study_id": "1234567890",
+    "patient_id": "P12345",
+    "image_type": "x-ray",
+    "body_part": "chest",
+    "analysis_type": "abnormality_detection",
+    "image_data": "BASE64_ENCODED_IMAGE_DATA",
+    "include_annotations": true
+}'
+                    </pre>
+                    
+                    <h5>Example 3: Creating a Telehealth Session</h5>
+                    <pre class="bg-light p-3">
+curl -X POST \
+  https://api.qnnex.io/health-tech/v1/telehealth/sessions \
+  -H 'Content-Type: application/json' \
+  -H 'X-API-Key: YOUR_API_KEY' \
+  -d '{
+    "provider_id": "DR12345",
+    "patient_id": "P67890",
+    "scheduled_time": "2025-05-10T14:30:00Z",
+    "duration_minutes": 30,
+    "visit_type": "follow_up",
+    "specialization": "cardiology",
+    "patient_consent": true,
+    "send_notifications": true
+}'
+                    </pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

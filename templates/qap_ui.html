@@ -1,0 +1,116 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Qnnex Application Platform (QAP)</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">The consumer-facing component of the Qnnex Platform. QAP initiates search, select, init, and confirm requests to one or more QPPs.</p>
+            <div class="badge bg-info text-white mb-2">NEW</div> <span class="text-muted">Enhanced search capabilities and multi-domain support</span>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">QAP Dashboard</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="search" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Search</h5>
+                                    <p class="card-text">Search for products or services across all registered QPPs in the network.</p>
+                                    <a href="/network-topology?view=search" class="btn btn-primary">Try Search</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="check-square" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Select</h5>
+                                    <p class="card-text">Select from multiple options returned by QPPs to proceed with the transaction.</p>
+                                    <a href="/network-topology?view=select" class="btn btn-primary">Try Select</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="play" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Init</h5>
+                                    <p class="card-text">Initialize a transaction with a selected QPP to begin the fulfillment process.</p>
+                                    <a href="/network-topology?view=init" class="btn btn-primary">Try Init</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="check-circle" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Confirm</h5>
+                                    <p class="card-text">Confirm a transaction to complete the fulfillment process with the QPP.</p>
+                                    <a href="/network-topology?view=confirm" class="btn btn-primary">Try Confirm</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="activity" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Transaction History</h5>
+                                    <p class="card-text">View and manage your transaction history across all QPPs in the network.</p>
+                                    <a href="/network-topology?view=history" class="btn btn-primary">View History</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body text-center">
+                                    <i data-feather="settings" class="mb-3" style="width: 48px; height: 48px;"></i>
+                                    <h5 class="card-title">Configure</h5>
+                                    <p class="card-text">Configure your QAP settings, preferences, and notification options.</p>
+                                    <a href="/network-topology?view=config" class="btn btn-primary">Configure</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Integration Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/health-tech" class="btn btn-outline-primary w-100">Health Tech</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/business-digitization" class="btn btn-outline-warning w-100">Business Digitization</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/integration/urban-cleantech" class="btn btn-outline-success w-100">Urban & Cleantech</a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/agriverse-caas" class="btn btn-outline-info w-100">Agriverse CaaS</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

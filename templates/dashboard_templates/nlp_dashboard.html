@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}NLP Engine{% endblock %}
+{% block dashboard_header %}Natural Language Processing Dashboard{% endblock %}
+{% block dashboard_description %}Text analysis and language processing services for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#sentiment" class="list-group-item list-group-item-action">Sentiment Analysis</a>
+<a href="#entities" class="list-group-item list-group-item-action">Entity Recognition</a>
+<a href="#classification" class="list-group-item list-group-item-action">Text Classification</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Analyze Text</button>
+  <button class="btn btn-outline-success btn-sm">Batch Process</button>
+  <button class="btn btn-outline-info btn-sm">Generate Report</button>
+</div>
+{% endblock %}

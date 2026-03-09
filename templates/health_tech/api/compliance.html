@@ -1,0 +1,271 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Compliance API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Compliance API</h1>
+    <p class="lead">Ensure healthcare regulatory compliance with our comprehensive API for managing HIPAA, GDPR, and other healthcare privacy requirements.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Compliance API provides tools to manage and verify compliance with healthcare regulations including HIPAA, GDPR, and other privacy and security requirements. This API helps healthcare organizations track consent, manage data access, and generate compliance reports.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>Patient consent management</li>
+                <li>Compliance audit logging</li>
+                <li>Data access monitoring</li>
+                <li>Privacy breach detection</li>
+                <li>Compliance reporting</li>
+                <li>Data retention management</li>
+                <li>De-identification and anonymization</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/compliance/consent-records</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List patient consent records (paginated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/consent-records/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve a specific consent record</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/consent-records</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Create a new consent record</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/audit-logs</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve compliance audit logs</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/audit-logs</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Create an audit log entry</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/data-access</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List data access events</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/breach-detection</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Analyze logs for potential breaches</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/reports</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Generate compliance reports</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/data-retention</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>View data retention policies</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/compliance/anonymize</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>De-identify patient data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X POST \
+  https://api.qnnex.health/api/v1/compliance/consent-records \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "patientId": "12345",
+    "consentType": "DATA_SHARING",
+    "status": "GRANTED",
+    "dataCategories": ["DEMOGRAPHICS", "MEDICATIONS", "VITALS"],
+    "purposeOfUse": "TREATMENT",
+    "recipients": ["TREATING_PROVIDERS"],
+    "effectiveDate": "2025-05-05T00:00:00Z",
+    "expirationDate": "2026-05-05T00:00:00Z",
+    "policyReference": "POLICY-123",
+    "consentDocument": "base64-encoded-document-content",
+    "verificationMethod": "ELECTRONIC_SIGNATURE",
+    "verificationDetails": {
+      "ipAddress": "192.168.1.1",
+      "timestamp": "2025-05-05T10:30:45Z",
+      "signatureType": "DRAWN"
+    }
+  }'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "resourceType": "Consent",
+  "id": "consent-78945",
+  "status": "active",
+  "scope": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/consentscope",
+        "code": "patient-privacy",
+        "display": "Privacy Consent"
+      }
+    ]
+  },
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/consentcategorycodes",
+          "code": "patdir",
+          "display": "Patient Directory"
+        }
+      ]
+    }
+  ],
+  "patient": {
+    "reference": "Patient/12345",
+    "display": "John Smith"
+  },
+  "dateTime": "2025-05-05T10:30:45Z",
+  "organization": [
+    {
+      "reference": "Organization/123",
+      "display": "Example Healthcare System"
+    }
+  ],
+  "sourceAttachment": {
+    "contentType": "application/pdf",
+    "title": "Patient Consent for Data Sharing",
+    "creation": "2025-05-05T10:30:45Z"
+  },
+  "verification": [
+    {
+      "verified": true,
+      "verifiedWith": {
+        "reference": "Patient/12345"
+      },
+      "verificationDate": "2025-05-05T10:30:45Z"
+    }
+  ],
+  "provision": {
+    "type": "permit",
+    "period": {
+      "start": "2025-05-05T00:00:00Z",
+      "end": "2026-05-05T00:00:00Z"
+    },
+    "actor": [
+      {
+        "role": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v3-ParticipationType",
+              "code": "PRCP",
+              "display": "Recipient"
+            }
+          ]
+        },
+        "reference": {
+          "reference": "Practitioner/treating-providers",
+          "display": "Treating Providers"
+        }
+      }
+    ],
+    "purpose": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/v3-ActReason",
+        "code": "TREAT",
+        "display": "Treatment"
+      }
+    ],
+    "data": [
+      {
+        "meaning": "instance",
+        "reference": {
+          "reference": "DocumentReference/patient-data-demographics"
+        }
+      },
+      {
+        "meaning": "instance",
+        "reference": {
+          "reference": "DocumentReference/patient-data-medications"
+        }
+      },
+      {
+        "meaning": "instance",
+        "reference": {
+          "reference": "DocumentReference/patient-data-vitals"
+        }
+      }
+    ]
+  },
+  "policyRule": {
+    "reference": "https://example.org/fhir/Consent/policy/POLICY-123"
+  }
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Security Documentation</h5>
+                            <p class="card-text">Learn about our security practices and compliance certifications.</p>
+                            <a href="/health-tech/documentation/security" class="btn btn-outline-primary">View Security Docs</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Compliance Documentation</h5>
+                            <p class="card-text">View detailed information about healthcare compliance requirements.</p>
+                            <a href="/health-tech/documentation/compliance" class="btn btn-outline-primary">View Compliance Docs</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

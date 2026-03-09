@@ -1,0 +1,495 @@
+{% extends "layout.html" %}
+
+{% block title %}Gateway Documentation | Urban & Cleantech | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech">Urban & Cleantech</a></li>
+                    <li class="breadcrumb-item"><a href="/urban-cleantech/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Gateway</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Urban & Cleantech Gateway</h1>
+            <p class="lead text-muted">Comprehensive documentation for the Urban & Cleantech Gateway components</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Gateway Modules</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/urban-cleantech/documentation/gateway/smart-city" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="home" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Smart City
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/cleantech" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="wind" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Cleantech
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/energy" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="zap" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Energy Management
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/sensors" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="cpu" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Sensor Integration
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/analytics" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="bar-chart-2" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Analytics & Reporting
+                            </a>
+                            <a href="/urban-cleantech/documentation/gateway/blockchain" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="link" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Blockchain Integration
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Resources</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/urban-cleantech/documentation" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="arrow-left" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Back to Documentation
+                            </a>
+                            <a href="/urban-cleantech/documentation/api" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="code" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                API Reference
+                            </a>
+                            <a href="/urban-cleantech/documentation/downloads" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="download" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Downloads
+                            </a>
+                            <a href="/urban-cleantech/documentation/faq" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="help-circle" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                FAQ
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Urban & Cleantech Gateway</h2>
+                    <p>The Qnnex Urban & Cleantech Gateway is a middleware component that connects various urban systems, IoT devices, and cleantech solutions to the Qnnex network. It enables secure, standardized communication and data exchange between different systems and platforms.</p>
+                    
+                    <div class="alert alert-info d-flex mt-4">
+                        <div class="flex-shrink-0">
+                            <i data-feather="info" class="me-3"></i>
+                        </div>
+                        <div>
+                            <h3 class="alert-heading h5">System Requirements</h3>
+                            <p class="mb-0">The Qnnex Urban & Cleantech Gateway requires the following minimum specifications:</p>
+                            <ul class="mb-0">
+                                <li>4 CPU cores</li>
+                                <li>8 GB RAM</li>
+                                <li>50 GB storage</li>
+                                <li>Linux, macOS, or Windows Server</li>
+                                <li>Docker support (recommended)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3 d-flex align-items-center">
+                                <i data-feather="home" class="me-2 text-primary" style="width: 24px; height: 24px;"></i>
+                                Smart City Module
+                            </h3>
+                            <p>The Smart City module enables integration with various urban systems and infrastructure for comprehensive city management.</p>
+                            <div class="list-group list-group-flush mb-3">
+                                <a href="/urban-cleantech/documentation/gateway/smart-city/traffic" class="list-group-item list-group-item-action px-0">Traffic Management</a>
+                                <a href="/urban-cleantech/documentation/gateway/smart-city/waste" class="list-group-item list-group-item-action px-0">Waste Management</a>
+                                <a href="/urban-cleantech/documentation/gateway/smart-city/lighting" class="list-group-item list-group-item-action px-0">Smart Lighting</a>
+                                <a href="/urban-cleantech/documentation/gateway/smart-city/parking" class="list-group-item list-group-item-action px-0">Parking Systems</a>
+                            </div>
+                            <a href="/urban-cleantech/documentation/gateway/smart-city" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3 d-flex align-items-center">
+                                <i data-feather="wind" class="me-2 text-primary" style="width: 24px; height: 24px;"></i>
+                                Cleantech Module
+                            </h3>
+                            <p>The Cleantech module focuses on clean technology solutions for sustainable urban environments and reduced environmental impact.</p>
+                            <div class="list-group list-group-flush mb-3">
+                                <a href="/urban-cleantech/documentation/gateway/cleantech/water" class="list-group-item list-group-item-action px-0">Water Management</a>
+                                <a href="/urban-cleantech/documentation/gateway/cleantech/air" class="list-group-item list-group-item-action px-0">Air Quality</a>
+                                <a href="/urban-cleantech/documentation/gateway/cleantech/waste" class="list-group-item list-group-item-action px-0">Waste Reduction</a>
+                                <a href="/urban-cleantech/documentation/gateway/cleantech/emissions" class="list-group-item list-group-item-action px-0">Emissions Monitoring</a>
+                            </div>
+                            <a href="/urban-cleantech/documentation/gateway/cleantech" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3 d-flex align-items-center">
+                                <i data-feather="zap" class="me-2 text-primary" style="width: 24px; height: 24px;"></i>
+                                Energy Management
+                            </h3>
+                            <p>The Energy Management module provides tools for monitoring, analyzing, and optimizing energy usage in urban environments.</p>
+                            <div class="list-group list-group-flush mb-3">
+                                <a href="/urban-cleantech/documentation/gateway/energy/grid" class="list-group-item list-group-item-action px-0">Smart Grid Integration</a>
+                                <a href="/urban-cleantech/documentation/gateway/energy/renewable" class="list-group-item list-group-item-action px-0">Renewable Sources</a>
+                                <a href="/urban-cleantech/documentation/gateway/energy/building" class="list-group-item list-group-item-action px-0">Building Management</a>
+                                <a href="/urban-cleantech/documentation/gateway/energy/storage" class="list-group-item list-group-item-action px-0">Energy Storage</a>
+                            </div>
+                            <a href="/urban-cleantech/documentation/gateway/energy" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h3 class="h5 mb-3 d-flex align-items-center">
+                                <i data-feather="cpu" class="me-2 text-primary" style="width: 24px; height: 24px;"></i>
+                                Sensor Integration
+                            </h3>
+                            <p>The Sensor Integration module enables connectivity with various IoT sensors and devices deployed in urban environments.</p>
+                            <div class="list-group list-group-flush mb-3">
+                                <a href="/urban-cleantech/documentation/gateway/sensors/protocols" class="list-group-item list-group-item-action px-0">Connectivity Protocols</a>
+                                <a href="/urban-cleantech/documentation/gateway/sensors/devices" class="list-group-item list-group-item-action px-0">Supported Devices</a>
+                                <a href="/urban-cleantech/documentation/gateway/sensors/data" class="list-group-item list-group-item-action px-0">Data Acquisition</a>
+                                <a href="/urban-cleantech/documentation/gateway/sensors/edge" class="list-group-item list-group-item-action px-0">Edge Computing</a>
+                            </div>
+                            <a href="/urban-cleantech/documentation/gateway/sensors" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h2 class="h4 mb-0">Gateway Architecture</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-lg-8 offset-lg-2 mb-4">
+                            <div class="bg-light p-3 rounded text-center">
+                                <p class="text-muted mb-0">Gateway Architecture Diagram</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Key Components</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Description</th>
+                                    <th>Key Features</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Core Gateway</td>
+                                    <td>Central component that manages data flow and module coordination</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Service discovery</li>
+                                            <li>Load balancing</li>
+                                            <li>Fault tolerance</li>
+                                            <li>Configuration management</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Connector Framework</td>
+                                    <td>Interfaces with external systems and devices</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Protocol adapters</li>
+                                            <li>Data transformation</li>
+                                            <li>Device management</li>
+                                            <li>Connection pooling</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Data Processing Engine</td>
+                                    <td>Processes and transforms incoming data</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Stream processing</li>
+                                            <li>Data filtering</li>
+                                            <li>Aggregation</li>
+                                            <li>Normalization</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Event Bus</td>
+                                    <td>Message broker for inter-component communication</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Publish-subscribe patterns</li>
+                                            <li>Message queuing</li>
+                                            <li>Event routing</li>
+                                            <li>Guaranteed delivery</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Security Module</td>
+                                    <td>Enforces security policies and authentication</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Authentication</li>
+                                            <li>Authorization</li>
+                                            <li>Encryption</li>
+                                            <li>Audit logging</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Management Console</td>
+                                    <td>Web-based interface for configuration and monitoring</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Configuration UI</li>
+                                            <li>System monitoring</li>
+                                            <li>Alerting</li>
+                                            <li>Reporting</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Gateway Deployment Options</h3>
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">On-Premises</h4>
+                                    <ul class="small mb-0">
+                                        <li>Full control over infrastructure</li>
+                                        <li>Higher initial investment</li>
+                                        <li>Internal network integration</li>
+                                        <li>Recommended for sensitive data</li>
+                                        <li>Self-managed updates</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">Cloud-Hosted</h4>
+                                    <ul class="small mb-0">
+                                        <li>Rapid deployment</li>
+                                        <li>Lower upfront costs</li>
+                                        <li>Automatic scaling</li>
+                                        <li>Managed updates</li>
+                                        <li>High availability</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light border-0">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">Hybrid</h4>
+                                    <ul class="small mb-0">
+                                        <li>Edge processing on-site</li>
+                                        <li>Cloud analytics and storage</li>
+                                        <li>Flexible resource allocation</li>
+                                        <li>Data sovereignty compliance</li>
+                                        <li>Optimized for various use cases</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h2 class="h4 mb-0">Installation Guide</h2>
+                </div>
+                <div class="card-body">
+                    <div class="stepper-vertical mb-4">
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">1</div>
+                            <div class="step-content">
+                                <h3 class="h5">System Preparation</h3>
+                                <p>Ensure your system meets the minimum requirements and prepare the environment for installation.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <pre class="mb-0"><code>sudo apt update
+sudo apt install -y docker.io docker-compose
+sudo systemctl enable docker
+sudo systemctl start docker</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">2</div>
+                            <div class="step-content">
+                                <h3 class="h5">Download Gateway Package</h3>
+                                <p>Download the latest Urban & Cleantech Gateway package from the Qnnex repository.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <pre class="mb-0"><code>curl -LO https://download.qnnex.io/gateway/urban-cleantech-gateway-latest.tar.gz
+tar -xzf urban-cleantech-gateway-latest.tar.gz
+cd urban-cleantech-gateway</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">3</div>
+                            <div class="step-content">
+                                <h3 class="h5">Configure Gateway</h3>
+                                <p>Update the configuration files with your specific settings and credentials.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <pre class="mb-0"><code>cp config/config.example.yaml config/config.yaml
+# Edit config.yaml with your settings
+nano config/config.yaml</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">4</div>
+                            <div class="step-content">
+                                <h3 class="h5">Start Gateway Services</h3>
+                                <p>Launch the gateway services using Docker Compose.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <pre class="mb-0"><code>docker-compose up -d</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">5</div>
+                            <div class="step-content">
+                                <h3 class="h5">Verify Installation</h3>
+                                <p>Confirm that all gateway services are running correctly.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <pre class="mb-0"><code>docker-compose ps
+curl http://localhost:8080/health</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">6</div>
+                            <div class="step-content">
+                                <h3 class="h5">Access Management Console</h3>
+                                <p>Open the management console in your web browser to complete the setup.</p>
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <p class="mb-0">Navigate to <code>http://localhost:8080/admin</code> and log in with the default credentials:</p>
+                                        <ul class="mb-0">
+                                            <li>Username: <code>admin</code></li>
+                                            <li>Password: <code>qnnex-admin</code> (change this immediately)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm text-center">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h4 mb-3">Need Additional Help?</h2>
+                    <p class="mb-4">Our technical support team is available to assist with your Urban & Cleantech Gateway implementation.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="/urban-cleantech/download/docs/gateway_installation_guide.pdf" class="btn btn-primary">Download Complete Guide</a>
+                        <a href="/urban-cleantech/contact?dept=gateway-support" class="btn btn-outline-primary">Contact Support</a>
+                        <a href="/urban-cleantech/schedule-consultation" class="btn btn-outline-secondary">Schedule Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Add custom styles for the stepper
+        const style = document.createElement('style');
+        style.textContent = `
+            .stepper-vertical {
+                position: relative;
+            }
+            .step {
+                position: relative;
+                padding-left: 45px;
+                margin-bottom: 35px;
+            }
+            .step:last-child {
+                margin-bottom: 0;
+            }
+            .step-number {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 32px;
+                font-weight: bold;
+            }
+            .step-content {
+                position: relative;
+                padding-bottom: 0;
+            }
+            .step::after {
+                content: '';
+                position: absolute;
+                left: 16px;
+                top: 32px;
+                height: calc(100% - 32px);
+                width: 1px;
+                background-color: #dee2e6;
+            }
+            .step:last-child::after {
+                display: none;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

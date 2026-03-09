@@ -1,0 +1,275 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - BI Dashboard{% endblock %}
+
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">BI Dashboard</li>
+        </ol>
+      </nav>
+      <h2>Qnnex Business Intelligence Dashboard</h2>
+      <p class="lead">Real-time analytics and insights for the Qnnex platform network</p>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Transaction Volume by Domain</h5>
+        </div>
+        <div class="card-body">
+          <canvas id="transactionByDomainChart" width="400" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="card-title mb-0">Transaction Funnel</h5>
+        </div>
+        <div class="card-body">
+          <canvas id="transactionFunnelChart" width="400" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0">Transaction Trend (7-Day)</h5>
+          <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="exportCSV">Export CSV</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="exportJSON">Export JSON</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <canvas id="transactionTrendChart" width="800" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-4 mb-4">
+      <div class="card text-bg-primary h-100">
+        <div class="card-body text-center">
+          <h6 class="card-subtitle mb-2">Total Transactions</h6>
+          <h2 class="card-title" id="totalTransactions">0</h2>
+          <p class="card-text">Across all domains</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card text-bg-success h-100">
+        <div class="card-body text-center">
+          <h6 class="card-subtitle mb-2">Conversion Rate</h6>
+          <h2 class="card-title" id="conversionRate">0%</h2>
+          <p class="card-text">Search to Confirm</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-4">
+      <div class="card text-bg-info h-100">
+        <div class="card-body text-center">
+          <h6 class="card-subtitle mb-2">Active Domains</h6>
+          <h2 class="card-title" id="activeDomains">0</h2>
+          <p class="card-text">Transaction categories</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Integration Note</h5>
+        <p>This dashboard demonstrates BI integration capabilities with Qnnex network data. In a production environment, this would connect to real-time transaction data from your network.</p>
+        <p>For integration examples with other BI tools, see the <a href="/docs/integration/bi" class="alert-link">BI Integration Documentation</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Fetch data from the BI API
+  fetch('/integration/bi/dashboard/data')
+    .then(response => response.json())
+    .then(responseData => {
+      if (responseData.status === 'success') {
+        const data = responseData.data;
+        renderCharts(data);
+        updateMetrics(data);
+      } else {
+        console.error('Error fetching data:', responseData.message);
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error);
+    });
+
+  // Set up export buttons
+  document.getElementById('exportJSON').addEventListener('click', function() {
+    fetch('/integration/bi/export', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ format: 'json' })
+    })
+    .then(response => response.json())
+    .then(data => {
+      // In a real app, this would trigger a download
+      console.log('JSON export:', data);
+      alert('JSON data exported successfully');
+    });
+  });
+
+  document.getElementById('exportCSV').addEventListener('click', function() {
+    fetch('/integration/bi/export', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ format: 'csv' })
+    })
+    .then(response => response.json())
+    .then(data => {
+      // In a real app, this would trigger a download
+      console.log('CSV export:', data);
+      alert('CSV data exported successfully');
+    });
+  });
+});
+
+function renderCharts(data) {
+  // Transaction by domain chart
+  const domainData = data.transaction_counts;
+  const domains = Object.keys(domainData);
+  const searchCounts = domains.map(domain => domainData[domain].search);
+  
+  new Chart(document.getElementById('transactionByDomainChart'), {
+    type: 'bar',
+    data: {
+      labels: domains.map(d => d.charAt(0).toUpperCase() + d.slice(1)),
+      datasets: [{
+        label: 'Search Transactions',
+        data: searchCounts,
+        backgroundColor: [
+          'rgba(75, 192, 192, 0.7)',
+          'rgba(153, 102, 255, 0.7)',
+          'rgba(255, 159, 64, 0.7)'
+        ],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+  
+  // Transaction funnel chart
+  const stages = ['search', 'select', 'init', 'confirm'];
+  const retailTransactions = stages.map(stage => domainData.retail[stage]);
+  
+  new Chart(document.getElementById('transactionFunnelChart'), {
+    type: 'bar',
+    data: {
+      labels: stages.map(s => s.charAt(0).toUpperCase() + s.slice(1)),
+      datasets: [{
+        label: 'Transaction Funnel',
+        data: retailTransactions,
+        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+        borderWidth: 1
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+  
+  // Transaction trend chart
+  const timeSeriesData = data.time_series;
+  const dates = timeSeriesData.map(entry => entry.date);
+  
+  new Chart(document.getElementById('transactionTrendChart'), {
+    type: 'line',
+    data: {
+      labels: dates,
+      datasets: [
+        {
+          label: 'Retail',
+          data: timeSeriesData.map(entry => entry.retail),
+          borderColor: 'rgba(75, 192, 192, 1)',
+          tension: 0.1,
+          fill: false
+        },
+        {
+          label: 'Mobility',
+          data: timeSeriesData.map(entry => entry.mobility),
+          borderColor: 'rgba(153, 102, 255, 1)',
+          tension: 0.1,
+          fill: false
+        },
+        {
+          label: 'Food',
+          data: timeSeriesData.map(entry => entry.food),
+          borderColor: 'rgba(255, 159, 64, 1)',
+          tension: 0.1,
+          fill: false
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+}
+
+function updateMetrics(data) {
+  // Calculate total transactions
+  const domainData = data.transaction_counts;
+  let totalSearches = 0;
+  let totalConfirms = 0;
+  
+  Object.keys(domainData).forEach(domain => {
+    totalSearches += domainData[domain].search;
+    totalConfirms += domainData[domain].confirm;
+  });
+  
+  // Update metrics display
+  document.getElementById('totalTransactions').textContent = totalSearches;
+  document.getElementById('conversionRate').textContent = Math.round((totalConfirms / totalSearches) * 100) + '%';
+  document.getElementById('activeDomains').textContent = Object.keys(domainData).length;
+}
+</script>
+{% endblock %}

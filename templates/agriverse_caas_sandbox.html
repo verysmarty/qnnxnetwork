@@ -1,0 +1,341 @@
+{% extends 'layout.html' %}
+
+{% block title %}Agriverse CaaS Sandbox{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">Agriverse CaaS Sandbox Environment</h1>
+            <p class="lead mb-4">Test and develop with Agriverse capabilities in a safe, isolated environment before deploying to production.</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Your API Keys</h5>
+                            <p class="card-text">Use these keys to authenticate your sandbox requests.</p>
+                            <div class="input-group mb-3">
+                                <input type="text" class="form-control" value="sandbox_pk_test_51NqTvKAgRVQW" id="publicKey" readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('publicKey')">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>
+                            <div class="input-group">
+                                <input type="password" class="form-control" value="sandbox_sk_test_51NqTvKAgRVQW" id="secretKey" readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('secretKey')">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                                <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('secretKey')">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>
+                            <div class="alert alert-warning mt-3">
+                                <small>These keys are for testing only. They will not work in production.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Sandbox Endpoint</h5>
+                            <p class="card-text">All API requests should be sent to this endpoint for testing.</p>
+                            <div class="input-group">
+                                <input type="text" class="form-control" value="https://sandbox-api.agriverse.io/v1/" id="endpoint" readonly>
+                                <button class="btn btn-outline-secondary" type="button" onclick="copyToClipboard('endpoint')">
+                                    <i class="bi bi-clipboard"></i>
+                                </button>
+                            </div>
+                            <div class="mt-4">
+                                <h6>Request Headers</h6>
+                                <pre class="bg-light p-3 rounded"><code>Content-Type: application/json
+Authorization: Bearer sandbox_sk_test_51NqTvKAgRVQW</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Sandbox Limits</h5>
+                            <p class="card-text">Be aware of these limits when testing.</p>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    API Rate
+                                    <span class="badge bg-primary rounded-pill">100/min</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Data Storage
+                                    <span class="badge bg-primary rounded-pill">5GB</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Concurrent Requests
+                                    <span class="badge bg-primary rounded-pill">10</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Max Response Size
+                                    <span class="badge bg-primary rounded-pill">5MB</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-5">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="apiTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="test-tab" data-bs-toggle="tab" data-bs-target="#test" type="button" role="tab" aria-controls="test" aria-selected="true">Test API</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="code-samples-tab" data-bs-toggle="tab" data-bs-target="#code-samples" type="button" role="tab" aria-controls="code-samples" aria-selected="false">Code Samples</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="mock-data-tab" data-bs-toggle="tab" data-bs-target="#mock-data" type="button" role="tab" aria-controls="mock-data" aria-selected="false">Mock Data</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="apiTabsContent">
+                        <div class="tab-pane fade show active" id="test" role="tabpanel" aria-labelledby="test-tab">
+                            <h5 class="card-title">Test API Endpoints</h5>
+                            <form class="mb-4">
+                                <div class="row mb-3">
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="httpMethod">
+                                            <option value="GET">GET</option>
+                                            <option value="POST">POST</option>
+                                            <option value="PUT">PUT</option>
+                                            <option value="DELETE">DELETE</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-9">
+                                        <div class="input-group">
+                                            <span class="input-group-text">https://sandbox-api.agriverse.io/v1/</span>
+                                            <input type="text" class="form-control" id="apiPath" placeholder="crops/data">
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="requestBody" class="form-label">Request Body (JSON)</label>
+                                    <textarea class="form-control" id="requestBody" rows="5" placeholder='{"farm_id": "12345", "crop_type": "wheat", "date_range": {"start": "2024-01-01", "end": "2024-01-31"}}'></textarea>
+                                </div>
+                                
+                                <button type="button" class="btn btn-primary" onclick="sendTestRequest()">Send Request</button>
+                            </form>
+                            
+                            <div class="mt-4">
+                                <h5>Response</h5>
+                                <div class="bg-light p-3 rounded" style="min-height: 200px;">
+                                    <pre id="apiResponse"><code>// Response will appear here</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="code-samples" role="tabpanel" aria-labelledby="code-samples-tab">
+                            <h5 class="card-title">Code Samples</h5>
+                            
+                            <div class="mb-4">
+                                <h6>Python</h6>
+                                <pre class="bg-light p-3 rounded"><code>import requests
+
+url = "https://sandbox-api.agriverse.io/v1/crops/data"
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer sandbox_sk_test_51NqTvKAgRVQW"
+}
+data = {
+    "farm_id": "12345",
+    "crop_type": "wheat",
+    "date_range": {
+        "start": "2024-01-01",
+        "end": "2024-01-31"
+    }
+}
+
+response = requests.post(url, json=data, headers=headers)
+print(response.json())</code></pre>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h6>JavaScript</h6>
+                                <pre class="bg-light p-3 rounded"><code>const url = 'https://sandbox-api.agriverse.io/v1/crops/data';
+const data = {
+  farm_id: '12345',
+  crop_type: 'wheat',
+  date_range: {
+    start: '2024-01-01',
+    end: '2024-01-31'
+  }
+};
+
+fetch(url, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer sandbox_sk_test_51NqTvKAgRVQW'
+  },
+  body: JSON.stringify(data)
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error('Error:', error));</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="mock-data" role="tabpanel" aria-labelledby="mock-data-tab">
+                            <h5 class="card-title">Available Mock Data</h5>
+                            <p class="card-text">The sandbox environment is pre-populated with the following mock data:</p>
+                            
+                            <div class="table-responsive">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Resource</th>
+                                            <th>ID Range</th>
+                                            <th>Description</th>
+                                            <th>Example</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Farms</td>
+                                            <td>1000-1099</td>
+                                            <td>Mock farm data with various crops and locations</td>
+                                            <td><code>GET /farms/1001</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Crop Data</td>
+                                            <td>2000-2999</td>
+                                            <td>Historical crop data for different farm locations</td>
+                                            <td><code>GET /crops/data/2001</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Soil Analysis</td>
+                                            <td>3000-3999</td>
+                                            <td>Soil composition and nutrient data</td>
+                                            <td><code>GET /soil/analysis/3001</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Weather Data</td>
+                                            <td>4000-4999</td>
+                                            <td>Historical weather patterns for farm regions</td>
+                                            <td><code>GET /weather/historical/4001</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Market Prices</td>
+                                            <td>5000-5999</td>
+                                            <td>Commodity pricing data for various crops</td>
+                                            <td><code>GET /market/prices/5001</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="{{ url_for('docs_tutorials') }}" class="btn btn-outline-secondary me-2">View Tutorials</a>
+                <a href="{{ url_for('docs_api_gateway') }}" class="btn btn-outline-secondary me-2">API Documentation</a>
+                <a href="#" class="btn btn-primary">Upgrade to Production</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function copyToClipboard(elementId) {
+    const element = document.getElementById(elementId);
+    element.select();
+    document.execCommand('copy');
+    alert('Copied to clipboard!');
+}
+
+function togglePassword(elementId) {
+    const element = document.getElementById(elementId);
+    if (element.type === 'password') {
+        element.type = 'text';
+    } else {
+        element.type = 'password';
+    }
+}
+
+function sendTestRequest() {
+    // Mock function - would implement actual API call in production
+    const method = document.getElementById('httpMethod').value;
+    const path = document.getElementById('apiPath').value;
+    const body = document.getElementById('requestBody').value;
+    
+    let mockResponse;
+    
+    if (path.includes('crops')) {
+        mockResponse = {
+            "success": true,
+            "data": {
+                "farm_id": "12345",
+                "crop_data": [
+                    {
+                        "date": "2024-01-05",
+                        "crop_type": "wheat",
+                        "growth_stage": "vegetative",
+                        "health_index": 0.85,
+                        "ndvi_value": 0.76
+                    },
+                    {
+                        "date": "2024-01-15",
+                        "crop_type": "wheat",
+                        "growth_stage": "reproductive",
+                        "health_index": 0.87,
+                        "ndvi_value": 0.79
+                    },
+                    {
+                        "date": "2024-01-25",
+                        "crop_type": "wheat",
+                        "growth_stage": "reproductive",
+                        "health_index": 0.91,
+                        "ndvi_value": 0.81
+                    }
+                ],
+                "metadata": {
+                    "total_records": 3,
+                    "query_time": "95ms"
+                }
+            }
+        };
+    } else if (path.includes('soil')) {
+        mockResponse = {
+            "success": true,
+            "data": {
+                "farm_id": "12345",
+                "soil_data": {
+                    "pH": 6.8,
+                    "organic_matter": "3.5%",
+                    "nitrogen": "41 ppm",
+                    "phosphorus": "32 ppm",
+                    "potassium": "210 ppm",
+                    "texture": "loamy",
+                    "moisture": "28%"
+                },
+                "recommendations": {
+                    "fertilizer": "Consider additional nitrogen application",
+                    "irrigation": "Maintain current schedule"
+                }
+            }
+        };
+    } else {
+        mockResponse = {
+            "success": true,
+            "message": "Request processed successfully",
+            "timestamp": new Date().toISOString()
+        };
+    }
+    
+    document.getElementById('apiResponse').innerHTML = JSON.stringify(mockResponse, null, 2);
+}
+</script>
+{% endblock %}

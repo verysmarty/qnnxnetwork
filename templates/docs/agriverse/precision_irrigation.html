@@ -1,0 +1,1168 @@
+{% extends "layout.html" %}
+
+{% block title %}Precision Irrigation API | Agriverse Documentation | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row">
+        <div class="col-md-3 col-lg-2 d-md-block sidebar collapse">
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush bg-dark">
+                        <a href="/docs" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                        <a href="/docs/getting-started" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Getting Started</a>
+                        <a href="/docs/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Authentication</a>
+                        <a href="/docs/api-reference" class="list-group-item list-group-item-action bg-dark text-light border-secondary">API Reference</a>
+                        <a href="/docs/tutorials" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Tutorials</a>
+                        <a href="/docs/agriverse" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Agriverse</a>
+                        <div class="ms-3">
+                            <a href="/docs/agriverse/overview" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Overview</a>
+                            <a href="/docs/agriverse/authentication" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Authentication</a>
+                            <a href="/docs/agriverse/integration-examples" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Integration Examples</a>
+                            <a href="/docs/agriverse/satellite-imagery-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Satellite Imagery API</a>
+                            <a href="/docs/agriverse/disease-detection-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Disease Detection API</a>
+                            <a href="/docs/agriverse/precision-irrigation" class="list-group-item list-group-item-action bg-dark text-primary border-secondary fw-bold">Precision Irrigation API</a>
+                            <a href="/docs/agriverse/yield-prediction-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Yield Prediction API</a>
+                            <a href="/docs/agriverse/weather-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Weather Forecasting API</a>
+                            <a href="/docs/agriverse/supply-chain-api" class="list-group-item list-group-item-action bg-dark text-light border-secondary">Supply Chain API</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                        <li class="breadcrumb-item"><a href="/docs/agriverse">Agriverse</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Precision Irrigation API</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <h1 class="mb-4">Precision Irrigation API</h1>
+            <p class="lead mb-4">Optimize water usage and crop health with intelligent irrigation recommendations based on real-time soil, weather, and crop data.</p>
+            
+            <div class="alert alert-info mb-4">
+                <h5><i class="bi bi-info-circle me-2"></i>API Version</h5>
+                <p class="mb-0">Current version: <strong>v3.1.2</strong> (Released: April 22, 2025)</p>
+                <p class="mb-0">Base URL: <code>https://api.agriverse.example.com/v1/irrigation</code></p>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 bg-dark text-light border-secondary">
+                        <div class="card-body">
+                            <h5 class="card-title">Key Features</h5>
+                            <ul class="list-group list-group-flush bg-dark">
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <i class="bi bi-droplet-fill text-info me-2"></i> Smart irrigation scheduling based on soil moisture, weather, and crop water requirements
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <i class="bi bi-layers-fill text-info me-2"></i> Zone-specific watering recommendations for maximum efficiency
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <i class="bi bi-cloud-fill text-info me-2"></i> Weather-adjusted irrigation planning with 7-day forecasts
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <i class="bi bi-graph-up text-info me-2"></i> Water usage optimization with 20-40% potential reduction in consumption
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <i class="bi bi-gear-fill text-info me-2"></i> Integration with smart irrigation controllers and IoT devices
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 bg-dark text-light border-secondary">
+                        <div class="card-body">
+                            <h5 class="card-title">Use Cases</h5>
+                            <ul class="list-group list-group-flush bg-dark">
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <h6>Smart Irrigation Systems</h6>
+                                    <p class="mb-0">Create automated irrigation systems that adjust watering schedules based on real-time data and forecasts</p>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <h6>Farm Management Dashboards</h6>
+                                    <p class="mb-0">Integrate irrigation recommendations into comprehensive farm management platforms</p>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <h6>Water Conservation Planning</h6>
+                                    <p class="mb-0">Develop water conservation strategies with data-driven irrigation insights</p>
+                                </li>
+                                <li class="list-group-item bg-dark text-light border-secondary">
+                                    <h6>Precision Agriculture Projects</h6>
+                                    <p class="mb-0">Combine with other Agriverse capabilities for complete precision farming solutions</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark text-light border-secondary mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">API Endpoints</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>/irrigation/schedule</code></td>
+                                    <td><span class="badge bg-success">POST</span></td>
+                                    <td>Generate an irrigation schedule based on field conditions</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}</code></td>
+                                    <td><span class="badge bg-primary">GET</span></td>
+                                    <td>Retrieve irrigation information for a specific field</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/zones</code></td>
+                                    <td><span class="badge bg-primary">GET</span></td>
+                                    <td>Retrieve zones defined for a specific field</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/zones/{zone_id}</code></td>
+                                    <td><span class="badge bg-primary">GET</span></td>
+                                    <td>Retrieve details for a specific irrigation zone</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/moisture</code></td>
+                                    <td><span class="badge bg-primary">GET</span></td>
+                                    <td>Get current and historical soil moisture data</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/water-usage</code></td>
+                                    <td><span class="badge bg-primary">GET</span></td>
+                                    <td>Get water usage statistics and history</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/config</code></td>
+                                    <td><span class="badge bg-warning">PUT</span></td>
+                                    <td>Update field irrigation configuration</td>
+                                </tr>
+                                <tr>
+                                    <td><code>/irrigation/fields/{field_id}/events</code></td>
+                                    <td><span class="badge bg-success">POST</span></td>
+                                    <td>Record irrigation events (manual or automated)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card bg-dark text-light border-secondary mb-5">
+                <div class="card-header">
+                    <ul class="nav nav-tabs card-header-tabs" id="apiExampleTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active text-light" id="schedule-tab" data-bs-toggle="tab" data-bs-target="#schedule" type="button" role="tab" aria-controls="schedule" aria-selected="true">Get Irrigation Schedule</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="zones-tab" data-bs-toggle="tab" data-bs-target="#zones" type="button" role="tab" aria-controls="zones" aria-selected="false">Retrieve Zones</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link text-light" id="moisture-tab" data-bs-toggle="tab" data-bs-target="#moisture" type="button" role="tab" aria-controls="moisture" aria-selected="false">Get Moisture Data</button>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body">
+                    <div class="tab-content" id="apiExampleTabsContent">
+                        <div class="tab-pane fade show active" id="schedule" role="tabpanel" aria-labelledby="schedule-tab">
+                            <h5 class="mb-3">Generate Irrigation Schedule</h5>
+                            <p>This endpoint generates an optimized irrigation schedule based on current field conditions, weather forecasts, and crop water requirements.</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Request</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>POST /irrigation/schedule
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+
+{
+  "field_id": "f12345",
+  "zones": [
+    {
+      "zone_id": "zone1",
+      "current_moisture": 0.32
+    },
+    {
+      "zone_id": "zone2",
+      "current_moisture": 0.45
+    },
+    {
+      "zone_id": "zone3",
+      "current_moisture": 0.28
+    }
+  ],
+  "include_forecast": true,
+  "forecast_days": 5
+}</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Response</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>Status: 200 OK
+Content-Type: application/json
+
+{
+  "field_id": "f12345",
+  "schedule_id": "sch_789012",
+  "generated_at": "2025-05-15T10:30:15Z",
+  "next_check_hours": 4,
+  "forecast_included": true,
+  "zones": [
+    {
+      "zone_id": "zone1",
+      "current_moisture": 0.32,
+      "target_moisture": 0.45,
+      "duration_minutes": 22,
+      "water_volume_liters": 435,
+      "should_irrigate": true,
+      "recommended_time": "2025-05-15T18:00:00Z",
+      "reason": "Below optimal moisture threshold"
+    },
+    {
+      "zone_id": "zone2",
+      "current_moisture": 0.45,
+      "target_moisture": 0.45,
+      "duration_minutes": 0,
+      "water_volume_liters": 0,
+      "should_irrigate": false,
+      "reason": "Moisture level optimal"
+    },
+    {
+      "zone_id": "zone3",
+      "current_moisture": 0.28,
+      "target_moisture": 0.42,
+      "duration_minutes": 30,
+      "water_volume_liters": 580,
+      "should_irrigate": true,
+      "recommended_time": "2025-05-15T18:30:00Z",
+      "reason": "Well below optimal moisture threshold"
+    }
+  ],
+  "weather_impact": {
+    "precipitation_probability_24h": 10,
+    "precipitation_amount_mm_24h": 0.2,
+    "adjustments_applied": true,
+    "next_significant_rainfall": "2025-05-18T14:00:00Z"
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <h6 class="mb-2">Code Example</h6>
+                            <ul class="nav nav-tabs mb-3" id="scheduleTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active text-light" id="python-schedule-tab" data-bs-toggle="tab" data-bs-target="#pythonSchedule" type="button" role="tab" aria-controls="pythonSchedule" aria-selected="true">Python</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="js-schedule-tab" data-bs-toggle="tab" data-bs-target="#jsSchedule" type="button" role="tab" aria-controls="jsSchedule" aria-selected="false">JavaScript</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="scheduleTabsContent">
+                                <div class="tab-pane fade show active" id="pythonSchedule" role="tabpanel" aria-labelledby="python-schedule-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>import requests
+import json
+
+API_KEY = "YOUR_API_KEY"
+API_URL = "https://api.agriverse.example.com/v1/irrigation/schedule"
+
+# Define the request payload
+payload = {
+    "field_id": "f12345",
+    "zones": [
+        {
+            "zone_id": "zone1",
+            "current_moisture": 0.32
+        },
+        {
+            "zone_id": "zone2",
+            "current_moisture": 0.45
+        },
+        {
+            "zone_id": "zone3",
+            "current_moisture": 0.28
+        }
+    ],
+    "include_forecast": True,
+    "forecast_days": 5
+}
+
+# Set up the headers with authentication
+headers = {
+    "Authorization": f"Bearer {API_KEY}",
+    "Content-Type": "application/json"
+}
+
+# Make the API request
+response = requests.post(API_URL, headers=headers, json=payload)
+
+# Handle the response
+if response.status_code == 200:
+    schedule = response.json()
+    
+    # Process the irrigation schedule
+    print(f"Schedule generated at: {schedule['generated_at']}")
+    print(f"Next check in {schedule['next_check_hours']} hours")
+    
+    # Process each zone's irrigation recommendation
+    for zone in schedule['zones']:
+        if zone['should_irrigate']:
+            print(f"Zone {zone['zone_id']}: Irrigate for {zone['duration_minutes']} minutes")
+            print(f"  - Water volume: {zone['water_volume_liters']} liters")
+            print(f"  - Recommended time: {zone['recommended_time']}")
+            print(f"  - Reason: {zone['reason']}")
+        else:
+            print(f"Zone {zone['zone_id']}: No irrigation needed - {zone['reason']}")
+    
+    # Weather impact information
+    weather = schedule['weather_impact']
+    print(f"\nWeather forecast: {weather['precipitation_probability_24h']}% chance of " +
+          f"{weather['precipitation_amount_mm_24h']}mm precipitation in next 24 hours")
+    if 'next_significant_rainfall' in weather:
+        print(f"Next significant rainfall expected: {weather['next_significant_rainfall']}")
+else:
+    print(f"Error: {response.status_code}")
+    print(response.text)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="jsSchedule" role="tabpanel" aria-labelledby="js-schedule-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// Using Node.js with axios
+const axios = require('axios');
+
+const API_KEY = 'YOUR_API_KEY';
+const API_URL = 'https://api.agriverse.example.com/v1/irrigation/schedule';
+
+// Define the request payload
+const payload = {
+  field_id: 'f12345',
+  zones: [
+    {
+      zone_id: 'zone1',
+      current_moisture: 0.32
+    },
+    {
+      zone_id: 'zone2',
+      current_moisture: 0.45
+    },
+    {
+      zone_id: 'zone3',
+      current_moisture: 0.28
+    }
+  ],
+  include_forecast: true,
+  forecast_days: 5
+};
+
+// Set up the headers with authentication
+const headers = {
+  'Authorization': `Bearer ${API_KEY}`,
+  'Content-Type': 'application/json'
+};
+
+// Make the API request
+async function getIrrigationSchedule() {
+  try {
+    const response = await axios.post(API_URL, payload, { headers });
+    
+    // Process the irrigation schedule
+    const schedule = response.data;
+    console.log(`Schedule generated at: ${schedule.generated_at}`);
+    console.log(`Next check in ${schedule.next_check_hours} hours`);
+    
+    // Process each zone's irrigation recommendation
+    schedule.zones.forEach(zone => {
+      if (zone.should_irrigate) {
+        console.log(`Zone ${zone.zone_id}: Irrigate for ${zone.duration_minutes} minutes`);
+        console.log(`  - Water volume: ${zone.water_volume_liters} liters`);
+        console.log(`  - Recommended time: ${zone.recommended_time}`);
+        console.log(`  - Reason: ${zone.reason}`);
+      } else {
+        console.log(`Zone ${zone.zone_id}: No irrigation needed - ${zone.reason}`);
+      }
+    });
+    
+    // Weather impact information
+    const weather = schedule.weather_impact;
+    console.log(`\nWeather forecast: ${weather.precipitation_probability_24h}% chance of ` +
+                `${weather.precipitation_amount_mm_24h}mm precipitation in next 24 hours`);
+    if (weather.next_significant_rainfall) {
+      console.log(`Next significant rainfall expected: ${weather.next_significant_rainfall}`);
+    }
+    
+    return schedule;
+  } catch (error) {
+    console.error('Error fetching irrigation schedule:');
+    if (error.response) {
+      console.error(`Status: ${error.response.status}`);
+      console.error(error.response.data);
+    } else {
+      console.error(error.message);
+    }
+  }
+}
+
+getIrrigationSchedule();</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="zones" role="tabpanel" aria-labelledby="zones-tab">
+                            <h5 class="mb-3">Retrieve Field Irrigation Zones</h5>
+                            <p>This endpoint retrieves all irrigation zones configured for a specific field, including their boundaries, crop types, and irrigation settings.</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Request</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>GET /irrigation/fields/f12345/zones
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Response</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>Status: 200 OK
+Content-Type: application/json
+
+{
+  "field_id": "f12345",
+  "total_zones": 3,
+  "total_area_hectares": 15.2,
+  "zones": [
+    {
+      "zone_id": "zone1",
+      "name": "North Field",
+      "area_hectares": 4.5,
+      "crop_type": "corn",
+      "soil_type": "clay loam",
+      "irrigation_method": "drip",
+      "target_moisture_range": {
+        "min": 0.35,
+        "optimal": 0.45,
+        "max": 0.55
+      },
+      "last_irrigation": {
+        "timestamp": "2025-05-12T08:30:00Z",
+        "duration_minutes": 25,
+        "water_volume_liters": 480
+      },
+      "boundaries": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [34.0125, -118.2891],
+            [34.0147, -118.2891],
+            [34.0147, -118.2843],
+            [34.0125, -118.2843],
+            [34.0125, -118.2891]
+          ]
+        ]
+      }
+    },
+    {
+      "zone_id": "zone2",
+      "name": "Central Field",
+      "area_hectares": 6.3,
+      "crop_type": "soybeans",
+      "soil_type": "silt loam",
+      "irrigation_method": "sprinkler",
+      "target_moisture_range": {
+        "min": 0.38,
+        "optimal": 0.45,
+        "max": 0.52
+      },
+      "last_irrigation": {
+        "timestamp": "2025-05-14T07:15:00Z",
+        "duration_minutes": 30,
+        "water_volume_liters": 650
+      },
+      "boundaries": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [34.0125, -118.2823],
+            [34.0147, -118.2823],
+            [34.0147, -118.2775],
+            [34.0125, -118.2775],
+            [34.0125, -118.2823]
+          ]
+        ]
+      }
+    },
+    {
+      "zone_id": "zone3",
+      "name": "South Field",
+      "area_hectares": 4.4,
+      "crop_type": "wheat",
+      "soil_type": "sandy loam",
+      "irrigation_method": "drip",
+      "target_moisture_range": {
+        "min": 0.32,
+        "optimal": 0.42,
+        "max": 0.50
+      },
+      "last_irrigation": {
+        "timestamp": "2025-05-13T06:45:00Z",
+        "duration_minutes": 20,
+        "water_volume_liters": 430
+      },
+      "boundaries": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [34.0099, -118.2891],
+            [34.0125, -118.2891],
+            [34.0125, -118.2843],
+            [34.0099, -118.2843],
+            [34.0099, -118.2891]
+          ]
+        ]
+      }
+    }
+  ]
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <h6 class="mb-2">Code Example</h6>
+                            <ul class="nav nav-tabs mb-3" id="zonesTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active text-light" id="python-zones-tab" data-bs-toggle="tab" data-bs-target="#pythonZones" type="button" role="tab" aria-controls="pythonZones" aria-selected="true">Python</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="js-zones-tab" data-bs-toggle="tab" data-bs-target="#jsZones" type="button" role="tab" aria-controls="jsZones" aria-selected="false">JavaScript</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="zonesTabsContent">
+                                <div class="tab-pane fade show active" id="pythonZones" role="tabpanel" aria-labelledby="python-zones-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>import requests
+
+API_KEY = "YOUR_API_KEY"
+FIELD_ID = "f12345"
+API_URL = f"https://api.agriverse.example.com/v1/irrigation/fields/{FIELD_ID}/zones"
+
+# Set up the headers with authentication
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
+# Make the API request
+response = requests.get(API_URL, headers=headers)
+
+# Handle the response
+if response.status_code == 200:
+    zones_data = response.json()
+    
+    print(f"Field: {zones_data['field_id']}")
+    print(f"Total Zones: {zones_data['total_zones']}")
+    print(f"Total Area: {zones_data['total_area_hectares']} hectares\n")
+    
+    # Process each zone
+    for zone in zones_data['zones']:
+        print(f"Zone: {zone['name']} (ID: {zone['zone_id']})")
+        print(f"  Area: {zone['area_hectares']} hectares")
+        print(f"  Crop: {zone['crop_type']}")
+        print(f"  Soil: {zone['soil_type']}")
+        print(f"  Irrigation Method: {zone['irrigation_method']}")
+        print(f"  Target Moisture: {zone['target_moisture_range']['optimal']} " +
+              f"(Range: {zone['target_moisture_range']['min']} - {zone['target_moisture_range']['max']})")
+        
+        # Last irrigation details
+        last_irrigation = zone['last_irrigation']
+        print(f"  Last Irrigated: {last_irrigation['timestamp']}")
+        print(f"  Duration: {last_irrigation['duration_minutes']} minutes")
+        print(f"  Water Used: {last_irrigation['water_volume_liters']} liters\n")
+else:
+    print(f"Error: {response.status_code}")
+    print(response.text)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="jsZones" role="tabpanel" aria-labelledby="js-zones-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// Using Node.js with axios
+const axios = require('axios');
+
+const API_KEY = 'YOUR_API_KEY';
+const FIELD_ID = 'f12345';
+const API_URL = `https://api.agriverse.example.com/v1/irrigation/fields/${FIELD_ID}/zones`;
+
+// Set up the headers with authentication
+const headers = {
+  'Authorization': `Bearer ${API_KEY}`
+};
+
+// Make the API request
+async function getFieldZones() {
+  try {
+    const response = await axios.get(API_URL, { headers });
+    const zonesData = response.data;
+    
+    console.log(`Field: ${zonesData.field_id}`);
+    console.log(`Total Zones: ${zonesData.total_zones}`);
+    console.log(`Total Area: ${zonesData.total_area_hectares} hectares\n`);
+    
+    // Process each zone
+    zonesData.zones.forEach(zone => {
+      console.log(`Zone: ${zone.name} (ID: ${zone.zone_id})`);
+      console.log(`  Area: ${zone.area_hectares} hectares`);
+      console.log(`  Crop: ${zone.crop_type}`);
+      console.log(`  Soil: ${zone.soil_type}`);
+      console.log(`  Irrigation Method: ${zone.irrigation_method}`);
+      console.log(`  Target Moisture: ${zone.target_moisture_range.optimal} ` +
+                 `(Range: ${zone.target_moisture_range.min} - ${zone.target_moisture_range.max})`);
+      
+      // Last irrigation details
+      const lastIrrigation = zone.last_irrigation;
+      console.log(`  Last Irrigated: ${lastIrrigation.timestamp}`);
+      console.log(`  Duration: ${lastIrrigation.duration_minutes} minutes`);
+      console.log(`  Water Used: ${lastIrrigation.water_volume_liters} liters\n`);
+    });
+    
+    return zonesData;
+  } catch (error) {
+    console.error('Error fetching field zones:');
+    if (error.response) {
+      console.error(`Status: ${error.response.status}`);
+      console.error(error.response.data);
+    } else {
+      console.error(error.message);
+    }
+  }
+}
+
+getFieldZones();</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="moisture" role="tabpanel" aria-labelledby="moisture-tab">
+                            <h5 class="mb-3">Get Soil Moisture Data</h5>
+                            <p>This endpoint retrieves current and historical soil moisture data for a specific field, enabling tracking of moisture levels over time.</p>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Request</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>GET /irrigation/fields/f12345/moisture?zones=zone1,zone3&days=7
+Authorization: Bearer YOUR_API_KEY</code></pre>
+                                </div>
+                                <div class="col-md-6">
+                                    <h6 class="mb-2">Response</h6>
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>Status: 200 OK
+Content-Type: application/json
+
+{
+  "field_id": "f12345",
+  "requested_zones": ["zone1", "zone3"],
+  "period_days": 7,
+  "current_moisture": {
+    "zone1": {
+      "value": 0.37,
+      "timestamp": "2025-05-15T10:15:00Z",
+      "status": "below_optimal",
+      "target": 0.45
+    },
+    "zone3": {
+      "value": 0.29,
+      "timestamp": "2025-05-15T10:15:00Z",
+      "status": "critical_low",
+      "target": 0.42
+    }
+  },
+  "historical_data": {
+    "zone1": [
+      {
+        "timestamp": "2025-05-15T00:00:00Z",
+        "value": 0.38
+      },
+      {
+        "timestamp": "2025-05-14T00:00:00Z",
+        "value": 0.41
+      },
+      {
+        "timestamp": "2025-05-13T00:00:00Z",
+        "value": 0.43
+      },
+      {
+        "timestamp": "2025-05-12T00:00:00Z",
+        "value": 0.36
+      },
+      {
+        "timestamp": "2025-05-11T00:00:00Z",
+        "value": 0.39
+      },
+      {
+        "timestamp": "2025-05-10T00:00:00Z",
+        "value": 0.42
+      },
+      {
+        "timestamp": "2025-05-09T00:00:00Z",
+        "value": 0.46
+      }
+    ],
+    "zone3": [
+      {
+        "timestamp": "2025-05-15T00:00:00Z",
+        "value": 0.30
+      },
+      {
+        "timestamp": "2025-05-14T00:00:00Z",
+        "value": 0.32
+      },
+      {
+        "timestamp": "2025-05-13T00:00:00Z",
+        "value": 0.35
+      },
+      {
+        "timestamp": "2025-05-12T00:00:00Z",
+        "value": 0.38
+      },
+      {
+        "timestamp": "2025-05-11T00:00:00Z",
+        "value": 0.36
+      },
+      {
+        "timestamp": "2025-05-10T00:00:00Z",
+        "value": 0.33
+      },
+      {
+        "timestamp": "2025-05-09T00:00:00Z",
+        "value": 0.31
+      }
+    ]
+  },
+  "irrigation_events": {
+    "zone1": [
+      {
+        "timestamp": "2025-05-12T08:30:00Z",
+        "duration_minutes": 25,
+        "water_volume_liters": 480
+      }
+    ],
+    "zone3": [
+      {
+        "timestamp": "2025-05-13T06:45:00Z",
+        "duration_minutes": 20,
+        "water_volume_liters": 430
+      }
+    ]
+  }
+}</code></pre>
+                                </div>
+                            </div>
+                            
+                            <h6 class="mb-2">Code Example</h6>
+                            <ul class="nav nav-tabs mb-3" id="moistureTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active text-light" id="python-moisture-tab" data-bs-toggle="tab" data-bs-target="#pythonMoisture" type="button" role="tab" aria-controls="pythonMoisture" aria-selected="true">Python</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link text-light" id="js-moisture-tab" data-bs-toggle="tab" data-bs-target="#jsMoisture" type="button" role="tab" aria-controls="jsMoisture" aria-selected="false">JavaScript</button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="moistureTabsContent">
+                                <div class="tab-pane fade show active" id="pythonMoisture" role="tabpanel" aria-labelledby="python-moisture-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>import requests
+import matplotlib.pyplot as plt
+import datetime
+
+API_KEY = "YOUR_API_KEY"
+FIELD_ID = "f12345"
+ZONES = "zone1,zone3"
+DAYS = 7
+
+API_URL = f"https://api.agriverse.example.com/v1/irrigation/fields/{FIELD_ID}/moisture"
+
+# Set up the headers with authentication
+headers = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
+# Set up query parameters
+params = {
+    "zones": ZONES,
+    "days": DAYS
+}
+
+# Make the API request
+response = requests.get(API_URL, headers=headers, params=params)
+
+# Handle the response
+if response.status_code == 200:
+    moisture_data = response.json()
+    
+    # Print current moisture data
+    print("Current Moisture Levels:")
+    for zone_id, data in moisture_data['current_moisture'].items():
+        status_symbol = "✓" if data['status'] == "optimal" else "⚠️" if data['status'] == "below_optimal" else "❌"
+        print(f"{zone_id}: {data['value']:.2f} ({status_symbol} {data['status']}, target: {data['target']})")
+    
+    # Plot historical moisture data
+    plt.figure(figsize=(10, 6))
+    
+    for zone_id, data in moisture_data['historical_data'].items():
+        dates = [datetime.datetime.fromisoformat(point['timestamp'].replace('Z', '+00:00')).date() 
+                for point in data]
+        values = [point['value'] for point in data]
+        plt.plot(dates, values, marker='o', label=f"{zone_id}")
+        
+        # Add irrigation event markers
+        for event in moisture_data['irrigation_events'].get(zone_id, []):
+            event_date = datetime.datetime.fromisoformat(event['timestamp'].replace('Z', '+00:00')).date()
+            event_index = dates.index(event_date) if event_date in dates else None
+            if event_index is not None:
+                plt.plot(event_date, values[event_index], 'bv', markersize=10)
+    
+    # Add target moisture lines
+    for zone_id, current in moisture_data['current_moisture'].items():
+        plt.axhline(y=current['target'], color='g', linestyle='--', alpha=0.5)
+    
+    plt.title('Soil Moisture History')
+    plt.xlabel('Date')
+    plt.ylabel('Moisture Level')
+    plt.legend()
+    plt.grid(True, alpha=0.3)
+    
+    # Customize y-axis to show 0-1 range
+    plt.ylim(0, 1)
+    
+    plt.tight_layout()
+    plt.show()
+    
+    # Print irrigation events
+    print("\nIrrigation Events:")
+    for zone_id, events in moisture_data['irrigation_events'].items():
+        print(f"\n{zone_id}:")
+        for event in events:
+            event_date = datetime.datetime.fromisoformat(event['timestamp'].replace('Z', '+00:00'))
+            print(f"  {event_date.strftime('%Y-%m-%d %H:%M')}, " +
+                  f"{event['duration_minutes']} minutes, {event['water_volume_liters']} liters")
+else:
+    print(f"Error: {response.status_code}")
+    print(response.text)</code></pre>
+                                </div>
+                                <div class="tab-pane fade" id="jsMoisture" role="tabpanel" aria-labelledby="js-moisture-tab">
+                                    <pre class="bg-dark text-light p-3 rounded mb-3"><code>// Using Node.js with axios and plotly (for visualization)
+const axios = require('axios');
+const plotly = require('plotly')('YOUR_PLOTLY_USERNAME', 'YOUR_PLOTLY_API_KEY');
+
+const API_KEY = 'YOUR_API_KEY';
+const FIELD_ID = 'f12345';
+const ZONES = 'zone1,zone3';
+const DAYS = 7;
+
+const API_URL = `https://api.agriverse.example.com/v1/irrigation/fields/${FIELD_ID}/moisture`;
+
+// Set up the headers with authentication
+const headers = {
+  'Authorization': `Bearer ${API_KEY}`
+};
+
+// Set up query parameters
+const params = {
+  zones: ZONES,
+  days: DAYS
+};
+
+// Make the API request
+async function getMoistureData() {
+  try {
+    const response = await axios.get(API_URL, { headers, params });
+    const moistureData = response.data;
+    
+    // Print current moisture data
+    console.log('Current Moisture Levels:');
+    Object.entries(moistureData.current_moisture).forEach(([zoneId, data]) => {
+      const statusSymbol = data.status === 'optimal' ? '✓' : 
+                          data.status === 'below_optimal' ? '⚠️' : '❌';
+      console.log(`${zoneId}: ${data.value.toFixed(2)} (${statusSymbol} ${data.status}, target: ${data.target})`);
+    });
+    
+    // Plot historical moisture data using plotly
+    const plotData = [];
+    
+    // Add data series for each zone
+    Object.entries(moistureData.historical_data).forEach(([zoneId, data]) => {
+      const dates = data.map(point => point.timestamp.split('T')[0]);
+      const values = data.map(point => point.value);
+      
+      plotData.push({
+        x: dates,
+        y: values,
+        type: 'scatter',
+        mode: 'lines+markers',
+        name: zoneId,
+        marker: { size: 8 }
+      });
+      
+      // Add irrigation event markers
+      const zoneEvents = moistureData.irrigation_events[zoneId] || [];
+      if (zoneEvents.length > 0) {
+        const eventDates = zoneEvents.map(event => event.timestamp.split('T')[0]);
+        const eventValues = eventDates.map(date => {
+          const index = dates.indexOf(date);
+          return index !== -1 ? values[index] : null;
+        }).filter(value => value !== null);
+        
+        if (eventValues.length > 0) {
+          plotData.push({
+            x: eventDates,
+            y: eventValues,
+            type: 'scatter',
+            mode: 'markers',
+            name: `${zoneId} Irrigation`,
+            marker: { 
+              symbol: 'triangle-down',
+              size: 12,
+              color: 'blue'
+            },
+            showlegend: false
+          });
+        }
+      }
+    });
+    
+    // Add target moisture lines
+    Object.entries(moistureData.current_moisture).forEach(([zoneId, data]) => {
+      plotData.push({
+        x: Object.values(moistureData.historical_data)[0].map(point => point.timestamp.split('T')[0]),
+        y: Array(7).fill(data.target),
+        type: 'scatter',
+        mode: 'lines',
+        name: `${zoneId} Target`,
+        line: {
+          dash: 'dash',
+          color: 'green',
+          width: 1
+        },
+        opacity: 0.5
+      });
+    });
+    
+    // Create the plot
+    const layout = {
+      title: 'Soil Moisture History',
+      xaxis: { title: 'Date' },
+      yaxis: { 
+        title: 'Moisture Level',
+        range: [0, 1]
+      },
+      legend: { x: 0, y: 1 },
+      grid: { rows: 1, columns: 1 }
+    };
+    
+    const graphOptions = { layout, filename: 'moisture-history', fileopt: 'overwrite' };
+    plotly.plot(plotData, graphOptions, (err, msg) => {
+      if (err) return console.error('Error plotting data:', err);
+      console.log('Plot created at:', msg.url);
+    });
+    
+    // Print irrigation events
+    console.log('\nIrrigation Events:');
+    Object.entries(moistureData.irrigation_events).forEach(([zoneId, events]) => {
+      console.log(`\n${zoneId}:`);
+      events.forEach(event => {
+        const eventDate = new Date(event.timestamp);
+        console.log(`  ${eventDate.toISOString().split('T')[0]} ${eventDate.toTimeString().split(' ')[0]}, ` +
+                   `${event.duration_minutes} minutes, ${event.water_volume_liters} liters`);
+      });
+    });
+    
+    return moistureData;
+  } catch (error) {
+    console.error('Error fetching moisture data:');
+    if (error.response) {
+      console.error(`Status: ${error.response.status}`);
+      console.error(error.response.data);
+    } else {
+      console.error(error.message);
+    }
+  }
+}
+
+getMoistureData();</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <div class="card bg-dark text-light border-secondary h-100">
+                        <div class="card-header">
+                            <h5 class="mb-0">Response Status Codes</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Status Code</th>
+                                            <th>Description</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>200</code></td>
+                                            <td>The request was successful</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>400</code></td>
+                                            <td>Bad request - check request parameters</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>401</code></td>
+                                            <td>Unauthorized - invalid or missing API key</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>403</code></td>
+                                            <td>Forbidden - insufficient permissions</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>404</code></td>
+                                            <td>Not found - field or zone doesn't exist</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>429</code></td>
+                                            <td>Too many requests - rate limit exceeded</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>500</code></td>
+                                            <td>Internal server error</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="card bg-dark text-light border-secondary h-100">
+                        <div class="card-header">
+                            <h5 class="mb-0">Rate Limits</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>The Precision Irrigation API enforces rate limits based on your subscription tier:</p>
+                            <div class="table-responsive">
+                                <table class="table table-dark table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Plan</th>
+                                            <th>Rate Limit</th>
+                                            <th>Daily Limit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Basic</td>
+                                            <td>60 requests/minute</td>
+                                            <td>1,000 requests/day</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Professional</td>
+                                            <td>300 requests/minute</td>
+                                            <td>10,000 requests/day</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Enterprise</td>
+                                            <td>1,000 requests/minute</td>
+                                            <td>Unlimited</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="mt-3 mb-0">Rate limit information is included in response headers:</p>
+                            <ul class="list-unstyled mb-0">
+                                <li><code>X-RateLimit-Limit</code>: Maximum requests per minute</li>
+                                <li><code>X-RateLimit-Remaining</code>: Remaining requests in current window</li>
+                                <li><code>X-RateLimit-Reset</code>: Time (in seconds) until the rate limit resets</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="card bg-dark text-light border-secondary">
+                        <div class="card-header">
+                            <h5 class="mb-0">Integration Examples</h5>
+                        </div>
+                        <div class="card-body">
+                            <p>Check out our ready-to-use implementations that demonstrate how to integrate the Precision Irrigation API:</p>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <a href="/docs/agriverse/integration-examples#example3" class="text-decoration-none">
+                                        <div class="card bg-dark text-light border-secondary h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-info">Smart Irrigation Controller</h5>
+                                                <p class="card-text">Build a Raspberry Pi-based irrigation controller that uses the Precision Irrigation API to automatically manage watering schedules.</p>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <span class="badge bg-secondary">Python</span>
+                                                    <span class="badge bg-secondary">Raspberry Pi</span>
+                                                    <span class="badge bg-secondary">IoT Sensors</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <a href="/docs/tutorials/agriverse/irrigation-dashboard" class="text-decoration-none">
+                                        <div class="card bg-dark text-light border-secondary h-100">
+                                            <div class="card-body">
+                                                <h5 class="card-title text-info">Irrigation Management Dashboard</h5>
+                                                <p class="card-text">Create a web dashboard to monitor soil moisture, schedule irrigations, and track water usage across multiple fields.</p>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <span class="badge bg-secondary">JavaScript</span>
+                                                    <span class="badge bg-secondary">React</span>
+                                                    <span class="badge bg-secondary">Node.js</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="alert alert-secondary mb-5">
+                <div class="d-flex">
+                    <div class="me-3">
+                        <i class="bi bi-lightbulb fs-3"></i>
+                    </div>
+                    <div>
+                        <h5 class="mb-1">Looking for more information?</h5>
+                        <p class="mb-2">Explore these resources:</p>
+                        <ul class="mb-2">
+                            <li><a href="/docs/agriverse/authentication" class="alert-link">Authentication Guide</a> - Learn how to authenticate with the API</li>
+                            <li><a href="/docs/agriverse/error-handling" class="alert-link">Error Handling</a> - Detailed information on API errors and how to handle them</li>
+                            <li><a href="/docs/tutorials/agriverse/water-conservation" class="alert-link">Water Conservation Tutorial</a> - Best practices for optimizing water usage</li>
+                        </ul>
+                        <a href="/agriverse-caas/contact" class="btn btn-sm btn-outline-info">Contact Support</a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // JavaScript for tab switching would go here in production
+  console.log('Precision Irrigation API docs loaded');
+</script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %}Contact Agriverse CaaS Team{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <h1 class="mb-4">Contact Agriverse CaaS Team</h1>
+            
+            <div class="card mb-5">
+                <div class="card-body">
+                    <h5 class="card-title">Get in Touch</h5>
+                    <p class="card-text">Have questions about Agriverse Capabilities-as-a-Service? We're here to help.</p>
+                    
+                    <form>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" class="form-control" id="name" placeholder="Your Name">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <select class="form-select" id="subject">
+                                <option selected>Select a topic</option>
+                                <option value="pricing">Pricing Inquiry</option>
+                                <option value="technical">Technical Support</option>
+                                <option value="integration">Integration Help</option>
+                                <option value="partnership">Partnership Opportunities</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea class="form-control" id="message" rows="5" placeholder="How can we help you?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Support</h5>
+                            <p class="card-text">Need technical assistance? Check our <a href="/agriverse-caas/documentation">documentation</a> or submit a support ticket through our help desk.</p>
+                            <a href="/agriverse-caas/support" class="btn btn-outline-primary">Support Portal</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Become a Provider</h5>
+                            <p class="card-text">Interested in offering your agricultural solutions through our CaaS platform?</p>
+                            <a href="/agriverse-caas/become-provider" class="btn btn-outline-success">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

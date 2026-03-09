@@ -1,0 +1,959 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - E-commerce Store Builder{% endblock %}
+
+{% block head %}
+<style>
+  body {
+    background-color: var(--bs-dark);
+    color: var(--bs-light);
+  }
+  
+  .card {
+    background-color: var(--bs-dark);
+    border-color: var(--bs-gray-700);
+  }
+  
+  .nav-tabs {
+    border-bottom-color: var(--bs-gray-700);
+  }
+  
+  .nav-tabs .nav-link {
+    color: var(--bs-light);
+  }
+  
+  .nav-tabs .nav-link.active {
+    background-color: var(--bs-gray-800);
+    color: var(--bs-white);
+    border-color: var(--bs-gray-700);
+  }
+  
+  .tab-content {
+    background-color: var(--bs-gray-800);
+    border: 1px solid var(--bs-gray-700);
+    border-top: none;
+  }
+  
+  .template-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background-color: var(--bs-gray-800);
+  }
+  
+  .template-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+  
+  .template-card.selected {
+    border-color: var(--bs-primary);
+  }
+  
+  .template-preview {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .store-card {
+    transition: all 0.3s ease;
+    background-color: var(--bs-gray-800);
+  }
+  
+  .store-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  }
+  
+  .component-item {
+    cursor: move;
+    border: 1px solid var(--bs-gray-700);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    background: var(--bs-gray-800);
+    color: var(--bs-light);
+  }
+  
+  .component-item:hover {
+    background: var(--bs-gray-700);
+  }
+  
+  .dropzone {
+    min-height: 150px;
+    border: 2px dashed var(--bs-gray-600);
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+    background-color: var(--bs-gray-800);
+  }
+  
+  .dropzone.active {
+    border-color: var(--bs-primary);
+    background-color: rgba(13, 110, 253, 0.15);
+  }
+  
+  .form-control, .form-select {
+    background-color: var(--bs-gray-700);
+    border-color: var(--bs-gray-600);
+    color: var(--bs-light);
+  }
+  
+  .form-control:focus, .form-select:focus {
+    background-color: var(--bs-gray-700);
+    color: var(--bs-light);
+  }
+  
+  .form-control::placeholder {
+    color: var(--bs-gray-400);
+  }
+  
+  .alert-info {
+    background-color: rgba(23, 162, 184, 0.2);
+    border-color: rgba(23, 162, 184, 0.3);
+    color: var(--bs-light);
+  }
+  
+  .text-muted {
+    color: var(--bs-gray-400) !important;
+  }
+  
+  .breadcrumb a {
+    color: var(--bs-primary);
+  }
+  
+  .breadcrumb-item.active {
+    color: var(--bs-gray-400);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5 bg-dark text-light">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">E-commerce Store Builder</li>
+        </ol>
+      </nav>
+      <h2>E-commerce Store Builder</h2>
+      <p class="lead">Create customizable online stores with drag-and-drop simplicity</p>
+    </div>
+  </div>
+
+  <!-- Dashboard Overview -->
+  <div class="row mb-4">
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-primary h-100">
+        <div class="card-body text-center">
+          <i data-feather="shopping-bag" class="mb-3" style="height: 2.5rem; width: 2.5rem;"></i>
+          <h5 class="card-title">My Stores</h5>
+          <div class="display-6" id="store-count">0</div>
+          <p class="card-text">Active storefronts</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-success h-100">
+        <div class="card-body text-center">
+          <i data-feather="package" class="mb-3" style="height: 2.5rem; width: 2.5rem;"></i>
+          <h5 class="card-title">Products</h5>
+          <div class="display-6" id="product-count">0</div>
+          <p class="card-text">Available for sale</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4 mb-3">
+      <div class="card text-bg-info h-100">
+        <div class="card-body text-center">
+          <i data-feather="shopping-cart" class="mb-3" style="height: 2.5rem; width: 2.5rem;"></i>
+          <h5 class="card-title">Orders</h5>
+          <div class="display-6" id="order-count">0</div>
+          <p class="card-text">Recent orders</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Tabs -->
+  <div class="row mb-4">
+    <div class="col-12">
+      <ul class="nav nav-tabs" id="storeBuilderTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="stores-tab" data-bs-toggle="tab" data-bs-target="#stores" type="button" role="tab" aria-controls="stores" aria-selected="true">My Stores</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="new-store-tab" data-bs-toggle="tab" data-bs-target="#new-store" type="button" role="tab" aria-controls="new-store" aria-selected="false">Create New Store</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="builder-tab" data-bs-toggle="tab" data-bs-target="#builder" type="button" role="tab" aria-controls="builder" aria-selected="false">Store Builder</button>
+        </li>
+      </ul>
+      <div class="tab-content" id="storeBuilderTabsContent">
+        <!-- My Stores Tab -->
+        <div class="tab-pane fade show active" id="stores" role="tabpanel" aria-labelledby="stores-tab">
+          <div class="p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h3>My Stores</h3>
+              <button class="btn btn-primary" id="create-store-btn" onclick="document.getElementById('new-store-tab').click();">
+                <i data-feather="plus" class="me-1"></i> Create New Store
+              </button>
+            </div>
+            
+            <div class="row" id="stores-container">
+              <div class="col-12 text-center py-5 text-muted">
+                <i data-feather="shopping-bag" style="height: 3rem; width: 3rem;"></i>
+                <h4 class="mt-3">No stores yet</h4>
+                <p>Create your first store to get started.</p>
+                <button class="btn btn-primary" onclick="document.getElementById('new-store-tab').click();">
+                  Create Store
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Create New Store Tab -->
+        <div class="tab-pane fade" id="new-store" role="tabpanel" aria-labelledby="new-store-tab">
+          <div class="p-4">
+            <h3>Create a New Store</h3>
+            <p>Choose a template to get started with your new online store.</p>
+            
+            <form id="new-store-form" class="mb-4">
+              <div class="mb-3">
+                <label for="store-name" class="form-label">Store Name <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="store-name" required placeholder="Enter your store name">
+              </div>
+              <div class="mb-3">
+                <label for="store-description" class="form-label">Description</label>
+                <textarea class="form-control" id="store-description" rows="2" placeholder="Describe your store"></textarea>
+              </div>
+            </form>
+            
+            <h4>Choose a Template</h4>
+            <div class="row mb-4" id="templates-container">
+              <!-- Templates will be loaded here -->
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-template-id="template-fashion">
+                  <div class="template-preview" style="background-image: url('/static/img/templates/fashion-store.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Fashion Store</h5>
+                    <p class="card-text small">Perfect for clothing and accessories</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-template-id="template-electronics">
+                  <div class="template-preview" style="background-image: url('/static/img/templates/electronics-store.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Electronics Store</h5>
+                    <p class="card-text small">Ideal for tech and gadgets</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-template-id="template-grocery">
+                  <div class="template-preview" style="background-image: url('/static/img/templates/grocery-store.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Grocery Store</h5>
+                    <p class="card-text small">For food and household items</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <h4>Choose a Theme</h4>
+            <div class="row mb-4" id="themes-container">
+              <!-- Themes will be loaded here -->
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-theme-id="theme-minimal">
+                  <div class="template-preview" style="background-image: url('/static/img/themes/minimal.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Minimal</h5>
+                    <p class="card-text small">Clean and simple design</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-theme-id="theme-bold">
+                  <div class="template-preview" style="background-image: url('/static/img/themes/bold.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Bold</h5>
+                    <p class="card-text small">Vibrant and eye-catching</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-4 mb-3">
+                <div class="card template-card" data-theme-id="theme-elegant">
+                  <div class="template-preview" style="background-image: url('/static/img/themes/elegant.jpg');"></div>
+                  <div class="card-body">
+                    <h5 class="card-title">Elegant</h5>
+                    <p class="card-text small">Sophisticated and refined</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+              <button type="button" class="btn btn-secondary me-md-2" onclick="document.getElementById('stores-tab').click();">Cancel</button>
+              <button type="button" class="btn btn-primary" id="create-store-submit">Create Store</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Store Builder Tab -->
+        <div class="tab-pane fade" id="builder" role="tabpanel" aria-labelledby="builder-tab">
+          <div class="p-4">
+            <div class="alert alert-info mb-4">
+              <i data-feather="info" class="me-2"></i>
+              Select a store to customize, or <a href="#" onclick="document.getElementById('new-store-tab').click();" class="alert-link">create a new store</a>.
+            </div>
+            
+            <div id="builder-content" style="display: none;">
+              <h3 id="builder-store-name">Store Name</h3>
+              
+              <ul class="nav nav-pills mb-4" id="builderContentTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" id="layout-tab" data-bs-toggle="tab" data-bs-target="#layout" type="button" role="tab" aria-controls="layout" aria-selected="true">Layout</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="products-tab" data-bs-toggle="tab" data-bs-target="#products" type="button" role="tab" aria-controls="products" aria-selected="false">Products</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" id="settings-tab" data-bs-toggle="tab" data-bs-target="#settings" type="button" role="tab" aria-controls="settings" aria-selected="false">Settings</button>
+                </li>
+              </ul>
+              
+              <div class="tab-content" id="builderContentTabsContent">
+                <!-- Layout Tab -->
+                <div class="tab-pane fade show active" id="layout" role="tabpanel" aria-labelledby="layout-tab">
+                  <div class="row">
+                    <div class="col-md-8">
+                      <h4>Store Layout</h4>
+                      <div id="layout-container">
+                        <!-- Dropzones for sections -->
+                        <div class="dropzone" id="header-dropzone">
+                          <div class="text-center text-muted">
+                            <i data-feather="layout" style="height: 2rem; width: 2rem;"></i>
+                            <p class="mt-2">Header Section (Drag components here)</p>
+                          </div>
+                        </div>
+                        
+                        <div class="dropzone" id="main-dropzone">
+                          <div class="text-center text-muted">
+                            <i data-feather="grid" style="height: 2rem; width: 2rem;"></i>
+                            <p class="mt-2">Main Content (Drag components here)</p>
+                          </div>
+                        </div>
+                        
+                        <div class="dropzone" id="footer-dropzone">
+                          <div class="text-center text-muted">
+                            <i data-feather="layout" style="height: 2rem; width: 2rem;"></i>
+                            <p class="mt-2">Footer Section (Drag components here)</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                        <button type="button" class="btn btn-outline-primary me-md-2" id="preview-btn">Preview</button>
+                        <button type="button" class="btn btn-primary" id="save-layout-btn">Save Layout</button>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-4">
+                      <h4>Components</h4>
+                      <div id="components-container">
+                        <!-- Component items for dragging -->
+                        <div class="component-item" draggable="true" data-component-type="hero">
+                          <h6><i data-feather="image" class="me-2"></i> Hero Banner</h6>
+                          <p class="small text-muted mb-0">Large header with call to action</p>
+                        </div>
+                        
+                        <div class="component-item" draggable="true" data-component-type="featured-products">
+                          <h6><i data-feather="star" class="me-2"></i> Featured Products</h6>
+                          <p class="small text-muted mb-0">Showcase your best products</p>
+                        </div>
+                        
+                        <div class="component-item" draggable="true" data-component-type="categories">
+                          <h6><i data-feather="folder" class="me-2"></i> Product Categories</h6>
+                          <p class="small text-muted mb-0">Display product categories</p>
+                        </div>
+                        
+                        <div class="component-item" draggable="true" data-component-type="testimonials">
+                          <h6><i data-feather="message-circle" class="me-2"></i> Testimonials</h6>
+                          <p class="small text-muted mb-0">Show customer reviews</p>
+                        </div>
+                        
+                        <div class="component-item" draggable="true" data-component-type="deals">
+                          <h6><i data-feather="tag" class="me-2"></i> Special Deals</h6>
+                          <p class="small text-muted mb-0">Highlight special offers</p>
+                        </div>
+                        
+                        <div class="component-item" draggable="true" data-component-type="delivery-info">
+                          <h6><i data-feather="truck" class="me-2"></i> Delivery Info</h6>
+                          <p class="small text-muted mb-0">Delivery options and policies</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Products Tab -->
+                <div class="tab-pane fade" id="products" role="tabpanel" aria-labelledby="products-tab">
+                  <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h4>Products</h4>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                      <i data-feather="plus" class="me-1"></i> Add Product
+                    </button>
+                  </div>
+                  
+                  <div class="table-responsive">
+                    <table class="table table-striped" id="products-table">
+                      <thead>
+                        <tr>
+                          <th>Image</th>
+                          <th>Name</th>
+                          <th>Price</th>
+                          <th>Category</th>
+                          <th>Inventory</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td colspan="6" class="text-center py-4">No products added yet</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                
+                <!-- Settings Tab -->
+                <div class="tab-pane fade" id="settings" role="tabpanel" aria-labelledby="settings-tab">
+                  <h4>Store Settings</h4>
+                  
+                  <form id="store-settings-form">
+                    <div class="row mb-3">
+                      <div class="col-md-6">
+                        <label for="settings-store-name" class="form-label">Store Name</label>
+                        <input type="text" class="form-control" id="settings-store-name">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="settings-store-domain" class="form-label">Custom Domain (Optional)</label>
+                        <input type="text" class="form-control" id="settings-store-domain" placeholder="yourdomain.com">
+                      </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                      <label for="settings-store-description" class="form-label">Store Description</label>
+                      <textarea class="form-control" id="settings-store-description" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="row mb-3">
+                      <div class="col-md-6">
+                        <label for="settings-currency" class="form-label">Currency</label>
+                        <select class="form-select" id="settings-currency">
+                          <option value="PKR" selected>Pakistan Rupee (PKR)</option>
+                          <option value="EUR">Euro (EUR)</option>
+                          <option value="GBP">British Pound (GBP)</option>
+                          <option value="CAD">Canadian Dollar (CAD)</option>
+                          <option value="AUD">Australian Dollar (AUD)</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="settings-language" class="form-label">Language</label>
+                        <select class="form-select" id="settings-language">
+                          <option value="en">English</option>
+                          <option value="es">Spanish</option>
+                          <option value="fr">French</option>
+                          <option value="de">German</option>
+                          <option value="it">Italian</option>
+                        </select>
+                      </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                      <button type="button" class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+                    </div>
+                  </form>
+                  
+                  <hr class="my-4">
+                  
+                  <h4>Publish Store</h4>
+                  <p>When you're ready, publish your store to make it live.</p>
+                  
+                  <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                    <button type="button" class="btn btn-success" id="publish-store-btn">
+                      <i data-feather="globe" class="me-1"></i> Publish Store
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Integration Info -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="alert alert-info">
+        <h5>Integration Note</h5>
+        <p>This dashboard provides e-commerce store building capabilities with Qnnex platform integration. In a production environment, created stores would be fully functional with complete inventory management, payment processing, and order fulfillment features.</p>
+        <p>For more information on integrating e-commerce with Qnnex, see the <a href="/docs/integration/ecommerce" class="alert-link">E-commerce Integration Documentation</a>.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Product Modal -->
+<div class="modal fade" id="addProductModal" tabindex="-1" aria-labelledby="addProductModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addProductModalLabel">Add New Product</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="add-product-form">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="product-name" class="form-label">Product Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="product-name" required>
+            </div>
+            <div class="col-md-6">
+              <label for="product-price" class="form-label">Price <span class="text-danger">*</span></label>
+              <div class="input-group">
+                <span class="input-group-text">$</span>
+                <input type="number" class="form-control" id="product-price" min="0.01" step="0.01" required>
+              </div>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="product-description" class="form-label">Description</label>
+            <textarea class="form-control" id="product-description" rows="3"></textarea>
+          </div>
+          
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label for="product-category" class="form-label">Category</label>
+              <select class="form-select" id="product-category">
+                <option value="">Select a category</option>
+                <option value="clothing">Clothing</option>
+                <option value="electronics">Electronics</option>
+                <option value="home">Home & Kitchen</option>
+                <option value="beauty">Beauty & Personal Care</option>
+                <option value="toys">Toys & Games</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="product-inventory" class="form-label">Inventory</label>
+              <input type="number" class="form-control" id="product-inventory" min="0" value="0">
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="product-images" class="form-label">Images</label>
+            <input type="file" class="form-control" id="product-images" multiple>
+            <div class="form-text">Upload up to 5 product images. First image will be used as the main product image.</div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-primary" id="add-product-submit">Add Product</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Initialize feather icons
+    feather.replace();
+    
+    // Initialize template and theme selection
+    document.querySelectorAll('.template-card').forEach(card => {
+      card.addEventListener('click', function() {
+        // Handle template selection
+        if (this.dataset.templateId) {
+          document.querySelectorAll('[data-template-id]').forEach(el => {
+            el.classList.remove('selected');
+          });
+          this.classList.add('selected');
+        }
+        
+        // Handle theme selection
+        if (this.dataset.themeId) {
+          document.querySelectorAll('[data-theme-id]').forEach(el => {
+            el.classList.remove('selected');
+          });
+          this.classList.add('selected');
+        }
+      });
+    });
+    
+    // Handle create store button
+    document.getElementById('create-store-submit').addEventListener('click', function() {
+      // Get form values
+      const storeName = document.getElementById('store-name').value;
+      const storeDescription = document.getElementById('store-description').value;
+      
+      // Get selected template and theme
+      const selectedTemplate = document.querySelector('.template-card.selected[data-template-id]');
+      const selectedTheme = document.querySelector('.template-card.selected[data-theme-id]');
+      
+      if (!storeName) {
+        alert('Please enter a store name');
+        return;
+      }
+      
+      if (!selectedTemplate) {
+        alert('Please select a template');
+        return;
+      }
+      
+      if (!selectedTheme) {
+        alert('Please select a theme');
+        return;
+      }
+      
+      // Create store object
+      const newStore = {
+        name: storeName,
+        description: storeDescription,
+        template_id: selectedTemplate.dataset.templateId,
+        theme_id: selectedTheme.dataset.themeId
+      };
+      
+      // In a real app, would send this data to the server
+      console.log('Creating new store:', newStore);
+      
+      // For demo, simulate creating a store
+      simulateCreateStore(newStore);
+    });
+    
+    // Handle drag and drop functionality
+    document.querySelectorAll('.component-item').forEach(item => {
+      item.addEventListener('dragstart', handleDragStart);
+    });
+    
+    document.querySelectorAll('.dropzone').forEach(zone => {
+      zone.addEventListener('dragover', handleDragOver);
+      zone.addEventListener('dragenter', handleDragEnter);
+      zone.addEventListener('dragleave', handleDragLeave);
+      zone.addEventListener('drop', handleDrop);
+    });
+    
+    // Load stores (would fetch from API in a real app)
+    loadStores();
+  });
+  
+  // Drag and Drop Handlers
+  function handleDragStart(e) {
+    e.dataTransfer.setData('text/plain', e.target.dataset.componentType);
+    e.dataTransfer.effectAllowed = 'copy';
+  }
+  
+  function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'copy';
+  }
+  
+  function handleDragEnter(e) {
+    this.classList.add('active');
+  }
+  
+  function handleDragLeave(e) {
+    this.classList.remove('active');
+  }
+  
+  function handleDrop(e) {
+    e.preventDefault();
+    this.classList.remove('active');
+    
+    const componentType = e.dataTransfer.getData('text/plain');
+    const dropzoneId = this.id;
+    
+    // Create component element
+    const componentElement = document.createElement('div');
+    componentElement.className = 'component-item mb-3';
+    componentElement.dataset.componentType = componentType;
+    
+    // Set component content based on type
+    switch (componentType) {
+      case 'hero':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="image" class="me-2"></i> Hero Banner</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Large header with call to action</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Edit Content</button>
+        `;
+        break;
+      case 'featured-products':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="star" class="me-2"></i> Featured Products</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Showcase your best products</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Select Products</button>
+        `;
+        break;
+      case 'categories':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="folder" class="me-2"></i> Product Categories</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Display product categories</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Configure Categories</button>
+        `;
+        break;
+      case 'testimonials':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="message-circle" class="me-2"></i> Testimonials</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Show customer reviews</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Add Testimonials</button>
+        `;
+        break;
+      case 'deals':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="tag" class="me-2"></i> Special Deals</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Highlight special offers</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Configure Deals</button>
+        `;
+        break;
+      case 'delivery-info':
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="truck" class="me-2"></i> Delivery Info</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Delivery options and policies</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Edit Info</button>
+        `;
+        break;
+      default:
+        componentElement.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><i data-feather="box" class="me-2"></i> Component</h6>
+            <button class="btn btn-sm btn-outline-danger remove-component">
+              <i data-feather="x"></i>
+            </button>
+          </div>
+          <p class="small text-muted mb-2">Generic component</p>
+          <button class="btn btn-sm btn-outline-primary edit-component">Edit Component</button>
+        `;
+    }
+    
+    // Clear placeholder if it's the first component
+    if (this.querySelector('.text-center.text-muted')) {
+      this.innerHTML = '';
+    }
+    
+    // Add component to dropzone
+    this.appendChild(componentElement);
+    
+    // Initialize feather icons for the new component
+    feather.replace();
+    
+    // Add event listeners for component buttons
+    componentElement.querySelector('.remove-component').addEventListener('click', function() {
+      componentElement.remove();
+      
+      // If dropzone is empty, add placeholder back
+      if (document.getElementById(dropzoneId).children.length === 0) {
+        document.getElementById(dropzoneId).innerHTML = `
+          <div class="text-center text-muted">
+            <i data-feather="layout" style="height: 2rem; width: 2rem;"></i>
+            <p class="mt-2">${dropzoneId.replace('-dropzone', '')} Section (Drag components here)</p>
+          </div>
+        `;
+        feather.replace();
+      }
+    });
+    
+    componentElement.querySelector('.edit-component').addEventListener('click', function() {
+      alert(`Edit ${componentType} component (would open editor in real app)`);
+    });
+  }
+  
+  // Helper functions
+  function simulateCreateStore(storeData) {
+    // Generate a random ID for the store
+    const storeId = 'store-' + Math.random().toString(36).substring(2, 10);
+    
+    // Add ID and creation date
+    const newStore = {
+      ...storeData,
+      id: storeId,
+      created_at: new Date().toISOString(),
+      published: false
+    };
+    
+    // Add to simulated store collection
+    const stores = JSON.parse(localStorage.getItem('ecommerce_stores') || '[]');
+    stores.push(newStore);
+    localStorage.setItem('ecommerce_stores', JSON.stringify(stores));
+    
+    // Update store count
+    document.getElementById('store-count').textContent = stores.length;
+    
+    // Show success message
+    alert('Store created successfully!');
+    
+    // Reset the form
+    document.getElementById('new-store-form').reset();
+    document.querySelectorAll('.template-card').forEach(card => {
+      card.classList.remove('selected');
+    });
+    
+    // Navigate to stores tab
+    document.getElementById('stores-tab').click();
+    
+    // Reload stores
+    loadStores();
+  }
+  
+  function loadStores() {
+    // Get stores from localStorage (in a real app, would fetch from API)
+    const stores = JSON.parse(localStorage.getItem('ecommerce_stores') || '[]');
+    
+    // Update store count
+    document.getElementById('store-count').textContent = stores.length;
+    
+    // Update stores container
+    const storesContainer = document.getElementById('stores-container');
+    
+    if (stores.length === 0) {
+      storesContainer.innerHTML = `
+        <div class="col-12 text-center py-5 text-muted">
+          <i data-feather="shopping-bag" style="height: 3rem; width: 3rem;"></i>
+          <h4 class="mt-3">No stores yet</h4>
+          <p>Create your first store to get started.</p>
+          <button class="btn btn-primary" onclick="document.getElementById('new-store-tab').click();">
+            Create Store
+          </button>
+        </div>
+      `;
+    } else {
+      let storesHtml = '';
+      
+      stores.forEach(store => {
+        storesHtml += `
+          <div class="col-md-4 mb-4">
+            <div class="card store-card">
+              <div class="card-body">
+                <h5 class="card-title">${store.name}</h5>
+                <p class="card-text small">${store.description || 'No description'}</p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="badge ${store.published ? 'bg-success' : 'bg-secondary'}">
+                    ${store.published ? 'Published' : 'Draft'}
+                  </span>
+                  <small class="text-muted">Created: ${new Date(store.created_at).toLocaleDateString()}</small>
+                </div>
+              </div>
+              <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                  <button class="btn btn-sm btn-outline-primary edit-store" data-store-id="${store.id}">
+                    <i data-feather="edit" class="me-1"></i> Edit
+                  </button>
+                  <button class="btn btn-sm btn-outline-secondary preview-store" data-store-id="${store.id}">
+                    <i data-feather="eye" class="me-1"></i> Preview
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      
+      storesContainer.innerHTML = storesHtml;
+      
+      // Initialize feather icons
+      feather.replace();
+      
+      // Add event listeners for store cards
+      document.querySelectorAll('.edit-store').forEach(button => {
+        button.addEventListener('click', function() {
+          const storeId = this.dataset.storeId;
+          editStore(storeId);
+        });
+      });
+      
+      document.querySelectorAll('.preview-store').forEach(button => {
+        button.addEventListener('click', function() {
+          const storeId = this.dataset.storeId;
+          previewStore(storeId);
+        });
+      });
+    }
+    
+    // Initialize feather icons
+    feather.replace();
+  }
+  
+  function editStore(storeId) {
+    // Get store data (in a real app, would fetch from API)
+    const stores = JSON.parse(localStorage.getItem('ecommerce_stores') || '[]');
+    const store = stores.find(s => s.id === storeId);
+    
+    if (!store) {
+      alert('Store not found');
+      return;
+    }
+    
+    // Set store name in builder
+    document.getElementById('builder-store-name').textContent = store.name;
+    
+    // Show builder content
+    document.getElementById('builder-content').style.display = 'block';
+    
+    // Navigate to builder tab
+    document.getElementById('builder-tab').click();
+    
+    // Set store settings form values
+    document.getElementById('settings-store-name').value = store.name;
+    document.getElementById('settings-store-description').value = store.description || '';
+    
+    // Simulate loading store components (in a real app, would load actual stored components)
+    console.log(`Editing store: ${store.name}`);
+  }
+  
+  function previewStore(storeId) {
+    // In a real app, would navigate to store preview
+    alert(`Previewing store (would open store preview in a real app)`);
+  }
+</script>
+{% endblock %}

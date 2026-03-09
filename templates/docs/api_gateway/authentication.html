@@ -1,0 +1,141 @@
+{% extends "layout.html" %}
+
+{% block title %}API Gateway Authentication | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Gateway Authentication</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">API Gateway Authentication</h1>
+            <p class="lead text-muted">Learn how to authenticate with the Qnnex API Gateway</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action active">Authentication</a>
+                            <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK</a>
+                            <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                            <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Authentication Methods</h2>
+                    <p>The Qnnex API Gateway supports several authentication methods to secure your API requests. Choose the method that best fits your application's requirements.</p>
+                    
+                    <h3 class="h4 mt-5 mb-3">API Key Authentication</h3>
+                    <p>API key authentication is the simplest method to authenticate your requests. Each API key is associated with a specific application and has defined permissions.</p>
+                    
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code># Example API request with an API key
+curl -X GET \
+  "https://api.qnnex.io/v1/resources" \
+  -H "Authorization: ApiKey YOUR_API_KEY" \
+  -H "Content-Type: application/json"</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h4 class="h5">API Key Security</h4>
+                        <p class="mb-0">Never expose your API keys in client-side code. Always make API requests from your server.</p>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">OAuth 2.0 Authentication</h3>
+                    <p>For more complex applications, especially those requiring user-specific access, Qnnex supports OAuth 2.0 authentication flow.</p>
+                    
+                    <h4 class="h5 mb-3">Step 1: Obtain Authorization Code</h4>
+                    <p>Redirect the user to the Qnnex authorization URL:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>https://auth.qnnex.io/oauth/authorize?
+client_id=YOUR_CLIENT_ID&
+redirect_uri=YOUR_REDIRECT_URI&
+response_type=code&
+scope=read+write</code></pre>
+                    </div>
+                    
+                    <h4 class="h5 mb-3">Step 2: Exchange Code for Access Token</h4>
+                    <p>After the user authorizes your application, exchange the authorization code for an access token:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>curl -X POST \
+  "https://auth.qnnex.io/oauth/token" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "client_id=YOUR_CLIENT_ID&
+client_secret=YOUR_CLIENT_SECRET&
+grant_type=authorization_code&
+code=AUTHORIZATION_CODE&
+redirect_uri=YOUR_REDIRECT_URI"</code></pre>
+                    </div>
+                    
+                    <h4 class="h5 mb-3">Step 3: Use Access Token</h4>
+                    <p>Include the access token in your API requests:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>curl -X GET \
+  "https://api.qnnex.io/v1/resources" \
+  -H "Authorization: Bearer ACCESS_TOKEN" \
+  -H "Content-Type: application/json"</code></pre>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">JWT Authentication</h3>
+                    <p>For machine-to-machine authentication, Qnnex supports JWT-based authentication:</p>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>curl -X GET \
+  "https://api.qnnex.io/v1/resources" \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN" \
+  -H "Content-Type: application/json"</code></pre>
+                    </div>
+                    
+                    <h3 class="h4 mt-5 mb-3">Next Steps</h3>
+                    <div class="row row-cols-1 row-cols-md-2 g-4">
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-3">SDK Integration</h4>
+                                    <p>Use our SDKs to simplify authentication and API calls.</p>
+                                    <a href="/docs/sdk" class="btn btn-sm btn-outline-primary">View SDKs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 bg-light">
+                                <div class="card-body">
+                                    <h4 class="h5 mb-3">Example Applications</h4>
+                                    <p>See authentication in action with our example apps.</p>
+                                    <a href="/docs/examples" class="btn btn-sm btn-outline-primary">View Examples</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

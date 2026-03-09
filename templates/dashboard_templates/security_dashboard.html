@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Security{% endblock %}
+{% block dashboard_header %}Security Dashboard{% endblock %}
+{% block dashboard_description %}Advanced security monitoring and management for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#threats" class="list-group-item list-group-item-action">Threat Detection</a>
+<a href="#access" class="list-group-item list-group-item-action">Access Control</a>
+<a href="#audit" class="list-group-item list-group-item-action">Audit Logs</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-danger btn-sm">Security Scan</button>
+  <button class="btn btn-outline-warning btn-sm">Block IP</button>
+  <button class="btn btn-outline-info btn-sm">Export Logs</button>
+</div>
+{% endblock %}

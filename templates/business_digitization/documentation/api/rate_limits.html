@@ -1,0 +1,321 @@
+{% extends "layout.html" %}
+
+{% block title %}API Rate Limits | Business Digitization Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Rate Limits</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Business Digitization API Rate Limits</h1>
+            <p class="lead text-muted">Understanding and optimizing API usage within the platform's constraints</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="/business-digitization/documentation/api/overview" class="list-group-item list-group-item-action">API Reference</a>
+                            <a href="/business-digitization/documentation/api/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/business-digitization/documentation/api/rate-limits" class="list-group-item list-group-item-action active">Rate Limits</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">On This Page</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="#rate-limits" class="list-group-item list-group-item-action">Rate Limit Structure</a>
+                            <a href="#headers" class="list-group-item list-group-item-action">Rate Limit Headers</a>
+                            <a href="#best-practices" class="list-group-item list-group-item-action">Best Practices</a>
+                            <a href="#quota-increase" class="list-group-item list-group-item-action">Requesting Increases</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <div id="overview">
+                        <h2 class="h3 mb-4">Understanding Rate Limits</h2>
+                        <p>The Business Digitization API implements rate limiting to ensure fair usage and maintain service stability. Rate limits are applied on a per-API key or per-token basis and vary depending on your subscription plan.</p>
+                        
+                        <div class="alert alert-info">
+                            <h3 class="h5">Why Rate Limits Exist</h3>
+                            <p class="mb-0">Rate limits help us maintain reliable service for all users by preventing any single client from overwhelming our infrastructure. They also protect against potential abuse or runaway processes that might unintentionally flood our servers with requests.</p>
+                        </div>
+                    </div>
+                    
+                    <div id="rate-limits" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Rate Limit Structure</h2>
+                        <p>Our rate limits are structured using two approaches:</p>
+                        
+                        <h3 class="h4 mt-4 mb-3">1. Request Rate Limits</h3>
+                        <p>These limits apply to the number of requests per time interval. The limits vary by subscription tier:</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Subscription Tier</th>
+                                        <th>Rate Limit</th>
+                                        <th>Burst Capacity</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Free</td>
+                                        <td>60 requests/minute<br>(1 req/sec)</td>
+                                        <td>5 requests</td>
+                                        <td>Limited to 1,000 requests/day</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Standard</td>
+                                        <td>300 requests/minute<br>(5 req/sec)</td>
+                                        <td>15 requests</td>
+                                        <td>Limited to 10,000 requests/day</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Professional</td>
+                                        <td>1,200 requests/minute<br>(20 req/sec)</td>
+                                        <td>50 requests</td>
+                                        <td>Limited to 100,000 requests/day</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Enterprise</td>
+                                        <td>6,000 requests/minute<br>(100 req/sec)</td>
+                                        <td>200 requests</td>
+                                        <td>Custom daily limits available</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <p><strong>Burst Capacity:</strong> Allows you to temporarily exceed the standard rate for short periods, useful for handling traffic spikes.</p>
+                        
+                        <h3 class="h4 mt-4 mb-3">2. Resource-Specific Limits</h3>
+                        <p>Some API endpoints have additional limits based on resource consumption or complexity:</p>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>API Endpoint</th>
+                                        <th>Limit</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Document Processing</td>
+                                        <td>10 MB per upload<br>100 pages per document</td>
+                                        <td>Larger documents can be split into multiple requests</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Batch Operations</td>
+                                        <td>1,000 items per batch</td>
+                                        <td>Counts as a single request against rate limits</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Search Operations</td>
+                                        <td>5 requests/second</td>
+                                        <td>Complex queries may have lower limits</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Reports Generation</td>
+                                        <td>10 reports/hour</td>
+                                        <td>Due to intensive processing requirements</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div id="headers" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Rate Limit Headers</h2>
+                        <p>All API responses include headers to help you track your rate limit usage:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>X-RateLimit-Limit: 300
+X-RateLimit-Remaining: 295
+X-RateLimit-Reset: 1605898140
+X-RateLimit-Used: 5</code></pre>
+                        </div>
+                        
+                        <ul>
+                            <li><strong>X-RateLimit-Limit:</strong> The maximum number of requests allowed in the current time window</li>
+                            <li><strong>X-RateLimit-Remaining:</strong> The number of requests remaining in the current time window</li>
+                            <li><strong>X-RateLimit-Reset:</strong> The Unix timestamp when the rate limit window resets</li>
+                            <li><strong>X-RateLimit-Used:</strong> The number of requests made in the current time window</li>
+                        </ul>
+                        
+                        <h3 class="h4 mt-4 mb-3">Rate Limit Exceeded Response</h3>
+                        <p>When you exceed a rate limit, the API will respond with a 429 Too Many Requests status code:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>HTTP/1.1 429 Too Many Requests
+X-RateLimit-Limit: 300
+X-RateLimit-Remaining: 0
+X-RateLimit-Reset: 1605898140
+Retry-After: 30
+
+{
+  "error": {
+    "code": "rate_limit_exceeded",
+    "message": "Rate limit exceeded. Please try again in 30 seconds.",
+    "retry_after": 30
+  }
+}</code></pre>
+                        </div>
+                        
+                        <p>The <code>Retry-After</code> header and the <code>retry_after</code> value in the response body indicate the number of seconds to wait before making another request.</p>
+                    </div>
+                    
+                    <div id="best-practices" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Best Practices for Rate Limit Management</h2>
+                        
+                        <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h3 class="h5 card-title">Implement Exponential Backoff</h3>
+                                        <p class="card-text">When rate limited, use an exponential backoff strategy instead of waiting a fixed time. Start with the suggested retry time, then increase exponentially if still rate limited.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h3 class="h5 card-title">Use Bulk Operations</h3>
+                                        <p class="card-text">Whenever possible, use batch endpoints instead of making multiple single-item requests. This reduces the number of requests needed and is more efficient.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h3 class="h5 card-title">Cache Responses</h3>
+                                        <p class="card-text">Implement client-side caching for frequently accessed data that doesn't change often. This reduces the need for repeated API calls.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h3 class="h5 card-title">Track Usage Proactively</h3>
+                                        <p class="card-text">Monitor your rate limit usage and implement alerts when approaching limits. This helps prevent unexpected service disruptions.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="h4 mt-4 mb-3">Sample Code for Handling Rate Limits</h3>
+                        
+                        <div class="bg-light p-3 rounded mb-4">
+                            <pre class="mb-0"><code>function makeApiRequest(url, options) {
+  return fetch(url, options)
+    .then(response => {
+      if (response.status === 429) {
+        // Get retry time from header or default to 1 second
+        const retryAfter = parseInt(response.headers.get('Retry-After') || '1');
+        
+        // Wait and then retry
+        return new Promise(resolve => {
+          console.log(`Rate limited. Retrying after ${retryAfter} seconds`);
+          setTimeout(() => {
+            resolve(makeApiRequest(url, options));
+          }, retryAfter * 1000);
+        });
+      }
+      
+      return response.json();
+    });
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="quota-increase" class="mt-5 pt-3 border-top">
+                        <h2 class="h3 mb-4">Requesting Rate Limit Increases</h2>
+                        <p>If you find that the standard rate limits are insufficient for your use case, you have several options:</p>
+                        
+                        <ol>
+                            <li><strong>Upgrade Your Plan:</strong> Move to a higher tier plan with increased rate limits</li>
+                            <li><strong>Request a Custom Quota:</strong> Enterprise customers can request customized rate limits</li>
+                            <li><strong>Optimize Your Implementation:</strong> Our solutions team can help you optimize your API usage</li>
+                        </ol>
+                        
+                        <p>To request a rate limit increase:</p>
+                        <ol>
+                            <li>Log in to your Business Digitization account</li>
+                            <li>Navigate to <a href="/business-digitization/support">Support</a></li>
+                            <li>Submit a request with subject "Rate Limit Increase Request"</li>
+                            <li>Include details about your use case, current limits, and the increase needed</li>
+                        </ol>
+                        
+                        <div class="alert alert-primary mt-3">
+                            <div class="d-flex">
+                                <div class="me-3">
+                                    <i data-feather="info" class="text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="h5">Enterprise Support</h4>
+                                    <p class="mb-0">Enterprise customers receive priority review for rate limit increase requests, typically processed within 1-2 business days. Contact your account manager for expedited assistance.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h2 class="h5 mb-0">Tools for Monitoring Rate Limits</h2>
+                </div>
+                <div class="card-body p-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h3 class="h5">Dashboard Analytics</h3>
+                            <p>Your Business Digitization dashboard provides detailed analytics on your API usage and rate limit consumption.</p>
+                            <a href="/business-digitization/analytics" class="btn btn-sm btn-outline-primary">View Analytics</a>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h3 class="h5">Rate Limit Notifications</h3>
+                            <p>Set up alerts to receive notifications when your usage approaches preset thresholds.</p>
+                            <a href="/business-digitization/notifications" class="btn btn-sm btn-outline-primary">Configure Alerts</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

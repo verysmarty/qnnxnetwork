@@ -1,0 +1,428 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Events</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization Events</h1>
+            <p class="lead">Connect, learn, and share at our virtual and in-person events</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-lg-9 mb-4 mb-lg-0">
+            <div class="card shadow-sm mb-4">
+                <img src="/static/img/events/digital-summit-banner.jpg" class="card-img-top" alt="Digital Transformation Summit banner">
+                <div class="card-body p-4">
+                    <div class="badge bg-primary mb-2">Featured Event</div>
+                    <h2>Digital Transformation Summit 2025</h2>
+                    <p class="lead">Join industry leaders and transformation experts for our premier annual event focused on digital innovation.</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-calendar-event text-primary me-3 fs-4"></i>
+                                <div>
+                                    <div class="text-muted">Date</div>
+                                    <strong>June 15-17, 2025</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="bi bi-geo-alt text-primary me-3 fs-4"></i>
+                                <div>
+                                    <div class="text-muted">Location</div>
+                                    <strong>San Francisco + Virtual</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5>Why Attend:</h5>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>40+ expert-led sessions</li>
+                                <li>Hands-on workshops</li>
+                                <li>Product roadmap previews</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Networking opportunities</li>
+                                <li>1:1 expert consultations</li>
+                                <li>Industry case studies</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-start">
+                        <a href="/business-digitization/events/summit" class="btn btn-primary">Event Details</a>
+                        <a href="/business-digitization/events/summit/register" class="btn btn-outline-primary">Register Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="mb-0">Upcoming Events</h3>
+                        <div class="btn-group" role="group" aria-label="Event type filter">
+                            <button type="button" class="btn btn-outline-primary active">All</button>
+                            <button type="button" class="btn btn-outline-primary">Webinars</button>
+                            <button type="button" class="btn btn-outline-primary">Workshops</button>
+                            <button type="button" class="btn btn-outline-primary">Conferences</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Event 1 -->
+                    <div class="p-4 border-bottom">
+                        <div class="row">
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="text-primary fs-5 fw-bold">MAY</div>
+                                    <div class="display-5 fw-bold">12</div>
+                                    <div class="small">2025</div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="badge bg-info mb-2">Webinar</div>
+                                <h4>Automating Business Processes: Real-World Success Stories</h4>
+                                <p>Learn how organizations across industries have successfully implemented process automation to reduce costs, improve efficiency, and enhance customer experiences.</p>
+                                <div class="d-flex flex-wrap mb-3">
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-clock me-1"></i> 11:00 AM - 12:00 PM ET
+                                    </div>
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-globe me-1"></i> Virtual
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-tag me-1"></i> Process Automation
+                                    </div>
+                                </div>
+                                <a href="/business-digitization/events/automation-success-stories" class="btn btn-sm btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 2 -->
+                    <div class="p-4 border-bottom">
+                        <div class="row">
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="text-primary fs-5 fw-bold">MAY</div>
+                                    <div class="display-5 fw-bold">18</div>
+                                    <div class="small">2025</div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="badge bg-success mb-2">Workshop</div>
+                                <h4>API Integration Bootcamp</h4>
+                                <p>Hands-on workshop covering authentication, data transformation, error handling, and best practices for integrating with Business Digitization APIs.</p>
+                                <div class="d-flex flex-wrap mb-3">
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-clock me-1"></i> 9:00 AM - 1:00 PM ET
+                                    </div>
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-globe me-1"></i> Virtual
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-tag me-1"></i> Development
+                                    </div>
+                                </div>
+                                <a href="/business-digitization/events/api-bootcamp" class="btn btn-sm btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 3 -->
+                    <div class="p-4 border-bottom">
+                        <div class="row">
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="text-primary fs-5 fw-bold">MAY</div>
+                                    <div class="display-5 fw-bold">23</div>
+                                    <div class="small">2025</div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="badge bg-warning text-dark mb-2">Meetup</div>
+                                <h4>New York City Business Digitization User Group</h4>
+                                <p>Join fellow Business Digitization users in the NYC area for networking, knowledge sharing, and presentations on implementing digital transformation.</p>
+                                <div class="d-flex flex-wrap mb-3">
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-clock me-1"></i> 6:00 PM - 8:30 PM ET
+                                    </div>
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-geo-alt me-1"></i> New York City
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-tag me-1"></i> Networking
+                                    </div>
+                                </div>
+                                <a href="/business-digitization/events/nyc-user-group" class="btn btn-sm btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 4 -->
+                    <div class="p-4 border-bottom">
+                        <div class="row">
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="text-primary fs-5 fw-bold">MAY</div>
+                                    <div class="display-5 fw-bold">29</div>
+                                    <div class="small">2025</div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="badge bg-info mb-2">Webinar</div>
+                                <h4>Business Intelligence & Analytics: From Data to Insights</h4>
+                                <p>Discover how to leverage Business Digitization's BI capabilities to transform raw data into actionable insights that drive strategic decision-making.</p>
+                                <div class="d-flex flex-wrap mb-3">
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-clock me-1"></i> 2:00 PM - 3:00 PM ET
+                                    </div>
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-globe me-1"></i> Virtual
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-tag me-1"></i> Business Intelligence
+                                    </div>
+                                </div>
+                                <a href="/business-digitization/events/bi-analytics-webinar" class="btn btn-sm btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 5 -->
+                    <div class="p-4">
+                        <div class="row">
+                            <div class="col-md-3 mb-3 mb-md-0">
+                                <div class="text-center p-3 bg-light rounded">
+                                    <div class="text-primary fs-5 fw-bold">JUN</div>
+                                    <div class="display-5 fw-bold">05</div>
+                                    <div class="small">2025</div>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="badge bg-success mb-2">Workshop</div>
+                                <h4>E-Commerce Integration Masterclass</h4>
+                                <p>Learn how to implement and optimize e-commerce solutions using Business Digitization capabilities, including payment processing, inventory management, and order fulfillment.</p>
+                                <div class="d-flex flex-wrap mb-3">
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-clock me-1"></i> 10:00 AM - 3:00 PM ET
+                                    </div>
+                                    <div class="me-4 mb-2">
+                                        <i class="bi bi-globe me-1"></i> Virtual
+                                    </div>
+                                    <div class="mb-2">
+                                        <i class="bi bi-tag me-1"></i> E-Commerce
+                                    </div>
+                                </div>
+                                <a href="/business-digitization/events/ecommerce-masterclass" class="btn btn-sm btn-outline-primary">Learn More</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <a href="/business-digitization/events/all" class="btn btn-outline-primary">View All Events</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Event Calendar</h3>
+                </div>
+                <div class="card-body p-2">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <button class="btn btn-sm btn-outline-secondary">&lt;</button>
+                            <h6 class="mb-0">May 2025</h6>
+                            <button class="btn btn-sm btn-outline-secondary">&gt;</button>
+                        </div>
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr>
+                                    <th>Su</th>
+                                    <th>Mo</th>
+                                    <th>Tu</th>
+                                    <th>We</th>
+                                    <th>Th</th>
+                                    <th>Fr</th>
+                                    <th>Sa</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-muted">27</td>
+                                    <td class="text-muted">28</td>
+                                    <td class="text-muted">29</td>
+                                    <td class="text-muted">30</td>
+                                    <td>1</td>
+                                    <td>2</td>
+                                    <td>3</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>5</td>
+                                    <td>6</td>
+                                    <td>7</td>
+                                    <td>8</td>
+                                    <td>9</td>
+                                    <td>10</td>
+                                </tr>
+                                <tr>
+                                    <td>11</td>
+                                    <td class="bg-primary text-white">12</td>
+                                    <td>13</td>
+                                    <td>14</td>
+                                    <td>15</td>
+                                    <td>16</td>
+                                    <td>17</td>
+                                </tr>
+                                <tr>
+                                    <td class="bg-primary text-white">18</td>
+                                    <td>19</td>
+                                    <td>20</td>
+                                    <td>21</td>
+                                    <td>22</td>
+                                    <td class="bg-primary text-white">23</td>
+                                    <td>24</td>
+                                </tr>
+                                <tr>
+                                    <td>25</td>
+                                    <td>26</td>
+                                    <td>27</td>
+                                    <td>28</td>
+                                    <td class="bg-primary text-white">29</td>
+                                    <td>30</td>
+                                    <td>31</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center">
+                        <a href="/business-digitization/events/calendar" class="btn btn-sm btn-outline-primary">View Full Calendar</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Event Categories</h3>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="/business-digitization/events/webinars" class="btn btn-outline-primary">Webinars</a>
+                        <a href="/business-digitization/events/workshops" class="btn btn-outline-primary">Workshops</a>
+                        <a href="/business-digitization/events/conferences" class="btn btn-outline-primary">Conferences</a>
+                        <a href="/business-digitization/events/meetups" class="btn btn-outline-primary">User Groups & Meetups</a>
+                        <a href="/business-digitization/events/hackathons" class="btn btn-outline-primary">Hackathons</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">On-Demand Webinars</h3>
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <h6 class="mb-1">Introduction to Business Digitization</h6>
+                            <p class="text-muted small mb-0">Overview of key concepts and capabilities</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1">Security Best Practices</h6>
+                            <p class="text-muted small mb-0">Securing your digital transformation</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1">Building Custom Capabilities</h6>
+                            <p class="text-muted small mb-0">Extending the platform</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1">Integration Strategies</h6>
+                            <p class="text-muted small mb-0">Connecting systems and workflows</p>
+                        </li>
+                        <li class="list-group-item">
+                            <h6 class="mb-1">Measuring ROI</h6>
+                            <p class="text-muted small mb-0">Quantifying digital transformation value</p>
+                        </li>
+                    </ul>
+                    <div class="card-footer text-center">
+                        <a href="/business-digitization/events/on-demand" class="btn btn-sm btn-outline-primary">Browse Library</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Event Updates</h3>
+                </div>
+                <div class="card-body">
+                    <p>Stay informed about upcoming Business Digitization events, workshops, and webinars.</p>
+                    <form>
+                        <div class="mb-3">
+                            <label for="emailSubscription" class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="emailSubscription" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="subscribeWebinars" checked>
+                                <label class="form-check-label" for="subscribeWebinars">
+                                    Webinars
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="subscribeWorkshops" checked>
+                                <label class="form-check-label" for="subscribeWorkshops">
+                                    Workshops
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="subscribeConferences" checked>
+                                <label class="form-check-label" for="subscribeConferences">
+                                    Conferences
+                                </label>
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Host Your Own Event</h3>
+                            <p class="mb-md-0">Interested in hosting a Business Digitization user group, meetup, or workshop? We can provide resources, speakers, and support to help make your event a success.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/events/host" class="btn btn-primary">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

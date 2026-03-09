@@ -1,0 +1,684 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <h1>Registry</h1>
+        <p class="lead">Central registry for QAPs and QPPs in the Qnnex ecosystem</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Register New Participant</h5>
+            </div>
+            <div class="card-body">
+                <form id="register-form">
+                    <div class="mb-3">
+                        <label for="subscriber_id" class="form-label">Subscriber ID</label>
+                        <input type="text" class="form-control" id="subscriber_id" name="subscriber_id" required>
+                        <div class="form-text">Unique identifier for the network participant (e.g., example-qap.com)</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subscriber_url" class="form-label">Subscriber URL</label>
+                        <input type="url" class="form-control" id="subscriber_url" name="subscriber_url" placeholder="https://example.com/qnnex" required>
+                        <div class="form-text">Base URL for the participant's API endpoints</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="type" class="form-label">Type</label>
+                        <select class="form-select" id="type" name="type" required>
+                            <option value="QAP">QAP (Qnnex Application Platform)</option>
+                            <option value="QPP">QPP (Qnnex Provider Platform)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="domain" class="form-label">Domain</label>
+                        <select class="form-select" id="domain" name="domain" required>
+                            <option value="retail">Retail</option>
+                            <option value="mobility">Mobility</option>
+                            <option value="food">Food</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="local-retail">Local Retail</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="city" name="city" placeholder="e.g., Karachi">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="country" class="form-label">Country</label>
+                            <input type="text" class="form-control" id="country" name="country" placeholder="e.g., PAK">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="signing_public_key" class="form-label">Signing Public Key</label>
+                        <textarea class="form-control" id="signing_public_key" name="signing_public_key" rows="4" required></textarea>
+                        <div class="form-text">Public key used for message signing and verification</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="register-btn">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Lookup Subscribers</h5>
+            </div>
+            <div class="card-body">
+                <form id="lookup-form">
+                    <div class="mb-3">
+                        <label for="lookup_type" class="form-label">Type</label>
+                        <select class="form-select" id="lookup_type" name="lookup_type">
+                            <option value="">All Types</option>
+                            <option value="QAP">QAP (Qnnex Application Platform)</option>
+                            <option value="QPP">QPP (Qnnex Provider Platform)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lookup_domain" class="form-label">Domain</label>
+                        <select class="form-select" id="lookup_domain" name="lookup_domain">
+                            <option value="">All Domains</option>
+                            <option value="retail">Retail</option>
+                            <option value="mobility">Mobility</option>
+                            <option value="food">Food</option>
+                            <option value="logistics">Logistics</option>
+                            <option value="local-retail">Local Retail</option>
+                        </select>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="lookup_city" class="form-label">City</label>
+                            <input type="text" class="form-control" id="lookup_city" name="lookup_city">
+                        </div>
+                        <div class="col-md-6">
+                            <label for="lookup_country" class="form-label">Country</label>
+                            <input type="text" class="form-control" id="lookup_country" name="lookup_country">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="lookup_subscriber_id" class="form-label">Subscriber ID (Optional)</label>
+                        <input type="text" class="form-control" id="lookup_subscriber_id" name="lookup_subscriber_id">
+                    </div>
+                    <button type="submit" class="btn btn-primary" id="lookup-btn">Lookup</button>
+                </form>
+                
+                <div class="mt-4">
+                    <h6>Lookup Results</h6>
+                    <div class="results-container" id="lookup-results">
+                        <div class="text-center py-4 text-muted">
+                            <i data-feather="search" style="width: 32px; height: 32px;"></i>
+                            <p class="mt-2">Use the form above to search for subscribers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Registered Subscribers</h5>
+                <button class="btn btn-sm btn-primary" id="refresh-btn">
+                    <i data-feather="refresh-cw" style="width: 16px; height: 16px;"></i> Refresh
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped" id="subscribers-table">
+                        <thead>
+                            <tr>
+                                <th>Subscriber ID</th>
+                                <th>Type</th>
+                                <th>Domain</th>
+                                <th>Location</th>
+                                <th>URL</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscribers-list">
+                            <tr>
+                                <td colspan="7" class="text-center">Loading subscribers...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subscriber Details Modal -->
+<div class="modal fade" id="subscriberDetailsModal" tabindex="-1" aria-labelledby="subscriberDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="subscriberDetailsModalLabel">Subscriber Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="subscriber-details-content">
+                <div class="text-center">
+                    <div class="spinner-border" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="edit-subscriber-btn">Edit</button>
+                <button type="button" class="btn btn-danger" id="deactivate-subscriber-btn">Deactivate</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Generate Key Modal -->
+<div class="modal fade" id="generateKeyModal" tabindex="-1" aria-labelledby="generateKeyModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="generateKeyModalLabel">Generate Signing Key Pair</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Generate a new RSA key pair for message signing and verification.</p>
+                <div class="d-grid">
+                    <button class="btn btn-primary" id="generate-key-btn">Generate Key Pair</button>
+                </div>
+                
+                <div id="key-result" class="mt-4" style="display: none;">
+                    <div class="mb-3">
+                        <label for="public-key" class="form-label">Public Key</label>
+                        <textarea class="form-control" id="public-key" rows="4" readonly></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="private-key" class="form-label">Private Key</label>
+                        <textarea class="form-control" id="private-key" rows="4" readonly></textarea>
+                        <div class="form-text text-danger">Keep your private key secure! Never share it with anyone.</div>
+                    </div>
+                    <div class="d-grid">
+                        <button class="btn btn-outline-primary" id="copy-to-form-btn">Copy Public Key to Registration Form</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Registry specific JavaScript
+    const registerForm = document.getElementById('register-form');
+    const registerBtn = document.getElementById('register-btn');
+    const lookupForm = document.getElementById('lookup-form');
+    const lookupBtn = document.getElementById('lookup-btn');
+    const lookupResults = document.getElementById('lookup-results');
+    const subscribersList = document.getElementById('subscribers-list');
+    const refreshBtn = document.getElementById('refresh-btn');
+    
+    // Add a "Generate Key" button next to the public key field
+    const signingPublicKeyField = document.getElementById('signing_public_key');
+    const generateKeyBtn = document.createElement('button');
+    generateKeyBtn.type = 'button';
+    generateKeyBtn.className = 'btn btn-outline-secondary mt-2';
+    generateKeyBtn.textContent = 'Generate New Key Pair';
+    generateKeyBtn.addEventListener('click', function() {
+        const generateKeyModal = new bootstrap.Modal(document.getElementById('generateKeyModal'));
+        generateKeyModal.show();
+    });
+    signingPublicKeyField.parentNode.appendChild(generateKeyBtn);
+    
+    // Load subscribers on page load
+    loadSubscribers();
+    
+    // Register form submission
+    registerForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            subscriber_id: document.getElementById('subscriber_id').value,
+            subscriber_url: document.getElementById('subscriber_url').value,
+            type: document.getElementById('type').value,
+            domain: document.getElementById('domain').value,
+            city: document.getElementById('city').value,
+            country: document.getElementById('country').value,
+            signing_public_key: document.getElementById('signing_public_key').value
+        };
+        
+        // Validate URL
+        try {
+            new URL(formData.subscriber_url);
+        } catch (e) {
+            alert('Please enter a valid URL');
+            return;
+        }
+        
+        // Disable button and show loading state
+        registerBtn.disabled = true;
+        registerBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Registering...';
+        
+        // Register subscriber
+        fetch('/registry/subscribe', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Restore button state
+            registerBtn.disabled = false;
+            registerBtn.innerHTML = 'Register';
+            
+            if (data.message && data.subscriber) {
+                // Success
+                alert('Subscriber registered successfully');
+                registerForm.reset();
+                
+                // Reload subscribers
+                loadSubscribers();
+            } else if (data.error) {
+                // Error
+                alert('Error: ' + data.error.message);
+            } else {
+                alert('Unknown error occurred');
+            }
+        })
+        .catch(error => {
+            registerBtn.disabled = false;
+            registerBtn.innerHTML = 'Register';
+            alert('Error: ' + error.message);
+        });
+    });
+    
+    // Lookup form submission
+    lookupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Get form data
+        const formData = {
+            type: document.getElementById('lookup_type').value,
+            domain: document.getElementById('lookup_domain').value,
+            city: document.getElementById('lookup_city').value,
+            country: document.getElementById('lookup_country').value,
+            subscriber_id: document.getElementById('lookup_subscriber_id').value
+        };
+        
+        // Remove empty fields
+        Object.keys(formData).forEach(key => {
+            if (!formData[key]) {
+                delete formData[key];
+            }
+        });
+        
+        // Disable button and show loading state
+        lookupBtn.disabled = true;
+        lookupBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Looking up...';
+        
+        // Show loading state in results
+        lookupResults.innerHTML = `
+            <div class="text-center py-4">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Searching for subscribers...</p>
+            </div>
+        `;
+        
+        // Lookup subscribers
+        fetch('/registry/lookup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            // Restore button state
+            lookupBtn.disabled = false;
+            lookupBtn.innerHTML = 'Lookup';
+            
+            if (data.subscribers) {
+                if (data.subscribers.length > 0) {
+                    // Display results
+                    lookupResults.innerHTML = `
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Type</th>
+                                        <th>Domain</th>
+                                        <th>Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.subscribers.map(sub => `
+                                        <tr>
+                                            <td>${sub.subscriber_id}</td>
+                                            <td>${sub.type}</td>
+                                            <td>${sub.domain}</td>
+                                            <td>${sub.city ? `${sub.city}, ` : ''}${sub.country || ''}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    `;
+                } else {
+                    // No results
+                    lookupResults.innerHTML = `
+                        <div class="text-center py-4 text-muted">
+                            <i data-feather="alert-circle" style="width: 32px; height: 32px;"></i>
+                            <p class="mt-2">No subscribers found matching your criteria</p>
+                        </div>
+                    `;
+                    feather.replace();
+                }
+            } else if (data.error) {
+                // Error
+                lookupResults.innerHTML = `
+                    <div class="text-center py-4 text-danger">
+                        <i data-feather="alert-triangle" style="width: 32px; height: 32px;"></i>
+                        <p class="mt-2">Error: ${data.error.message}</p>
+                    </div>
+                `;
+                feather.replace();
+            }
+        })
+        .catch(error => {
+            lookupBtn.disabled = false;
+            lookupBtn.innerHTML = 'Lookup';
+            
+            lookupResults.innerHTML = `
+                <div class="text-center py-4 text-danger">
+                    <i data-feather="alert-triangle" style="width: 32px; height: 32px;"></i>
+                    <p class="mt-2">Error: ${error.message}</p>
+                </div>
+            `;
+            feather.replace();
+        });
+    });
+    
+    // Load subscribers
+    function loadSubscribers() {
+        // Show loading state
+        subscribersList.innerHTML = '<tr><td colspan="7" class="text-center">Loading subscribers...</td></tr>';
+        
+        fetch('/registry/list')
+            .then(response => response.json())
+            .then(data => {
+                if (data.subscribers && Array.isArray(data.subscribers)) {
+                    if (data.subscribers.length > 0) {
+                        // Display subscribers
+                        subscribersList.innerHTML = data.subscribers.map(sub => `
+                            <tr>
+                                <td>${sub.subscriber_id}</td>
+                                <td><span class="badge ${sub.type === 'QAP' ? 'bg-primary' : 'bg-success'}">${sub.type}</span></td>
+                                <td>${sub.domain}</td>
+                                <td>${sub.city ? `${sub.city}, ` : ''}${sub.country || 'N/A'}</td>
+                                <td><small>${sub.subscriber_url}</small></td>
+                                <td><span class="badge ${sub.status === 'ACTIVE' ? 'bg-success' : 'bg-danger'}">${sub.status}</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary view-subscriber-btn" data-subscriber-id="${sub.subscriber_id}">
+                                        <i data-feather="eye" style="width: 16px; height: 16px;"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary edit-subscriber-btn" data-subscriber-id="${sub.subscriber_id}">
+                                        <i data-feather="edit" style="width: 16px; height: 16px;"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger deactivate-subscriber-btn" data-subscriber-id="${sub.subscriber_id}" ${sub.status !== 'ACTIVE' ? 'disabled' : ''}>
+                                        <i data-feather="slash" style="width: 16px; height: 16px;"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('');
+                        
+                        // Initialize feather icons
+                        feather.replace();
+                        
+                        // Add event listeners to buttons
+                        document.querySelectorAll('.view-subscriber-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                viewSubscriberDetails(this.dataset.subscriberId);
+                            });
+                        });
+                        
+                        document.querySelectorAll('.edit-subscriber-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                alert('Edit functionality would be implemented in a full version');
+                            });
+                        });
+                        
+                        document.querySelectorAll('.deactivate-subscriber-btn').forEach(btn => {
+                            btn.addEventListener('click', function() {
+                                deactivateSubscriber(this.dataset.subscriberId);
+                            });
+                        });
+                    } else {
+                        // No subscribers
+                        subscribersList.innerHTML = '<tr><td colspan="7" class="text-center">No subscribers registered</td></tr>';
+                    }
+                } else {
+                    // Error
+                    subscribersList.innerHTML = '<tr><td colspan="7" class="text-center text-danger">Error loading subscribers</td></tr>';
+                }
+            })
+            .catch(error => {
+                subscribersList.innerHTML = `<tr><td colspan="7" class="text-center text-danger">Error: ${error.message}</td></tr>`;
+            });
+    }
+    
+    // View subscriber details
+    function viewSubscriberDetails(subscriberId) {
+        const modal = new bootstrap.Modal(document.getElementById('subscriberDetailsModal'));
+        const modalTitle = document.getElementById('subscriberDetailsModalLabel');
+        const modalContent = document.getElementById('subscriber-details-content');
+        
+        // Set modal title
+        modalTitle.textContent = `Subscriber Details - ${subscriberId}`;
+        
+        // Show loading state
+        modalContent.innerHTML = `
+            <div class="text-center">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        `;
+        
+        modal.show();
+        
+        // Find subscriber in the list
+        fetch('/registry/lookup', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                subscriber_id: subscriberId
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.subscribers && data.subscribers.length > 0) {
+                const subscriber = data.subscribers[0];
+                
+                // Display subscriber details
+                modalContent.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Basic Information</h6>
+                            <p><strong>Subscriber ID:</strong> ${subscriber.subscriber_id}</p>
+                            <p><strong>Type:</strong> <span class="badge ${subscriber.type === 'QAP' ? 'bg-primary' : 'bg-success'}">${subscriber.type}</span></p>
+                            <p><strong>Domain:</strong> ${subscriber.domain}</p>
+                            <p><strong>Location:</strong> ${subscriber.city ? `${subscriber.city}, ` : ''}${subscriber.country || 'N/A'}</p>
+                            <p><strong>URL:</strong> ${subscriber.subscriber_url}</p>
+                            <p><strong>Status:</strong> <span class="badge ${subscriber.status === 'ACTIVE' ? 'bg-success' : 'bg-danger'}">${subscriber.status}</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Timestamps</h6>
+                            <p><strong>Created:</strong> ${new Date(subscriber.created_at).toLocaleString()}</p>
+                            <p><strong>Last Updated:</strong> ${new Date(subscriber.updated_at).toLocaleString()}</p>
+                        </div>
+                    </div>
+                    <hr>
+                    <h6>Public Key</h6>
+                    <div class="mb-3">
+                        <textarea class="form-control" rows="6" readonly>${subscriber.signing_public_key}</textarea>
+                    </div>
+                `;
+            } else {
+                // Subscriber not found
+                modalContent.innerHTML = `
+                    <div class="text-center py-4 text-danger">
+                        <i data-feather="alert-triangle" style="width: 48px; height: 48px;"></i>
+                        <p class="mt-3">Subscriber not found</p>
+                    </div>
+                `;
+                feather.replace();
+            }
+        })
+        .catch(error => {
+            modalContent.innerHTML = `
+                <div class="text-center py-4 text-danger">
+                    <i data-feather="alert-triangle" style="width: 48px; height: 48px;"></i>
+                    <p class="mt-3">Error: ${error.message}</p>
+                </div>
+            `;
+            feather.replace();
+        });
+    }
+    
+    // Deactivate subscriber
+    function deactivateSubscriber(subscriberId) {
+        if (!confirm(`Are you sure you want to deactivate subscriber ${subscriberId}?`)) {
+            return;
+        }
+        
+        fetch('/registry/unsubscribe', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                subscriber_id: subscriberId
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.message) {
+                // Success
+                alert('Subscriber deactivated successfully');
+                
+                // Reload subscribers
+                loadSubscribers();
+            } else if (data.error) {
+                // Error
+                alert('Error: ' + data.error.message);
+            } else {
+                alert('Unknown error occurred');
+            }
+        })
+        .catch(error => {
+            alert('Error: ' + error.message);
+        });
+    }
+    
+    // Refresh button
+    refreshBtn.addEventListener('click', function() {
+        loadSubscribers();
+    });
+    
+    // Generate key pair
+    document.getElementById('generate-key-btn').addEventListener('click', function() {
+        // In a real implementation, this would call a crypto API
+        // For this demo, we'll display mock keys
+        const keyResult = document.getElementById('key-result');
+        const publicKeyTextarea = document.getElementById('public-key');
+        const privateKeyTextarea = document.getElementById('private-key');
+        
+        this.disabled = true;
+        this.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Generating...';
+        
+        // Simulate key generation
+        setTimeout(() => {
+            const publicKey = `-----BEGIN PUBLIC KEY-----
+MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2UVdF5Z3thJK
+KQMeBmxPsJ4gqvFZ4knjzR3CD8RCzjZGWYqMLyh2aD3wnwVHCZe0pHfE
+zxKyW6oX9y9FZt4UNvP2jHIKYQcCVF66ewZ1XMYhUGdvIbPH1pjDJDBQ
+Cg+CAtQSEYm9t5N2x9pnGZ4Yzv+3cWKRwzEL3KbckD9ASu1ewHbfGAGC
+Ff2UBzj8mY6ykQa0l5QQRx0zEsw1QMXfZFl8IKmVdt1T8k7l2K7WBJaF
+GDJdXwcFzfpK7ltCLMrJOcsHFQV4D4cZ9s9Q+2fhzKLHQwSAJc4QeZDj
+V/zP3cdPSJx9IkLXMgT1nJ6Hn9f5bJMibPxhOSTIw+OfWDMrNQIDAQAB
+-----END PUBLIC KEY-----`;
+            
+            const privateKey = `-----BEGIN PRIVATE KEY-----
+MIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDZRV0X
+lne2EkopAx4GbE+wniCq8VniSePNHcIPxELONkZZiowvKHZoPfCfBUcJ
+l7Skd8TPErJbqhf3L0Vm3hQ28/aMcgphBwJUXrp7BnVcxiFQZ28hs8fW
+mMMkMFAKD4IC1BIRib23k3bH2mcZnhjO/7dxYpHDMQvcptyQP0BK7V7A
+dt8YAYoV/ZQHOP2ZjrKRBrSXlBBHHTMSzDVAxd9kWXwgqZV23VPyTuXY
+rtYEloUYMl1fBwXN+kruW0IsyPk5ywcVBXgPhxn2z1D7Z+HMosdDBIAl
+zhB5kONX/M/dx09InH0iQtcyBPWcnoef1/lskyJs/GE5JMjD459YMys1
+AgMBAAECggEAEPV7zeGJvKJDZF0M2W26j9C0i1xX9hFzBQmFiRw/hPzW
+AnYb9SSB6m0f3KEiLXHZXK+OurbeUUfSlDTRoRW7Plm0hAtmAQlwCYgO
+7/DJ+vTW9ffnVUhDJOvj8ozAYlfvDy8YxPkXUvYXL52bBQEI/CUdllCe
+ZQeBnBsJLrDix6cRf3/8kyg3bhUkMVuKT8wH3Dc0KAUTJyVZry6NhKEj
+ZDBBz+cWV72BWFqNL4aeKvALiYZZ0GqNPOMt0knH3qkQ9cTgFT67/yT6
+AbnBjtHW83AZUII2k1F+t8w1aAlGl/hTllKQ5R/NJ2g5RBhKm2tL5JC7
+uKn+7LKdxQKBgQDyZysmxvjOQ+jKX6Y4QUZiuESp5jg1IyEVC44JLTjD
+JTdHI9O9ERohxgPVYVMfb3uBWLSjrGY6ZMcSUQcSThvs6yQkUaQDgIFY
+DcAVvCg/LmhxdWegjWtC/qxEjEQQdpSD0EYXtKxuGWp4+UwVvEBNjKI/
+LBQM2K59vsD17L7HYwKBgQDlvdBExcXbpP2UHKIZFwuWrKJIlLAHPFBE
+J8QJg2XdRIvDQQ4b5zAwBqcOStOsXWzxK5WgzlO6I7gqZsiC9xXEIa0x
+JNnXUK9MBfFdNvHYUVHUEqJWRvbRkKAGQRi2XUWi3bEGhkpVJPKr7qx5
+uh5xYZkWYEBJiQZOYxsA5wKBgQDCKA7wxWx0g+fuO7jOy+YPZUYaYzA2
+BVaWbA845EpDbb8jt0VhW7ppkF7mvHvRudYP0aKvt91wbB+GP24aQcP2
+xNLrSZ5zLCGsFUu/pWu3SZfhYddBzjTVg7j1o5k5q+AVsNCY6KYt1dyp
+xEX6NfpOj2oJJ5xPYZUqufgI4vHANwKBgQCEI+4hezUdwmH55uzk8JUx
+9UQMBoE0NPA8mBhldXzKYLxR+f3fvhkvZrSU4K0buL0B8zLV6i1dQtBE
+OFwaS4Fj8LABliRDOHXcCTv+Rgn3Hk96FgZ/h0KLDYgCGWIcVjGhs7SN
+wKw6RUUpT3dR7XB4HCge04JuXg1R1UUopnbAuwKBgFKwmQxjNRqTHV9p
+e7JiurDAJpPHchjjC9WWgJsVMZXz1L2FGZ9OPHj5r1BTcCSe5yqYQO3c
+TrOTJqjX0tKhQrRUzQcc6MCbBrUvXRHCSMObLBsJFXnJvrHBXdqC+/+o
++R+LJlYJFTWmNOcdS+p784mSGCpNzX+vtHMNG7t+vxIe
+-----END PRIVATE KEY-----`;
+            
+            // Display keys
+            publicKeyTextarea.value = publicKey;
+            privateKeyTextarea.value = privateKey;
+            keyResult.style.display = 'block';
+            
+            // Restore button state
+            this.disabled = false;
+            this.innerHTML = 'Generate Key Pair';
+        }, 1500);
+    });
+    
+    // Copy public key to form
+    document.getElementById('copy-to-form-btn').addEventListener('click', function() {
+        const publicKey = document.getElementById('public-key').value;
+        document.getElementById('signing_public_key').value = publicKey;
+        
+        // Close the modal
+        bootstrap.Modal.getInstance(document.getElementById('generateKeyModal')).hide();
+    });
+});
+</script>
+{% endblock %}

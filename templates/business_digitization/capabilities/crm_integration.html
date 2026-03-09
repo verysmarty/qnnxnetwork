@@ -1,0 +1,339 @@
+{% extends "layout.html" %}
+
+{% block title %}CRM Integration | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">CRM Integration</li>
+                </ol>
+            </nav>
+            <h1>CRM Integration</h1>
+            <p class="lead">Connect your customer relationship management systems seamlessly with the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Overview</h2>
+                    <p>Our CRM Integration capability enables businesses to connect their customer relationship management systems with the Qnnex platform, creating a unified view of customer data across all touchpoints and enabling seamless business processes.</p>
+                    
+                    <p>By leveraging the Qnnex protocol framework, this integration ensures standardized, secure, and reliable data exchange between your CRM platforms and other business applications.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h3 class="h5"><i data-feather="check-circle" class="me-2 text-success"></i>Key Benefits</h3>
+                            <ul>
+                                <li>Create a single source of truth for customer data</li>
+                                <li>Automate data synchronization between systems</li>
+                                <li>Enable real-time customer insights across touchpoints</li>
+                                <li>Streamline sales and support processes</li>
+                                <li>Enhance customer experience through personalization</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h3 class="h5"><i data-feather="zap" class="me-2 text-primary"></i>Key Features</h3>
+                            <ul>
+                                <li>Unified contact profiles across systems</li>
+                                <li>Sales pipeline integration and opportunity tracking</li>
+                                <li>Customer service and case management</li>
+                                <li>Marketing automation integration</li>
+                                <li>Analytics and reporting dashboards</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Supported CRM Platforms</h2>
+                    <p>Our CRM Integration capability supports a wide range of popular CRM platforms and services:</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">Salesforce</h4>
+                                <p class="small flex-grow-1">Comprehensive integration with Sales Cloud, Service Cloud, and Marketing Cloud</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-success">Enterprise-ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">Microsoft Dynamics</h4>
+                                <p class="small flex-grow-1">Complete integration with Dynamics 365 Customer Engagement modules</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-success">Enterprise-ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">HubSpot</h4>
+                                <p class="small flex-grow-1">Integration with HubSpot CRM, Marketing Hub, and Service Hub</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-success">Enterprise-ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">Zoho CRM</h4>
+                                <p class="small flex-grow-1">Complete integration with Zoho CRM and related applications</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-success">Enterprise-ready</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">SugarCRM</h4>
+                                <p class="small flex-grow-1">Integration with SugarCRM Professional and Enterprise</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-primary">Standard</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3 text-center">
+                            <div class="p-3 border rounded h-100 d-flex flex-column">
+                                <h4 class="h5 mb-3">Custom CRM</h4>
+                                <p class="small flex-grow-1">Integration with custom or proprietary CRM systems via our API framework</p>
+                                <div class="mt-auto">
+                                    <span class="badge bg-info">Custom</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Integration Approaches</h2>
+                    <p>Choose the integration approach that best fits your business needs:</p>
+                    
+                    <div class="accordion mt-4" id="integrationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Pre-built Connectors
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#integrationAccordion">
+                                <div class="accordion-body">
+                                    <p>Leverage our pre-built connectors for rapid integration with popular CRM platforms.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="check" class="text-success"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Advantages:</strong> Quick implementation, minimal development effort, regular updates and maintenance
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="users" class="text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Best for:</strong> Organizations using standard CRM configurations with minimal customization
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    API-Based Integration
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#integrationAccordion">
+                                <div class="accordion-body">
+                                    <p>Connect with any CRM system using our standardized API framework.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="check" class="text-success"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Advantages:</strong> Maximum flexibility, customizable data flows, support for complex business rules
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="users" class="text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Best for:</strong> Organizations with highly customized CRM implementations or proprietary systems
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Event-Driven Integration
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#integrationAccordion">
+                                <div class="accordion-body">
+                                    <p>Implement real-time integration using event streams and webhooks.</p>
+                                    <div class="d-flex align-items-center">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="check" class="text-success"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Advantages:</strong> Real-time data synchronization, reduced latency, efficient resource utilization
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center mt-2">
+                                        <div class="flex-shrink-0">
+                                            <i data-feather="users" class="text-primary"></i>
+                                        </div>
+                                        <div class="flex-grow-1 ms-3">
+                                            <strong>Best for:</strong> Organizations requiring immediate data updates across systems and real-time process automation
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 class="card-title">Client Success Stories</h2>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Global Financial Services</h5>
+                                    <p class="card-text small">A multinational financial institution integrated their Salesforce CRM with the Qnnex platform to unify customer data across regions.</p>
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <div><strong>Results:</strong></div>
+                                        <div>
+                                            <span class="badge bg-success">37% increase in cross-selling</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Tech Manufacturing Company</h5>
+                                    <p class="card-text small">A technology manufacturer integrated Microsoft Dynamics with their supply chain and e-commerce systems via Qnnex.</p>
+                                    <div class="d-flex justify-content-between mt-3">
+                                        <div><strong>Results:</strong></div>
+                                        <div>
+                                            <span class="badge bg-success">68% faster order processing</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/case-studies?capability=crm-integration" class="btn btn-outline-primary">View All Case Studies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title h5 mb-0">Get Started</h3>
+                </div>
+                <div class="card-body">
+                    <p>Ready to integrate your CRM systems with the Qnnex platform?</p>
+                    <a href="/business-digitization/capabilities/crm-integration/integrate" class="btn btn-primary w-100 mb-3">Start Integration</a>
+                    <a href="/business-digitization/contact" class="btn btn-outline-secondary w-100">Contact Sales</a>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title h5 mb-0">Resources</h3>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0">
+                            <a href="/business-digitization/documentation/capabilities/crm-integration" class="text-decoration-none">
+                                <i data-feather="file-text" class="me-2"></i> Documentation
+                            </a>
+                        </li>
+                        <li class="list-group-item px-0">
+                            <a href="/business-digitization/documentation/api-reference#crm" class="text-decoration-none">
+                                <i data-feather="code" class="me-2"></i> API Reference
+                            </a>
+                        </li>
+                        <li class="list-group-item px-0">
+                            <a href="/business-digitization/documentation/guides/crm-integration" class="text-decoration-none">
+                                <i data-feather="book" class="me-2"></i> Integration Guide
+                            </a>
+                        </li>
+                        <li class="list-group-item px-0">
+                            <a href="/business-digitization/documentation/videos/crm-integration" class="text-decoration-none">
+                                <i data-feather="video" class="me-2"></i> Tutorial Videos
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title h5 mb-0">Related Capabilities</h3>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <a href="/business-digitization/capabilities/ecommerce-solutions" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i data-feather="shopping-cart" class="me-3"></i>
+                            <div>
+                                <h6 class="mb-0">E-Commerce Solutions</h6>
+                                <small class="text-muted">Integrate CRM with your online store</small>
+                            </div>
+                        </a>
+                        <a href="/business-digitization/capabilities/digital-marketing" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i data-feather="mail" class="me-3"></i>
+                            <div>
+                                <h6 class="mb-0">Digital Marketing</h6>
+                                <small class="text-muted">Connect marketing campaigns with CRM</small>
+                            </div>
+                        </a>
+                        <a href="/business-digitization/capabilities/business-intelligence" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i data-feather="bar-chart-2" class="me-3"></i>
+                            <div>
+                                <h6 class="mb-0">Business Intelligence</h6>
+                                <small class="text-muted">Analyze customer data across systems</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

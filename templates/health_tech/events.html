@@ -1,0 +1,339 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Events{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">Events</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">8 Upcoming Events</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Event -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Featured Event</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-4">
+                            <img src="https://via.placeholder.com/800x450.png?text=Health+Tech+Summit+2025" class="img-fluid rounded" alt="Health Tech Summit 2025">
+                        </div>
+                        <div class="col-lg-8">
+                            <h3 class="mb-3">Health Tech Summit 2025: Cross-App Innovations</h3>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="me-4">
+                                    <i class="fas fa-calendar-day me-2"></i>
+                                    <span>May 15-17, 2025</span>
+                                </div>
+                                <div class="me-4">
+                                    <i class="fas fa-map-marker-alt me-2"></i>
+                                    <span>San Francisco, CA</span>
+                                </div>
+                                <div>
+                                    <i class="fas fa-user-friends me-2"></i>
+                                    <span>500+ Attendees</span>
+                                </div>
+                            </div>
+                            <p class="lead">Join healthcare innovators, developers, and industry leaders for three days of inspiration, education, and networking focused on cross-app healthcare solutions.</p>
+                            <p>The Health Tech Summit 2025 brings together the brightest minds in healthcare technology to explore the latest advancements in cross-app transactions, AI diagnostics, and secure health data exchange. Featuring keynote speakers from leading healthcare organizations, hands-on workshops, and networking opportunities with peers from around the world.</p>
+                            
+                            <h5 class="mt-4">Highlights</h5>
+                            <ul>
+                                <li>Keynote address: "The Future of Cross-App Healthcare" by Dr. Sarah Chen, CTO of MedConnect AI</li>
+                                <li>Technical workshop: "Implementing FHIR for Cross-App Data Exchange" with live coding demonstrations</li>
+                                <li>Panel discussion: "Healthcare Privacy and Security in a Cross-App Ecosystem"</li>
+                                <li>Networking reception with demo showcase from leading healthcare app developers</li>
+                            </ul>
+                            
+                            <div class="d-flex mt-4">
+                                <a href="#" class="btn btn-primary me-2">Register Now</a>
+                                <a href="#" class="btn btn-outline-primary">View Agenda</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Calendar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Upcoming Events</h5>
+                    <div>
+                        <select class="form-select form-select-sm">
+                            <option selected>All Categories</option>
+                            <option>Conferences</option>
+                            <option>Webinars</option>
+                            <option>Workshops</option>
+                            <option>Hackathons</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Event</th>
+                                    <th>Date</th>
+                                    <th>Location</th>
+                                    <th>Category</th>
+                                    <th>Registration</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=HTS" class="rounded me-3" alt="Health Tech Summit">
+                                            <div>
+                                                <h6 class="mb-0">Health Tech Summit 2025</h6>
+                                                <small class="text-muted">Cross-App Innovations</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>May 15-17, 2025</td>
+                                    <td>San Francisco, CA</td>
+                                    <td><span class="badge bg-primary">Conference</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=CAT" class="rounded me-3" alt="Cross-App Transactions">
+                                            <div>
+                                                <h6 class="mb-0">Cross-App Transactions Webinar</h6>
+                                                <small class="text-muted">Implementation Best Practices</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>May 22, 2025</td>
+                                    <td>Online</td>
+                                    <td><span class="badge bg-info">Webinar</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=HH" class="rounded me-3" alt="Health Hackathon">
+                                            <div>
+                                                <h6 class="mb-0">Health Tech Hackathon</h6>
+                                                <small class="text-muted">Building Cross-App Solutions</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>June 5-7, 2025</td>
+                                    <td>Boston, MA</td>
+                                    <td><span class="badge bg-success">Hackathon</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=FDW" class="rounded me-3" alt="FHIR Workshop">
+                                            <div>
+                                                <h6 class="mb-0">FHIR Developer Workshop</h6>
+                                                <small class="text-muted">Healthcare Data Standards</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>June 12, 2025</td>
+                                    <td>Chicago, IL</td>
+                                    <td><span class="badge bg-warning">Workshop</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=HTM" class="rounded me-3" alt="Health Tech Meetup">
+                                            <div>
+                                                <h6 class="mb-0">Health Tech Meetup</h6>
+                                                <small class="text-muted">Networking Event</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>June 20, 2025</td>
+                                    <td>New York, NY</td>
+                                    <td><span class="badge bg-secondary">Meetup</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=HTAI" class="rounded me-3" alt="Health Tech AI">
+                                            <div>
+                                                <h6 class="mb-0">Health Tech AI Conference</h6>
+                                                <small class="text-muted">AI in Healthcare</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>July 8-10, 2025</td>
+                                    <td>Seattle, WA</td>
+                                    <td><span class="badge bg-primary">Conference</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=CSW" class="rounded me-3" alt="Cross-System Workshop">
+                                            <div>
+                                                <h6 class="mb-0">Cross-Domain Integration Workshop</h6>
+                                                <small class="text-muted">Health Tech ↔ Agriverse</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>July 15, 2025</td>
+                                    <td>Online</td>
+                                    <td><span class="badge bg-warning">Workshop</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="https://via.placeholder.com/50x50.png?text=HTS" class="rounded me-3" alt="Health Tech Security">
+                                            <div>
+                                                <h6 class="mb-0">Healthcare Security Summit</h6>
+                                                <small class="text-muted">Securing Cross-App Transactions</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>July 25-26, 2025</td>
+                                    <td>Washington, DC</td>
+                                    <td><span class="badge bg-primary">Conference</span></td>
+                                    <td><a href="#" class="btn btn-sm btn-primary">Register</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Past Events -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Past Events</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Developer+Conference+2024" class="card-img-top" alt="Developer Conference 2024">
+                                <div class="card-body">
+                                    <h5 class="card-title">Health Tech Developer Conference 2024</h5>
+                                    <p class="card-text small">The annual gathering of healthcare developers featured sessions on API integration, FHIR implementation, and cross-app architecture.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-calendar-alt me-1 text-muted"></i>
+                                            <small class="text-muted">April 10-12, 2024</small>
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-map-marker-alt me-1 text-muted"></i>
+                                            <small class="text-muted">Austin, TX</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent d-flex justify-content-between">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View Recordings</a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary">View Slides</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Cross-App+Webinar" class="card-img-top" alt="Cross-App Webinar">
+                                <div class="card-body">
+                                    <h5 class="card-title">Introduction to Cross-App Transactions</h5>
+                                    <p class="card-text small">This introductory webinar covered the basics of cross-app transaction implementation in healthcare applications using the Health Tech CaaS platform.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-calendar-alt me-1 text-muted"></i>
+                                            <small class="text-muted">March 15, 2024</small>
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-video me-1 text-muted"></i>
+                                            <small class="text-muted">Online</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent d-flex justify-content-between">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Watch Recording</a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary">View Slides</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <img src="https://via.placeholder.com/800x450.png?text=Health+Tech+Hackathon" class="card-img-top" alt="Health Tech Hackathon">
+                                <div class="card-body">
+                                    <h5 class="card-title">Cross-App Solutions Hackathon</h5>
+                                    <p class="card-text small">Over 200 developers competed to build innovative cross-app healthcare solutions during this 48-hour hackathon event.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <i class="fas fa-calendar-alt me-1 text-muted"></i>
+                                            <small class="text-muted">February 24-26, 2024</small>
+                                        </div>
+                                        <div>
+                                            <i class="fas fa-map-marker-alt me-1 text-muted"></i>
+                                            <small class="text-muted">Toronto, Canada</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent d-flex justify-content-between">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View Winners</a>
+                                    <a href="#" class="btn btn-sm btn-outline-secondary">Project Gallery</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="#" class="btn btn-outline-primary">View All Past Events</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Signup -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h4 class="mb-2">Stay Updated on Health Tech Events</h4>
+                            <p class="mb-lg-0">Subscribe to our events newsletter to get notified about upcoming webinars, conferences, workshops, and hackathons.</p>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your email address">
+                                <button class="btn btn-light" type="button">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

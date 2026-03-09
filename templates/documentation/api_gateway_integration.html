@@ -1,0 +1,282 @@
+{% extends 'layout.html' %}
+
+{% block title %}API Gateway Integration - Qnnex{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-3">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/docs/api-gateway" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="/docs/api-gateway/integration" class="list-group-item list-group-item-action active">Integration Guide</a>
+                    <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                    <a href="/docs/api-gateway/rate-limiting" class="list-group-item list-group-item-action">Rate Limiting</a>
+                    <a href="/docs/api-gateway/monitoring" class="list-group-item list-group-item-action">Monitoring</a>
+                    <a href="/docs/api-gateway/security" class="list-group-item list-group-item-action">Security</a>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Resources</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="/api/docs" class="list-group-item list-group-item-action">API Reference</a>
+                    <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK Documentation</a>
+                    <a href="/docs/examples" class="list-group-item list-group-item-action">Examples</a>
+                    <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h1 class="h3 mb-0">API Gateway Integration Guide</h1>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <p class="mb-0">This documentation covers how to integrate with the Qnnex API Gateway, which provides a unified entry point for all Qnnex services across domains.</p>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Introduction</h2>
+                    <p>The Qnnex API Gateway serves as a central entry point for accessing all Qnnex services. It handles routing, authentication, rate limiting, and protocol translation, enabling you to seamlessly integrate with multiple Qnnex capabilities without managing multiple endpoint connections.</p>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Getting Started</h2>
+                    <p>To get started with the Qnnex API Gateway, you'll need to:</p>
+                    <ol>
+                        <li>Register your application and obtain API credentials</li>
+                        <li>Configure your client to communicate with the gateway</li>
+                        <li>Implement the required authentication mechanism</li>
+                        <li>Start making API requests to the gateway endpoints</li>
+                    </ol>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Integration Methods</h2>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Direct HTTP Integration</h3>
+                                    <p class="card-text">Connect directly to the API Gateway using standard HTTP requests. Suitable for any programming language or platform that supports HTTP.</p>
+                                    <a href="/docs/api-gateway/integration/http" class="btn btn-outline-primary btn-sm">Learn more</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">SDK Integration</h3>
+                                    <p class="card-text">Use our official SDKs for simplified integration. Available for JavaScript, Python, Java, C#, PHP, and more.</p>
+                                    <a href="/docs/api-gateway/integration/sdk" class="btn btn-outline-primary btn-sm">Learn more</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Webhook Integration</h3>
+                                    <p class="card-text">Receive real-time notifications from Qnnex services by registering webhooks through the API Gateway.</p>
+                                    <a href="/docs/api-gateway/integration/webhooks" class="btn btn-outline-primary btn-sm">Learn more</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">gRPC Integration</h3>
+                                    <p class="card-text">For high-performance, low-latency communication, integrate using our gRPC interfaces for streaming and bidirectional communication.</p>
+                                    <a href="/docs/api-gateway/integration/grpc" class="btn btn-outline-primary btn-sm">Learn more</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Example: Basic HTTP Integration</h2>
+                    <p>Here's a simple example of making a request to the Qnnex API Gateway using HTTP:</p>
+
+                    <div class="nav nav-tabs" id="code-tabs" role="tablist">
+                        <button class="nav-link active" id="curl-tab" data-bs-toggle="tab" data-bs-target="#curl" type="button" role="tab">cURL</button>
+                        <button class="nav-link" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab">Python</button>
+                        <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab">JavaScript</button>
+                        <button class="nav-link" id="java-tab" data-bs-toggle="tab" data-bs-target="#java" type="button" role="tab">Java</button>
+                    </div>
+                    <div class="tab-content p-3 border border-top-0 rounded-bottom mb-4">
+                        <div class="tab-pane fade show active" id="curl" role="tabpanel">
+                            <pre class="bg-dark text-white p-3 rounded"><code>curl -X GET "https://api.qnnex.com/v1/health-tech/provider-directory" \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer YOUR_API_KEY"</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="python" role="tabpanel">
+                            <pre class="bg-dark text-white p-3 rounded"><code>import requests
+
+url = "https://api.qnnex.com/v1/health-tech/provider-directory"
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer YOUR_API_KEY"
+}
+
+response = requests.get(url, headers=headers)
+data = response.json()
+print(data)</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="javascript" role="tabpanel">
+                            <pre class="bg-dark text-white p-3 rounded"><code>fetch('https://api.qnnex.com/v1/health-tech/provider-directory', {
+  method: 'GET',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_API_KEY'
+  }
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error('Error:', error));</code></pre>
+                        </div>
+                        <div class="tab-pane fade" id="java" role="tabpanel">
+                            <pre class="bg-dark text-white p-3 rounded"><code>import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+        .uri(URI.create("https://api.qnnex.com/v1/health-tech/provider-directory"))
+        .header("Content-Type", "application/json")
+        .header("Authorization", "Bearer YOUR_API_KEY")
+        .GET()
+        .build();
+
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());</code></pre>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Authentication</h2>
+                    <p>The API Gateway supports multiple authentication methods:</p>
+                    <ul>
+                        <li><strong>API Key Authentication</strong> - Simple authentication using an API key in the request header</li>
+                        <li><strong>OAuth 2.0</strong> - Secure authentication with access tokens and refresh tokens</li>
+                        <li><strong>JWT Tokens</strong> - Signed tokens containing identity information</li>
+                        <li><strong>Mutual TLS</strong> - Certificate-based authentication for high-security environments</li>
+                    </ul>
+                    <p>For detailed information about authentication, please see the <a href="/docs/api-gateway/authentication">Authentication Documentation</a>.</p>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">API Gateway Features</h2>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Feature</th>
+                                    <th>Description</th>
+                                    <th>Availability</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Request Routing</td>
+                                    <td>Directs requests to appropriate backend services</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Authentication</td>
+                                    <td>Verifies client identity and authorization</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Rate Limiting</td>
+                                    <td>Controls request frequency to protect services</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Request/Response Transformation</td>
+                                    <td>Modifies requests and responses to match required formats</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Caching</td>
+                                    <td>Caches responses to improve performance</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Circuit Breaking</td>
+                                    <td>Prevents cascading failures across services</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Request Validation</td>
+                                    <td>Validates requests against schemas</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Logging & Monitoring</td>
+                                    <td>Tracks and analyzes API usage</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                                <tr>
+                                    <td>API Analytics</td>
+                                    <td>Provides insights on API usage patterns</td>
+                                    <td><span class="badge bg-success">Available</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Domain-Specific Integration</h2>
+                    <p>The API Gateway provides unified access to all Qnnex domains. Learn more about domain-specific integration:</p>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h3 class="h5">Health Tech Integration</h3>
+                                    <p>Connect to healthcare services, provider networks, and patient data systems.</p>
+                                    <a href="/docs/integration/health-tech" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h3 class="h5">Agriverse Integration</h3>
+                                    <p>Integrate with agricultural supply chains, markets, and logistics systems.</p>
+                                    <a href="/docs/integration/agriverse" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h3 class="h5">Business Digitization Integration</h3>
+                                    <p>Connect to business process automation, digital commerce, and fintech services.</p>
+                                    <a href="/docs/integration/business-digitization" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h3 class="h5">Urban & Cleantech Integration</h3>
+                                    <p>Integrate with smart city infrastructure, clean energy, and environmental monitoring systems.</p>
+                                    <a href="/docs/integration/urban-cleantech" class="btn btn-outline-primary btn-sm">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="h4 mt-4 border-bottom pb-2">Support</h2>
+                    <p>If you encounter any issues or have questions about API Gateway integration, please contact our support team:</p>
+                    <ul>
+                        <li>Email: <a href="mailto:support@qnnex.com">support@qnnex.com</a></li>
+                        <li>Developer Forum: <a href="https://community.qnnex.com">https://community.qnnex.com</a></li>
+                        <li>Documentation: <a href="/docs">Complete Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

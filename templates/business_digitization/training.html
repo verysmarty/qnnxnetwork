@@ -1,0 +1,406 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Training</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization Training</h1>
+            <p class="lead">Comprehensive learning resources to maximize your success with Business Digitization capabilities</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <div class="me-4">
+                            <i class="bi bi-mortarboard-fill text-primary" style="font-size: 3rem;"></i>
+                        </div>
+                        <div>
+                            <h2 class="mb-1">Learning Paths</h2>
+                            <p class="mb-0 lead">Structured courses designed for your role and experience level</p>
+                        </div>
+                    </div>
+
+                    <p>Our learning paths provide a structured approach to mastering Business Digitization capabilities. Each path is designed for specific roles and experience levels, guiding you through progressive modules that build your knowledge and skills.</p>
+
+                    <div class="row mb-4 mt-5">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="fs-5 mb-0">Business User Path</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>For decision-makers and business stakeholders who need to understand the strategic value and application of digital capabilities.</p>
+                                    <h6 class="mt-3 mb-2">Key Modules:</h6>
+                                    <ul class="mb-4">
+                                        <li>Digital Transformation Fundamentals</li>
+                                        <li>Business Capability Selection</li>
+                                        <li>ROI Measurement and Analytics</li>
+                                        <li>User Adoption Strategies</li>
+                                    </ul>
+                                    <div class="d-grid">
+                                        <a href="/business-digitization/training/business-user" class="btn btn-outline-primary">Start Learning</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-clock"></i> 8 hours</span>
+                                        <span><i class="bi bi-bar-chart"></i> Beginner</span>
+                                        <span><i class="bi bi-mortarboard"></i> Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="fs-5 mb-0">Integration Developer Path</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>For developers responsible for implementing and integrating business digitization capabilities with existing systems.</p>
+                                    <h6 class="mt-3 mb-2">Key Modules:</h6>
+                                    <ul class="mb-4">
+                                        <li>API Integration Fundamentals</li>
+                                        <li>Authentication and Security</li>
+                                        <li>Data Transformation Patterns</li>
+                                        <li>Webhook Implementation</li>
+                                    </ul>
+                                    <div class="d-grid">
+                                        <a href="/business-digitization/training/integration-developer" class="btn btn-outline-primary">Start Learning</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-clock"></i> 16 hours</span>
+                                        <span><i class="bi bi-bar-chart"></i> Intermediate</span>
+                                        <span><i class="bi bi-mortarboard"></i> Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="fs-5 mb-0">Solution Architect Path</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>For architects designing comprehensive digital transformation solutions and capability implementations.</p>
+                                    <h6 class="mt-3 mb-2">Key Modules:</h6>
+                                    <ul class="mb-4">
+                                        <li>Architecture Patterns</li>
+                                        <li>Scalability and Performance</li>
+                                        <li>Multi-Capability Integration</li>
+                                        <li>Security and Compliance</li>
+                                    </ul>
+                                    <div class="d-grid">
+                                        <a href="/business-digitization/training/solution-architect" class="btn btn-outline-primary">Start Learning</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-clock"></i> 24 hours</span>
+                                        <span><i class="bi bi-bar-chart"></i> Advanced</span>
+                                        <span><i class="bi bi-mortarboard"></i> Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-header bg-primary text-white">
+                                    <h3 class="fs-5 mb-0">Capability Builder Path</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>For developers creating custom capabilities and extending the platform's functionality.</p>
+                                    <h6 class="mt-3 mb-2">Key Modules:</h6>
+                                    <ul class="mb-4">
+                                        <li>Capability Protocol</li>
+                                        <li>Custom Integration Development</li>
+                                        <li>Testing and Validation</li>
+                                        <li>Publishing to Marketplace</li>
+                                    </ul>
+                                    <div class="d-grid">
+                                        <a href="/business-digitization/training/capability-builder" class="btn btn-outline-primary">Start Learning</a>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-light">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span><i class="bi bi-clock"></i> 20 hours</span>
+                                        <span><i class="bi bi-bar-chart"></i> Advanced</span>
+                                        <span><i class="bi bi-mortarboard"></i> Certificate</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Featured Training Content</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <img src="/static/img/training/webinar-thumbnail-1.jpg" class="card-img-top" alt="Webinar thumbnail">
+                                <div class="card-body">
+                                    <div class="badge bg-primary mb-2">Webinar</div>
+                                    <h5 class="card-title">Accelerating Digital Transformation with Process Automation</h5>
+                                    <p class="card-text">Learn how to identify, prioritize, and implement process automation opportunities that deliver immediate business value.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-clock"></i> 60 minutes
+                                        </div>
+                                        <a href="/business-digitization/training/webinars/process-automation" class="btn btn-sm btn-outline-primary">Watch Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <img src="/static/img/training/workshop-thumbnail-1.jpg" class="card-img-top" alt="Workshop thumbnail">
+                                <div class="card-body">
+                                    <div class="badge bg-success mb-2">Workshop</div>
+                                    <h5 class="card-title">Building Secure API Integrations</h5>
+                                    <p class="card-text">Hands-on workshop covering authentication, authorization, data validation, and other security best practices for API integrations.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-clock"></i> 3 hours
+                                        </div>
+                                        <a href="/business-digitization/training/workshops/secure-api" class="btn btn-sm btn-outline-primary">Enroll</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <img src="/static/img/training/course-thumbnail-1.jpg" class="card-img-top" alt="Course thumbnail">
+                                <div class="card-body">
+                                    <div class="badge bg-info mb-2">Course</div>
+                                    <h5 class="card-title">Data Analytics for Business Intelligence</h5>
+                                    <p class="card-text">Comprehensive course on implementing and utilizing Business Intelligence capabilities for actionable insights.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-clock"></i> 8 hours
+                                        </div>
+                                        <a href="/business-digitization/training/courses/data-analytics" class="btn btn-sm btn-outline-primary">Start Course</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <img src="/static/img/training/tutorial-thumbnail-1.jpg" class="card-img-top" alt="Tutorial thumbnail">
+                                <div class="card-body">
+                                    <div class="badge bg-warning text-dark mb-2">Tutorial</div>
+                                    <h5 class="card-title">Creating Custom Webhooks</h5>
+                                    <p class="card-text">Step-by-step tutorial on creating, securing, and managing webhooks for event-driven integrations.</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div class="text-muted small">
+                                            <i class="bi bi-clock"></i> 45 minutes
+                                        </div>
+                                        <a href="/business-digitization/training/tutorials/webhooks" class="btn btn-sm btn-outline-primary">View Tutorial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/training/catalog" class="btn btn-primary">Browse Full Catalog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Training Calendar</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">May</div>
+                                <div class="fw-bold">12</div>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Getting Started with Process Automation</h6>
+                                <div class="text-muted small">Beginner • Live Webinar</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">May</div>
+                                <div class="fw-bold">18</div>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">API Integration Bootcamp</h6>
+                                <div class="text-muted small">Intermediate • Virtual Workshop</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">May</div>
+                                <div class="fw-bold">25</div>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Advanced Security Practices</h6>
+                                <div class="text-muted small">Advanced • Live Webinar</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="bg-primary text-white rounded p-2 me-3 text-center" style="min-width: 48px;">
+                                <div class="small">Jun</div>
+                                <div class="fw-bold">02</div>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">E-Commerce Solution Implementation</h6>
+                                <div class="text-muted small">Intermediate • Virtual Workshop</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/training/calendar" class="btn btn-sm btn-outline-primary">View Full Calendar</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Certification Paths</h3>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6>Business Digitization Associate</h6>
+                        <p class="text-muted small mb-2">Entry-level certification validating fundamental knowledge of Business Digitization concepts and capabilities.</p>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 100%" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-muted small">Beginner</span>
+                            <span class="text-muted small">3 Exams</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6>Business Digitization Professional</h6>
+                        <p class="text-muted small mb-2">Mid-level certification demonstrating proficiency in implementing and managing business capabilities.</p>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-muted small">Intermediate</span>
+                            <span class="text-muted small">4 Exams</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6>Business Digitization Architect</h6>
+                        <p class="text-muted small mb-2">Advanced certification validating expertise in designing complex digital transformation solutions.</p>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 50%" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-muted small">Advanced</span>
+                            <span class="text-muted small">5 Exams</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h6>Business Digitization Expert</h6>
+                        <p class="text-muted small mb-2">Elite certification recognizing mastery of all aspects of the Business Digitization platform.</p>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-warning" role="progressbar" style="width: 25%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span class="text-muted small">Expert</span>
+                            <span class="text-muted small">6 Exams + Project</span>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/training/certification" class="btn btn-sm btn-outline-primary">Certification Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="fs-5 mb-0">Training Resources</h3>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-file-earmark-pdf me-3 text-danger"></i>
+                        <a href="/static/downloads/business-digitization-training-catalog.pdf">Training Catalog (PDF)</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-journal-code me-3 text-primary"></i>
+                        <a href="/business-digitization/training/labs">Hands-on Labs</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-card-checklist me-3 text-success"></i>
+                        <a href="/business-digitization/training/assessment">Skills Assessment</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-chat-dots me-3 text-info"></i>
+                        <a href="/business-digitization/community/learning">Learning Community</a>
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                        <i class="bi bi-github me-3 text-dark"></i>
+                        <a href="https://github.com/qnnex-community/training-samples">Code Samples on GitHub</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-body bg-light">
+                    <h4>Custom Training Solutions</h4>
+                    <p>Need specialized training for your team? We offer custom training programs tailored to your organization's specific needs and digital transformation goals.</p>
+                    <div class="d-grid">
+                        <a href="/business-digitization/training/enterprise" class="btn btn-primary">Request Enterprise Training</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-3 text-center mb-3 mb-md-0">
+                            <img src="/static/img/training/certification-badge.png" alt="Certification Badge" class="img-fluid" style="max-height: 120px;">
+                        </div>
+                        <div class="col-md-6 mb-3 mb-md-0">
+                            <h3>Become a Certified Business Digitization Professional</h3>
+                            <p class="mb-0">Validate your skills, enhance your credibility, and advance your career with our industry-recognized certification program.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <a href="/business-digitization/training/certification" class="btn btn-light">Explore Certifications</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

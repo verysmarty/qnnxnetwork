@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}API Gateway{% endblock %}
+{% block dashboard_header %}API Gateway Management{% endblock %}
+{% block dashboard_description %}Centralized API management and monitoring for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#endpoints" class="list-group-item list-group-item-action">API Endpoints</a>
+<a href="#keys" class="list-group-item list-group-item-action">API Keys</a>
+<a href="#usage" class="list-group-item list-group-item-action">Usage Analytics</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Create API Key</button>
+  <button class="btn btn-outline-success btn-sm">Add Endpoint</button>
+  <button class="btn btn-outline-info btn-sm">View Docs</button>
+</div>
+{% endblock %}

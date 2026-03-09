@@ -1,0 +1,159 @@
+/* Color fixes for better contrast on dark backgrounds */
+
+/* Fix green text on dark backgrounds */
+.text-success {
+  color: #8aff8a !important; /* Lighter green for better contrast on dark backgrounds */
+}
+
+/* Ensure readable text in cards, especially for success text */
+.card .text-success {
+  color: #8aff8a !important;
+}
+
+/* Improve contrast for buttons */
+.btn-success {
+  background-color: #27ae60;
+  color: white !important;
+}
+
+/* Fix badges */
+.badge.bg-success {
+  background-color: #27ae60 !important;
+  color: white !important;
+}
+
+/* Fix link colors on dark backgrounds */
+.bg-dark a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link),
+.bg-secondary a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link),
+.card a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link),
+.bg-primary a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link),
+footer a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link) {
+  color: #63b3ed !important; /* Lighter blue for better contrast */
+}
+
+.bg-dark a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link):hover,
+.bg-secondary a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link):hover,
+.card a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link):hover,
+.bg-primary a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link):hover,
+footer a:not(.btn):not(.navbar-brand):not(.dropdown-item):not(.nav-link):hover {
+  color: #90cdf4 !important; /* Even lighter blue for hover state */
+  text-decoration: underline;
+}
+
+/* Fix text-primary on dark backgrounds */
+.bg-dark .text-primary,
+.bg-secondary .text-primary,
+.card .text-primary,
+.bg-primary .text-primary,
+footer .text-primary {
+  color: #63b3ed !important; /* Lighter blue for better contrast */
+}
+
+/* Fix other text-* classes on dark backgrounds for better contrast */
+.bg-dark .text-info,
+.bg-secondary .text-info,
+.card .text-info,
+.bg-primary .text-info,
+footer .text-info {
+  color: #76e4f7 !important; /* Lighter cyan/info color */
+}
+
+.bg-dark .text-warning,
+.bg-secondary .text-warning,
+.card .text-warning,
+.bg-primary .text-warning,
+footer .text-warning {
+  color: #fbd38d !important; /* Lighter yellow/warning color */
+}
+
+.bg-dark .text-danger,
+.bg-secondary .text-danger,
+.card .text-danger,
+.bg-primary .text-danger,
+footer .text-danger {
+  color: #feb2b2 !important; /* Lighter red/danger color */
+}
+
+/* Fix alert backgrounds and text colors */
+.alert-success {
+  background-color: rgba(56, 161, 105, 0.2) !important;
+  border-color: rgba(56, 161, 105, 0.5) !important;
+  color: #c6f6d5 !important;
+}
+
+.alert-warning {
+  background-color: rgba(236, 201, 75, 0.2) !important;
+  border-color: rgba(236, 201, 75, 0.5) !important;
+  color: #fefcbf !important;
+}
+
+.alert-danger {
+  background-color: rgba(245, 101, 101, 0.2) !important;
+  border-color: rgba(245, 101, 101, 0.5) !important;
+  color: #fed7d7 !important;
+}
+
+.alert-info {
+  background-color: rgba(66, 153, 225, 0.2) !important;
+  border-color: rgba(66, 153, 225, 0.5) !important;
+  color: #bee3f8 !important;
+}
+
+/* Fix badge colors for better contrast */
+.badge.bg-primary {
+  background-color: #4299e1 !important;
+  color: white !important;
+}
+
+.badge.bg-warning {
+  background-color: #ecc94b !important;
+  color: #1a202c !important; /* Dark text on light background */
+}
+
+.badge.bg-info {
+  background-color: #4299e1 !important;
+  color: white !important;
+}
+
+.badge.bg-danger {
+  background-color: #f56565 !important;
+  color: white !important;
+}
+
+/* Fix list group items */
+.list-group-item {
+  background-color: #2d3748 !important;
+  color: #f7fafc !important;
+  border-color: #4a5568 !important;
+}
+
+.list-group-item:hover {
+  background-color: #4a5568 !important;
+}
+
+.list-group-item.active {
+  background-color: #4299e1 !important;
+  color: white !important;
+  border-color: #2b6cb0 !important;
+}
+
+/* Fix table text */
+.table {
+  color: #e2e8f0 !important;
+}
+
+.table-dark {
+  background-color: #2d3748 !important;
+}
+
+.table-dark th,
+.table-dark td,
+.table-dark thead th {
+  border-color: #4a5568 !important;
+}
+
+/* Fix code blocks and pre elements */
+pre, code {
+  background-color: #2d3748 !important;
+  color: #e2e8f0 !important;
+}

@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Machine Learning{% endblock %}
+{% block dashboard_header %}ML Prediction Dashboard{% endblock %}
+{% block dashboard_description %}Machine learning analytics and predictive services for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#predictions" class="list-group-item list-group-item-action">Predictions</a>
+<a href="#models" class="list-group-item list-group-item-action">ML Models</a>
+<a href="#datasets" class="list-group-item list-group-item-action">Datasets</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Run Prediction</button>
+  <button class="btn btn-outline-success btn-sm">Train Model</button>
+  <button class="btn btn-outline-info btn-sm">Import Dataset</button>
+</div>
+{% endblock %}

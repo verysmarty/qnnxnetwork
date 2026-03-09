@@ -1,0 +1,313 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create Capability</li>
+                </ol>
+            </nav>
+            <h1>Create New Business Capability</h1>
+            <p class="lead">Define and implement a new business capability in the Qnnex network</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Capability Details</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="capabilityName" class="form-label">Capability Name</label>
+                            <input type="text" class="form-control" id="capabilityName" placeholder="Enter a descriptive name">
+                            <div class="form-text">Choose a unique name that clearly describes what your capability does</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capabilityDescription" class="form-label">Description</label>
+                            <textarea class="form-control" id="capabilityDescription" rows="3" placeholder="Describe what your capability does and its benefits"></textarea>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="capabilityCategory" class="form-label">Category</label>
+                                <select class="form-select" id="capabilityCategory">
+                                    <option selected>Select a category</option>
+                                    <option value="business-intelligence">Business Intelligence</option>
+                                    <option value="process-automation">Process Automation</option>
+                                    <option value="ecommerce-solutions">E-Commerce Solutions</option>
+                                    <option value="crm-integration">CRM Integration</option>
+                                    <option value="digital-marketing">Digital Marketing</option>
+                                    <option value="cybersecurity">Cybersecurity</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="capabilityVersion" class="form-label">Version</label>
+                                <input type="text" class="form-control" id="capabilityVersion" placeholder="e.g., 1.0.0">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capabilityEndpoint" class="form-label">API Endpoint</label>
+                            <div class="input-group">
+                                <span class="input-group-text">https://api.qnnex.io/</span>
+                                <input type="text" class="form-control" id="capabilityEndpoint" placeholder="your-capability-endpoint">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="capabilityVisibility" class="form-label">Visibility</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="visibility" id="private" checked>
+                                <label class="form-check-label" for="private">
+                                    Private (Only accessible by your organization)
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="visibility" id="public">
+                                <label class="form-check-label" for="public">
+                                    Public (Available in the Qnnex marketplace)
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Implementation Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="implementationType" id="restAPI" checked>
+                        <label class="form-check-label" for="restAPI">
+                            <strong>REST API</strong>
+                            <div class="text-muted">Build using standard HTTP methods</div>
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="implementationType" id="graphQL">
+                        <label class="form-check-label" for="graphQL">
+                            <strong>GraphQL</strong>
+                            <div class="text-muted">Flexible queries and efficient data fetching</div>
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="implementationType" id="webhooks">
+                        <label class="form-check-label" for="webhooks">
+                            <strong>Webhooks</strong>
+                            <div class="text-muted">Event-driven architecture</div>
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="implementationType" id="grpc">
+                        <label class="form-check-label" for="grpc">
+                            <strong>gRPC</strong>
+                            <div class="text-muted">High-performance RPC framework</div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Authentication</h5>
+                </div>
+                <div class="card-body">
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="apiKeyAuth" checked>
+                        <label class="form-check-label" for="apiKeyAuth">
+                            API Key
+                        </label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="oauthAuth">
+                        <label class="form-check-label" for="oauthAuth">
+                            OAuth 2.0
+                        </label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="jwtAuth">
+                        <label class="form-check-label" for="jwtAuth">
+                            JWT
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Capability Schema</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav nav-tabs" id="schemaTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="request-tab" data-bs-toggle="tab" data-bs-target="#request" type="button" role="tab" aria-controls="request" aria-selected="true">Request Schema</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="response-tab" data-bs-toggle="tab" data-bs-target="#response" type="button" role="tab" aria-controls="response" aria-selected="false">Response Schema</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="errors-tab" data-bs-toggle="tab" data-bs-target="#errors" type="button" role="tab" aria-controls="errors" aria-selected="false">Error Codes</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3" id="schemaTabContent">
+                        <div class="tab-pane fade show active" id="request" role="tabpanel" aria-labelledby="request-tab">
+                            <div class="mb-3">
+                                <label for="requestSchema" class="form-label">Define the request schema (JSON)</label>
+                                <textarea class="form-control font-monospace" id="requestSchema" rows="8">{
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "data": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "value": { "type": "number" }
+      },
+      "required": ["name"]
+    }
+  },
+  "required": ["id"]
+}</textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="response" role="tabpanel" aria-labelledby="response-tab">
+                            <div class="mb-3">
+                                <label for="responseSchema" class="form-label">Define the response schema (JSON)</label>
+                                <textarea class="form-control font-monospace" id="responseSchema" rows="8">{
+  "type": "object",
+  "properties": {
+    "status": { "type": "string", "enum": ["success", "error"] },
+    "data": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "result": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "required": ["status"]
+}</textarea>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="errors" role="tabpanel" aria-labelledby="errors-tab">
+                            <div class="mb-3">
+                                <label for="errorCodes" class="form-label">Define error codes and messages</label>
+                                <textarea class="form-control font-monospace" id="errorCodes" rows="8">{
+  "400": "Bad Request - The request was invalid",
+  "401": "Unauthorized - Authentication failed",
+  "403": "Forbidden - You don't have permission",
+  "404": "Not Found - The resource wasn't found",
+  "429": "Too Many Requests - Rate limit exceeded",
+  "500": "Internal Server Error - Something went wrong"
+}</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Deployment Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="rateLimit" class="form-label">Rate Limit (requests per minute)</label>
+                            <input type="number" class="form-control" id="rateLimit" value="100">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="timeoutSeconds" class="form-label">Request Timeout (seconds)</label>
+                            <input type="number" class="form-control" id="timeoutSeconds" value="30">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Scaling</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="scaling" id="autoScale" checked>
+                                <label class="form-check-label" for="autoScale">
+                                    Auto-scale
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="scaling" id="manualScale">
+                                <label class="form-check-label" for="manualScale">
+                                    Manual scaling
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="instanceRegion" class="form-label">Deployment Region</label>
+                            <select class="form-select" id="instanceRegion">
+                                <option value="us-east">US East (Virginia)</option>
+                                <option value="us-west">US West (Oregon)</option>
+                                <option value="eu-central">EU Central (Frankfurt)</option>
+                                <option value="asia-east">Asia East (Singapore)</option>
+                                <option value="global" selected>Global Edge Network (Recommended)</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration & Testing</h5>
+                </div>
+                <div class="card-body">
+                    <p>Once created, your capability will be available for testing through:</p>
+                    <ul>
+                        <li>API Console</li>
+                        <li>Automated testing suite</li>
+                        <li>Documentation sandbox</li>
+                    </ul>
+                    <p>You can integrate your capability with:</p>
+                    <ul>
+                        <li>Your own applications</li>
+                        <li>Partner solutions</li>
+                        <li>Qnnex marketplace</li>
+                    </ul>
+                    <a href="/business-digitization/documentation/guides/developer-guide" class="btn btn-sm btn-outline-secondary mt-3">View Developer Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 d-flex justify-content-between">
+            <a href="/business-digitization/capabilities" class="btn btn-outline-secondary">Cancel</a>
+            <div>
+                <button type="button" class="btn btn-outline-primary me-2">Save as Draft</button>
+                <button type="button" class="btn btn-primary">Create Capability</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

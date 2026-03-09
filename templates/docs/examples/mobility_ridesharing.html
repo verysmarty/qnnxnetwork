@@ -1,0 +1,94 @@
+{% extends "layout.html" %}
+
+{% block title %}Ride Sharing Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Ride Sharing</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Ride Sharing Application</h1>
+            <p class="lead text-muted">Connect passengers with drivers using real-time location tracking</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">Java</span>
+                <span class="badge bg-secondary">Spring Boot</span>
+                <span class="badge bg-secondary">MongoDB</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>Build a ride-sharing service that matches passengers with nearby drivers, provides real-time location tracking, and handles fare calculation and payments through the Qnnex platform.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Real-time driver matching</li>
+                        <li>Live location tracking</li>
+                        <li>Dynamic fare calculation</li>
+                        <li>In-app payments</li>
+                        <li>Driver and passenger ratings</li>
+                        <li>Trip history and receipts</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">Find Nearby Drivers</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>@Service
+public class RideService {
+    private final QnnexClient qnnex;
+    
+    public List&lt;Driver&gt; findNearbyDrivers(Location pickup) {
+        return qnnex.getQpp().getDrivers().search(
+            DriverSearchRequest.builder()
+                .location(pickup)
+                .radiusKm(5.0)
+                .status(DriverStatus.AVAILABLE)
+                .build()
+        );
+    }
+    
+    public Ride requestRide(String passengerId, Location pickup, Location dropoff) {
+        return qnnex.getQap().getRides().create(
+            CreateRideRequest.builder()
+                .passengerId(passengerId)
+                .pickup(pickup)
+                .dropoff(dropoff)
+                .build()
+        );
+    }
+}</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-ride-sharing.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-ride-sharing" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/sdk/java" class="btn btn-outline-primary w-100 mb-2">Java SDK</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

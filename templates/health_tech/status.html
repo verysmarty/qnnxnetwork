@@ -1,0 +1,282 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech System Status{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="display-5 mb-4">Health Tech CaaS System Status</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">All Systems Operational</h5>
+                            <p class="text-muted mb-0">Last updated: April 26, 2025 at 17:45 UTC</p>
+                        </div>
+                        <span class="badge bg-success p-3">Operational</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Current Status</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Uptime</th>
+                                    <th>Response Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>API Gateway</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.98%</td>
+                                    <td>87ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Authentication Services</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>100%</td>
+                                    <td>56ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Capabilities Registry</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.96%</td>
+                                    <td>102ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Integration Platform</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.92%</td>
+                                    <td>125ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Health Tech Dashboard</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>100%</td>
+                                    <td>145ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>AI Vision Service</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.85%</td>
+                                    <td>230ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>NLP Engine</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.88%</td>
+                                    <td>210ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>IoT Gateway</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.93%</td>
+                                    <td>95ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Blockchain Services</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.75%</td>
+                                    <td>185ms</td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-2">
+                                                <div class="rounded-circle bg-success" style="width: 10px; height: 10px;"></div>
+                                            </div>
+                                            <span>Digital Twin Platform</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="badge bg-success">Operational</span></td>
+                                    <td>99.82%</td>
+                                    <td>165ms</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Uptime Last 30 Days</h5>
+                    <div>
+                        <span class="badge bg-success me-2">99.97%</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="text-center">
+                        <img src="https://via.placeholder.com/800x200?text=Uptime+Chart" alt="Uptime Chart" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Incident History</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Scheduled Maintenance - April 20, 2025</h6>
+                                    <span class="badge bg-info mb-2">Maintenance</span>
+                                </div>
+                                <span>2025-04-20 03:00 - 05:30 UTC</span>
+                            </div>
+                            <p class="mb-1">A scheduled maintenance was performed to upgrade the database infrastructure. The system was in read-only mode during this period.</p>
+                            <small class="text-muted">Affected services: API Gateway, Capabilities Registry, Integration Platform</small>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Increased Latency - April 12, 2025</h6>
+                                    <span class="badge bg-warning text-dark mb-2">Degraded Performance</span>
+                                </div>
+                                <span>2025-04-12 15:22 - 17:45 UTC</span>
+                            </div>
+                            <p class="mb-1">Users experienced increased latency in AI Vision and NLP services due to unexpected traffic spikes. Our team implemented additional capacity to resolve the issue.</p>
+                            <small class="text-muted">Affected services: AI Vision Service, NLP Engine</small>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">Authentication Service Interruption - March 28, 2025</h6>
+                                    <span class="badge bg-danger mb-2">Service Disruption</span>
+                                </div>
+                                <span>2025-03-28 09:15 - 09:45 UTC</span>
+                            </div>
+                            <p class="mb-1">A brief interruption of the Authentication Service occurred due to a configuration issue. Users may have experienced login failures during this period.</p>
+                            <small class="text-muted">Affected services: Authentication Services</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Subscribe to Updates</h5>
+                </div>
+                <div class="card-body">
+                    <p>Stay informed about Health Tech CaaS system status and maintenance windows.</p>
+                    <form class="row g-3">
+                        <div class="col-md-6">
+                            <label for="statusEmail" class="visually-hidden">Email Address</label>
+                            <input type="email" class="form-control" id="statusEmail" placeholder="Enter your email">
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="allUpdates" checked>
+                                <label class="form-check-label" for="allUpdates">
+                                    All updates
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="majorIncidents" checked>
+                                <label class="form-check-label" for="majorIncidents">
+                                    Major incidents only
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-primary w-100">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

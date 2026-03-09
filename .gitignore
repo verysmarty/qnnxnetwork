@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+*.pyc
+*.pyo
+instance/
+.webassets-cache
+*.egg-info/
+dist/
+build/
+.eggs/
+*.log
+.DS_Store
+*.sqlite
+*.db
+uploads/

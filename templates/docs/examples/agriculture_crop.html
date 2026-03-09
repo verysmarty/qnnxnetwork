@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Crop Marketplace Example | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/examples">Examples</a></li>
+                    <li class="breadcrumb-item active">Crop Marketplace</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Crop Marketplace</h1>
+            <p class="lead text-muted">Connect farmers directly with buyers for agricultural products</p>
+            <div class="d-flex gap-2 mb-4">
+                <span class="badge bg-primary">Go</span>
+                <span class="badge bg-secondary">Gin</span>
+                <span class="badge bg-secondary">PostgreSQL</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>Build a marketplace that connects farmers directly with wholesale buyers, eliminating middlemen and ensuring fair prices for agricultural products.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Features</h2>
+                    <ul>
+                        <li>Crop listings with quality grades</li>
+                        <li>Real-time price discovery</li>
+                        <li>Buyer verification</li>
+                        <li>Logistics coordination</li>
+                        <li>Escrow payments</li>
+                        <li>Quality dispute resolution</li>
+                    </ul>
+                    
+                    <h2 class="h3 mt-5 mb-4">Key Code Snippets</h2>
+                    <h4 class="h5">List Crop for Sale</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>func (s *CropService) ListCrop(ctx context.Context, req *ListCropRequest) (*Crop, error) {
+    crop, err := s.qnnex.Agriverse.Products.Create(ctx, &qnnex.CreateProductParams{
+        Type:        "crop",
+        Name:        req.CropName,
+        Quantity:    req.Quantity,
+        Unit:        req.Unit,
+        PricePerUnit: req.Price,
+        Quality:     req.QualityGrade,
+        Location:    req.FarmLocation,
+        AvailableFrom: req.HarvestDate,
+    })
+    
+    return crop, err
+}
+
+func (s *CropService) FindBuyers(ctx context.Context, cropId string) ([]Buyer, error) {
+    return s.qnnex.Agriverse.Matching.FindBuyers(ctx, &qnnex.MatchParams{
+        ProductID: cropId,
+        Radius:    100, // km
+    })
+}</code></pre>
+                    </div>
+                    
+                    <div class="alert alert-success mt-5">
+                        <h4 class="h5">Get the Source Code</h4>
+                        <p class="mb-2">Clone the complete example from GitHub:</p>
+                        <code>git clone https://github.com/qnnex/example-crop-marketplace.git</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-3">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light"><h4 class="h5 mb-0">Quick Links</h4></div>
+                <div class="card-body">
+                    <a href="https://github.com/qnnex/example-crop-marketplace" class="btn btn-primary w-100 mb-2">Source Code</a>
+                    <a href="/docs/sdk/go" class="btn btn-outline-primary w-100 mb-2">Go SDK</a>
+                    <a href="/docs/examples" class="btn btn-outline-secondary w-100">All Examples</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

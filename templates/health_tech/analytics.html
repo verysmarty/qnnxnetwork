@@ -1,0 +1,353 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Analytics{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Health Tech <span class="text-primary">Analytics</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Status: Online</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') if now else '2025-05-04 08:00:00 UTC' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Usage Analytics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Usage Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <canvas id="requestsChart" width="400" height="200"></canvas>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Total Requests</h6>
+                                    <h2 class="display-4 text-primary">195,462</h2>
+                                    <p class="text-muted">Last 30 days</p>
+                                </div>
+                            </div>
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Success Rate</h6>
+                                    <h2 class="display-4 text-success">99.8%</h2>
+                                    <p class="text-muted">Last 30 days</p>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-body">
+                                    <h6 class="card-title">Avg. Response Time</h6>
+                                    <h2 class="display-4 text-info">189<small class="text-muted">ms</small></h2>
+                                    <p class="text-muted">Last 30 days</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Capability Analytics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Capability Usage</h5>
+                    <select class="form-select form-select-sm" style="width: auto;">
+                        <option selected>Last 30 days</option>
+                        <option>Last 7 days</option>
+                        <option>Last 90 days</option>
+                        <option>This year</option>
+                    </select>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Capability</th>
+                                    <th>Requests</th>
+                                    <th>Avg. Response Time</th>
+                                    <th>Success Rate</th>
+                                    <th>Usage Trend</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Patient Monitoring</td>
+                                    <td>58,429</td>
+                                    <td>156ms</td>
+                                    <td>99.9%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="28,32,36,29,33,35,31,38,30,32,35,40"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Medical AI Diagnostics</td>
+                                    <td>45,218</td>
+                                    <td>278ms</td>
+                                    <td>99.7%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="20,24,26,29,32,35,31,28,30,35,38,40"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Healthcare E-commerce</td>
+                                    <td>37,125</td>
+                                    <td>145ms</td>
+                                    <td>100%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="18,20,22,25,28,30,35,32,38,36,35,40"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Patient Relationship Management</td>
+                                    <td>28,745</td>
+                                    <td>165ms</td>
+                                    <td>99.8%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="15,18,20,19,25,22,24,27,30,28,32,35"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Healthcare Analytics</td>
+                                    <td>15,642</td>
+                                    <td>231ms</td>
+                                    <td>99.9%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="10,12,15,14,16,19,18,20,22,25,24,28"></div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Healthcare Cybersecurity</td>
+                                    <td>10,303</td>
+                                    <td>112ms</td>
+                                    <td>100%</td>
+                                    <td>
+                                        <div class="sparkline" data-values="5,8,10,12,14,15,16,17,18,19,20,22"></div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Integration Analytics -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Top Integrations</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="integrationsChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header">
+                    <h5 class="mb-0">Error Distribution</h5>
+                </div>
+                <div class="card-body">
+                    <canvas id="errorsChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cross-App Transaction Analytics -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-exchange-alt me-2"></i> Cross-App Transaction Analytics</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <canvas id="crossAppChart" width="400" height="300"></canvas>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Transaction Type</th>
+                                            <th>Count</th>
+                                            <th>Success Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Patient Data Exchange</td>
+                                            <td>12,546</td>
+                                            <td>99.7%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Healthcare Service Transactions</td>
+                                            <td>9,872</td>
+                                            <td>99.8%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Healthcare E-commerce</td>
+                                            <td>8,453</td>
+                                            <td>100%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Health Insurance Processing</td>
+                                            <td>7,218</td>
+                                            <td>99.9%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cross-Domain (Agriverse)</td>
+                                            <td>3,125</td>
+                                            <td>99.5%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cross-Domain (Business)</td>
+                                            <td>2,875</td>
+                                            <td>99.8%</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Cross-Domain (Urban & Cleantech)</td>
+                                            <td>1,923</td>
+                                            <td>99.6%</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Usage Overview Chart
+        var requestsCtx = document.getElementById('requestsChart').getContext('2d');
+        var requestsChart = new Chart(requestsCtx, {
+            type: 'line',
+            data: {
+                labels: ['Apr 05', 'Apr 10', 'Apr 15', 'Apr 20', 'Apr 25', 'Apr 30', 'May 04'],
+                datasets: [{
+                    label: 'API Requests',
+                    data: [5800, 6200, 6500, 6300, 6800, 7100, 7500],
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+        
+        // Top Integrations Chart
+        var integrationsCtx = document.getElementById('integrationsChart').getContext('2d');
+        var integrationsChart = new Chart(integrationsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['MedCloud Analytics', 'HealthTrack Pro', 'DiagnosticAI', 'PharmaConnect', 'PatientCore', 'Others'],
+                datasets: [{
+                    data: [28, 22, 16, 12, 10, 12],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(153, 102, 255, 0.7)',
+                        'rgba(255, 99, 132, 0.7)',
+                        'rgba(201, 203, 207, 0.7)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    }
+                }
+            }
+        });
+        
+        // Errors Chart
+        var errorsCtx = document.getElementById('errorsChart').getContext('2d');
+        var errorsChart = new Chart(errorsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Input Validation', 'Authentication', 'Authorization', 'Rate Limiting', 'Server Errors', 'Timeout'],
+                datasets: [{
+                    label: 'Error Count',
+                    data: [120, 45, 32, 85, 25, 58],
+                    backgroundColor: 'rgba(255, 99, 132, 0.7)'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+        
+        // Cross-App Chart
+        var crossAppCtx = document.getElementById('crossAppChart').getContext('2d');
+        var crossAppChart = new Chart(crossAppCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Within Health Tech', 'Health Tech ↔ Agriverse', 'Health Tech ↔ Business', 'Health Tech ↔ Urban & Cleantech'],
+                datasets: [{
+                    data: [65, 15, 12, 8],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.7)',
+                        'rgba(75, 192, 192, 0.7)',
+                        'rgba(255, 159, 64, 0.7)',
+                        'rgba(153, 102, 255, 0.7)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

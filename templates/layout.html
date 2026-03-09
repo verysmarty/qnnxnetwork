@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Qnnex Platform Implementation{% endblock %}</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/color-fixes.css') }}" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="container-fluid bg-dark bg-opacity-25 py-2 border-bottom border-light">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="/quest-program" class="text-decoration-none">
+                <img src="{{ url_for('static', filename='images/quest_logo.png') }}" alt="Quest Logo" height="40">
+            </a>
+            <div class="text-end">
+                <small class="text-muted">A program by <a href="/quest-program" class="text-decoration-none text-primary">Quest for Digital Innovation</a></small>
+            </div>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">Qnnex Platform</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    
+                    <!-- Implement Dropdown Menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="implementDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i data-feather="code" class="me-1"></i>Implement
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="implementDropdown">
+                            <li><a class="dropdown-item" href="/qap-ui">QAP</a></li>
+                            <li><a class="dropdown-item" href="/qpp-ui">QPP</a></li>
+                            <li><a class="dropdown-item" href="/registry-ui">Registry</a></li>
+                            <li><a class="dropdown-item" href="/domain-management"><i data-feather="layers" class="me-1"></i>Domain Management</a></li>
+                            <li><a class="dropdown-item" href="/network-topology"><i data-feather="activity" class="me-1"></i>Network Topology</a></li>
+                            <li><a class="dropdown-item" href="/integration"><i data-feather="box" class="me-1"></i>Integrations</a></li>
+                            <li><a class="dropdown-item" href="/debug/routes"><i data-feather="map" class="me-1"></i>AI Route Debugger</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Impact Dropdown Menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="impactDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i data-feather="trending-up" class="me-1"></i>Impact
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="impactDropdown">
+                            <li><a class="dropdown-item" href="/quest-program"><i data-feather="compass" class="me-1"></i>Quest Program</a></li>
+                            <li><a class="dropdown-item" href="/quest-impact"><i data-feather="bar-chart-2" class="me-1"></i>Quest Impact</a></li>
+                            <li><a class="dropdown-item" href="/qnnex-revolution"><i data-feather="zap" class="me-1"></i>Qnnex Revolution</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Inform Dropdown Menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="informDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i data-feather="info" class="me-1"></i>Inform
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="informDropdown">
+                            <li><a class="dropdown-item" href="/blogs"><i data-feather="book-open" class="me-1"></i>Blog</a></li>
+                            <li><a class="dropdown-item" href="/documentation"><i data-feather="file-text" class="me-1"></i>Documentation</a></li>
+                            <li><a class="dropdown-item" href="/architecture-costs"><i data-feather="server" class="me-1"></i>Architecture & Costs</a></li>
+                            <li><a class="dropdown-item" href="/qnnex-capabilities"><i data-feather="layers" class="me-1"></i>Qnnex Capabilities</a></li>
+                            <li><a class="dropdown-item" href="/presentations"><i data-feather="monitor" class="me-1"></i>Presentations</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="/qnnex-pakistan"><i data-feather="globe" class="me-1"></i>Qnnex Pakistan Impact</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Initiatives Dropdown Menu -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="initiativesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i data-feather="target" class="me-1"></i>Initiatives
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="initiativesDropdown">
+                            <li><a class="dropdown-item" href="/agriverse-integration"><i data-feather="sun" class="me-1"></i>Agriverse Integration</a></li>
+                            <li><a class="dropdown-item" href="/integration/health-tech"><i data-feather="heart" class="me-1"></i>Health Tech CaaS</a></li>
+                            <li><a class="dropdown-item" href="/integration/health-tech/gateway"><i data-feather="server" class="me-1"></i>Health Tech Gateway</a></li>
+                            <li><a class="dropdown-item" href="/integration/business-digitization"><i data-feather="briefcase" class="me-1"></i>Business Digitization CaaS</a></li>
+                            <li><a class="dropdown-item" href="/integration/business-digitization/gateway"><i data-feather="settings" class="me-1"></i>Business Digitization Gateway</a></li>
+                            <li><a class="dropdown-item" href="/integration/urban-cleantech"><i data-feather="home" class="me-1"></i>Urban & Cleantech CaaS</a></li>
+                            <li><a class="dropdown-item" href="/integration/urban-cleantech/gateway"><i data-feather="zap" class="me-1"></i>Urban & Cleantech Gateway</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Purchase License link hidden as requested
+                    <li class="nav-item">
+                        <a class="nav-link" href="/stripe-checkout"><i data-feather="credit-card" class="me-1"></i>Purchase License</a>
+                    </li>
+                    -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="footer mt-5 py-4 bg-dark">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-white">About Quest Program</h5>
+                    <p class="text-muted small">Quest is a comprehensive digital innovation program creating frameworks for multiple domains. Qnnex is one of our flagship platforms enabling seamless integration across domains.</p>
+                </div>
+                <div class="col-md-5 mb-3">
+                    <h5 class="text-white">Quest Program Domains</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <ul class="list-unstyled small text-muted">
+                                <li><i data-feather="briefcase" class="me-1" style="width: 14px; height: 14px;"></i> Business Digitization</li>
+                                <li><i data-feather="sun" class="me-1" style="width: 14px; height: 14px;"></i> Agri Digitization</li>
+                                <li><i data-feather="heart" class="me-1" style="width: 14px; height: 14px;"></i> Health Tech</li>
+                                <li><i data-feather="home" class="me-1" style="width: 14px; height: 14px;"></i> Urban and Cleantech</li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <ul class="list-unstyled small text-muted">
+                                <li><i data-feather="cpu" class="me-1" style="width: 14px; height: 14px;"></i> Applied Robotics</li>
+                                <li><i data-feather="monitor" class="me-1" style="width: 14px; height: 14px;"></i> Digital Experiences</li>
+                                <li><i data-feather="tool" class="me-1" style="width: 14px; height: 14px;"></i> Manufacturing Innovations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3 text-end">
+                    <img src="{{ url_for('static', filename='images/quest_logo.png') }}" alt="Quest Logo" height="40" class="mb-2">
+                    <div class="text-muted small">Qnnex Platform v1.1.0</div>
+                    <div class="text-muted small">© 2025 Quest Program</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+        });
+    </script>
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>

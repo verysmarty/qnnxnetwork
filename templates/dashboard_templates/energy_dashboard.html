@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+
+{% block title %}P2P Energy Transactions | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 mb-4">P2P Energy Transactions</h1>
+            <p class="lead">Trade renewable energy directly with other users on a secure, blockchain-enabled marketplace.</p>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i> Our peer-to-peer energy trading platform allows producers of renewable energy to sell directly to consumers, creating a more efficient and sustainable energy ecosystem.
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Energy Resources</h5>
+                    <p class="card-text">Register and manage your energy production and consumption resources.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">View Resources</button>
+                            <button type="button" class="btn btn-sm btn-primary">Register Resource</button>
+                        </div>
+                        <small class="text-muted">3 active resources</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Energy Marketplace</h5>
+                    <p class="card-text">Browse available energy offers and place bids to purchase renewable energy.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">View Offers</button>
+                            <button type="button" class="btn btn-sm btn-primary">Buy Energy</button>
+                        </div>
+                        <small class="text-muted">12 active offers</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Energy Sales</h5>
+                    <p class="card-text">Sell your excess renewable energy to others in the marketplace.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">View My Offers</button>
+                            <button type="button" class="btn btn-sm btn-primary">Create Offer</button>
+                        </div>
+                        <small class="text-muted">Sell directly</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Energy Marketplace</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Seller</th>
+                                    <th>Resource Type</th>
+                                    <th>Energy (kWh)</th>
+                                    <th>Price (per kWh)</th>
+                                    <th>Location</th>
+                                    <th>Available Until</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Green Farm Solar</td>
+                                    <td>Solar</td>
+                                    <td>500</td>
+                                    <td>$0.12</td>
+                                    <td>Rural District</td>
+                                    <td>Apr 30, 2025</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Purchase</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>WindPower Co-op</td>
+                                    <td>Wind</td>
+                                    <td>750</td>
+                                    <td>$0.10</td>
+                                    <td>Coastal Region</td>
+                                    <td>May 15, 2025</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Purchase</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Community Hydro</td>
+                                    <td>Hydro</td>
+                                    <td>300</td>
+                                    <td>$0.08</td>
+                                    <td>River Valley</td>
+                                    <td>May 05, 2025</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Purchase</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Eco Housing Complex</td>
+                                    <td>Solar</td>
+                                    <td>200</td>
+                                    <td>$0.11</td>
+                                    <td>Urban Center</td>
+                                    <td>Apr 28, 2025</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Purchase</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Your Energy Balance</h5>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <h2 class="text-primary mb-0">720 kWh</h2>
+                        <p class="text-muted">Available Balance</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Generation (Last 30 Days)</h6>
+                        <div class="progress mb-2" style="height: 20px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">1,200 kWh</div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>0 kWh</span>
+                            <span>2,000 kWh</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Consumption (Last 30 Days)</h6>
+                        <div class="progress mb-2" style="height: 20px;">
+                            <div class="progress-bar bg-danger" role="progressbar" style="width: 25%;" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">480 kWh</div>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>0 kWh</span>
+                            <span>2,000 kWh</span>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary">Sell Excess Energy</button>
+                        <button class="btn btn-outline-primary">View Detailed Reports</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm mt-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Market Trends</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h6>Average Price (Last 7 Days)</h6>
+                        <p class="lead text-success">$0.115 per kWh <small class="text-muted">↑ 5%</small></p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6>Trading Volume (Last 7 Days)</h6>
+                        <p class="lead">15,200 kWh <small class="text-muted">↑ 12%</small></p>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <h6>Active Sellers</h6>
+                        <p class="lead">42 <small class="text-muted">↑ 3</small></p>
+                    </div>
+                    
+                    <a href="#" class="btn btn-outline-primary btn-sm">View Full Market Report</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Your Energy Transactions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Type</th>
+                                    <th>Counterparty</th>
+                                    <th>Energy (kWh)</th>
+                                    <th>Price</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>TX-8734-1208</td>
+                                    <td>Purchase</td>
+                                    <td>WindPower Co-op</td>
+                                    <td>200</td>
+                                    <td>$20.00</td>
+                                    <td>Apr 22, 2025</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TX-8729-0951</td>
+                                    <td>Sale</td>
+                                    <td>Urban Office Complex</td>
+                                    <td>150</td>
+                                    <td>$18.00</td>
+                                    <td>Apr 20, 2025</td>
+                                    <td><span class="badge bg-success">Completed</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">Details</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>TX-8735-2145</td>
+                                    <td>Purchase</td>
+                                    <td>Community Hydro</td>
+                                    <td>100</td>
+                                    <td>$8.00</td>
+                                    <td>Apr 25, 2025</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-primary">Details</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">P2P Energy Trading Resources</h5>
+                    <p class="card-text">Explore resources to help you get started with peer-to-peer energy trading on the Qnnex platform.</p>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Energy Trading Guide</h6>
+                                    <p class="card-text">Learn how to participate in the P2P energy market and maximize your benefits.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Meter Integration</h6>
+                                    <p class="card-text">How to connect your smart meters for automated energy trading and verification.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Smart Contracts for Energy</h6>
+                                    <p class="card-text">Understand how blockchain smart contracts secure and automate your energy transactions.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

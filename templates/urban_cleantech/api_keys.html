@@ -1,0 +1,313 @@
+{% extends "layout.html" %}
+
+{% block title %}API Keys | Urban & Cleantech | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/integration/urban-cleantech">Urban & Cleantech</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Keys</li>
+                </ol>
+            </nav>
+            <h1>Urban & Cleantech API Keys</h1>
+            <p class="lead">Manage your API keys for accessing Urban & Cleantech services</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h2 class="card-title h5">API Key Guidelines</h2>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item px-0">
+                            <i data-feather="shield" class="me-2 text-primary"></i>
+                            Keep your API keys secure
+                        </li>
+                        <li class="list-group-item px-0">
+                            <i data-feather="users" class="me-2 text-primary"></i>
+                            Create separate keys for different applications
+                        </li>
+                        <li class="list-group-item px-0">
+                            <i data-feather="refresh-cw" class="me-2 text-primary"></i>
+                            Rotate keys every 90 days
+                        </li>
+                        <li class="list-group-item px-0">
+                            <i data-feather="sliders" class="me-2 text-primary"></i>
+                            Limit key permissions to required scopes
+                        </li>
+                        <li class="list-group-item px-0">
+                            <i data-feather="alert-triangle" class="me-2 text-primary"></i>
+                            Never commit keys to source control
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-light">
+                    <a href="/urban-cleantech/documentation/security" class="text-decoration-none">View Security Guidelines <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title h5">Create New API Key</h2>
+                    <form>
+                        <div class="mb-3">
+                            <label for="keyName" class="form-label">Key Name</label>
+                            <input type="text" class="form-control" id="keyName" placeholder="e.g., Production Server Key">
+                            <div class="form-text">A descriptive name to identify this key</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Modules</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="smartCityModule" checked>
+                                <label class="form-check-label" for="smartCityModule">
+                                    Smart City Module
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="cleantechModule" checked>
+                                <label class="form-check-label" for="cleantechModule">
+                                    Cleantech Module
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="energyModule" checked>
+                                <label class="form-check-label" for="energyModule">
+                                    Energy Module
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="analyticsModule">
+                                <label class="form-check-label" for="analyticsModule">
+                                    Analytics Module
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" value="" id="blockchainModule">
+                                <label class="form-check-label" for="blockchainModule">
+                                    Blockchain Module
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Environment</label>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="environment" id="environmentSandbox" checked>
+                                <label class="form-check-label" for="environmentSandbox">
+                                    Sandbox
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="environment" id="environmentProduction">
+                                <label class="form-check-label" for="environmentProduction">
+                                    Production
+                                </label>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Expiration</label>
+                            <select class="form-select" aria-label="Key expiration">
+                                <option value="90" selected>90 days</option>
+                                <option value="180">180 days</option>
+                                <option value="365">1 year</option>
+                                <option value="0">Never (not recommended)</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary">Create API Key</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h2 class="card-title h5 mb-0">Active API Keys</h2>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Key Name</th>
+                                    <th>Created</th>
+                                    <th>Expires</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Development Key</td>
+                                    <td>2025-04-10</td>
+                                    <td>2025-07-09</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="View Details">
+                                                <i data-feather="eye" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="Revoke Key">
+                                                <i data-feather="trash-2" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Smart City Integration</td>
+                                    <td>2025-03-15</td>
+                                    <td>2025-06-13</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="View Details">
+                                                <i data-feather="eye" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="Revoke Key">
+                                                <i data-feather="trash-2" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Energy Analytics</td>
+                                    <td>2025-01-22</td>
+                                    <td>2025-05-22</td>
+                                    <td><span class="badge bg-warning text-dark">Expiring Soon</span></td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm" role="group">
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="View Details">
+                                                <i data-feather="eye" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" title="Revoke Key">
+                                                <i data-feather="trash-2" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="tooltip" title="Extend">
+                                                <i data-feather="refresh-cw" style="width: 16px; height: 16px;"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h2 class="card-title h5 mb-0">API Usage</h2>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-secondary active">Day</button>
+                            <button type="button" class="btn btn-outline-secondary">Week</button>
+                            <button type="button" class="btn btn-outline-secondary">Month</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4" style="height: 250px;">
+                        <!-- Placeholder for chart -->
+                        <div class="d-flex justify-content-center align-items-center h-100 bg-light rounded">
+                            <div class="text-center p-4">
+                                <i data-feather="bar-chart-2" style="width: 48px; height: 48px;" class="mb-3 text-muted"></i>
+                                <p class="mb-0">API usage metrics visualization</p>
+                                <small class="text-muted">Daily API calls by endpoint and status</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h6 mb-3">Usage Summary</h3>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center">
+                                <h4 class="h2 mb-0">12,487</h4>
+                                <p class="text-muted mb-0">Total Requests</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center">
+                                <h4 class="h2 mb-0">99.8%</h4>
+                                <p class="text-muted mb-0">Success Rate</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center">
+                                <h4 class="h2 mb-0">142ms</h4>
+                                <p class="text-muted mb-0">Avg. Latency</p>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="border rounded p-3 text-center">
+                                <h4 class="h2 mb-0">85%</h4>
+                                <p class="text-muted mb-0">Quota Used</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-end mt-3">
+                        <a href="/urban-cleantech/analytics/api-usage" class="text-decoration-none">
+                            View Detailed Analytics <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-header bg-white">
+                    <h2 class="card-title h5 mb-0">Recent Events</h2>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">API Key Created</h5>
+                                <small class="text-muted">Today, 10:15 AM</small>
+                            </div>
+                            <p class="mb-1">New API key "Development Key" was created for Sandbox environment</p>
+                            <small class="text-muted">User: admin@example.com</small>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">Rate Limit Increased</h5>
+                                <small class="text-muted">Yesterday, 2:30 PM</small>
+                            </div>
+                            <p class="mb-1">Rate limit for "Smart City Integration" key increased to 10,000 requests/day</p>
+                            <small class="text-muted">User: admin@example.com</small>
+                        </div>
+                        <div class="list-group-item">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h5 class="mb-1">API Key Revoked</h5>
+                                <small class="text-muted">May 5, 2025</small>
+                            </div>
+                            <p class="mb-1">API key "Testing Key" was revoked</p>
+                            <small class="text-muted">User: admin@example.com</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <a href="/urban-cleantech/audit-log" class="text-decoration-none">View All Events <i data-feather="arrow-right" class="ms-1" style="width: 14px; height: 14px;"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        });
+    });
+</script>
+{% endblock %}

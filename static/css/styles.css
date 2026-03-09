@@ -1,0 +1,269 @@
+/* General Styling */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #0a192f; /* Dark navy blue */
+  color: #f0f0f0;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom ash grey background for light sections */
+.bg-ash-grey {
+  background-color: #343a40 !important; /* Ash grey color */
+  color: #f0f0f0 !important;
+}
+
+/* Override Bootstrap's bg-light with our ash grey */
+.bg-light {
+  background-color: #343a40 !important; /* Ash grey color */
+  color: #f0f0f0 !important;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.navbar {
+  background-color: #112240; /* Slightly lighter navy blue */
+  padding: 10px 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #f0f0f0;
+  text-decoration: none;
+}
+
+.navbar-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin-right: 20px;
+}
+
+.nav-link {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-link:hover {
+  color: #fff;
+}
+
+.card {
+  background-color: #112240; /* Slightly lighter navy blue */
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+  font-size: 1.2rem;
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #f0f0f0;
+}
+
+.btn {
+  display: inline-block;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.btn:hover {
+  background-color: #2980b9;
+}
+
+.btn-primary {
+  background-color: #3498db;
+}
+
+.btn-secondary {
+  background-color: #7f8c8d;
+}
+
+.btn-success {
+  background-color: #27ae60;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-control {
+  background-color: #172a45; /* Slightly lighter navy blue */
+  border: 1px solid #555;
+  color: #f0f0f0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  width: 100%;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #3498db;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+th, td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #444;
+}
+
+th {
+  background-color: #112240; /* Slightly lighter navy blue */
+  color: #f0f0f0;
+}
+
+tr:hover {
+  background-color: #172a45; /* Even lighter navy blue for hover */
+}
+
+.alert {
+  padding: 15px;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.alert-info {
+  background-color: rgba(52, 152, 219, 0.2);
+  border: 1px solid rgba(52, 152, 219, 0.5);
+}
+
+.alert-success {
+  background-color: rgba(39, 174, 96, 0.2);
+  border: 1px solid rgba(39, 174, 96, 0.5);
+}
+
+.alert-warning {
+  background-color: rgba(241, 196, 15, 0.2);
+  border: 1px solid rgba(241, 196, 15, 0.5);
+}
+
+.alert-danger {
+  background-color: rgba(231, 76, 60, 0.2);
+  border: 1px solid rgba(231, 76, 60, 0.5);
+}
+
+/* Network visualization specific styles */
+.network-view {
+  position: relative;
+  height: calc(100vh - 60px);
+  overflow: hidden;
+}
+
+.fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #0a192f; /* Dark navy blue */
+  z-index: 1000;
+}
+
+.back-link {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background-color: rgba(17, 34, 64, 0.8); /* Slightly lighter navy blue with opacity */
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #f0f0f0;
+}
+
+.back-link:hover {
+  background-color: rgba(23, 42, 69, 0.8); /* Even lighter navy blue with opacity */
+}
+
+/* Footer */
+.footer {
+  margin-top: 40px;
+  padding: 20px 0;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+  background-color: #112240; /* Slightly lighter navy blue */
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .card {
+    padding: 15px;
+  }
+  
+  .navbar-nav {
+    flex-direction: column;
+  }
+  
+  .nav-item {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* Fix green text on dark backgrounds */
+.text-success {
+  color: #8aff8a !important; /* Lighter green for better contrast on dark backgrounds */
+}
+
+/* Ensure readable text in cards, especially for success text */
+.card .text-success {
+  color: #8aff8a !important;
+}
+
+/* Improve contrast for buttons */
+.btn-success {
+  background-color: #27ae60;
+  color: white !important;
+}
+
+/* Fix badges */
+.badge.bg-success {
+  background-color: #27ae60 !important;
+  color: white !important;
+}
+
+/* Custom ash grey background for light sections */
+.bg-ash-grey {
+  background-color: #343a40 !important; /* Ash grey color */
+  color: #f0f0f0 !important;
+}
+
+/* Override Bootstrap's bg-light with our ash grey */
+.bg-light {
+  background-color: #343a40 !important; /* Ash grey color */
+  color: #f0f0f0 !important;
+}

@@ -1,0 +1,218 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - Payment Processing Dashboard{% endblock %}
+
+{% block head %}
+<link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+<style>
+  .payment-gateway-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .payment-gateway-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  }
+  .payment-gateway-card.selected {
+    border-color: var(--bs-primary);
+  }
+  .payment-logo {
+    height: 40px;
+    object-fit: contain;
+    margin-bottom: 15px;
+  }
+  .transaction-status-success {
+    color: var(--bs-success);
+  }
+  .transaction-status-pending {
+    color: var(--bs-warning);
+  }
+  .transaction-status-failed {
+    color: var(--bs-danger);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/">Home</a></li>
+          <li class="breadcrumb-item"><a href="/integration">Integrations</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Payment Processing</li>
+        </ol>
+      </nav>
+      <h2>Payment Processing Dashboard</h2>
+      <p class="lead">Integrate secure payment processing with multiple providers</p>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0">Quick Start</h5>
+        </div>
+        <div class="card-body">
+          <p>Choose from our pre-configured payment methods or set up your own:</p>
+          <div class="list-group">
+            <a href="/integration/payments/payment_integration.html" class="list-group-item list-group-item-action d-flex align-items-center">
+              <span class="me-3"><i class="bi bi-credit-card"></i></span>
+              <div>
+                <div class="fw-bold">Payment Forms</div>
+                <small>Set up branded payment forms for your customers</small>
+              </div>
+            </a>
+            <a href="/integration/payments/stripe-checkout?product_name=Qnnex%20Service&amount=100.00&currency=PKR" class="list-group-item list-group-item-action d-flex align-items-center">
+              <span class="me-3"><i class="bi bi-stripe"></i></span>
+              <div>
+                <div class="fw-bold">Stripe Checkout Demo</div>
+                <small>Try our seamless Stripe checkout integration</small>
+              </div>
+            </a>
+            <a href="/integration/payments/methods" class="list-group-item list-group-item-action d-flex align-items-center">
+              <span class="me-3"><i class="bi bi-gear"></i></span>
+              <div>
+                <div class="fw-bold">Configure Payment Processors</div>
+                <small>Set up your payment gateway credentials</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <div class="card h-100">
+        <div class="card-header">
+          <h5 class="mb-0">Features</h5>
+        </div>
+        <div class="card-body">
+          <ul class="list-group">
+            <li class="list-group-item d-flex align-items-center">
+              <span class="me-3 text-success"><i class="bi bi-check-circle-fill"></i></span>
+              <div>
+                <div class="fw-bold">Multi-Currency Support</div>
+                <small>Support for PKR, USD, EUR, GBP and 10+ other currencies</small>
+              </div>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="me-3 text-success"><i class="bi bi-check-circle-fill"></i></span>
+              <div>
+                <div class="fw-bold">Multiple Payment Methods</div>
+                <small>Credit cards, digital wallets, and local payment methods</small>
+              </div>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="me-3 text-success"><i class="bi bi-check-circle-fill"></i></span>
+              <div>
+                <div class="fw-bold">Secure Processing</div>
+                <small>PCI-DSS compliant with encryption and fraud prevention</small>
+              </div>
+            </li>
+            <li class="list-group-item d-flex align-items-center">
+              <span class="me-3 text-success"><i class="bi bi-check-circle-fill"></i></span>
+              <div>
+                <div class="fw-bold">Reconciliation & Reporting</div>
+                <small>Detailed transaction logs and financial reports</small>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <h5 class="mb-0">Recent Transactions</h5>
+          <button type="button" class="btn btn-sm btn-outline-primary" id="refresh-transactions">
+            <i class="bi bi-arrow-repeat"></i> Refresh
+          </button>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped" id="transactions-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Method</th>
+                  <th>Amount</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Transaction rows will be added dynamically -->
+                <tr>
+                  <td colspan="6" class="text-center py-4">No transactions yet</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Fetch and display transactions
+    function fetchTransactions() {
+      fetch('/integration/payments/transactions')
+        .then(response => response.json())
+        .then(data => {
+          if (data.status === 'success' && data.data.length > 0) {
+            const tableBody = document.querySelector('#transactions-table tbody');
+            tableBody.innerHTML = '';
+            
+            data.data.forEach(transaction => {
+              const row = document.createElement('tr');
+              
+              // Format date
+              const date = new Date(transaction.created_at);
+              const formattedDate = date.toLocaleString();
+              
+              // Create status class
+              let statusClass = 'transaction-status-pending';
+              if (transaction.status === 'completed') {
+                statusClass = 'transaction-status-success';
+              } else if (transaction.status === 'failed') {
+                statusClass = 'transaction-status-failed';
+              }
+              
+              row.innerHTML = `
+                <td>${transaction.id.substring(0, 8)}...</td>
+                <td>${transaction.method_id}</td>
+                <td>${transaction.amount} ${transaction.currency}</td>
+                <td>${transaction.description}</td>
+                <td class="${statusClass}">${transaction.status}</td>
+                <td>${formattedDate}</td>
+              `;
+              
+              tableBody.appendChild(row);
+            });
+          }
+        })
+        .catch(error => {
+          console.error('Error fetching transactions:', error);
+        });
+    }
+    
+    // Initialize
+    fetchTransactions();
+    
+    // Refresh button
+    document.getElementById('refresh-transactions').addEventListener('click', fetchTransactions);
+  });
+</script>
+{% endblock %}

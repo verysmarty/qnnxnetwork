@@ -1,0 +1,249 @@
+{% extends "layout.html" %}
+
+{% block title %}Analytics Dashboard | Agriverse CaaS | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-integration">Agriverse Integration</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Analytics Dashboard</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4 mb-3">Analytics Dashboard</h1>
+            <p class="lead">Track usage, performance, and impact across all your Agriverse CaaS implementations</p>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title">API Usage</h5>
+                    <div class="mb-3 mt-4">
+                        <h2 class="text-info">42,381</h2>
+                        <span class="text-success">+18% vs last month</span>
+                    </div>
+                    <p class="card-text">Total API calls across all capabilities in the last 30 days</p>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="#" class="btn btn-outline-info btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title">Response Time</h5>
+                    <div class="mb-3 mt-4">
+                        <h2 class="text-info">187ms</h2>
+                        <span class="text-success">-23ms vs last month</span>
+                    </div>
+                    <p class="card-text">Average API response time across all endpoints</p>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="#" class="btn btn-outline-info btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100 bg-dark text-light border-secondary">
+                <div class="card-body">
+                    <h5 class="card-title">Error Rate</h5>
+                    <div class="mb-3 mt-4">
+                        <h2 class="text-info">0.3%</h2>
+                        <span class="text-success">-0.1% vs last month</span>
+                    </div>
+                    <p class="card-text">Percentage of API calls resulting in errors</p>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="#" class="btn btn-outline-info btn-sm">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">API Usage by Capability</h5>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Day</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary active">Week</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary">Month</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="apiUsageChart" style="height: 300px;" class="w-100">
+                        <!-- Chart would be rendered here using JavaScript -->
+                        <div class="d-flex justify-content-center align-items-center h-100">
+                            <p class="text-muted">Chart would be displayed here in production version</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Top API Endpoints</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Calls</th>
+                                    <th>Avg. Time</th>
+                                    <th>Error %</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>/satellite-imagery/analyze</td>
+                                    <td>12,450</td>
+                                    <td>205ms</td>
+                                    <td class="text-success">0.1%</td>
+                                </tr>
+                                <tr>
+                                    <td>/weather/forecast</td>
+                                    <td>8,743</td>
+                                    <td>123ms</td>
+                                    <td class="text-success">0.2%</td>
+                                </tr>
+                                <tr>
+                                    <td>/diseases/identify</td>
+                                    <td>6,128</td>
+                                    <td>312ms</td>
+                                    <td class="text-warning">0.7%</td>
+                                </tr>
+                                <tr>
+                                    <td>/irrigation/optimize</td>
+                                    <td>5,890</td>
+                                    <td>189ms</td>
+                                    <td class="text-success">0.3%</td>
+                                </tr>
+                                <tr>
+                                    <td>/yield/predict</td>
+                                    <td>4,980</td>
+                                    <td>278ms</td>
+                                    <td class="text-success">0.4%</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="#" class="btn btn-outline-info btn-sm">View All Endpoints</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6 mb-4">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Recent Errors</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-dark table-striped table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Endpoint</th>
+                                    <th>Error</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10:23 AM</td>
+                                    <td>/yield/predict</td>
+                                    <td class="text-danger">Rate limit exceeded</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>9:45 AM</td>
+                                    <td>/diseases/identify</td>
+                                    <td class="text-danger">Invalid image format</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>8:17 AM</td>
+                                    <td>/supply-chain/trace</td>
+                                    <td class="text-danger">Authentication failed</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>/satellite-imagery/analyze</td>
+                                    <td class="text-danger">Invalid coordinates</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Yesterday</td>
+                                    <td>/weather/forecast</td>
+                                    <td class="text-danger">Service unavailable</td>
+                                    <td><a href="#" class="btn btn-sm btn-outline-primary">Details</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer bg-dark border-secondary">
+                    <a href="/agriverse-caas/alerts" class="btn btn-outline-info btn-sm">View All Alerts</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-dark text-light border-secondary">
+                <div class="card-header">
+                    <h5 class="mb-0">Usage by Region</h5>
+                </div>
+                <div class="card-body">
+                    <div id="worldMap" style="height: 300px;" class="w-100">
+                        <!-- Map would be rendered here using JavaScript -->
+                        <div class="d-flex justify-content-center align-items-center h-100">
+                            <p class="text-muted">Map would be displayed here in production version</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h4 class="mb-4">Need more insights?</h4>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/agriverse-caas/developer-portal" class="btn btn-outline-primary">Visit Developer Portal</a>
+                <a href="/docs/agriverse/analytics-api" class="btn btn-outline-secondary">Analytics API Docs</a>
+                <a href="/agriverse-caas/contact" class="btn btn-outline-info">Contact Support</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  // This would be replaced with actual chart rendering code in production
+  console.log('Analytics dashboard loaded');
+</script>
+{% endblock %}

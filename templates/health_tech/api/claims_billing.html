@@ -1,0 +1,344 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Claims & Billing API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Claims & Billing API</h1>
+    <p class="lead">Streamline healthcare financial processes with our comprehensive Claims & Billing API for insurance claim submission, processing, and payment management.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Claims & Billing API enables healthcare providers and financial systems to manage the complete insurance claim lifecycle. From generating claims to processing payments, this API streamlines healthcare financial operations and improves revenue cycle management.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>Electronic claims submission</li>
+                <li>Real-time eligibility verification</li>
+                <li>Automated claim status tracking</li>
+                <li>Payment processing and reconciliation</li>
+                <li>Explanation of Benefits (EOB) processing</li>
+                <li>Prior authorization management</li>
+                <li>Patient billing and statements</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/claims</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List all claims (paginated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/claims/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve a specific claim</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/claims</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Submit a new insurance claim</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/claims/{id}</code></td>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td>Update a claim</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/eligibility</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Verify insurance eligibility</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/claims/{id}/status</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Check claim processing status</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/claims/{id}/eob</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get Explanation of Benefits</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/payments</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List payments received</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/prior-authorizations</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Submit prior authorization request</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/patient-statements</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Generate patient statements</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X POST \
+  https://api.qnnex.health/api/v1/claims \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "resourceType": "Claim",
+    "status": "active",
+    "type": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+          "code": "professional",
+          "display": "Professional"
+        }
+      ]
+    },
+    "patient": {
+      "reference": "Patient/12345"
+    },
+    "insurer": {
+      "reference": "Organization/ins-789",
+      "display": "ABC Insurance Company"
+    },
+    "provider": {
+      "reference": "Practitioner/67890"
+    },
+    "priority": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+          "code": "normal"
+        }
+      ]
+    },
+    "billablePeriod": {
+      "start": "2025-04-25",
+      "end": "2025-04-25"
+    },
+    "item": [
+      {
+        "sequence": 1,
+        "productOrService": {
+          "coding": [
+            {
+              "system": "http://www.ama-assn.org/go/cpt",
+              "code": "99213",
+              "display": "Office visit, established patient, 15 minutes"
+            }
+          ]
+        },
+        "encounter": [
+          {
+            "reference": "Encounter/enc-456"
+          }
+        ],
+        "unitPrice": {
+          "value": 125.00,
+          "currency": "USD"
+        },
+        "quantity": {
+          "value": 1
+        }
+      }
+    ],
+    "total": {
+      "value": 125.00,
+      "currency": "USD"
+    }
+  }'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "resourceType": "ClaimResponse",
+  "id": "claim-resp-12345",
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "professional",
+        "display": "Professional"
+      }
+    ]
+  },
+  "patient": {
+    "reference": "Patient/12345"
+  },
+  "created": "2025-05-05T10:45:32Z",
+  "insurer": {
+    "reference": "Organization/ins-789",
+    "display": "ABC Insurance Company"
+  },
+  "outcome": "complete",
+  "claimId": "claim-78945",
+  "identifier": [
+    {
+      "system": "http://qnnex.health/claims",
+      "value": "CLM2025050512345"
+    }
+  ],
+  "item": [
+    {
+      "itemSequence": 1,
+      "adjudication": [
+        {
+          "category": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                "code": "submitted",
+                "display": "Submitted Amount"
+              }
+            ]
+          },
+          "amount": {
+            "value": 125.00,
+            "currency": "USD"
+          }
+        },
+        {
+          "category": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                "code": "eligible",
+                "display": "Eligible Amount"
+              }
+            ]
+          },
+          "amount": {
+            "value": 105.00,
+            "currency": "USD"
+          }
+        },
+        {
+          "category": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+                "code": "benefit",
+                "display": "Benefit Amount"
+              }
+            ]
+          },
+          "amount": {
+            "value": 84.00,
+            "currency": "USD"
+          }
+        }
+      ]
+    }
+  ],
+  "total": [
+    {
+      "category": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+            "code": "submitted",
+            "display": "Submitted Amount"
+          }
+        ]
+      },
+      "amount": {
+        "value": 125.00,
+        "currency": "USD"
+      }
+    },
+    {
+      "category": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/adjudication",
+            "code": "benefit",
+            "display": "Benefit Amount"
+          }
+        ]
+      },
+      "amount": {
+        "value": 84.00,
+        "currency": "USD"
+      }
+    }
+  ],
+  "payment": {
+    "type": {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/ex-paymenttype",
+          "code": "complete"
+        }
+      ]
+    },
+    "date": "2025-05-12",
+    "amount": {
+      "value": 84.00,
+      "currency": "USD"
+    }
+  },
+  "processingStatus": "completed"
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Health Payments</h5>
+                            <p class="card-text">Explore our healthcare financial services capabilities.</p>
+                            <a href="/health-tech/capabilities/health-payments" class="btn btn-outline-primary">Explore Health Payments</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Compliance Documentation</h5>
+                            <p class="card-text">Learn about our compliance with healthcare financial regulations.</p>
+                            <a href="/health-tech/documentation/compliance" class="btn btn-outline-primary">View Compliance</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

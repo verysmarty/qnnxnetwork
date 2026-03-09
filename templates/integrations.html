@@ -1,0 +1,507 @@
+{% extends 'layout.html' %}
+
+{% block title %}Qnnex Platform - Integration Services{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row mb-4">
+    <div class="col-12">
+      <h2>Qnnex Integration Services</h2>
+      <p class="lead">Access advanced enterprise integration services for the Qnnex platform network</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <h3 class="mb-3">Advanced Technology Integrations</h3>
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Business Intelligence Integration</h5>
+          <div class="card-text mb-3">
+            <p>Connect with BI tools to analyze Qnnex network data and visualize performance metrics.</p>
+            <ul>
+              <li>Transaction analytics</li>
+              <li>Network performance metrics</li>
+              <li>Domain-specific insights</li>
+              <li>Data export capabilities</li>
+            </ul>
+          </div>
+          <a href="/integration/bi/dashboard" class="btn btn-outline-primary">BI Dashboard</a>
+          <a href="/network-topology?integration=bi" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/bi</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Machine Learning Services</h5>
+          <div class="card-text mb-3">
+            <p>Integrate with ML services for predictive analytics and intelligent recommendations.</p>
+            <ul>
+              <li>Demand forecasting</li>
+              <li>Price optimization</li>
+              <li>Personalized recommendations</li>
+              <li>Anomaly detection</li>
+            </ul>
+          </div>
+          <a href="/integration/ml/predict" class="btn btn-outline-primary">ML Dashboard</a>
+          <a href="/network-topology?integration=ml" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/ml</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">NLP Engine</h5>
+          <div class="card-text mb-3">
+            <p>Add natural language processing capabilities to your Qnnex applications.</p>
+            <ul>
+              <li>Sentiment analysis</li>
+              <li>Entity recognition</li>
+              <li>Conversational interfaces</li>
+              <li>Text classification</li>
+            </ul>
+          </div>
+          <a href="/integration/nlp/analyze" class="btn btn-outline-primary">NLP Dashboard</a>
+          <a href="/network-topology?integration=nlp" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/nlp</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Blockchain Smart Contracts</h5>
+          <div class="card-text mb-3">
+            <p>Integrate blockchain-based smart contracts for secure, transparent transactions.</p>
+            <ul>
+              <li>Immutable transaction records</li>
+              <li>Smart contract execution</li>
+              <li>Decentralized verification</li>
+              <li>Transaction auditing</li>
+            </ul>
+          </div>
+          <a href="/integration/blockchain/chain" class="btn btn-outline-primary">Blockchain Dashboard</a>
+          <a href="/network-topology?integration=blockchain" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/blockchain</code></small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-danger">
+        <div class="card-body">
+          <h5 class="card-title">Advanced Security Features</h5>
+          <div class="card-text mb-3">
+            <p>Enterprise-grade security features for Qnnex Platform networks and applications.</p>
+            <ul>
+              <li>Rate limiting</li>
+              <li>Intrusion detection</li>
+              <li>IP allowlist/blocklist</li>
+              <li>Security audit logging</li>
+            </ul>
+          </div>
+          <a href="/integration/security" class="btn btn-outline-danger">Security Dashboard</a>
+          <a href="/network-topology?integration=security" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/security</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-primary">
+        <div class="card-body">
+          <h5 class="card-title">API Gateway & Management</h5>
+          <div class="card-text mb-3">
+            <p>Centralized API management and gateway services for Qnnex Platform.</p>
+            <ul>
+              <li>API key management</li>
+              <li>Usage monitoring</li>
+              <li>Rate limiting</li>
+              <li>API documentation</li>
+            </ul>
+          </div>
+          <a href="/integration/api-gateway" class="btn btn-outline-primary">API Gateway</a>
+          <a href="/network-topology?integration=api-gateway" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/api-gateway</code></small>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+    <h3 class="mb-3">Domain-Specific Integrations</h3>
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-primary">
+        <div class="card-body">
+          <h5 class="card-title">Health Tech CaaS <span class="badge bg-info ms-2">New</span></h5>
+          <div class="card-text mb-3">
+            <p>Healthcare technology capabilities provided as modular, API-first services.</p>
+            <ul>
+              <li>Medical imaging AI</li>
+              <li>Remote monitoring</li>
+              <li>Telehealth services</li>
+              <li>Health analytics platform</li>
+            </ul>
+          </div>
+          <a href="/integration/health-tech" class="btn btn-outline-primary">Health Tech CaaS</a>
+          <a href="/integration/health-tech/gateway" class="btn btn-outline-info">Gateway</a>
+          <a href="/network-topology?integration=health-tech" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/health-tech</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-warning">
+        <div class="card-body">
+          <h5 class="card-title">Business Digitization CaaS <span class="badge bg-info ms-2">New</span></h5>
+          <div class="card-text mb-3">
+            <p>Comprehensive business capabilities for digital transformation.</p>
+            <ul>
+              <li>E-commerce suite</li>
+              <li>Business intelligence</li>
+              <li>Supply chain management</li>
+              <li>Financial services integration</li>
+            </ul>
+          </div>
+          <a href="/integration/business-digitization" class="btn btn-outline-warning">Business Digitization CaaS</a>
+          <a href="/integration/business-digitization/gateway" class="btn btn-outline-info">Gateway</a>
+          <a href="/network-topology?integration=business-digitization" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/business-digitization</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-success">
+        <div class="card-body">
+          <h5 class="card-title">Urban & Cleantech CaaS <span class="badge bg-info ms-2">New</span></h5>
+          <div class="card-text mb-3">
+            <p>Smart city and cleantech solutions for sustainable urban environments.</p>
+            <ul>
+              <li>Computer Vision & AI for urban monitoring</li>
+              <li>Digital Twins for urban planning</li>
+              <li>IoT Gateway for smart infrastructure</li>
+              <li>P2P Energy Transactions</li>
+            </ul>
+          </div>
+          <a href="/integration/urban-cleantech" class="btn btn-outline-success">Urban & Cleantech CaaS</a>
+          <a href="/integration/urban-cleantech/gateway" class="btn btn-outline-info">Gateway</a>
+          <a href="/network-topology?integration=urban-cleantech" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/urban-cleantech</code></small>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="mb-3">Commerce Integrations</h3>
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">E-commerce Store Builder</h5>
+          <div class="card-text mb-3">
+            <p>Create and manage drag-and-drop e-commerce stores with Qnnex platform integration.</p>
+            <ul>
+              <li>Drag-and-drop interface</li>
+              <li>Template selection</li>
+              <li>Product catalog management</li>
+              <li>Theme customization</li>
+            </ul>
+          </div>
+          <a href="/integration/ecommerce" class="btn btn-outline-primary">Store Builder</a>
+          <a href="/network-topology?integration=ecommerce" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/ecommerce</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Payment Processing</h5>
+          <div class="card-text mb-3">
+            <p>Integrate with multiple payment gateways and digital wallets for secure transactions.</p>
+            <ul>
+              <li>Multiple payment providers</li>
+              <li>Digital wallet support</li>
+              <li>Secure checkout</li>
+              <li>Payment analytics</li>
+            </ul>
+          </div>
+          <a href="/integration/payments" class="btn btn-outline-primary">Payments Dashboard</a>
+          <a href="/integration/payments/integration" class="btn btn-outline-success">Payment Integration</a>
+          <a href="/stripe-checkout" class="btn btn-outline-info">Stripe Checkout</a>
+          <a href="/network-topology?integration=payments" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/payments</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">AI-Based Credit Scoring</h5>
+          <div class="card-text mb-3">
+            <p>Advanced credit scoring for buyers and sellers based on transaction history and other factors.</p>
+            <ul>
+              <li>Buyer credit scores</li>
+              <li>Seller business assessments</li>
+              <li>Transaction risk evaluation</li>
+              <li>Detailed credit reports</li>
+            </ul>
+          </div>
+          <a href="/integration/credit" class="btn btn-outline-primary">Credit Dashboard</a>
+          <a href="/network-topology?integration=credit" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/credit</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Lending Platform</h5>
+          <div class="card-text mb-3">
+            <p>Interface with lenders offering loans to buyers and sellers on the Qnnex network.</p>
+            <ul>
+              <li>Multiple lending partners</li>
+              <li>Loan application processing</li>
+              <li>Rate comparison</li>
+              <li>Loan servicing</li>
+            </ul>
+          </div>
+          <a href="/integration/lending" class="btn btn-outline-primary">Lending Dashboard</a>
+          <a href="/network-topology?integration=lending" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/lending</code></small>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">Shipment Insurance</h5>
+          <div class="card-text mb-3">
+            <p>Connect with insurance providers to protect shipments for both buyers and sellers.</p>
+            <ul>
+              <li>Multiple insurance providers</li>
+              <li>Quote generation</li>
+              <li>Policy management</li>
+              <li>Claims processing</li>
+            </ul>
+          </div>
+          <a href="/integration/insurance" class="btn btn-outline-primary">Insurance Dashboard</a>
+          <a href="/network-topology?integration=insurance" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/insurance</code></small>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+      <div class="card h-100 border-warning">
+        <div class="card-body">
+          <h5 class="card-title">Supply Chain Management</h5>
+          <div class="card-text mb-3">
+            <p>Comprehensive supply chain visibility and management for Qnnex network participants.</p>
+            <ul>
+              <li>End-to-end tracking</li>
+              <li>Inventory management</li>
+              <li>Supplier coordination</li>
+              <li>Logistics optimization</li>
+            </ul>
+          </div>
+          <a href="/integration/supply-chain" class="btn btn-outline-warning">Supply Chain Dashboard</a>
+          <a href="/network-topology?integration=supply-chain" class="btn btn-link">View in Topology</a>
+        </div>
+        <div class="card-footer text-muted">
+          <small>Endpoint: <code>/integration/supply-chain</code></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="alert alert-info" style="color: white;">
+        <h5>Integration with the Topology Visualization</h5>
+        <p>View how these integration services connect with your Qnnex network in the <a href="/network-topology" class="alert-link" style="color: #66ccff; text-decoration: underline;">Network Topology Visualization</a>. Enable the integration layers through the Advanced Integrations panel in the control section.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <h3>Integration API Status</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Endpoint</th>
+              <th>Version</th>
+              <th>Status</th>
+              <th>Documentation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Business Intelligence</td>
+              <td><code>/integration/bi</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/bi">View Docs</a></td>
+            <tr>
+              <td>Security Services</td>
+              <td><code>/integration/security</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/security">View Docs</a></td>
+            </tr>
+            </tr>
+            <tr>
+              <td>Machine Learning</td>
+              <td><code>/integration/ml</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/ml">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>NLP Engine</td>
+              <td><code>/integration/nlp</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/nlp">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Blockchain</td>
+              <td><code>/integration/blockchain</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/blockchain">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>E-commerce Store Builder</td>
+              <td><code>/integration/ecommerce</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/ecommerce">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Payment Processing</td>
+              <td><code>/integration/payments</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/payments">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Credit Scoring</td>
+              <td><code>/integration/credit</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/credit">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Lending Platform</td>
+              <td><code>/integration/lending</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/lending">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Shipment Insurance</td>
+              <td><code>/integration/insurance</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-success">Active</span></td>
+              <td><a href="/docs/integration/insurance">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>API Gateway</td>
+              <td><code>/integration/api-gateway</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-warning">Beta</span></td>
+              <td><a href="/docs/integration/api-gateway">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Supply Chain Management</td>
+              <td><code>/integration/supply-chain</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-warning">Beta</span></td>
+              <td><a href="/docs/integration/supply-chain">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Health Tech CaaS</td>
+              <td><code>/integration/health-tech</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-info">New</span></td>
+              <td><a href="/docs/integration/health-tech">View Docs</a></td>
+            </tr>
+            <tr>
+              <td>Business Digitization CaaS</td>
+              <td><code>/integration/business-digitization</code></td>
+              <td>1.0.0</td>
+              <td><span class="badge bg-info">New</span></td>
+              <td><a href="/docs/integration/business-digitization">View Docs</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Add event listeners for the "View in Topology" links
+    document.querySelectorAll('a[href^="/network-topology?integration="]').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Extract the integration type from the href
+        const href = this.getAttribute('href');
+        const integrationType = href.split('=')[1];
+        
+        // Open the network topology in a new tab
+        const topologyWindow = window.open('/network-topology', '_blank');
+        
+        // Store the integration type to activate in sessionStorage
+        sessionStorage.setItem('activate_integration', integrationType);
+      });
+    });
+  });
+</script>
+{% endblock %}

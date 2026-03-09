@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qnnex Platform: Revolutionizing Commerce</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: #f0f0f0;
+            background-color: #212529;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #343a40; /* Ash grey */
+            color: #f0f0f0;
+        }
+        
+        .header {
+            background-color: #3498db;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+        
+        .header p {
+            margin: 10px 0 0;
+            font-size: 18px;
+            opacity: 0.8;
+        }
+        
+        h1, h2, h3 {
+            color: #3498db;
+        }
+        
+        h2 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .diagram {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            flex-basis: 48%;
+            margin-bottom: 20px;
+            background-color: #212529;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .feature h3 {
+            margin-top: 0;
+            color: #3498db;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #212529;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #777;
+        }
+        
+        .highlight-box {
+            background-color: #2c3034;
+            border-left: 4px solid #3498db;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        
+        .step-container {
+            counter-reset: step-counter;
+        }
+        
+        .step {
+            margin: 25px 0;
+            padding-left: 70px;
+            position: relative;
+        }
+        
+        .step::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Qnnex Platform</h1>
+            <p>Revolutionizing Digital Commerce Across Ecosystems</p>
+        </div>
+        
+        <div class="section">
+            <h2>Introduction to Qnnex</h2>
+            <p>
+                The Qnnex Platform is an advanced, open interoperability framework designed to create decentralized commerce networks. It introduces innovative approaches to interconnecting commerce platforms with powerful features, security layers, and integration capabilities for next-generation digital commerce ecosystems.
+            </p>
+            <p>
+                Qnnex Platform introduces a flexible and scalable approach to connecting buyers and sellers across various domains and platforms, eliminating the need for businesses to integrate with multiple marketplaces individually. The platform acts as a universal translator, allowing diverse systems to communicate and transact seamlessly.
+            </p>
+            
+            <div class="highlight-box">
+                <h3>Key Advantages</h3>
+                <ul>
+                    <li>Open interoperability across diverse commerce platforms</li>
+                    <li>Advanced cryptographic security and authentication</li>
+                    <li>Domain-agnostic design applicable to multiple industries</li>
+                    <li>Platform-driven discovery and transactions</li>
+                    <li>High-performance architecture (30,000+ TPS)</li>
+                    <li>Technology integration with AI, blockchain, and analytics</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Architectural Components</h2>
+            <p>
+                The Qnnex platform consists of three core components that work together to create a fully functional decentralized commerce network:
+            </p>
+            
+            <img src="/static/images/qnnex_architecture.svg" alt="Qnnex Platform Architecture" class="diagram">
+            
+            <h3>QAP - Qnnex Application Platform</h3>
+            <p>
+                The QAP represents the buyer or consumer side of the network. It initiates transactions, searches for products or services, and manages the entire consumer experience. QAPs can be mobile applications, websites, or any interface that consumers use to access services.
+            </p>
+            
+            <h3>QPP - Qnnex Provider Platform</h3>
+            <p>
+                The QPP represents the seller or service provider side. It responds to search queries, maintains catalogs, and manages the provider's business logic. QPPs connect directly to provider's internal systems and translate their offerings into a standardized format for the network.
+            </p>
+            
+            <h3>Registry</h3>
+            <p>
+                The Registry acts as a central directory of all participants in the network. It maintains information about QAPs and QPPs, including their domains, public keys, and endpoints. The Registry enables discovery and ensures trust within the network.
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2>Transaction Flow Process</h2>
+            <p>
+                The platform defines a standardized transaction flow that occurs between QAPs and QPPs, enabling a seamless commerce experience across any domain:
+            </p>
+            
+            <img src="/static/images/qnnex_process_flow.svg" alt="Qnnex Transaction Flow" class="diagram">
+            
+            <div class="step-container">
+                <div class="step">
+                    <h3>Search</h3>
+                    <p>The QAP initiates a search for products or services with specific criteria. This request is authenticated and sent to the Registry.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Forward Intent</h3>
+                    <p>The Registry identifies and forwards the search intent to appropriate QPPs based on the domain and geographic context.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Catalog Response</h3>
+                    <p>QPPs respond with matching catalog items from their inventory, formatted according to the platform standards.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Selection</h3>
+                    <p>The consumer selects a specific item from the catalog, and the QAP communicates this selection to the corresponding QPP.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Quote Response</h3>
+                    <p>The QPP provides a detailed quote for the selected item, including pricing, taxes, and fulfillment options.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Order Initialization</h3>
+                    <p>The QAP initializes an order with consumer details like billing and shipping information.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Order Preview</h3>
+                    <p>The QPP confirms the order details and provides a final order preview before payment.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Payment Confirmation</h3>
+                    <p>The QAP completes the payment process and confirms the transaction with the QPP.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Order Confirmation</h3>
+                    <p>The QPP acknowledges the payment and confirms the order, providing fulfillment details.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Integration Capabilities</h2>
+            <p>
+                Qnnex Platform enhances commerce networks with powerful integration capabilities, connecting diverse technologies and services:
+            </p>
+            
+            <img src="/static/images/qnnex_component_integration.svg" alt="Qnnex Component Integration" class="diagram">
+            
+            <div class="features">
+                <div class="feature">
+                    <h3>Analytics & Business Intelligence</h3>
+                    <p>Real-time data processing, visualization, and insights generation for network participants.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Machine Learning</h3>
+                    <p>Advanced algorithms for demand forecasting, personalization, and anomaly detection.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Blockchain</h3>
+                    <p>Secure transaction records, digital contracts, and tokenized commerce features.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Natural Language Processing</h3>
+                    <p>Multi-language support, sentiment analysis, and conversational commerce interfaces.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>E-Commerce Platforms</h3>
+                    <p>Seamless integration with existing e-commerce systems and marketplaces.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Payment Services</h3>
+                    <p>Comprehensive payment processing options including RAAST and Stripe integration.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Security</h3>
+                    <p>Advanced encryption, authentication, and threat monitoring capabilities.</p>
+                </div>
+                
+                <div class="feature">
+                    <h3>Financial Services</h3>
+                    <p>Lending, credit, insurance, and other financial product integrations.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Domain Applications</h2>
+            <p>
+                The Qnnex Platform's domain-agnostic nature allows it to be applied across various industries:
+            </p>
+            
+            <table>
+                <tr>
+                    <th>Domain</th>
+                    <th>Applications</th>
+                    <th>Benefits</th>
+                </tr>
+                <tr>
+                    <td>Retail & E-commerce</td>
+                    <td>Multi-vendor marketplaces, inventory sharing, unified consumer experience</td>
+                    <td>Expanded market access, inventory optimization, reduced integration costs</td>
+                </tr>
+                <tr>
+                    <td>Mobility & Transportation</td>
+                    <td>Ride-hailing, public transport, logistics, delivery services</td>
+                    <td>Seamless intermodal journeys, real-time capacity matching, integrated payment</td>
+                </tr>
+                <tr>
+                    <td>Healthcare</td>
+                    <td>Appointment booking, telemedicine, pharmaceutical delivery</td>
+                    <td>Improved access to care, streamlined patient journeys, data interoperability</td>
+                </tr>
+                <tr>
+                    <td>Financial Services</td>
+                    <td>Payment processing, lending, insurance, wealth management</td>
+                    <td>Open finance ecosystem, product comparison, personalized offerings</td>
+                </tr>
+                <tr>
+                    <td>Hospitality & Tourism</td>
+                    <td>Accommodation, dining, attractions, holistic travel experiences</td>
+                    <td>Integrated travel planning, dynamic packaging, local business inclusion</td>
+                </tr>
+                <tr>
+                    <td>Education</td>
+                    <td>Course discovery, skill assessment, certification verification</td>
+                    <td>Lifelong learning pathways, credential portability, resource sharing</td>
+                </tr>
+            </table>
+        </div>
+        
+        <div class="section">
+            <h2>Impact for Small and Medium Enterprises</h2>
+            <p>
+                Qnnex Platform delivers particular value to small and medium enterprises (SMEs) by enabling them to:
+            </p>
+            
+            <div class="highlight-box">
+                <ul>
+                    <li><strong>Access Digital Markets:</strong> Join digital commerce ecosystems without prohibitive technical investments</li>
+                    <li><strong>Retain Autonomy:</strong> Maintain control of their brand, customer relationships, and business policies</li>
+                    <li><strong>Compete Effectively:</strong> Leverage advanced technologies normally accessible only to larger businesses</li>
+                    <li><strong>Scale Gradually:</strong> Expand digital capabilities incrementally as the business grows</li>
+                    <li><strong>Integrate Once:</strong> Connect to multiple marketplaces and platforms through a single integration</li>
+                    <li><strong>Preserve Margins:</strong> Reduce or eliminate marketplace commissions and platform fees</li>
+                </ul>
+            </div>
+            
+            <p>
+                By democratizing access to digital commerce infrastructure, Qnnex creates a more inclusive digital economy where businesses of all sizes can participate and thrive on a level playing field.
+            </p>
+        </div>
+        
+        <div class="section">
+            <h2>Getting Started with Qnnex</h2>
+            <p>
+                Organizations interested in participating in the Qnnex ecosystem can engage in several ways:
+            </p>
+            
+            <div class="step-container">
+                <div class="step">
+                    <h3>Explore Use Cases</h3>
+                    <p>Identify potential applications within your business domain and explore how Qnnex can enhance your digital commerce strategy.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Choose Your Role</h3>
+                    <p>Determine whether your organization will participate as a QAP (buyer side), QPP (seller side), or both within the network.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Technical Implementation</h3>
+                    <p>Develop QAP/QPP implementations using our comprehensive documentation, SDKs, and reference implementations.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Register in the Network</h3>
+                    <p>Complete the registration process with the Qnnex Registry to become a verified participant in the network.</p>
+                </div>
+                
+                <div class="step">
+                    <h3>Connect and Transact</h3>
+                    <p>Begin discovering and transacting with other network participants, expanding your digital commerce footprint.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2025 Qnnex Platform v1.1.0</p>
+            <p>For more information, visit our website and explore the documentation.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,162 @@
+{% extends "layout.html" %}
+
+{% block title %}Agriverse Integration | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/docs">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/docs/integration">Integration</a></li>
+                    <li class="breadcrumb-item active">Agriverse</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Agriverse Integration</h1>
+            <p class="lead text-muted">Integrate with the Agriverse precision agriculture platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light"><h2 class="h5 mb-0">Integrations</h2></div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/integration/health-tech" class="list-group-item list-group-item-action">Health Tech</a>
+                            <a href="/docs/integration/agriverse" class="list-group-item list-group-item-action active">Agriverse</a>
+                            <a href="/docs/integration/business-digitization" class="list-group-item list-group-item-action">Business Digitization</a>
+                            <a href="/docs/integration/urban-cleantech" class="list-group-item list-group-item-action">Urban & Cleantech</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>The Agriverse platform provides comprehensive agricultural data management, satellite imagery analysis, and precision farming capabilities through the Qnnex network.</p>
+                    
+                    <h2 class="h3 mt-5 mb-4">Available Capabilities</h2>
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h4 class="h5 text-success">Farm Management</h4>
+                                    <p class="mb-0">Register farms, define field boundaries, manage resources and track production cycles.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h4 class="h5 text-success">Crop Monitoring</h4>
+                                    <p class="mb-0">Track crop growth stages, monitor pest/disease issues, and forecast yields.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h4 class="h5 text-success">Satellite Imagery</h4>
+                                    <p class="mb-0">Access multi-spectral imagery, NDVI analysis, and time-series change detection.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h4 class="h5 text-success">Weather Integration</h4>
+                                    <p class="mb-0">Get weather forecasts, historical data, and climate-based recommendations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 class="h3 mt-5 mb-4">Quick Start</h2>
+                    <h4 class="h5">1. Initialize the Client</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>from qnnex import QnnexClient
+
+client = QnnexClient(api_key='YOUR_API_KEY')
+
+# Access Agriverse capabilities
+agriverse = client.agriverse</code></pre>
+                    </div>
+                    
+                    <h4 class="h5">2. Register a Farm</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>farm = agriverse.farms.create({
+    'name': 'Green Valley Farm',
+    'location': {
+        'latitude': 31.5204,
+        'longitude': 74.3587,
+        'district': 'Lahore'
+    },
+    'total_area_hectares': 50,
+    'owner_id': 'farmer_123'
+})</code></pre>
+                    </div>
+                    
+                    <h4 class="h5">3. Add Fields with Boundaries</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>field = agriverse.fields.create({
+    'farm_id': farm['id'],
+    'name': 'North Field',
+    'area_hectares': 15,
+    'soil_type': 'loam',
+    'irrigation_type': 'drip',
+    'boundary': {
+        'type': 'Polygon',
+        'coordinates': [[[74.35, 31.52], [74.36, 31.52], ...]]
+    }
+})</code></pre>
+                    </div>
+                    
+                    <h4 class="h5">4. Get Satellite Imagery</h4>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>imagery = agriverse.imagery.get_latest({
+    'field_id': field['id'],
+    'indices': ['ndvi', 'ndwi', 'evi'],
+    'cloud_cover_max': 20
+})
+
+# Access NDVI values
+ndvi_data = imagery['ndvi']
+print(f"Average NDVI: {ndvi_data['mean']}")</code></pre>
+                    </div>
+                    
+                    <h2 class="h3 mt-5 mb-4">API Endpoints</h2>
+                    <table class="table table-bordered">
+                        <thead class="table-light">
+                            <tr><th>Endpoint</th><th>Description</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><code>GET /agriverse/farms</code></td><td>List all farms</td></tr>
+                            <tr><td><code>POST /agriverse/farms</code></td><td>Create a new farm</td></tr>
+                            <tr><td><code>GET /agriverse/fields/{id}</code></td><td>Get field details</td></tr>
+                            <tr><td><code>GET /agriverse/imagery</code></td><td>Get satellite imagery</td></tr>
+                            <tr><td><code>GET /agriverse/weather</code></td><td>Get weather data</td></tr>
+                            <tr><td><code>GET /agriverse/crops</code></td><td>List crop data</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="alert alert-info mt-5">
+                        <h4 class="h5">Related Resources</h4>
+                        <ul class="mb-0">
+                            <li><a href="/docs/examples/agriculture/farm-management">Farm Management Example</a></li>
+                            <li><a href="/docs/examples/agriculture/crop-marketplace">Crop Marketplace Example</a></li>
+                            <li><a href="/agriverse-caas">Agriverse CaaS Platform</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

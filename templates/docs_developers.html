@@ -1,0 +1,1205 @@
+{% extends "layout.html" %}
+
+{% block title %}Software Development Guide - Qnnex Platform{% endblock %}
+
+{% block head %}
+<style>
+    .code-block {
+        background: #1e1e2e;
+        border-radius: 8px;
+        padding: 15px;
+        font-family: 'Fira Code', monospace;
+        font-size: 0.9em;
+        overflow-x: auto;
+    }
+    .tech-card {
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+    }
+    .step-number {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: #667eea;
+        color: white;
+        border-radius: 50%;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+    .checklist-item {
+        display: flex;
+        align-items: flex-start;
+        padding: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .checklist-item:last-child {
+        border-bottom: none;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/">Home</a></li>
+            <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+            <li class="breadcrumb-item active">Software Development Guide</li>
+        </ol>
+    </nav>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1><i data-feather="code" class="me-3"></i>Software Development Guide</h1>
+            <p class="lead">Complete guide for developers working on the Qnnex Platform codebase.</p>
+            <div class="alert alert-info">
+                <i data-feather="info" class="me-2"></i>
+                This guide covers development environment setup, coding standards, testing practices, and deployment workflows.
+            </div>
+        </div>
+    </div>
+
+    <!-- Environment Setup -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="settings" class="me-2"></i>1. Development Environment Setup</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-primary mb-4">1.1 System Requirements</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Minimum Requirements</h5>
+                            <ul>
+                                <li>CPU: 4 cores (Intel i5/AMD Ryzen 5 or better)</li>
+                                <li>RAM: 16 GB</li>
+                                <li>Storage: 50 GB SSD</li>
+                                <li>OS: macOS 12+, Ubuntu 22.04+, Windows 10+ (WSL2)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Recommended Requirements</h5>
+                            <ul>
+                                <li>CPU: 8+ cores (Intel i7/AMD Ryzen 7 or better)</li>
+                                <li>RAM: 32 GB</li>
+                                <li>Storage: 100 GB NVMe SSD</li>
+                                <li>OS: macOS 14+ or Ubuntu 24.04</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="text-primary mb-4 mt-5">1.2 Required Software Installation</h4>
+                    
+                    <h5><span class="step-number">1</span>Python Environment</h5>
+                    <div class="code-block mb-3">
+<pre># Install pyenv for Python version management
+curl https://pyenv.run | bash
+
+# Add to shell profile (.bashrc, .zshrc)
+export PATH="$HOME/.pyenv/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+
+# Install Python 3.11
+pyenv install 3.11.7
+pyenv global 3.11.7
+
+# Verify installation
+python --version  # Should show Python 3.11.7</pre>
+                    </div>
+
+                    <h5><span class="step-number">2</span>Node.js Environment</h5>
+                    <div class="code-block mb-3">
+<pre># Install nvm (Node Version Manager)
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
+
+# Install Node.js 20 LTS
+nvm install 20
+nvm use 20
+nvm alias default 20
+
+# Install pnpm (recommended package manager)
+npm install -g pnpm
+
+# Verify installation
+node --version  # Should show v20.x.x
+pnpm --version</pre>
+                    </div>
+
+                    <h5><span class="step-number">3</span>Docker & Docker Compose</h5>
+                    <div class="code-block mb-3">
+<pre># macOS: Install Docker Desktop
+brew install --cask docker
+
+# Ubuntu: Install Docker Engine
+sudo apt-get update
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
+
+# Add user to docker group (Linux)
+sudo usermod -aG docker $USER
+
+# Verify installation
+docker --version
+docker compose version</pre>
+                    </div>
+
+                    <h5><span class="step-number">4</span>Database Tools</h5>
+                    <div class="code-block mb-3">
+<pre># Install PostgreSQL client
+# macOS
+brew install postgresql
+
+# Ubuntu
+sudo apt-get install postgresql-client
+
+# Install Redis CLI
+# macOS
+brew install redis
+
+# Ubuntu
+sudo apt-get install redis-tools
+
+# Recommended: Install pgAdmin or DBeaver for GUI access</pre>
+                    </div>
+
+                    <h5><span class="step-number">5</span>Clone and Setup Project</h5>
+                    <div class="code-block mb-3">
+<pre># Clone the repository
+git clone https://github.com/qnnex/qnnex-platform.git
+cd qnnex-platform
+
+# Create Python virtual environment
+python -m venv venv
+source venv/bin/activate  # Linux/macOS
+# or: .\venv\Scripts\activate  # Windows
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Install Node.js dependencies (if using NestJS modules)
+cd nestjs-services
+pnpm install
+
+# Copy environment template
+cp .env.example .env
+
+# Start local services with Docker Compose
+docker compose up -d postgres redis
+
+# Run database migrations
+flask db upgrade
+
+# Start development server
+flask run --debug</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Repository Structure -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="folder" class="me-2"></i>2. Repository Structure</h3>
+                </div>
+                <div class="card-body">
+                    <div class="code-block">
+<pre>qnnex-platform/
+├── app.py                      # Flask application factory
+├── main.py                     # Application entry point
+├── models.py                   # SQLAlchemy models
+├── requirements.txt            # Python dependencies
+├── package.json                # Node.js dependencies (NestJS)
+│
+├── agriverse/                  # Agriverse CaaS module
+│   ├── api/                    # API routes and controllers
+│   │   ├── routes.py
+│   │   ├── auth_routes.py
+│   │   └── analytics_routes.py
+│   ├── models/                 # Domain models
+│   ├── services/               # Business logic services
+│   └── qnnex_integration/      # Qnnex protocol adapters
+│
+├── qnnex_core/                 # Core Qnnex protocol
+│   ├── qap/                    # Application Platform
+│   ├── qpp/                    # Provider Platform
+│   ├── registry/               # Registry service
+│   └── protocol/               # Protocol definitions
+│
+├── templates/                  # Jinja2 HTML templates
+│   ├── layout.html
+│   ├── documentation.html
+│   └── ...
+│
+├── static/                     # Static assets
+│   ├── css/
+│   ├── js/
+│   └── images/
+│
+├── migrations/                 # Alembic database migrations
+│   └── versions/
+│
+├── tests/                      # Test suite
+│   ├── unit/
+│   ├── integration/
+│   └── e2e/
+│
+├── docs/                       # Documentation
+│   ├── api/
+│   └── architecture/
+│
+├── nestjs-services/            # NestJS microservices (migration target)
+│   ├── src/
+│   │   ├── modules/
+│   │   ├── common/
+│   │   └── main.ts
+│   └── test/
+│
+├── docker/                     # Docker configurations
+│   ├── Dockerfile
+│   ├── Dockerfile.dev
+│   └── docker-compose.yml
+│
+├── k8s/                        # Kubernetes manifests
+│   ├── base/
+│   └── overlays/
+│
+└── .github/                    # GitHub Actions workflows
+    └── workflows/</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coding Standards -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="check-square" class="me-2"></i>3. Coding Standards & Best Practices</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-warning mb-4">3.1 Python Coding Standards</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Style Guidelines</h5>
+                            <ul>
+                                <li><strong>PEP 8:</strong> Follow Python style guide</li>
+                                <li><strong>Black:</strong> Use Black formatter (line length: 88)</li>
+                                <li><strong>isort:</strong> Sort imports automatically</li>
+                                <li><strong>Type hints:</strong> Use type annotations everywhere</li>
+                                <li><strong>Docstrings:</strong> Google-style docstrings</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Code Quality Tools</h5>
+                            <div class="code-block">
+<pre># Format code
+black .
+
+# Sort imports
+isort .
+
+# Lint code
+flake8 .
+
+# Type checking
+mypy .
+
+# Security scanning
+bandit -r .</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4">Example Python Code Structure</h5>
+                    <div class="code-block">
+<pre>"""
+Service module for farm management operations.
+
+This module provides business logic for managing farm entities
+within the Agriverse CaaS platform.
+"""
+from typing import Optional, List
+from datetime import datetime
+from sqlalchemy.orm import Session
+
+from app import db
+from models import Farm, Field
+from agriverse.schemas import FarmCreateSchema, FarmUpdateSchema
+
+
+class FarmService:
+    """Service class for farm-related operations."""
+    
+    def __init__(self, db_session: Session) -> None:
+        """Initialize the farm service.
+        
+        Args:
+            db_session: SQLAlchemy database session.
+        """
+        self.db = db_session
+    
+    def get_farm_by_id(self, farm_id: int) -> Optional[Farm]:
+        """Retrieve a farm by its ID.
+        
+        Args:
+            farm_id: The unique identifier of the farm.
+            
+        Returns:
+            The Farm object if found, None otherwise.
+            
+        Raises:
+            DatabaseError: If database query fails.
+        """
+        return self.db.query(Farm).filter(Farm.id == farm_id).first()
+    
+    def create_farm(self, data: FarmCreateSchema, user_id: int) -> Farm:
+        """Create a new farm record.
+        
+        Args:
+            data: Validated farm creation data.
+            user_id: ID of the user creating the farm.
+            
+        Returns:
+            The newly created Farm object.
+        """
+        farm = Farm(
+            name=data.name,
+            location=data.location,
+            size_hectares=data.size_hectares,
+            owner_id=user_id,
+            created_at=datetime.utcnow()
+        )
+        self.db.add(farm)
+        self.db.commit()
+        self.db.refresh(farm)
+        return farm</pre>
+                    </div>
+
+                    <h4 class="text-info mb-4 mt-5">3.2 TypeScript/NestJS Coding Standards</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Style Guidelines</h5>
+                            <ul>
+                                <li><strong>ESLint:</strong> Airbnb TypeScript config</li>
+                                <li><strong>Prettier:</strong> Code formatting</li>
+                                <li><strong>Strict mode:</strong> Enable TypeScript strict</li>
+                                <li><strong>Decorators:</strong> Use NestJS decorators properly</li>
+                                <li><strong>Dependency injection:</strong> Use constructor injection</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Code Quality Tools</h5>
+                            <div class="code-block">
+<pre># Format code
+pnpm format
+
+# Lint code
+pnpm lint
+
+# Type checking
+pnpm type-check
+
+# Run tests
+pnpm test</pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="mt-4">Example NestJS Code Structure</h5>
+                    <div class="code-block">
+<pre>// src/modules/farm/farm.service.ts
+import { Injectable, NotFoundException } from '@nestjs/common';
+import { InjectRepository } from '@nestjs/typeorm';
+import { Repository } from 'typeorm';
+import { Farm } from './entities/farm.entity';
+import { CreateFarmDto, UpdateFarmDto } from './dto';
+
+@Injectable()
+export class FarmService {
+  constructor(
+    @InjectRepository(Farm)
+    private readonly farmRepository: Repository&lt;Farm&gt;,
+  ) {}
+
+  async findById(id: string): Promise&lt;Farm&gt; {
+    const farm = await this.farmRepository.findOne({
+      where: { id },
+      relations: ['fields', 'owner'],
+    });
+
+    if (!farm) {
+      throw new NotFoundException(`Farm with ID ${id} not found`);
+    }
+
+    return farm;
+  }
+
+  async create(dto: CreateFarmDto, userId: string): Promise&lt;Farm&gt; {
+    const farm = this.farmRepository.create({
+      ...dto,
+      ownerId: userId,
+    });
+
+    return this.farmRepository.save(farm);
+  }
+
+  async update(id: string, dto: UpdateFarmDto): Promise&lt;Farm&gt; {
+    const farm = await this.findById(id);
+    Object.assign(farm, dto);
+    return this.farmRepository.save(farm);
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Git Workflow -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="git-branch" class="me-2"></i>4. Git Workflow & Branching Strategy</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-success mb-4">4.1 Branch Naming Convention</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Branch Type</th>
+                                <th>Pattern</th>
+                                <th>Example</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>main</strong></td>
+                                <td>main</td>
+                                <td>main</td>
+                                <td>Production-ready code</td>
+                            </tr>
+                            <tr>
+                                <td><strong>develop</strong></td>
+                                <td>develop</td>
+                                <td>develop</td>
+                                <td>Integration branch</td>
+                            </tr>
+                            <tr>
+                                <td><strong>feature</strong></td>
+                                <td>feature/&lt;ticket-id&gt;-&lt;description&gt;</td>
+                                <td>feature/QNX-123-add-farm-api</td>
+                                <td>New features</td>
+                            </tr>
+                            <tr>
+                                <td><strong>bugfix</strong></td>
+                                <td>bugfix/&lt;ticket-id&gt;-&lt;description&gt;</td>
+                                <td>bugfix/QNX-456-fix-auth-token</td>
+                                <td>Bug fixes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>hotfix</strong></td>
+                                <td>hotfix/&lt;ticket-id&gt;-&lt;description&gt;</td>
+                                <td>hotfix/QNX-789-security-patch</td>
+                                <td>Production hotfixes</td>
+                            </tr>
+                            <tr>
+                                <td><strong>release</strong></td>
+                                <td>release/v&lt;version&gt;</td>
+                                <td>release/v2.1.0</td>
+                                <td>Release preparation</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-success mb-4 mt-5">4.2 Commit Message Format</h4>
+                    <div class="code-block mb-3">
+<pre># Format: &lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+#
+# Types: feat, fix, docs, style, refactor, test, chore
+# Scope: module/component affected
+
+# Examples:
+feat(agriverse): add satellite imagery processing endpoint
+fix(auth): resolve token refresh race condition
+docs(api): update farm API documentation
+refactor(qap): extract search logic to service layer
+test(registry): add unit tests for provider lookup
+chore(deps): update Flask to 3.0.1</pre>
+                    </div>
+
+                    <h4 class="text-success mb-4 mt-5">4.3 Pull Request Process</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>PR Checklist</h5>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>Code follows style guidelines (Black, ESLint)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>All tests pass locally</span>
+                            </div>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>New code has test coverage ≥80%</span>
+                            </div>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>Documentation updated if needed</span>
+                            </div>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>No security vulnerabilities (Snyk/Bandit)</span>
+                            </div>
+                            <div class="checklist-item">
+                                <i data-feather="check-square" class="me-2 text-success"></i>
+                                <span>Database migrations included if needed</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Review Requirements</h5>
+                            <ul>
+                                <li>Minimum 1 approval for feature branches</li>
+                                <li>Minimum 2 approvals for main/develop</li>
+                                <li>All CI checks must pass</li>
+                                <li>No merge conflicts</li>
+                                <li>Squash and merge for clean history</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testing -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="check-circle" class="me-2"></i>5. Testing Strategy</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">5.1 Testing Pyramid</h4>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5 class="text-success">Unit Tests (70%)</h5>
+                                <p>Test individual functions and classes in isolation</p>
+                                <small class="text-muted">pytest, Jest</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5 class="text-warning">Integration Tests (20%)</h5>
+                                <p>Test component interactions and API endpoints</p>
+                                <small class="text-muted">pytest-flask, supertest</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="tech-card text-center">
+                                <h5 class="text-danger">E2E Tests (10%)</h5>
+                                <p>Test complete user workflows</p>
+                                <small class="text-muted">Playwright, Cypress</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">5.2 Running Tests</h4>
+                    <div class="code-block">
+<pre># Run all Python tests
+pytest
+
+# Run with coverage report
+pytest --cov=. --cov-report=html
+
+# Run specific test file
+pytest tests/unit/test_farm_service.py
+
+# Run tests matching pattern
+pytest -k "test_create_farm"
+
+# Run with verbose output
+pytest -v
+
+# Run NestJS tests
+pnpm test
+
+# Run E2E tests
+pnpm test:e2e
+
+# Run load tests with k6
+k6 run tests/load/api-load-test.js</pre>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">5.3 Test File Structure</h4>
+                    <div class="code-block">
+<pre>tests/
+├── conftest.py              # Shared fixtures
+├── unit/
+│   ├── test_farm_service.py
+│   ├── test_auth_service.py
+│   └── test_validators.py
+├── integration/
+│   ├── test_farm_api.py
+│   ├── test_auth_flow.py
+│   └── test_database.py
+├── e2e/
+│   ├── test_user_journey.py
+│   └── test_payment_flow.py
+└── load/
+    ├── api-load-test.js
+    └── scenarios/</pre>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">5.4 Example Test Cases</h4>
+                    <div class="code-block">
+<pre># tests/unit/test_farm_service.py
+import pytest
+from unittest.mock import Mock, patch
+from agriverse.services.farm_service import FarmService
+from agriverse.schemas import FarmCreateSchema
+
+
+class TestFarmService:
+    """Test suite for FarmService class."""
+    
+    @pytest.fixture
+    def mock_db(self):
+        """Create a mock database session."""
+        return Mock()
+    
+    @pytest.fixture
+    def farm_service(self, mock_db):
+        """Create FarmService instance with mock db."""
+        return FarmService(db_session=mock_db)
+    
+    def test_get_farm_by_id_returns_farm(self, farm_service, mock_db):
+        """Test that get_farm_by_id returns the correct farm."""
+        # Arrange
+        expected_farm = Mock(id=1, name="Test Farm")
+        mock_db.query.return_value.filter.return_value.first.return_value = expected_farm
+        
+        # Act
+        result = farm_service.get_farm_by_id(1)
+        
+        # Assert
+        assert result == expected_farm
+        assert result.name == "Test Farm"
+    
+    def test_get_farm_by_id_returns_none_when_not_found(self, farm_service, mock_db):
+        """Test that get_farm_by_id returns None for non-existent farm."""
+        # Arrange
+        mock_db.query.return_value.filter.return_value.first.return_value = None
+        
+        # Act
+        result = farm_service.get_farm_by_id(999)
+        
+        # Assert
+        assert result is None
+    
+    def test_create_farm_success(self, farm_service, mock_db):
+        """Test successful farm creation."""
+        # Arrange
+        data = FarmCreateSchema(
+            name="New Farm",
+            location="Lahore, Pakistan",
+            size_hectares=50.0
+        )
+        
+        # Act
+        result = farm_service.create_farm(data, user_id=1)
+        
+        # Assert
+        mock_db.add.assert_called_once()
+        mock_db.commit.assert_called_once()
+        mock_db.refresh.assert_called_once()</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Development -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="globe" class="me-2"></i>6. API Development Guidelines</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-info mb-4">6.1 RESTful API Design</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>HTTP Method</th>
+                                <th>Endpoint Pattern</th>
+                                <th>Purpose</th>
+                                <th>Response Code</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-success">GET</span></td>
+                                <td>/api/v1/farms</td>
+                                <td>List all farms</td>
+                                <td>200 OK</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-success">GET</span></td>
+                                <td>/api/v1/farms/:id</td>
+                                <td>Get single farm</td>
+                                <td>200 OK, 404 Not Found</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-primary">POST</span></td>
+                                <td>/api/v1/farms</td>
+                                <td>Create new farm</td>
+                                <td>201 Created</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-warning">PUT</span></td>
+                                <td>/api/v1/farms/:id</td>
+                                <td>Update entire farm</td>
+                                <td>200 OK</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-info">PATCH</span></td>
+                                <td>/api/v1/farms/:id</td>
+                                <td>Partial update</td>
+                                <td>200 OK</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-danger">DELETE</span></td>
+                                <td>/api/v1/farms/:id</td>
+                                <td>Delete farm</td>
+                                <td>204 No Content</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h4 class="text-info mb-4 mt-5">6.2 API Response Format</h4>
+                    <div class="code-block">
+<pre>{
+  "status": "success",
+  "data": {
+    "id": "farm_123",
+    "name": "Green Valley Farm",
+    "location": {
+      "city": "Lahore",
+      "country": "Pakistan",
+      "coordinates": {
+        "lat": 31.5204,
+        "lng": 74.3587
+      }
+    },
+    "size_hectares": 150.5,
+    "created_at": "2024-01-15T10:30:00Z",
+    "updated_at": "2024-01-20T14:45:00Z"
+  },
+  "meta": {
+    "request_id": "req_abc123",
+    "timestamp": "2024-01-20T15:00:00Z"
+  }
+}
+
+// Error Response
+{
+  "status": "error",
+  "error": {
+    "code": "VALIDATION_ERROR",
+    "message": "Invalid input data",
+    "details": [
+      {
+        "field": "size_hectares",
+        "message": "Must be a positive number"
+      }
+    ]
+  },
+  "meta": {
+    "request_id": "req_xyz789",
+    "timestamp": "2024-01-20T15:00:00Z"
+  }
+}</pre>
+                    </div>
+
+                    <h4 class="text-info mb-4 mt-5">6.3 OpenAPI Specification</h4>
+                    <p>All APIs must be documented using OpenAPI 3.1 specification:</p>
+                    <div class="code-block">
+<pre>openapi: 3.1.0
+info:
+  title: Qnnex Platform API
+  version: 1.0.0
+  description: API for the Qnnex decentralized commerce platform
+
+paths:
+  /api/v1/farms:
+    get:
+      summary: List all farms
+      tags:
+        - Farms
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+            maximum: 100
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FarmListResponse'
+    post:
+      summary: Create a new farm
+      tags:
+        - Farms
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFarmRequest'
+      responses:
+        '201':
+          description: Farm created successfully</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Database Migrations -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="database" class="me-2"></i>7. Database & Migrations</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-warning mb-4">7.1 Creating Migrations</h4>
+                    <div class="code-block">
+<pre># Generate a new migration after model changes
+flask db migrate -m "Add farm location field"
+
+# Review the generated migration file
+# migrations/versions/xxx_add_farm_location_field.py
+
+# Apply migrations
+flask db upgrade
+
+# Rollback last migration
+flask db downgrade
+
+# View migration history
+flask db history
+
+# Show current revision
+flask db current</pre>
+                    </div>
+
+                    <h4 class="text-warning mb-4 mt-5">7.2 Migration Best Practices</h4>
+                    <ul>
+                        <li><strong>Always review generated migrations</strong> before applying</li>
+                        <li><strong>Never edit applied migrations</strong> - create new ones instead</li>
+                        <li><strong>Use batch operations</strong> for large data changes</li>
+                        <li><strong>Add indexes</strong> for frequently queried columns</li>
+                        <li><strong>Test migrations</strong> on a copy of production data</li>
+                        <li><strong>Include downgrade logic</strong> for rollback capability</li>
+                    </ul>
+
+                    <h4 class="text-warning mb-4 mt-5">7.3 Example Migration</h4>
+                    <div class="code-block">
+<pre># migrations/versions/001_add_farm_location.py
+"""Add farm location field
+
+Revision ID: 001
+Revises: 000
+Create Date: 2024-01-15 10:30:00
+"""
+from alembic import op
+import sqlalchemy as sa
+from geoalchemy2 import Geometry
+
+revision = '001'
+down_revision = '000'
+branch_labels = None
+depends_on = None
+
+
+def upgrade():
+    # Add new columns
+    op.add_column('farms', sa.Column('latitude', sa.Float(), nullable=True))
+    op.add_column('farms', sa.Column('longitude', sa.Float(), nullable=True))
+    op.add_column('farms', sa.Column('location_geom', Geometry('POINT', srid=4326), nullable=True))
+    
+    # Add index for geospatial queries
+    op.create_index('idx_farms_location', 'farms', ['location_geom'], postgresql_using='gist')
+
+
+def downgrade():
+    op.drop_index('idx_farms_location', table_name='farms')
+    op.drop_column('farms', 'location_geom')
+    op.drop_column('farms', 'longitude')
+    op.drop_column('farms', 'latitude')</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CI/CD Pipeline -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="git-merge" class="me-2"></i>8. CI/CD Pipeline</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-primary mb-4">8.1 GitHub Actions Workflow</h4>
+                    <div class="code-block">
+<pre># .github/workflows/ci.yml
+name: CI Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install black flake8 isort mypy
+      - name: Run linters
+        run: |
+          black --check .
+          flake8 .
+          isort --check-only .
+          mypy .
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run tests
+        run: pytest --cov=. --cov-report=xml
+      - name: Upload coverage
+        uses: codecov/codecov-action@v3
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Snyk
+        uses: snyk/actions/python@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      - name: Run Bandit
+        run: |
+          pip install bandit
+          bandit -r . -ll
+
+  build:
+    needs: [lint, test, security]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t qnnex-platform:${{ github.sha }} .
+      - name: Push to registry
+        if: github.ref == 'refs/heads/main'
+        run: |
+          docker tag qnnex-platform:${{ github.sha }} ghcr.io/qnnex/platform:latest
+          docker push ghcr.io/qnnex/platform:latest</pre>
+                    </div>
+
+                    <h4 class="text-primary mb-4 mt-5">8.2 Deployment Environments</h4>
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>Environment</th>
+                                <th>Branch</th>
+                                <th>Auto Deploy</th>
+                                <th>Purpose</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge bg-info">Development</span></td>
+                                <td>feature/*</td>
+                                <td>Yes (ephemeral)</td>
+                                <td>Feature testing</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-warning">Staging</span></td>
+                                <td>develop</td>
+                                <td>Yes</td>
+                                <td>Integration testing</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge bg-success">Production</span></td>
+                                <td>main</td>
+                                <td>Manual approval</td>
+                                <td>Live environment</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Debugging -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-dark">
+                <div class="card-header">
+                    <h3 class="mb-0"><i data-feather="terminal" class="me-2"></i>9. Debugging & Troubleshooting</h3>
+                </div>
+                <div class="card-body">
+                    <h4 class="text-danger mb-4">9.1 Common Issues & Solutions</h4>
+                    
+                    <div class="accordion" id="debugAccordion">
+                        <div class="accordion-item bg-dark">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#debug1">
+                                    Database Connection Errors
+                                </button>
+                            </h2>
+                            <div id="debug1" class="accordion-collapse collapse show" data-bs-parent="#debugAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Error:</strong> <code>psycopg2.OperationalError: connection refused</code></p>
+                                    <p><strong>Solutions:</strong></p>
+                                    <ul>
+                                        <li>Check PostgreSQL is running: <code>docker ps | grep postgres</code></li>
+                                        <li>Verify DATABASE_URL in .env file</li>
+                                        <li>Check port binding: <code>netstat -an | grep 5432</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-white collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#debug2">
+                                    Import Errors
+                                </button>
+                            </h2>
+                            <div id="debug2" class="accordion-collapse collapse" data-bs-parent="#debugAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Error:</strong> <code>ModuleNotFoundError: No module named 'xxx'</code></p>
+                                    <p><strong>Solutions:</strong></p>
+                                    <ul>
+                                        <li>Activate virtual environment: <code>source venv/bin/activate</code></li>
+                                        <li>Install missing package: <code>pip install xxx</code></li>
+                                        <li>Update requirements.txt and reinstall</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-dark">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button bg-dark text-white collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#debug3">
+                                    Migration Conflicts
+                                </button>
+                            </h2>
+                            <div id="debug3" class="accordion-collapse collapse" data-bs-parent="#debugAccordion">
+                                <div class="accordion-body">
+                                    <p><strong>Error:</strong> <code>Multiple heads detected</code></p>
+                                    <p><strong>Solutions:</strong></p>
+                                    <ul>
+                                        <li>View heads: <code>flask db heads</code></li>
+                                        <li>Merge heads: <code>flask db merge heads -m "merge"</code></li>
+                                        <li>Apply merged migration: <code>flask db upgrade</code></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="text-danger mb-4 mt-5">9.2 Logging Configuration</h4>
+                    <div class="code-block">
+<pre># Configure logging in app.py
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler(),
+        logging.FileHandler('app.log')
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+# Usage in code
+logger.debug("Detailed debugging info")
+logger.info("General information")
+logger.warning("Warning message")
+logger.error("Error occurred", exc_info=True)</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 text-center mb-5">
+            <a href="/documentation" class="btn btn-primary btn-lg me-2">
+                <i data-feather="arrow-left" class="me-2"></i>Back to Documentation
+            </a>
+            <a href="/docs/architects" class="btn btn-info btn-lg me-2">
+                <i data-feather="layers" class="me-2"></i>Architects Guide
+            </a>
+            <a href="/docs/operations" class="btn btn-warning btn-lg">
+                <i data-feather="server" class="me-2"></i>Operations Guide
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

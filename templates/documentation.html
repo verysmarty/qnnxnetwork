@@ -1,0 +1,329 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Documentation</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">Comprehensive documentation for the Qnnex Platform and its integrations.</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Platform Documentation</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">QAP Documentation</h5>
+                                    <i data-feather="shopping-bag" class="mb-3 text-primary" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Qnnex Application Platform (QAP), the consumer-facing component of the Qnnex Platform.</p>
+                                    <a href="/download/docs/qap_documentation.pdf" class="btn btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">QPP Documentation</h5>
+                                    <i data-feather="package" class="mb-3 text-warning" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Qnnex Provider Platform (QPP), the provider-facing component of the Qnnex Platform.</p>
+                                    <a href="/download/docs/qpp_documentation.pdf" class="btn btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Registry Documentation</h5>
+                                    <i data-feather="database" class="mb-3 text-success" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Qnnex Registry, the component that manages network participants and enables discovery.</p>
+                                    <a href="/download/docs/registry_documentation.pdf" class="btn btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">API Reference</h5>
+                                    <i data-feather="code" class="mb-3 text-info" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Complete API reference documentation for all Qnnex Platform components and integration domains.</p>
+                                    <a href="/static/downloads/docs/qnnex_api_reference_v3.2.0.pdf" class="btn btn-primary">View API Reference</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Protocol Specifications</h5>
+                                    <i data-feather="file-text" class="mb-3 text-danger" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Detailed specifications for the Qnnex Protocol, including message formats, schemas, and workflows.</p>
+                                    <a href="/download/docs/protocol_specifications.pdf" class="btn btn-primary">View Specifications</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Implementation Guide</h5>
+                                    <i data-feather="book" class="mb-3 text-secondary" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Step-by-step guide for implementing the Qnnex Platform in your infrastructure, with best practices and examples.</p>
+                                    <a href="/static/downloads/docs/qnnex_platform_technical_guide_v3.2.0.pdf" class="btn btn-primary">View Implementation Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration Documentation</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Agriverse CaaS</h5>
+                                    <i data-feather="sun" class="mb-3 text-success" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Agriverse CaaS integration domain, including satellite imagery analysis, agricultural AI, and weather intelligence.</p>
+                                    <div class="d-flex">
+                                        <a href="/agriverse-caas/documentation" class="btn btn-success me-2">View Documentation</a>
+                                        <a href="/static/downloads/docs/agriverse_caas_documentation_v2.3.0.pdf" class="btn btn-outline-primary">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Health Tech</h5>
+                                    <i data-feather="heart" class="mb-3 text-danger" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Health Tech integration domain, including telemedicine, medical records management, and health monitoring.</p>
+                                    <div class="d-flex">
+                                        <a href="/integration/health-tech/documentation" class="btn btn-primary me-2">View Documentation</a>
+                                        <a href="/static/downloads/docs/health_tech_integration_guide_v2.1.0.pdf" class="btn btn-outline-primary">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Business Digitization</h5>
+                                    <i data-feather="briefcase" class="mb-3 text-warning" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Business Digitization integration domain, including e-commerce, digital payments, and business process automation.</p>
+                                    <div class="d-flex">
+                                        <a href="/integration/business-digitization/documentation" class="btn btn-warning me-2">View Documentation</a>
+                                        <a href="/static/downloads/docs/business_digitization_guide_v2.0.0.pdf" class="btn btn-outline-primary">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Urban & Cleantech</h5>
+                                    <i data-feather="home" class="mb-3 text-info" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Urban & Cleantech integration domain, including smart city, clean energy, and sustainable infrastructure.</p>
+                                    <div class="d-flex">
+                                        <a href="/integration/urban-cleantech/documentation" class="btn btn-info me-2">View Documentation</a>
+                                        <a href="/static/downloads/docs/urban_cleantech_guide_v1.5.0.pdf" class="btn btn-outline-primary">Download PDF</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Developer Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">SDK Documentation</h5>
+                                    <i data-feather="tool" class="mb-3 text-primary" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Documentation for the Qnnex SDKs in various programming languages, including Python, JavaScript, Java, and C#.</p>
+                                    <a href="/download/code" class="btn btn-primary">View SDK Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Developer Guide</h5>
+                                    <i data-feather="code" class="mb-3 text-success" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Comprehensive guide for developers implementing the Qnnex Platform, with code examples and best practices.</p>
+                                    <a href="/download/docs" class="btn btn-primary">View Developer Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Integration Tutorials</h5>
+                                    <i data-feather="book-open" class="mb-3 text-info" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Step-by-step tutorials for integrating with the Qnnex Platform and its various domain capabilities.</p>
+                                    <a href="/blogs" class="btn btn-primary">View Tutorials</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Team Documentation -->
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i data-feather="users" class="me-2"></i>Technical Team Documentation</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-4">Detailed documentation for technical teams building, developing, and operating the Qnnex Platform.</p>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="layers" class="me-2 text-info"></i>System Architects Guide</h5>
+                                    <p class="card-text">Complete build requirements including software, development tools, licenses, libraries, APIs, plugins, and cloud integrations.</p>
+                                    <ul class="small text-muted">
+                                        <li>Core platform stack & versions</li>
+                                        <li>Required libraries & dependencies</li>
+                                        <li>Cloud provider options</li>
+                                        <li>External APIs & integrations</li>
+                                        <li>Security infrastructure</li>
+                                        <li>License summary</li>
+                                    </ul>
+                                    <a href="/docs/architects" class="btn btn-info mt-2">View Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="code" class="me-2 text-success"></i>Software Development Guide</h5>
+                                    <p class="card-text">Development environment setup, coding standards, testing practices, and deployment workflows for developers.</p>
+                                    <ul class="small text-muted">
+                                        <li>Environment setup instructions</li>
+                                        <li>Coding standards & best practices</li>
+                                        <li>Git workflow & branching</li>
+                                        <li>Testing strategy</li>
+                                        <li>API development guidelines</li>
+                                        <li>CI/CD pipeline</li>
+                                    </ul>
+                                    <a href="/docs/developers" class="btn btn-success mt-2">View Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100 bg-dark">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="server" class="me-2 text-warning"></i>System Operations Guide</h5>
+                                    <p class="card-text">Operations runbook for integration, security, management, cloud hosting, and system administration.</p>
+                                    <ul class="small text-muted">
+                                        <li>Environment architecture</li>
+                                        <li>Deployment runbooks</li>
+                                        <li>Monitoring & observability</li>
+                                        <li>Security & compliance</li>
+                                        <li>Database operations</li>
+                                        <li>Disaster recovery</li>
+                                    </ul>
+                                    <a href="/docs/operations" class="btn btn-warning mt-2">View Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i data-feather="trending-up" class="me-2"></i>Architecture & Cost Analysis</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <p>Comprehensive technical architecture overview and detailed cost analysis for deploying the Qnnex Platform. Includes:</p>
+                            <ul>
+                                <li>Complete system architecture and technology stack</li>
+                                <li>Development costs at $15/hour rate</li>
+                                <li>Infrastructure scaling from 1,000 to 1,000,000 businesses</li>
+                                <li>Data center, servers, networking, and human resource costs</li>
+                                <li>10-year cost projections and ROI analysis</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4 text-center d-flex align-items-center justify-content-center">
+                            <a href="/architecture-costs" class="btn btn-success btn-lg">
+                                <i data-feather="trending-up" class="me-2"></i>View Architecture & Costs
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Additional Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="/download/qnnex-pdf" class="btn btn-outline-primary w-100">
+                                <i data-feather="book" class="me-2"></i> Complete PDF Guide
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/presentations" class="btn btn-outline-primary w-100">
+                                <i data-feather="monitor" class="me-2"></i> Presentations
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/blogs" class="btn btn-outline-primary w-100">
+                                <i data-feather="book-open" class="me-2"></i> Blog
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/network-topology" class="btn btn-outline-primary w-100">
+                                <i data-feather="activity" class="me-2"></i> Network Topology
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

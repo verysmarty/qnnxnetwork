@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Qnnex Platform Cost Estimate</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #667eea;
+            margin: 0;
+            font-size: 24pt;
+        }
+        .header p {
+            color: #666;
+            margin: 5px 0 0 0;
+        }
+        .section {
+            margin-bottom: 25px;
+        }
+        .section h2 {
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+            font-size: 14pt;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: right;
+        }
+        th {
+            background-color: #667eea;
+            color: white;
+        }
+        th:first-child, td:first-child {
+            text-align: left;
+        }
+        .total-row {
+            background-color: #f0f4ff;
+            font-weight: bold;
+        }
+        .capex-header {
+            background-color: #28a745;
+        }
+        .opex-header {
+            background-color: #ffc107;
+            color: #333;
+        }
+        .summary-box {
+            background-color: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+        .summary-grid {
+            display: flex;
+            justify-content: space-between;
+        }
+        .summary-item {
+            text-align: center;
+            flex: 1;
+        }
+        .summary-item h3 {
+            color: #667eea;
+            margin: 0;
+            font-size: 18pt;
+        }
+        .summary-item p {
+            margin: 5px 0 0 0;
+            color: #666;
+            font-size: 10pt;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 9pt;
+            color: #999;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Qnnex Platform Cost Estimate</h1>
+        <p>Generated on {{ generated_date }}</p>
+    </div>
+
+    <div class="section">
+        <h2>CAPEX - Capital Expenditure (One-Time Costs)</h2>
+        <table>
+            <thead>
+                <tr class="capex-header">
+                    <th>Category</th>
+                    <th>Year 1</th>
+                    <th>Year 5</th>
+                    <th>Year 10</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Server Hardware</td>
+                    <td>${{ "{:,.0f}".format(capex.server_hardware.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.server_hardware.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.server_hardware.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Networking Equipment</td>
+                    <td>${{ "{:,.0f}".format(capex.networking.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.networking.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.networking.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Storage Systems</td>
+                    <td>${{ "{:,.0f}".format(capex.storage.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.storage.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.storage.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Data Center Setup</td>
+                    <td>${{ "{:,.0f}".format(capex.datacenter_setup.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.datacenter_setup.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.datacenter_setup.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Security Infrastructure</td>
+                    <td>${{ "{:,.0f}".format(capex.security_infra.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.security_infra.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.security_infra.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Backup & DR</td>
+                    <td>${{ "{:,.0f}".format(capex.backup_dr.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.backup_dr.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.backup_dr.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Software Development</td>
+                    <td>${{ "{:,.0f}".format(capex.software_dev.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.software_dev.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(capex.software_dev.year10) }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>Total CAPEX</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year1) }}</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year5) }}</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year10) }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>OPEX - Operational Expenditure (Annual Recurring)</h2>
+        <table>
+            <thead>
+                <tr class="opex-header">
+                    <th>Category</th>
+                    <th>Year 1</th>
+                    <th>Year 5</th>
+                    <th>Year 10</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Data Center Rent</td>
+                    <td>${{ "{:,.0f}".format(opex.datacenter_rent.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.datacenter_rent.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.datacenter_rent.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Electricity & Cooling</td>
+                    <td>${{ "{:,.0f}".format(opex.electricity.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.electricity.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.electricity.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Internet/Bandwidth</td>
+                    <td>${{ "{:,.0f}".format(opex.bandwidth.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.bandwidth.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.bandwidth.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Software Licenses</td>
+                    <td>${{ "{:,.0f}".format(opex.software_licenses.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.software_licenses.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.software_licenses.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Cloud Services</td>
+                    <td>${{ "{:,.0f}".format(opex.cloud_services.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.cloud_services.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.cloud_services.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Hardware Maintenance</td>
+                    <td>${{ "{:,.0f}".format(opex.maintenance.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.maintenance.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.maintenance.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Security & Compliance</td>
+                    <td>${{ "{:,.0f}".format(opex.security_compliance.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.security_compliance.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.security_compliance.year10) }}</td>
+                </tr>
+                <tr>
+                    <td>Staff (All Teams)</td>
+                    <td>${{ "{:,.0f}".format(opex.staff.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.staff.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex.staff.year10) }}</td>
+                </tr>
+                <tr class="total-row">
+                    <td><strong>Total OPEX/Year</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(opex_totals.year1) }}</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(opex_totals.year5) }}</strong></td>
+                    <td><strong>${{ "{:,.0f}".format(opex_totals.year10) }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="summary-box">
+        <h2 style="margin-top: 0; text-align: center;">Total Cost Summary</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Period</th>
+                    <th>CAPEX</th>
+                    <th>OPEX</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Year 1</td>
+                    <td>${{ "{:,.0f}".format(capex_totals.year1) }}</td>
+                    <td>${{ "{:,.0f}".format(opex_totals.year1) }}</td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year1 + opex_totals.year1) }}</strong></td>
+                </tr>
+                <tr>
+                    <td>Year 5</td>
+                    <td>${{ "{:,.0f}".format(capex_totals.year5) }}</td>
+                    <td>${{ "{:,.0f}".format(opex_totals.year5) }}</td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year5 + opex_totals.year5) }}</strong></td>
+                </tr>
+                <tr>
+                    <td>Year 10</td>
+                    <td>${{ "{:,.0f}".format(capex_totals.year10) }}</td>
+                    <td>${{ "{:,.0f}".format(opex_totals.year10) }}</td>
+                    <td><strong>${{ "{:,.0f}".format(capex_totals.year10 + opex_totals.year10) }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer">
+        <p>This estimate was generated using the Qnnex Platform Cost Calculator</p>
+        <p>Visit qnnex.com for more information about the Qnnex Platform</p>
+    </div>
+</body>
+</html>

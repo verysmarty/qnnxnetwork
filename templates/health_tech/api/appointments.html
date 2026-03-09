@@ -1,0 +1,177 @@
+{% extends 'layout.html' %}
+
+{% block title %}Health Tech Appointments API{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Appointments API</h1>
+    <p class="lead">Manage healthcare appointments, scheduling, and telehealth sessions across systems with our unified Appointments API.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">API Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Appointments API enables seamless appointment management across healthcare systems. Schedule and manage in-person and telehealth appointments, manage provider availability, and send automated reminders to reduce no-shows.</p>
+            
+            <h3 class="h5 mt-4">Key Features</h3>
+            <ul>
+                <li>Cross-platform scheduling</li>
+                <li>Provider availability management</li>
+                <li>Automated patient reminders</li>
+                <li>Telehealth integration</li>
+                <li>Real-time slot availability</li>
+                <li>Recurring appointment support</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Endpoints</h2>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Endpoint</th>
+                            <th>Method</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>/api/v1/appointments</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>List all appointments (paginated)</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/{id}</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Retrieve a specific appointment</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Create a new appointment</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/{id}</code></td>
+                            <td><span class="badge bg-warning text-dark">PUT</span></td>
+                            <td>Update an appointment</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/{id}</code></td>
+                            <td><span class="badge bg-danger">DELETE</span></td>
+                            <td>Cancel an appointment</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/providers/{id}/availability</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Get provider availability slots</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/slots</code></td>
+                            <td><span class="badge bg-success">GET</span></td>
+                            <td>Query available appointment slots</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/{id}/remind</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Send appointment reminder</td>
+                        </tr>
+                        <tr>
+                            <td><code>/api/v1/appointments/{id}/telehealth</code></td>
+                            <td><span class="badge bg-primary">POST</span></td>
+                            <td>Generate telehealth session</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Request</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>curl -X POST \
+  https://api.qnnex.health/api/v1/appointments \
+  -H 'Authorization: Bearer {your_access_token}' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "patientId": "12345",
+    "providerId": "67890",
+    "startTime": "2025-05-15T09:00:00Z",
+    "endTime": "2025-05-15T09:30:00Z",
+    "appointmentType": "FOLLOW_UP",
+    "visitMode": "TELEHEALTH",
+    "notes": "Follow-up consultation for medication review"
+  }'</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Response</h2>
+        </div>
+        <div class="card-body">
+            <pre class="bg-dark text-white p-3 rounded"><code>{
+  "id": "appt-78945",
+  "resourceType": "Appointment",
+  "status": "booked",
+  "appointmentType": "FOLLOW_UP",
+  "visitMode": "TELEHEALTH",
+  "start": "2025-05-15T09:00:00Z",
+  "end": "2025-05-15T09:30:00Z",
+  "patient": {
+    "reference": "Patient/12345",
+    "display": "John Smith"
+  },
+  "provider": {
+    "reference": "Practitioner/67890",
+    "display": "Dr. Jane Wilson"
+  },
+  "location": {
+    "reference": "Location/virtual-1",
+    "display": "Telehealth Session"
+  },
+  "created": "2025-05-01T14:35:42Z",
+  "notes": "Follow-up consultation for medication review",
+  "reminderSent": false,
+  "telehealthLink": null
+}</code></pre>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Related Resources</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Telemedicine Capability</h5>
+                            <p class="card-text">Explore our virtual healthcare services with integrated video and chat.</p>
+                            <a href="/health-tech/capabilities/telemedicine" class="btn btn-outline-primary">Explore Telemedicine</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Patient Management</h5>
+                            <p class="card-text">Connect appointment functionality with comprehensive patient management.</p>
+                            <a href="/health-tech/capabilities/patient-management" class="btn btn-outline-primary">View Patient Management</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

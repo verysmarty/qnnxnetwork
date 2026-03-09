@@ -1,0 +1,569 @@
+{% extends 'layout.html' %}
+
+{% block title %}Urban & Cleantech Capability as a Service | Qnnex Platform{% endblock %}
+
+{% block head %}{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech <span class="text-primary">CaaS</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Status: Online</span>
+                            <span class="text-muted">{{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Available Capabilities</h5>
+                    <h2 class="display-4 mb-0 text-primary">14</h2>
+                    <p class="text-muted small">Active and ready to deploy</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Active Integrations</h5>
+                    <h2 class="display-4 mb-0 text-success">28</h2>
+                    <p class="text-muted small">Live integrations</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-success">Manage</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">API Requests</h5>
+                    <h2 class="display-4 mb-0 text-info">126K</h2>
+                    <p class="text-muted small">Last 30 days</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-info">Analytics</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Success Rate</h5>
+                    <h2 class="display-4 mb-0 text-warning">99.7%</h2>
+                    <p class="text-muted small">Overall performance</p>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a href="#" class="btn btn-sm btn-outline-warning">Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Access Row -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Quick Access</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <a href="/urban-cleantech/capabilities" class="btn btn-primary w-100 d-flex align-items-center justify-content-between">
+                                <span>Capabilities</span>
+                                <i class="fas fa-cubes"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/urban-cleantech/integrations" class="btn btn-success w-100 d-flex align-items-center justify-content-between">
+                                <span>Integrations</span>
+                                <i class="fas fa-plug"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/urban-cleantech/api-keys" class="btn btn-info w-100 d-flex align-items-center justify-content-between">
+                                <span>API Keys</span>
+                                <i class="fas fa-key"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-3">
+                            <a href="/urban-cleantech/documentation" class="btn btn-dark w-100 d-flex align-items-center justify-content-between">
+                                <span>Documentation</span>
+                                <i class="fas fa-book"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Available Capabilities -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Urban & Cleantech Capabilities</h5>
+                    <a href="/urban-cleantech/capabilities/create" class="btn btn-sm btn-primary">
+                        <i class="fas fa-plus me-1"></i> Create Capability
+                    </a>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-primary rounded-circle">
+                                            <i class="fas fa-eye text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Computer Vision AI</h5>
+                                    </div>
+                                    <p class="card-text">Advanced computer vision for urban infrastructure analysis, traffic monitoring, waste management, and environmental monitoring.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 6 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.8% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-success rounded-circle">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Machine Learning</h5>
+                                    </div>
+                                    <p class="card-text">Predictive analytics and machine learning for urban planning, resource optimization, and demand forecasting in smart cities.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 7 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-success">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-info rounded-circle">
+                                            <i class="fas fa-comment-dots text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Generative AI & NLP</h5>
+                                    </div>
+                                    <p class="card-text">Natural language processing and generative AI for citizen services, virtual assistants, and automated documentation.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 5 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.7% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-info">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-warning rounded-circle">
+                                            <i class="fas fa-chart-line text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Business Intelligence</h5>
+                                    </div>
+                                    <p class="card-text">Comprehensive analytics and visualization tools for urban data, performance metrics, and policy impact assessment.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 8 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-warning">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-info rounded-circle">
+                                            <i class="fas fa-store text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">E-commerce Solutions</h5>
+                                    </div>
+                                    <p class="card-text">Complete urban marketplace platform with multi-channel selling, inventory management, and payment processing for smart city services.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 6 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-info">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-danger rounded-circle">
+                                            <i class="fas fa-microchip text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">IoT Gateway</h5>
+                                    </div>
+                                    <p class="card-text">Secure IoT device connectivity, data collection, and management for smart city infrastructure and environmental monitoring.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 9 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.6% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-danger">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-dark rounded-circle">
+                                            <i class="fas fa-link text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Blockchain & Smart Contracts</h5>
+                                    </div>
+                                    <p class="card-text">Blockchain infrastructure for transparent governance, secure transactions, and real estate tokenization in urban environments.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 4 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.8% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-dark">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-4 mt-1">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-primary rounded-circle">
+                                            <i class="fas fa-cube text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Digital Twins</h5>
+                                    </div>
+                                    <p class="card-text">Virtual models of physical urban environments for simulation, scenario planning, and infrastructure management.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 5 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 100% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-success rounded-circle">
+                                            <i class="fas fa-vr-cardboard text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Augmented Reality</h5>
+                                    </div>
+                                    <p class="card-text">AR integration for urban data visualization, infrastructure maintenance, and public information services.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 3 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.5% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-success">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-info rounded-circle">
+                                            <i class="fas fa-credit-card text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Fintech & Payments</h5>
+                                    </div>
+                                    <p class="card-text">Secure payment processing, digital wallets, and financial transaction services for urban services and microtransactions.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 6 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.9% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-info">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-warning rounded-circle">
+                                            <i class="fas fa-bolt text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">P2P Energy Transactions</h5>
+                                    </div>
+                                    <p class="card-text">Peer-to-peer energy trading platform enabling distributed energy resource management and microgrid optimization.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 4 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 99.7% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-warning">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="p-2 me-3 bg-dark rounded-circle">
+                                            <i class="fas fa-id-card text-white"></i>
+                                        </div>
+                                        <h5 class="mb-0">Business Verification</h5>
+                                    </div>
+                                    <p class="card-text">Comprehensive identity and business verification protocols for urban service providers, ensuring security and regulatory compliance.</p>
+                                    <div class="d-flex align-items-center small text-muted">
+                                        <span class="me-3"><i class="fas fa-code-branch me-1"></i> 5 Integrations</span>
+                                        <span><i class="fas fa-server me-1"></i> 100% Uptime</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-dark">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <a href="/urban-cleantech/capabilities" class="btn btn-outline-primary">View All Capabilities</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Integrations Table -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Recent Integrations</h5>
+                    <a href="/urban-cleantech/integrations" class="btn btn-sm btn-outline-primary">View All</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Requests (24h)</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>SmartCity Vision API</td>
+                                    <td>Computer Vision AI</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-18</td>
+                                    <td>4,235</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-info">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Urban Mobility Predictor</td>
+                                    <td>Machine Learning</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-20</td>
+                                    <td>2,891</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-info">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>CleanGrid Energy Exchange</td>
+                                    <td>P2P Energy Transactions</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-22</td>
+                                    <td>1,756</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-info">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Smart Infrastructure Monitor</td>
+                                    <td>IoT Gateway</td>
+                                    <td><span class="badge bg-warning">Maintenance</span></td>
+                                    <td>2025-04-15</td>
+                                    <td>3,127</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-info">Details</a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Urban Digital Twin</td>
+                                    <td>Digital Twins</td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                    <td>2025-04-24</td>
+                                    <td>978</td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-info">Details</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Case Studies -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Featured Case Studies</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Smart City Traffic Management</h5>
+                                    <div class="badge bg-success mb-2">Success Story</div>
+                                    <p class="card-text">Reduced traffic congestion by 32% through real-time computer vision analytics and adaptive traffic light control systems.</p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="badge bg-primary me-2">Computer Vision</span>
+                                        <span class="badge bg-primary me-2">IoT</span>
+                                        <span class="badge bg-primary">Machine Learning</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Neighborhood Energy Microgrid</h5>
+                                    <div class="badge bg-success mb-2">Success Story</div>
+                                    <p class="card-text">P2P energy trading platform enabling 15% energy cost reduction and 28% increase in renewable energy utilization in residential areas.</p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="badge bg-primary me-2">P2P Energy</span>
+                                        <span class="badge bg-primary me-2">Blockchain</span>
+                                        <span class="badge bg-primary">IoT</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Digital Twin Urban Planning</h5>
+                                    <div class="badge bg-success mb-2">Success Story</div>
+                                    <p class="card-text">Virtual city model enabling data-driven urban planning decisions, resulting in 24% improvement in resource allocation efficiency.</p>
+                                    <div class="d-flex align-items-center mt-3">
+                                        <span class="badge bg-primary me-2">Digital Twin</span>
+                                        <span class="badge bg-primary me-2">AR</span>
+                                        <span class="badge bg-primary">Analytics</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize charts and other dashboard functionality
+        if (document.getElementById('apiUsageChart')) {
+            const ctx = document.getElementById('apiUsageChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'API Requests (thousands)',
+                        data: [42, 53, 67, 78, 93, 105, 118, 126, 132, 145, 160, 176],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Monthly API Usage Trend'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}

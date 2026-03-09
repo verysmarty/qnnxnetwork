@@ -1,0 +1,571 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/guides">Guides</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">User Guide</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization User Guide</h1>
+            <p class="lead">A comprehensive guide to using the Business Digitization capabilities in the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top pt-3">
+                <a href="#introduction" class="list-group-item list-group-item-action">Introduction</a>
+                <a href="#getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                <a href="#dashboard" class="list-group-item list-group-item-action">Dashboard</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">Capabilities</a>
+                <a href="#integrations" class="list-group-item list-group-item-action">Integrations</a>
+                <a href="#api-keys" class="list-group-item list-group-item-action">API Keys</a>
+                <a href="#subscription" class="list-group-item list-group-item-action">Subscription Management</a>
+                <a href="#troubleshooting" class="list-group-item list-group-item-action">Troubleshooting</a>
+                <a href="#faq" class="list-group-item list-group-item-action">FAQs</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api-reference">API Reference</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/case-studies">Case Studies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/support">Support</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="introduction">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Introduction</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization CaaS (Capabilities as a Service) on the Qnnex platform provides organizations with a comprehensive suite of digital transformation tools and services that can be seamlessly integrated into existing workflows and systems.</p>
+                    
+                    <p>This guide is designed for business users, decision-makers, and non-technical stakeholders who want to leverage the Business Digitization capabilities to streamline operations, improve efficiency, and drive digital innovation across their organization.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Benefits:</strong>
+                        <ul class="mb-0">
+                            <li>Accelerate digital transformation initiatives</li>
+                            <li>Reduce technical barriers to implementation</li>
+                            <li>Scale solutions across departments and regions</li>
+                            <li>Integrate with existing systems and workflows</li>
+                            <li>Access analytical insights and performance metrics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="getting-started">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Getting Started</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Account Setup</h3>
+                    <p>To begin using the Business Digitization capabilities, you need to:</p>
+                    <ol>
+                        <li>Create a Qnnex account (if you don't have one already)</li>
+                        <li>Subscribe to the Business Digitization service</li>
+                        <li>Configure your organization profile</li>
+                        <li>Invite team members and assign roles</li>
+                    </ol>
+                    
+                    <div class="alert alert-success">
+                        <strong>Quick Start:</strong> If you're new to the platform, we recommend starting with our <a href="/business-digitization/training">guided onboarding program</a> which provides step-by-step assistance.
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">System Requirements</h3>
+                    <p>The Business Digitization platform is a cloud-based solution that works with any modern web browser. For optimal performance, we recommend:</p>
+                    <ul>
+                        <li>Chrome 90+, Firefox 88+, Safari 14+, or Edge 90+</li>
+                        <li>Stable internet connection (minimum 5 Mbps)</li>
+                        <li>Screen resolution of at least 1280x720</li>
+                    </ul>
+                    
+                    <p>For mobile access, we provide native applications for:</p>
+                    <ul>
+                        <li>iOS 14.0 or later</li>
+                        <li>Android 10.0 or later</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="dashboard">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Dashboard</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization dashboard is your central hub for monitoring and managing all digital transformation initiatives. It provides a high-level overview of:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Key Performance Metrics</h5>
+                                    <ul>
+                                        <li>Active capabilities and integrations</li>
+                                        <li>API usage and performance statistics</li>
+                                        <li>System health and uptime</li>
+                                        <li>Recent activities and events</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Quick Access</h5>
+                                    <ul>
+                                        <li>Create new capabilities or integrations</li>
+                                        <li>Manage API keys and access controls</li>
+                                        <li>View documentation and support resources</li>
+                                        <li>Configure notification preferences</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>You can customize the dashboard by:</p>
+                    <ul>
+                        <li>Adding or removing widgets</li>
+                        <li>Changing the layout and organization</li>
+                        <li>Setting default date ranges for analytics</li>
+                        <li>Creating custom dashboards for specific teams or projects</li>
+                    </ul>
+                    
+                    <div class="alert alert-info">
+                        <strong>Tip:</strong> Use the "Favorites" feature to bookmark frequently accessed capabilities or reports for quick access from the dashboard.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="capabilities">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Capabilities</h2>
+                </div>
+                <div class="card-body">
+                    <p>Business Digitization capabilities are modular functional components that can be deployed and integrated into your digital ecosystem. Each capability addresses specific business needs and processes.</p>
+                    
+                    <h3 class="fs-5">Available Capabilities</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Capability</th>
+                                    <th>Description</th>
+                                    <th>Use Cases</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/business-intelligence">Business Intelligence</a></td>
+                                    <td>Data analytics and reporting tools</td>
+                                    <td>Performance monitoring, trend analysis, decision support</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/process-automation">Process Automation</a></td>
+                                    <td>Workflow and task automation</td>
+                                    <td>Document processing, approval workflows, scheduled tasks</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/ecommerce-solutions">E-Commerce Solutions</a></td>
+                                    <td>Online selling and transaction capabilities</td>
+                                    <td>Product catalogs, payment processing, order management</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/crm-integration">CRM Integration</a></td>
+                                    <td>Customer relationship management features</td>
+                                    <td>Contact management, sales pipeline, customer support</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/digital-marketing">Digital Marketing</a></td>
+                                    <td>Marketing automation and campaign tools</td>
+                                    <td>Email campaigns, social media integration, SEO analysis</td>
+                                </tr>
+                                <tr>
+                                    <td><a href="/business-digitization/capabilities/cybersecurity">Cybersecurity</a></td>
+                                    <td>Security monitoring and protection</td>
+                                    <td>Threat detection, vulnerability assessment, compliance</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Implementing Capabilities</h3>
+                    <p>To implement a business capability:</p>
+                    <ol>
+                        <li>Browse the capability catalog and select the one that matches your needs</li>
+                        <li>Configure the capability settings and parameters</li>
+                        <li>Define integration points with your existing systems</li>
+                        <li>Set up access controls and permissions</li>
+                        <li>Deploy the capability in test or production environment</li>
+                        <li>Monitor performance and usage through the dashboard</li>
+                    </ol>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>Important:</strong> Always test capabilities in a non-production environment before deploying them to your live systems.
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Custom Capabilities</h3>
+                    <p>If you need functionality that isn't available in our standard catalog, you can <a href="/business-digitization/capabilities/create">create custom capabilities</a> that are tailored to your specific requirements. Custom capabilities can be built using:</p>
+                    <ul>
+                        <li>Our visual capability designer (no coding required)</li>
+                        <li>API-based integration with your own services</li>
+                        <li>Development tools for advanced customization</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integrations">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Integrations</h2>
+                </div>
+                <div class="card-body">
+                    <p>Integrations allow you to connect Business Digitization capabilities with your existing software systems, data sources, and third-party services.</p>
+                    
+                    <h3 class="fs-5">Integration Methods</h3>
+                    <p>The platform supports multiple integration approaches:</p>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="card-title mb-0">Pre-built Connectors</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Ready-to-use integrations for popular platforms:</p>
+                                    <ul>
+                                        <li>CRM systems (Salesforce, Microsoft Dynamics, etc.)</li>
+                                        <li>ERP solutions (SAP, Oracle, NetSuite)</li>
+                                        <li>Productivity suites (Microsoft 365, Google Workspace)</li>
+                                        <li>Marketing platforms (HubSpot, Mailchimp, Marketo)</li>
+                                        <li>Cloud services (AWS, Azure, Google Cloud)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-header bg-light">
+                                    <h5 class="card-title mb-0">Custom Integrations</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p>Flexible methods for custom connections:</p>
+                                    <ul>
+                                        <li>REST API interfaces</li>
+                                        <li>GraphQL integration</li>
+                                        <li>Webhook-based event processing</li>
+                                        <li>Batch file transfers (SFTP, S3)</li>
+                                        <li>Database connectors</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">Data Mapping</h3>
+                    <p>When setting up integrations, you'll need to map data fields between systems. Our platform provides:</p>
+                    <ul>
+                        <li>Visual data mapping tools</li>
+                        <li>Field transformation and formatting options</li>
+                        <li>Validation rules to ensure data quality</li>
+                        <li>Lookup tables for code/value mapping</li>
+                    </ul>
+                    
+                    <div class="alert alert-info mt-3">
+                        <strong>Tip:</strong> Use the <a href="/business-digitization/integrations">Integration Marketplace</a> to discover and implement pre-configured integrations that have been tested and verified with popular business systems.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-keys">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">API Keys</h2>
+                </div>
+                <div class="card-body">
+                    <p>API keys are used to authenticate and authorize access to the Business Digitization capabilities through programmatic interfaces. Managing API keys is an important aspect of security and access control.</p>
+                    
+                    <h3 class="fs-5">Creating API Keys</h3>
+                    <p>To create a new API key:</p>
+                    <ol>
+                        <li>Navigate to the <a href="/business-digitization/api-keys">API Keys</a> section</li>
+                        <li>Click on "Create New API Key"</li>
+                        <li>Provide a descriptive name for the key</li>
+                        <li>Select the capabilities and permissions the key should have access to</li>
+                        <li>Set any usage restrictions (IP ranges, rate limits, etc.)</li>
+                        <li>Generate the key</li>
+                    </ol>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Important Security Note:</strong> API keys are displayed only once when created. Make sure to copy and store them securely. If a key is lost, you'll need to generate a new one.
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Best Practices</h3>
+                    <ul>
+                        <li>Create separate API keys for different applications or use cases</li>
+                        <li>Limit the permissions of each key to only what's necessary</li>
+                        <li>Regularly rotate keys (at least every 90 days)</li>
+                        <li>Never embed API keys in client-side code or public repositories</li>
+                        <li>Monitor API key usage for unusual patterns</li>
+                        <li>Revoke unused or compromised keys immediately</li>
+                    </ul>
+                    
+                    <p>You can manage existing API keys by:</p>
+                    <ul>
+                        <li>Viewing usage statistics and access logs</li>
+                        <li>Modifying permissions and restrictions</li>
+                        <li>Temporarily suspending keys when needed</li>
+                        <li>Setting expiration dates for automatic deactivation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="subscription">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Subscription Management</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization service is available in different subscription tiers to accommodate organizations of various sizes and needs.</p>
+                    
+                    <h3 class="fs-5">Subscription Plans</h3>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Plan</th>
+                                    <th>Capabilities</th>
+                                    <th>API Calls</th>
+                                    <th>Support Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Developer</td>
+                                    <td>Basic set</td>
+                                    <td>10,000 / month</td>
+                                    <td>Community</td>
+                                </tr>
+                                <tr>
+                                    <td>Business</td>
+                                    <td>Full access</td>
+                                    <td>100,000 / month</td>
+                                    <td>Business hours</td>
+                                </tr>
+                                <tr>
+                                    <td>Enterprise</td>
+                                    <td>Full access + custom</td>
+                                    <td>Unlimited</td>
+                                    <td>24/7 dedicated</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p>To manage your subscription:</p>
+                    <ol>
+                        <li>Go to <a href="/business-digitization/subscription">Subscription Management</a></li>
+                        <li>View your current plan and usage statistics</li>
+                        <li>Upgrade or change your subscription as needed</li>
+                        <li>Update billing information and payment methods</li>
+                        <li>Download invoices and payment receipts</li>
+                    </ol>
+                    
+                    <div class="alert alert-info">
+                        <strong>Need help choosing?</strong> Our team can provide a personalized assessment to recommend the most suitable plan for your organization. <a href="/business-digitization/contact">Contact us</a> for a consultation.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="troubleshooting">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Troubleshooting</h2>
+                </div>
+                <div class="card-body">
+                    <p>If you encounter issues while using the Business Digitization platform, these troubleshooting steps can help resolve common problems:</p>
+                    
+                    <div class="accordion" id="troubleshootingAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                                    Integration Connection Issues
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#troubleshootingAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Verify that the integration credentials are correct and up-to-date</li>
+                                        <li>Check if there are any IP restrictions on either end of the connection</li>
+                                        <li>Ensure the API key has the necessary permissions</li>
+                                        <li>Review the connection logs for specific error messages</li>
+                                        <li>Test the connection using the built-in diagnostic tools</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Performance Issues
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#troubleshootingAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Check if you're approaching or exceeding your API usage limits</li>
+                                        <li>Review the performance metrics in the dashboard</li>
+                                        <li>Consider implementing caching for frequently accessed data</li>
+                                        <li>Optimize your data requests to minimize payload size</li>
+                                        <li>Schedule batch operations during off-peak hours</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Data Mapping Errors
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#troubleshootingAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Validate the data format against the expected schema</li>
+                                        <li>Check for missing required fields or invalid data types</li>
+                                        <li>Review transformation rules for logical errors</li>
+                                        <li>Ensure that lookup tables are up-to-date</li>
+                                        <li>Use the data mapping preview tool to test transformations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Access and Authorization Issues
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#troubleshootingAccordion">
+                                <div class="accordion-body">
+                                    <ul>
+                                        <li>Verify that users have the appropriate roles and permissions</li>
+                                        <li>Check if API keys are active and have the necessary scopes</li>
+                                        <li>Ensure that authentication tokens haven't expired</li>
+                                        <li>Review IP allow-lists if geographical restrictions are in place</li>
+                                        <li>Check for recent security policy changes that might affect access</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Getting Support</h3>
+                    <p>If you can't resolve an issue using the troubleshooting steps, you can get additional help through:</p>
+                    <ul>
+                        <li><a href="/business-digitization/documentation">Documentation</a> - Comprehensive guides and reference materials</li>
+                        <li><a href="/business-digitization/community">Community Forum</a> - Connect with other users and share solutions</li>
+                        <li><a href="/business-digitization/support">Technical Support</a> - Submit a ticket for personalized assistance</li>
+                        <li><a href="/business-digitization/training">Training Resources</a> - Video tutorials and interactive learning modules</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="faq">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Frequently Asked Questions</h2>
+                </div>
+                <div class="card-body">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading1">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="false" aria-controls="faqCollapse1">
+                                    How can I add new users to my organization account?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>To add new users, go to the "Users & Access" section in your organization settings. Click on "Invite User," enter their email address, and assign appropriate roles and permissions. The user will receive an invitation email with instructions to join your organization.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading2">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                                    Can I customize the capabilities to match my brand?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Yes, all Business Digitization capabilities support white-labeling and branding customization. You can upload your logo, set brand colors, and customize the user interface elements through the "Branding" section in your organization settings.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading3">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                                    What happens if I exceed my API usage limits?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>If you exceed your plan's API usage limits, additional requests will be queued or throttled rather than rejected. You'll receive notifications when you reach 80% and 95% of your limit. You can either upgrade your plan or purchase additional API quota to prevent any service disruption.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading4">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                                    How secure is my business data on the platform?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>We implement industry-leading security measures including end-to-end encryption, regular security audits, and compliance with global standards (SOC 2, GDPR, ISO 27001). Your data is stored in secure data centers with redundancy and disaster recovery protocols. You maintain full ownership and control of your data at all times.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="faqHeading5">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+                                    Can I migrate data from my existing systems?
+                                </button>
+                            </h2>
+                            <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    <p>Yes, the platform provides data migration tools to import data from various sources. We support CSV/Excel imports, API-based synchronization, and custom ETL processes. For complex migrations, our professional services team can assist with data mapping, transformation, and validation to ensure a smooth transition.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <p>Still have questions? Check our <a href="/business-digitization/documentation">comprehensive documentation</a> or <a href="/business-digitization/support">contact our support team</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

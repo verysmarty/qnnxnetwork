@@ -1,0 +1,276 @@
+{% extends 'layout.html' %}
+
+{% block title %}{% block dashboard_title %}Dashboard{% endblock %} - Qnnex Integration{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+  <div class="row mb-4">
+    <div class="col-12 d-flex justify-content-between align-items-center">
+      <div>
+        <h2>{% block dashboard_header %}Integration Dashboard{% endblock %}</h2>
+        <p class="lead">{% block dashboard_description %}Advanced analytics and monitoring for Qnnex Platform integrations{% endblock %}</p>
+      </div>
+      <div>
+        <a href="/integration" class="btn btn-outline-secondary">
+          <i data-feather="arrow-left"></i> Back to Integrations
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-4">
+    <div class="col-md-3">
+      <div class="card mb-4">
+        <div class="card-header bg-primary">
+          <h5 class="mb-0 text-white">Dashboard Menu</h5>
+        </div>
+        <div class="card-body p-0">
+          <div class="list-group list-group-flush">
+            {% block dashboard_menu %}
+            <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+            <a href="#metrics" class="list-group-item list-group-item-action">Key Metrics</a>
+            <a href="#analytics" class="list-group-item list-group-item-action">Analytics</a>
+            <a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+            {% endblock %}
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header bg-info">
+          <h5 class="mb-0 text-white">Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          {% block quick_actions %}
+          <div class="d-grid gap-2">
+            <button class="btn btn-outline-primary btn-sm">Refresh Data</button>
+            <button class="btn btn-outline-success btn-sm">Export Report</button>
+            <button class="btn btn-outline-info btn-sm">Share Dashboard</button>
+          </div>
+          {% endblock %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-9">
+      {% block dashboard_content %}
+      <div id="overview" class="card mb-4">
+        <div class="card-header">
+          <h4>Overview</h4>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <div class="col-md-3 mb-3">
+              <div class="card bg-success text-white">
+                <div class="card-body text-center py-4">
+                  <h3 class="mb-2">100%</h3>
+                  <p class="mb-0">System Uptime</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card bg-info text-white">
+                <div class="card-body text-center py-4">
+                  <h3 class="mb-2">254</h3>
+                  <p class="mb-0">Active Users</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card bg-warning text-white">
+                <div class="card-body text-center py-4">
+                  <h3 class="mb-2">1.2K</h3>
+                  <p class="mb-0">Transactions</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 mb-3">
+              <div class="card bg-danger text-white">
+                <div class="card-body text-center py-4">
+                  <h3 class="mb-2">0</h3>
+                  <p class="mb-0">Alerts</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4">
+            <h5>System Status</h5>
+            <div class="progress mb-3" style="height: 25px;">
+              <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">API Server: Online</div>
+            </div>
+            <div class="progress mb-3" style="height: 25px;">
+              <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">Database: Connected</div>
+            </div>
+            <div class="progress mb-3" style="height: 25px;">
+              <div class="progress-bar bg-success" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">Background Workers: Running</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="metrics" class="card mb-4">
+        <div class="card-header">
+          <h4>Key Metrics</h4>
+        </div>
+        <div class="card-body">
+          <div class="chart-container" style="position: relative; height:300px; width:100%">
+            <canvas id="metricsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div id="analytics" class="card mb-4">
+        <div class="card-header">
+          <h4>Analytics</h4>
+        </div>
+        <div class="card-body">
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th>Metric</th>
+                  <th>Current</th>
+                  <th>Previous</th>
+                  <th>Change</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Response Time (ms)</td>
+                  <td>124</td>
+                  <td>145</td>
+                  <td><span class="text-success">-14.5%</span></td>
+                  <td><span class="badge bg-success">Good</span></td>
+                </tr>
+                <tr>
+                  <td>Throughput (req/s)</td>
+                  <td>485</td>
+                  <td>421</td>
+                  <td><span class="text-success">+15.2%</span></td>
+                  <td><span class="badge bg-success">Good</span></td>
+                </tr>
+                <tr>
+                  <td>Error Rate</td>
+                  <td>0.05%</td>
+                  <td>0.08%</td>
+                  <td><span class="text-success">-37.5%</span></td>
+                  <td><span class="badge bg-success">Good</span></td>
+                </tr>
+                <tr>
+                  <td>CPU Usage</td>
+                  <td>42%</td>
+                  <td>38%</td>
+                  <td><span class="text-warning">+10.5%</span></td>
+                  <td><span class="badge bg-warning">Monitor</span></td>
+                </tr>
+                <tr>
+                  <td>Memory Usage</td>
+                  <td>3.2 GB</td>
+                  <td>3.1 GB</td>
+                  <td><span class="text-secondary">+3.2%</span></td>
+                  <td><span class="badge bg-secondary">Normal</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings" class="card mb-4">
+        <div class="card-header">
+          <h4>Settings</h4>
+        </div>
+        <div class="card-body">
+          <form>
+            <div class="mb-3">
+              <label for="refreshInterval" class="form-label">Dashboard Refresh Interval</label>
+              <select class="form-select" id="refreshInterval">
+                <option>Real-time</option>
+                <option>1 minute</option>
+                <option>5 minutes</option>
+                <option>15 minutes</option>
+                <option>1 hour</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="dataRange" class="form-label">Data Range</label>
+              <select class="form-select" id="dataRange">
+                <option>Last 24 hours</option>
+                <option>Last 7 days</option>
+                <option>Last 30 days</option>
+                <option>Last 90 days</option>
+                <option>Custom range</option>
+              </select>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="enableAlerts" checked>
+              <label class="form-check-label" for="enableAlerts">Enable Email Alerts</label>
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="enableExport" checked>
+              <label class="form-check-label" for="enableExport">Auto-Export Reports</label>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Settings</button>
+          </form>
+        </div>
+      </div>
+      {% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (document.getElementById('metricsChart')) {
+      const ctx = document.getElementById('metricsChart').getContext('2d');
+      const myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00', '24:00'],
+          datasets: [{
+            label: 'Transactions',
+            data: [65, 75, 105, 120, 162, 125, 85],
+            backgroundColor: 'rgba(54, 162, 235, 0.2)',
+            borderColor: 'rgba(54, 162, 235, 1)',
+            borderWidth: 2,
+            tension: 0.4
+          }, {
+            label: 'Response Time (ms)',
+            data: [120, 115, 130, 150, 140, 125, 110],
+            backgroundColor: 'rgba(255, 99, 132, 0.2)',
+            borderColor: 'rgba(255, 99, 132, 1)',
+            borderWidth: 2,
+            tension: 0.4
+          }, {
+            label: 'Error Rate (%)',
+            data: [0.5, 0.3, 0.2, 0.4, 0.6, 0.4, 0.2],
+            backgroundColor: 'rgba(255, 159, 64, 0.2)',
+            borderColor: 'rgba(255, 159, 64, 1)',
+            borderWidth: 2,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+    }
+    
+    // Initialize feather icons
+    if (typeof feather !== 'undefined') {
+      feather.replace();
+    }
+  });
+</script>
+{% endblock %}

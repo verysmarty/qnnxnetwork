@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12 text-center mb-5">
+        <h1>Qnnex Platform Blog</h1>
+        <p class="lead">Insights and perspectives on digital commerce transformation</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Featured Articles</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    {% for blog in blogs %}
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 bg-ash-grey">
+                            <div class="card-body">
+                                <h3 class="card-title">{{ blog.title }}</h3>
+                                <p class="card-text text-muted">{{ blog.created_at.strftime("%B %d, %Y") if blog.created_at else "Unknown date" }}</p>
+                                <p class="card-text">{{ blog.summary }}</p>
+                                <div class="mt-3">
+                                    <a href="{{ url_for('blog_detail', blog_id=blog.id) }}" class="btn btn-primary">Read More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card bg-ash-grey">
+            <div class="card-body text-center">
+                <h3>Subscribe to Our Newsletter</h3>
+                <p>Stay updated with the latest insights and developments in the Qnnex ecosystem.</p>
+                <div class="row justify-content-center">
+                    <div class="col-md-6">
+                        <form class="d-flex">
+                            <input type="email" class="form-control me-2" placeholder="Enter your email address">
+                            <button type="submit" class="btn btn-primary">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

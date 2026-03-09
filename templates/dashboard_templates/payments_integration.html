@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Payment Integration{% endblock %}
+{% block dashboard_header %}Payment Gateway Integration{% endblock %}
+{% block dashboard_description %}Configure and integrate payment gateways with your Qnnex applications{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#gateways" class="list-group-item list-group-item-action">Available Gateways</a>
+<a href="#integration" class="list-group-item list-group-item-action">Integration Steps</a>
+<a href="#testing" class="list-group-item list-group-item-action">Test Environment</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Connect Gateway</button>
+  <button class="btn btn-outline-success btn-sm">Test Integration</button>
+  <button class="btn btn-outline-info btn-sm">View Documentation</button>
+</div>
+{% endblock %}

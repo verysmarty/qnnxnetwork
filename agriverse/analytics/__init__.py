@@ -1,0 +1,3 @@
+"""
+Agriverse Platform - Analytics package
+"""

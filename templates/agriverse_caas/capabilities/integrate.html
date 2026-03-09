@@ -1,0 +1,591 @@
+{% extends "layout.html" %}
+
+{% block title %}Integration Guide | Agriverse CaaS Capability{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item"><a href="/agriverse-caas/capabilities/{{ capability_id }}">Capability Details</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Integration Guide</li>
+                </ol>
+            </nav>
+            
+            {% if capability_id == 1 %}
+            <h1 class="display-5 mb-3">Soil Health Monitoring Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating soil monitoring capabilities into your application</p>
+            {% elif capability_id == 2 %}
+            <h1 class="display-5 mb-3">Crop Disease Detection Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating disease detection capabilities into your application</p>
+            {% elif capability_id == 3 %}
+            <h1 class="display-5 mb-3">Precision Irrigation Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating irrigation management capabilities into your application</p>
+            {% elif capability_id == 4 %}
+            <h1 class="display-5 mb-3">Yield Prediction Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating yield forecasting capabilities into your application</p>
+            {% elif capability_id == 6 %}
+            <h1 class="display-5 mb-3">Supply Chain Traceability Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating traceability capabilities into your application</p>
+            {% else %}
+            <h1 class="display-5 mb-3">Agriverse Capability Integration</h1>
+            <p class="lead text-muted">Step-by-step guide to integrating Agriverse capabilities into your application</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Integration Steps</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#prerequisites" class="list-group-item list-group-item-action">Prerequisites</a>
+                            <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="#basic-integration" class="list-group-item list-group-item-action">Basic Integration</a>
+                            <a href="#advanced-features" class="list-group-item list-group-item-action">Advanced Features</a>
+                            <a href="#testing" class="list-group-item list-group-item-action">Testing</a>
+                            <a href="#deployment" class="list-group-item list-group-item-action">Deployment</a>
+                            <a href="#support" class="list-group-item list-group-item-action">Support</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Resources</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/agriverse-caas/documentation" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="book" class="me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Documentation</span>
+                            </a>
+                            <a href="/agriverse-caas/api-reference" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="code" class="me-2" style="width: 16px; height: 16px;"></i>
+                                <span>API Reference</span>
+                            </a>
+                            <a href="/agriverse-caas/sdk" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="package" class="me-2" style="width: 16px; height: 16px;"></i>
+                                <span>SDK Downloads</span>
+                            </a>
+                            <a href="/agriverse-caas/example-code" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="coffee" class="me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Example Code</span>
+                            </a>
+                            <a href="/agriverse-caas/sandbox" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="sandbox" class="me-2" style="width: 16px; height: 16px;"></i>
+                                <span>Sandbox Environment</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 id="prerequisites" class="h3 mb-4">Prerequisites</h2>
+                    <p>Before you begin integrating the {% if capability_id == 1 %}Soil Health Monitoring{% elif capability_id == 2 %}Crop Disease Detection{% elif capability_id == 3 %}Precision Irrigation{% elif capability_id == 4 %}Yield Prediction{% elif capability_id == 6 %}Supply Chain Traceability{% else %}Agriverse{% endif %} capability, ensure you have the following:</p>
+                    
+                    <div class="list-group mb-4">
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">Agriverse CaaS Account</h3>
+                            <p class="mb-0">You need an active Agriverse CaaS account with access to this capability. <a href="/agriverse-caas/signup">Sign up here</a> if you don't have an account.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">API Credentials</h3>
+                            <p class="mb-0">Generate API keys from your <a href="/agriverse-caas/dashboard">Agriverse Dashboard</a> under the API Keys section.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">Development Environment</h3>
+                            <p class="mb-0">Set up a development environment with a supported language (JavaScript, Python, Java, PHP, or Ruby).</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">Basic Knowledge</h3>
+                            <p class="mb-0">Familiarity with RESTful APIs, HTTP requests, and JSON data structures.</p>
+                        </div>
+                    </div>
+                    
+                    <h2 id="authentication" class="h3 mt-5 pt-3 border-top mb-4">Authentication Setup</h2>
+                    <p>Secure access to the Agriverse CaaS API requires proper authentication. Follow these steps to set up authentication:</p>
+                    
+                    <div class="alert alert-primary mb-4">
+                        <div class="d-flex">
+                            <div class="me-3">
+                                <i data-feather="alert-circle" class="text-primary"></i>
+                            </div>
+                            <div>
+                                <h3 class="h5">Important Security Note</h3>
+                                <p class="mb-0">Never expose your API keys in client-side code. Always make API requests from your server and securely store your credentials using environment variables or a secrets management solution.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mb-3">API Key Authentication</h3>
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>// JavaScript Example
+const apiKey = 'YOUR_API_KEY';
+
+fetch('https://api.agriverse.qnnex.io/v1/capabilities/{{ capability_id }}/data', {
+  method: 'GET',
+  headers: {
+    'Authorization': `ApiKey ${apiKey}`,
+    'Content-Type': 'application/json'
+  }
+})
+.then(response => response.json())
+.then(data => console.log(data))
+.catch(error => console.error('Error:', error));</code></pre>
+                    </div>
+                    
+                    <h3 class="h5 mb-3">OAuth Authentication</h3>
+                    <p>For applications that need to access user-specific data, we recommend using OAuth 2.0:</p>
+                    
+                    <ol class="mb-4">
+                        <li class="mb-2">Register your application in the <a href="/agriverse-caas/oauth-apps">OAuth Applications</a> section</li>
+                        <li class="mb-2">Obtain your client ID and client secret</li>
+                        <li class="mb-2">Implement the OAuth authorization flow in your application</li>
+                    </ol>
+                    
+                    <div class="bg-light p-3 rounded mb-4">
+                        <pre class="mb-0"><code>// Python Example with OAuth
+import requests
+
+# Step 1: Direct user to authorization URL
+# https://auth.agriverse.qnnex.io/oauth/authorize?client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&response_type=code
+
+# Step 2: Exchange authorization code for access token
+def get_access_token(auth_code):
+    token_url = 'https://auth.agriverse.qnnex.io/oauth/token'
+    data = {
+        'client_id': 'YOUR_CLIENT_ID',
+        'client_secret': 'YOUR_CLIENT_SECRET',
+        'grant_type': 'authorization_code',
+        'code': auth_code,
+        'redirect_uri': 'YOUR_REDIRECT_URI'
+    }
+    response = requests.post(token_url, data=data)
+    return response.json()
+
+# Step 3: Use access token to make API requests
+def get_data(access_token):
+    headers = {
+        'Authorization': f'Bearer {access_token}',
+        'Content-Type': 'application/json'
+    }
+    response = requests.get(
+        'https://api.agriverse.qnnex.io/v1/capabilities/{{ capability_id }}/data', 
+        headers=headers
+    )
+    return response.json()</code></pre>
+                    </div>
+                    
+                    <h2 id="basic-integration" class="h3 mt-5 pt-3 border-top mb-4">Basic Integration</h2>
+                    <p>Start with these fundamental integration steps to connect to the {% if capability_id == 1 %}Soil Health Monitoring{% elif capability_id == 2 %}Crop Disease Detection{% elif capability_id == 3 %}Precision Irrigation{% elif capability_id == 4 %}Yield Prediction{% elif capability_id == 6 %}Supply Chain Traceability{% else %}Agriverse{% endif %} capability:</p>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5 mb-3">Step 1: Install SDK (Recommended)</h3>
+                        <p>The easiest way to integrate is using our official SDK:</p>
+                        
+                        <div class="nav nav-tabs mb-3" id="sdk-tabs" role="tablist">
+                            <button class="nav-link active" id="sdk-js-tab" data-bs-toggle="tab" data-bs-target="#sdk-js" type="button" role="tab" aria-controls="sdk-js" aria-selected="true">JavaScript</button>
+                            <button class="nav-link" id="sdk-python-tab" data-bs-toggle="tab" data-bs-target="#sdk-python" type="button" role="tab" aria-controls="sdk-python" aria-selected="false">Python</button>
+                            <button class="nav-link" id="sdk-java-tab" data-bs-toggle="tab" data-bs-target="#sdk-java" type="button" role="tab" aria-controls="sdk-java" aria-selected="false">Java</button>
+                        </div>
+                        
+                        <div class="tab-content bg-light p-3 rounded" id="sdk-content">
+                            <div class="tab-pane fade show active" id="sdk-js" role="tabpanel" aria-labelledby="sdk-js-tab">
+                                <pre class="mb-0"><code>// Install via npm
+npm install @agriverse/caas-sdk
+
+// Basic usage
+const { AgriverseClient } = require('@agriverse/caas-sdk');
+
+const client = new AgriverseClient({
+  apiKey: 'YOUR_API_KEY'
+});
+
+// Access the capability
+const capability = client.capabilities.get({{ capability_id }});</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="sdk-python" role="tabpanel" aria-labelledby="sdk-python-tab">
+                                <pre class="mb-0"><code># Install via pip
+pip install agriverse-caas-sdk
+
+# Basic usage
+from agriverse.caas import AgriverseClient
+
+client = AgriverseClient(api_key='YOUR_API_KEY')
+
+# Access the capability
+capability = client.capabilities.get({{ capability_id }})</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="sdk-java" role="tabpanel" aria-labelledby="sdk-java-tab">
+                                <pre class="mb-0"><code>// Add dependency (Maven)
+&lt;dependency&gt;
+    &lt;groupId&gt;io.agriverse&lt;/groupId&gt;
+    &lt;artifactId&gt;caas-sdk&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+&lt;/dependency&gt;
+
+// Basic usage
+import io.agriverse.caas.AgriverseClient;
+import io.agriverse.caas.Capability;
+
+AgriverseClient client = new AgriverseClient.Builder()
+    .apiKey("YOUR_API_KEY")
+    .build();
+    
+// Access the capability
+Capability capability = client.capabilities().get({{ capability_id }});</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5 mb-3">Step 2: Connect to the API</h3>
+                        <p>If you prefer to use the REST API directly instead of an SDK, here's how to connect:</p>
+                        
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// JavaScript with fetch
+fetch('https://api.agriverse.qnnex.io/v1/capabilities/{{ capability_id }}', {
+  method: 'GET',
+  headers: {
+    'Authorization': 'ApiKey YOUR_API_KEY',
+    'Content-Type': 'application/json'
+  }
+})
+.then(response => {
+  if (!response.ok) {
+    throw new Error('Network response was not ok');
+  }
+  return response.json();
+})
+.then(capability => {
+  console.log('Capability details:', capability);
+})
+.catch(error => {
+  console.error('Error fetching capability:', error);
+});</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="h5 mb-3">Step 3: Implement Basic Functionality</h3>
+                        
+                        {% if capability_id == 1 %}
+                        <p>Implement soil monitoring data retrieval:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Fetch soil data for a specific field
+async function getSoilData(fieldId) {
+  const response = await client.capabilities
+    .get(1)
+    .fields(fieldId)
+    .soilData();
+    
+  // Process soil data
+  const { moisture, pH, nitrogen, phosphorus, potassium } = response;
+  
+  // Display or store the data
+  displaySoilHealthData(moisture, pH, nitrogen, phosphorus, potassium);
+}</code></pre>
+                        </div>
+                        
+                        {% elif capability_id == 2 %}
+                        <p>Implement crop disease detection with image analysis:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Analyze an image for crop diseases
+async function analyzeCropImage(imageFile) {
+  const formData = new FormData();
+  formData.append('image', imageFile);
+  
+  const response = await client.capabilities
+    .get(2)
+    .analyzeImage(formData);
+    
+  // Process disease detection results
+  const { diseaseDetected, confidence, recommendations } = response;
+  
+  // Display or store the results
+  displayDiseaseResults(diseaseDetected, confidence, recommendations);
+}</code></pre>
+                        </div>
+                        
+                        {% elif capability_id == 3 %}
+                        <p>Implement irrigation control and monitoring:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Get irrigation recommendations
+async function getIrrigationPlan(fieldId) {
+  const response = await client.capabilities
+    .get(3)
+    .fields(fieldId)
+    .irrigationPlan();
+    
+  // Process irrigation recommendations
+  const { schedule, zones, waterAmount } = response;
+  
+  // Display or implement the irrigation plan
+  displayIrrigationPlan(schedule, zones, waterAmount);
+}
+
+// Trigger irrigation for a specific zone
+async function triggerIrrigation(fieldId, zoneId, duration) {
+  const response = await client.capabilities
+    .get(3)
+    .fields(fieldId)
+    .zones(zoneId)
+    .irrigate({ duration });
+    
+  // Handle the response
+  if (response.success) {
+    displayMessage("Irrigation started successfully");
+  }
+}</code></pre>
+                        </div>
+                        
+                        {% elif capability_id == 4 %}
+                        <p>Implement yield prediction and forecasting:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Get yield prediction for a field
+async function getYieldPrediction(fieldId, cropType) {
+  const response = await client.capabilities
+    .get(4)
+    .fields(fieldId)
+    .predict({ cropType });
+    
+  // Process yield prediction data
+  const { expectedYield, confidenceInterval, factorsAffecting } = response;
+  
+  // Display or analyze the prediction
+  displayYieldPrediction(expectedYield, confidenceInterval, factorsAffecting);
+}</code></pre>
+                        </div>
+                        
+                        {% elif capability_id == 5 %}
+                        <p>Implement weather forecasting and climate analysis:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Get weather forecast for a location
+async function getWeatherForecast(latitude, longitude, days = 7) {
+  const response = await client.capabilities
+    .get(5)
+    .weather
+    .forecast({ latitude, longitude, days });
+    
+  // Process weather forecast data
+  const { dailyForecasts, alerts, growingDegreeData } = response;
+  
+  // Display or analyze the forecast
+  displayWeatherForecast(dailyForecasts, alerts, growingDegreeData);
+}</code></pre>
+                        </div>
+                        
+                        {% elif capability_id == 6 %}
+                        <p>Implement supply chain traceability:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Create a new product batch in the supply chain
+async function createProductBatch(productData) {
+  const response = await client.capabilities
+    .get(6)
+    .batches.create(productData);
+    
+  // Store the batch ID for future reference
+  const { batchId, trackingUrl } = response;
+  
+  // Generate QR code for the batch
+  const qrCode = await client.capabilities
+    .get(6)
+    .batches(batchId)
+    .generateQr();
+    
+  // Display or print the QR code
+  displayQrCode(qrCode.imageUrl);
+}</code></pre>
+                        </div>
+                        
+                        {% else %}
+                        <p>Implement basic capability functionality:</p>
+                        <div class="bg-light p-3 rounded mb-3">
+                            <pre class="mb-0"><code>// Get capability details
+async function getCapabilityDetails(capabilityId) {
+  const response = await client.capabilities
+    .get(capabilityId)
+    .details();
+    
+  // Process capability data
+  const { name, description, features } = response;
+  
+  // Display the capability information
+  displayCapabilityInfo(name, description, features);
+}</code></pre>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <h2 id="advanced-features" class="h3 mt-5 pt-3 border-top mb-4">Advanced Features</h2>
+                    <p>Once you've implemented the basic integration, you can add these advanced features:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Webhook Integration</h3>
+                                    <p class="card-text">Set up webhooks to receive real-time updates when important events occur in the system.</p>
+                                    <a href="/agriverse-caas/documentation/webhooks" class="btn btn-sm btn-outline-primary">Webhook Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Data Visualization</h3>
+                                    <p class="card-text">Implement charts and maps to visualize the data using our visualization components.</p>
+                                    <a href="/agriverse-caas/documentation/visualization" class="btn btn-sm btn-outline-primary">Visualization Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">Offline Support</h3>
+                                    <p class="card-text">Implement data caching and synchronization for applications that need to work offline.</p>
+                                    <a href="/agriverse-caas/documentation/offline" class="btn btn-sm btn-outline-primary">Offline Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h3 class="h5 card-title">User Management</h3>
+                                    <p class="card-text">Implement user roles and permissions for multi-user agricultural applications.</p>
+                                    <a href="/agriverse-caas/documentation/user-management" class="btn btn-sm btn-outline-primary">User Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h2 id="testing" class="h3 mt-5 pt-3 border-top mb-4">Testing Your Integration</h2>
+                    <p>Before moving to production, thoroughly test your integration using our sandbox environment:</p>
+                    
+                    <div class="list-group mb-4">
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">1. Sandbox Environment</h3>
+                            <p class="mb-0">Use our sandbox environment with test data to verify your integration without affecting production data. Simply use the sandbox API endpoint: <code>https://sandbox-api.agriverse.qnnex.io</code></p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">2. Test Cases</h3>
+                            <p class="mb-0">Implement comprehensive test cases covering normal operation, error handling, and edge cases. We provide a <a href="/agriverse-caas/documentation/test-cases">test suite</a> with example scenarios.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">3. Mock Data</h3>
+                            <p class="mb-0">Use our mock data generators to simulate different scenarios like varying soil conditions or disease outbreaks.</p>
+                        </div>
+                        <div class="list-group-item">
+                            <h3 class="h5 mb-1">4. Integration Validation</h3>
+                            <p class="mb-0">Run our validation tool against your integration to check for common issues: <a href="/agriverse-caas/tools/validate">Validation Tool</a></p>
+                        </div>
+                    </div>
+                    
+                    <h2 id="deployment" class="h3 mt-5 pt-3 border-top mb-4">Deployment</h2>
+                    <p>When you're ready to go live with your integration, follow these deployment steps:</p>
+                    
+                    <ol class="mb-4">
+                        <li class="mb-3">
+                            <strong>Switch to Production API Keys</strong>
+                            <p>Replace your sandbox API keys with production keys from your Agriverse dashboard.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Update API Endpoints</strong>
+                            <p>Change the API endpoint from <code>https://sandbox-api.agriverse.qnnex.io</code> to <code>https://api.agriverse.qnnex.io</code></p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Set Up Monitoring</strong>
+                            <p>Implement logging and monitoring to track API usage and potential issues.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Implement Rate Limit Handling</strong>
+                            <p>Ensure your application can handle API rate limits gracefully.</p>
+                        </li>
+                        <li class="mb-3">
+                            <strong>Production Checklist</strong>
+                            <p>Review our <a href="/agriverse-caas/documentation/production-checklist">Production Checklist</a> to ensure you've covered all requirements.</p>
+                        </li>
+                    </ol>
+                    
+                    <h2 id="support" class="h3 mt-5 pt-3 border-top mb-4">Support Resources</h2>
+                    <p>If you encounter any issues during integration, these resources can help:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-3 g-4">
+                        <div class="col">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i data-feather="message-circle" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Developer Community</h3>
+                                    <p class="card-text">Join our community forum to ask questions and share insights.</p>
+                                    <a href="https://community.agriverse.io" class="btn btn-sm btn-outline-primary">Visit Forum</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i data-feather="mail" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Technical Support</h3>
+                                    <p class="card-text">Contact our support team for personalized assistance.</p>
+                                    <a href="mailto:support@agriverse.io" class="btn btn-sm btn-outline-primary">Email Support</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 text-center">
+                                <div class="card-body">
+                                    <div class="mb-3">
+                                        <i data-feather="github" class="text-primary" style="width: 48px; height: 48px;"></i>
+                                    </div>
+                                    <h3 class="h5 card-title">Sample Projects</h3>
+                                    <p class="card-text">Browse our GitHub repositories for example projects.</p>
+                                    <a href="https://github.com/agriverse-caas" class="btn btn-sm btn-outline-primary">View Projects</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <h2 class="h4 mb-3">Ready to Get Started?</h2>
+                            <p class="mb-md-0">Sign up for a free Agriverse CaaS account to begin integrating this capability into your application.</p>
+                        </div>
+                        <div class="col-md-3 text-md-end">
+                            <a href="/agriverse-caas/signup" class="btn btn-primary w-100">Create Account</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

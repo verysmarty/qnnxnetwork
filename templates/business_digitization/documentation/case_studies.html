@@ -1,0 +1,307 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Case Studies</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization Case Studies</h1>
+            <p class="lead">Real-world implementation stories and success metrics from organizations using the Business Digitization capabilities</p>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">Filter Case Studies</h5>
+                        <button class="btn btn-sm btn-outline-light" type="button" data-bs-toggle="collapse" data-bs-target="#filterCollapse" aria-expanded="true" aria-controls="filterCollapse">
+                            <i class="bi bi-funnel"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="collapse show" id="filterCollapse">
+                    <div class="card-body">
+                        <form>
+                            <div class="mb-3">
+                                <label for="industryFilter" class="form-label">Industry</label>
+                                <select class="form-select" id="industryFilter">
+                                    <option value="all" selected>All Industries</option>
+                                    <option value="manufacturing">Manufacturing</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="finance">Financial Services</option>
+                                    <option value="retail">Retail</option>
+                                    <option value="logistics">Logistics & Supply Chain</option>
+                                    <option value="education">Education</option>
+                                    <option value="government">Government</option>
+                                    <option value="technology">Technology</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="capabilityFilter" class="form-label">Capability</label>
+                                <select class="form-select" id="capabilityFilter">
+                                    <option value="all" selected>All Capabilities</option>
+                                    <option value="business-intelligence">Business Intelligence</option>
+                                    <option value="process-automation">Process Automation</option>
+                                    <option value="ecommerce">E-Commerce Solutions</option>
+                                    <option value="crm">CRM Integration</option>
+                                    <option value="digital-marketing">Digital Marketing</option>
+                                    <option value="cybersecurity">Cybersecurity</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="companySize" class="form-label">Company Size</label>
+                                <select class="form-select" id="companySize">
+                                    <option value="all" selected>All Sizes</option>
+                                    <option value="small">Small (1-50 employees)</option>
+                                    <option value="medium">Medium (51-500 employees)</option>
+                                    <option value="large">Large (501-5000 employees)</option>
+                                    <option value="enterprise">Enterprise (5000+ employees)</option>
+                                </select>
+                            </div>
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-primary">Apply Filters</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Featured Resources</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        <a href="/business-digitization/documentation/white-papers/roi-guide" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i class="bi bi-file-earmark-text me-3 fs-4"></i>
+                            <div>
+                                <strong>ROI Calculator Guide</strong>
+                                <div class="text-muted small">Measuring digital transformation impact</div>
+                            </div>
+                        </a>
+                        <a href="/business-digitization/documentation/white-papers/implementation-best-practices" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i class="bi bi-lightbulb me-3 fs-4"></i>
+                            <div>
+                                <strong>Implementation Best Practices</strong>
+                                <div class="text-muted small">Tips for successful deployment</div>
+                            </div>
+                        </a>
+                        <a href="/business-digitization/webinars" class="list-group-item list-group-item-action d-flex align-items-center">
+                            <i class="bi bi-camera-video me-3 fs-4"></i>
+                            <div>
+                                <strong>Success Story Webinars</strong>
+                                <div class="text-muted small">On-demand customer interviews</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-8">
+            <!-- Case Study 1 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="/static/img/case-studies/global-manufacturing.jpg" alt="Global Manufacturing Inc. logo" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title">Global Manufacturing Inc.</h3>
+                                <span class="badge bg-primary">Manufacturing</span>
+                            </div>
+                            <h5 class="text-secondary">Supply Chain Optimization with Process Automation</h5>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary me-2">Process Automation</span>
+                                <span class="badge bg-secondary me-2">Business Intelligence</span>
+                                <span class="badge bg-secondary">Enterprise</span>
+                            </div>
+                            <p>Global Manufacturing Inc. implemented the Business Digitization process automation capabilities to transform their supply chain operations, resulting in a 37% reduction in order processing time and 23% decrease in inventory carrying costs.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-success"><i class="bi bi-graph-up"></i> ROI: 312%</span>
+                                    <span class="ms-3 text-secondary"><i class="bi bi-calendar3"></i> Implementation: 4 months</span>
+                                </div>
+                                <a href="/business-digitization/documentation/case-studies/global-manufacturing" class="btn btn-outline-primary">Read Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 2 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="/static/img/case-studies/first-national-bank.jpg" alt="First National Bank logo" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title">First National Bank</h3>
+                                <span class="badge bg-primary">Financial Services</span>
+                            </div>
+                            <h5 class="text-secondary">Digital Customer Onboarding Transformation</h5>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary me-2">E-Commerce Solutions</span>
+                                <span class="badge bg-secondary me-2">Cybersecurity</span>
+                                <span class="badge bg-secondary">Large</span>
+                            </div>
+                            <p>First National Bank implemented digital onboarding capabilities to streamline new customer acquisition. The solution reduced onboarding time from 5 days to 30 minutes, increased completion rates by 64%, and improved compliance with automated verification.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-success"><i class="bi bi-graph-up"></i> ROI: 189%</span>
+                                    <span class="ms-3 text-secondary"><i class="bi bi-calendar3"></i> Implementation: 6 months</span>
+                                </div>
+                                <a href="/business-digitization/documentation/case-studies/first-national-bank" class="btn btn-outline-primary">Read Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 3 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="/static/img/case-studies/medlife-healthcare.jpg" alt="MedLife Healthcare logo" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title">MedLife Healthcare</h3>
+                                <span class="badge bg-primary">Healthcare</span>
+                            </div>
+                            <h5 class="text-secondary">Patient Experience Enhancement Platform</h5>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary me-2">CRM Integration</span>
+                                <span class="badge bg-secondary me-2">Process Automation</span>
+                                <span class="badge bg-secondary">Large</span>
+                            </div>
+                            <p>MedLife Healthcare implemented an integrated patient experience platform using Business Digitization capabilities. The solution connected 12 disparate systems, reduced administrative workload by 42%, and improved patient satisfaction scores from 73% to 91%.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-success"><i class="bi bi-graph-up"></i> ROI: 275%</span>
+                                    <span class="ms-3 text-secondary"><i class="bi bi-calendar3"></i> Implementation: 9 months</span>
+                                </div>
+                                <a href="/business-digitization/documentation/case-studies/medlife-healthcare" class="btn btn-outline-primary">Read Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 4 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="/static/img/case-studies/citymart-retail.jpg" alt="CityMart Retail logo" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title">CityMart Retail</h3>
+                                <span class="badge bg-primary">Retail</span>
+                            </div>
+                            <h5 class="text-secondary">Omnichannel Customer Experience Transformation</h5>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary me-2">E-Commerce Solutions</span>
+                                <span class="badge bg-secondary me-2">Digital Marketing</span>
+                                <span class="badge bg-secondary me-2">Business Intelligence</span>
+                                <span class="badge bg-secondary">Medium</span>
+                            </div>
+                            <p>CityMart Retail implemented an omnichannel retail solution using Business Digitization capabilities, connecting their physical stores with online channels. The implementation resulted in a 47% increase in online sales, 28% improvement in inventory turnover, and unified customer profiles across channels.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-success"><i class="bi bi-graph-up"></i> ROI: 221%</span>
+                                    <span class="ms-3 text-secondary"><i class="bi bi-calendar3"></i> Implementation: 5 months</span>
+                                </div>
+                                <a href="/business-digitization/documentation/case-studies/citymart-retail" class="btn btn-outline-primary">Read Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 5 -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3 mb-md-0">
+                            <img src="/static/img/case-studies/express-logistics.jpg" alt="Express Logistics logo" class="img-fluid rounded">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h3 class="card-title">Express Logistics</h3>
+                                <span class="badge bg-primary">Logistics & Supply Chain</span>
+                            </div>
+                            <h5 class="text-secondary">Last-Mile Delivery Optimization System</h5>
+                            <div class="mb-3">
+                                <span class="badge bg-secondary me-2">Process Automation</span>
+                                <span class="badge bg-secondary me-2">Business Intelligence</span>
+                                <span class="badge bg-secondary">Medium</span>
+                            </div>
+                            <p>Express Logistics implemented a last-mile delivery optimization system using Business Digitization capabilities. The solution reduced delivery times by 31%, improved first-attempt delivery success by 42%, and decreased fuel consumption by 18% through optimized routing.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <span class="text-success"><i class="bi bi-graph-up"></i> ROI: 342%</span>
+                                    <span class="ms-3 text-secondary"><i class="bi bi-calendar3"></i> Implementation: 3 months</span>
+                                </div>
+                                <a href="/business-digitization/documentation/case-studies/express-logistics" class="btn btn-outline-primary">Read Case Study</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav aria-label="Case studies pagination">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">3</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-12">
+            <div class="card bg-light">
+                <div class="card-body">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Share Your Success Story</h3>
+                            <p class="mb-md-0">Has your organization achieved significant results with Business Digitization capabilities? We'd love to feature your success story in our case study library.</p>
+                        </div>
+                        <div class="col-md-4 text-md-end">
+                            <a href="/business-digitization/contact" class="btn btn-primary">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

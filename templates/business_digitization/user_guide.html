@@ -1,0 +1,541 @@
+{% extends 'layout.html' %}
+
+{% block title %}Business Digitization User Guide | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="mb-3">Business Digitization <span class="text-primary">User Guide</span></h1>
+                    <p class="lead">Welcome to the comprehensive user guide for the Business Digitization Capability as a Service (CaaS) platform. This guide will help you understand and utilize the various features and capabilities of our platform.</p>
+                    <div class="d-flex">
+                        <a href="#" class="btn btn-primary me-2">
+                            <i class="fas fa-download me-2"></i> Download PDF
+                        </a>
+                        <a href="/business-digitization/documentation/guides/developer-guide" class="btn btn-outline-secondary">
+                            <i class="fas fa-code me-2"></i> View Developer Guide
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <!-- Table of Contents -->
+            <div class="card shadow-sm sticky-top" style="top: 20px; z-index: 1000;">
+                <div class="card-header">
+                    <h5 class="mb-0">Contents</h5>
+                </div>
+                <div class="card-body">
+                    <nav id="table-of-contents">
+                        <ul class="nav flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#introduction">1. Introduction</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#getting-started">2. Getting Started</a>
+                                <ul class="nav flex-column ms-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#account-setup">2.1 Account Setup</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#dashboard-overview">2.2 Dashboard Overview</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#capabilities">3. Business Digitization Capabilities</a>
+                                <ul class="nav flex-column ms-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#business-intelligence">3.1 Business Intelligence</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#process-automation">3.2 Process Automation</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#ecommerce-solutions">3.3 E-commerce Solutions</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#crm-integration">3.4 CRM Integration</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#digital-marketing">3.5 Digital Marketing</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#cybersecurity">3.6 Cybersecurity</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#integrations">4. Managing Integrations</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#api-keys">5. Working with API Keys</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#analytics">6. Analytics & Reporting</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#troubleshooting">7. Troubleshooting</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#faqs">8. FAQs</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <!-- Main Content -->
+            <div class="card shadow-sm mb-4" id="introduction">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">1. Introduction</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization Capability as a Service (CaaS) is a comprehensive suite of digital transformation tools designed to help businesses of all sizes modernize their operations and enhance their digital presence. Our platform offers a modular approach to digital transformation, allowing you to select and implement only the capabilities that your business needs.</p>
+                    
+                    <h5 class="mt-4">About This Guide</h5>
+                    <p>This user guide provides detailed information on how to use the Business Digitization CaaS platform effectively. It covers everything from initial setup and configuration to advanced usage of specific capabilities. Whether you're a business owner, IT professional, or marketing specialist, this guide will help you leverage our platform to its full potential.</p>
+                    
+                    <h5 class="mt-4">Key Benefits</h5>
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-rocket text-primary me-2"></i> Accelerated Digital Transformation</h6>
+                                    <p class="card-text small">Implement digital capabilities in days instead of months with our pre-built solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-plug text-success me-2"></i> Seamless Integration</h6>
+                                    <p class="card-text small">Connect with your existing systems through our flexible integration framework.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-chart-line text-info me-2"></i> Data-Driven Insights</h6>
+                                    <p class="card-text small">Make informed decisions with comprehensive analytics and reporting tools.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title"><i class="fas fa-shield-alt text-danger me-2"></i> Enterprise-Grade Security</h6>
+                                    <p class="card-text small">Protect your business data with industry-leading security measures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="getting-started">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">2. Getting Started</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section will guide you through the initial steps to set up your Business Digitization CaaS account and familiarize yourself with the platform interface.</p>
+                    
+                    <h5 class="mt-4" id="account-setup">2.1 Account Setup</h5>
+                    <p>Before you can start using the Business Digitization capabilities, you need to set up your account. Here's how:</p>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-body">
+                            <ol>
+                                <li class="mb-2">
+                                    <strong>Registration:</strong> Navigate to the <a href="/business-digitization/register">registration page</a> and fill out the required information.
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Account Verification:</strong> Check your email for a verification link and click it to verify your account.
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Organization Profile:</strong> Complete your organization profile with details about your business.
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Subscription Plan:</strong> Choose a subscription plan that meets your business needs. You can start with our free tier and upgrade later.
+                                </li>
+                                <li class="mb-2">
+                                    <strong>Team Members:</strong> Invite team members and assign appropriate roles and permissions.
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4" id="dashboard-overview">2.2 Dashboard Overview</h5>
+                    <p>The Business Digitization dashboard is your central hub for managing all capabilities and monitoring platform usage. Here's a breakdown of the main sections:</p>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Dashboard Overview</h6>
+                                    <p class="card-text small">The main dashboard provides a high-level overview of your platform usage, active capabilities, recent integrations, and performance metrics.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Capabilities Section</h6>
+                                    <p class="card-text small">Browse, activate, and manage all available business digitization capabilities. Each capability has its own dedicated management interface.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Integrations Section</h6>
+                                    <p class="card-text small">Set up and manage integrations between capabilities and your existing systems. Monitor integration status and performance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">API Management</h6>
+                                    <p class="card-text small">Create and manage API keys, view documentation, and monitor API usage across your applications.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Analytics & Reporting</h6>
+                                    <p class="card-text small">Access comprehensive analytics and reporting tools to gain insights into platform usage and performance.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-body">
+                                    <h6 class="card-title">Account Settings</h6>
+                                    <p class="card-text small">Manage your organization profile, subscription, billing information, and user permissions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <img src="https://via.placeholder.com/800x450" alt="Dashboard Overview" class="img-fluid rounded shadow-sm">
+                        <p class="text-muted mt-2">Business Digitization Dashboard Interface</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="capabilities">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">3. Business Digitization Capabilities</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization CaaS platform offers a wide range of capabilities to support your digital transformation journey. This section provides an overview of each capability and its key features.</p>
+
+                    <div id="business-intelligence" class="mt-4">
+                        <h5>3.1 Business Intelligence</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-primary rounded-circle">
+                                        <i class="fas fa-chart-line text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Advanced analytics and data visualization for informed decision-making</h6>
+                                </div>
+                                <p class="small">The Business Intelligence capability provides powerful tools for data analysis, visualization, and reporting. It helps you transform raw data into actionable insights that drive business growth.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Interactive dashboards with customizable visualizations</li>
+                                    <li>Real-time data processing and analytics</li>
+                                    <li>Predictive analytics and trend forecasting</li>
+                                    <li>Automated reporting and alerting</li>
+                                    <li>Data integration from multiple sources</li>
+                                    <li>Role-based access control for secure data sharing</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/business-intelligence" class="btn btn-sm btn-primary">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/business-intelligence" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="process-automation" class="mt-4">
+                        <h5>3.2 Process Automation</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-success rounded-circle">
+                                        <i class="fas fa-robot text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Streamline operations with automated workflows and business processes</h6>
+                                </div>
+                                <p class="small">The Process Automation capability allows you to automate repetitive tasks and complex business processes. It helps reduce manual effort, minimize errors, and improve operational efficiency.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Visual workflow designer with drag-and-drop interface</li>
+                                    <li>Business process modeling and execution</li>
+                                    <li>Form automation and data capture</li>
+                                    <li>Document processing and management</li>
+                                    <li>Integration with existing business systems</li>
+                                    <li>Process monitoring and analytics</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/process-automation" class="btn btn-sm btn-success">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/process-automation" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="ecommerce-solutions" class="mt-4">
+                        <h5>3.3 E-commerce Solutions</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-info rounded-circle">
+                                        <i class="fas fa-store text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Complete digital storefront with multi-channel selling</h6>
+                                </div>
+                                <p class="small">The E-commerce Solutions capability provides everything you need to create and manage a successful online store. It supports multi-channel selling, inventory management, and seamless payment processing.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Online store creation with customizable templates</li>
+                                    <li>Product catalog management</li>
+                                    <li>Multi-channel integration (marketplaces, social media)</li>
+                                    <li>Inventory and order management</li>
+                                    <li>Payment gateway integration</li>
+                                    <li>Shipping and fulfillment options</li>
+                                    <li>Customer management and marketing tools</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/ecommerce-solutions" class="btn btn-sm btn-info">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/ecommerce-solutions" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="crm-integration" class="mt-4">
+                        <h5>3.4 CRM Integration</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-warning rounded-circle">
+                                        <i class="fas fa-users-cog text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Seamless customer relationship management tools</h6>
+                                </div>
+                                <p class="small">The CRM Integration capability helps you manage customer relationships more effectively. It provides tools for customer data management, interaction tracking, and relationship nurturing.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Customer data management and segmentation</li>
+                                    <li>Lead tracking and management</li>
+                                    <li>Sales pipeline management</li>
+                                    <li>Customer service and support tracking</li>
+                                    <li>Integration with popular CRM platforms</li>
+                                    <li>Customer journey mapping and analysis</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/crm-integration" class="btn btn-sm btn-warning">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/crm-integration" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="digital-marketing" class="mt-4">
+                        <h5>3.5 Digital Marketing</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-danger rounded-circle">
+                                        <i class="fas fa-chart-pie text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Integrated digital marketing tools for multi-channel outreach</h6>
+                                </div>
+                                <p class="small">The Digital Marketing capability provides comprehensive tools for planning, executing, and analyzing marketing campaigns across multiple channels. It helps you reach your target audience more effectively and measure marketing performance.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Campaign planning and management</li>
+                                    <li>Email marketing automation</li>
+                                    <li>Social media management and scheduling</li>
+                                    <li>Content creation and distribution</li>
+                                    <li>SEO monitoring and optimization</li>
+                                    <li>Marketing analytics and ROI tracking</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/digital-marketing" class="btn btn-sm btn-danger">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/digital-marketing" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="cybersecurity" class="mt-4">
+                        <h5>3.6 Cybersecurity</h5>
+                        <div class="card bg-light mb-3">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="p-2 me-3 bg-dark rounded-circle">
+                                        <i class="fas fa-shield-alt text-white"></i>
+                                    </div>
+                                    <h6 class="mb-0">Comprehensive security solutions for data protection</h6>
+                                </div>
+                                <p class="small">The Cybersecurity capability provides advanced tools and services to protect your business data and systems from cyber threats. It helps ensure data privacy, compliance with regulations, and continuous threat monitoring.</p>
+                                
+                                <h6 class="mt-3">Key Features:</h6>
+                                <ul class="small">
+                                    <li>Threat detection and prevention</li>
+                                    <li>Data encryption and protection</li>
+                                    <li>Security assessment and vulnerability scanning</li>
+                                    <li>Compliance monitoring and reporting</li>
+                                    <li>Identity and access management</li>
+                                    <li>Security incident response planning</li>
+                                </ul>
+                                
+                                <div class="mt-3">
+                                    <a href="/business-digitization/capabilities/cybersecurity" class="btn btn-sm btn-dark">Learn More</a>
+                                    <a href="/business-digitization/documentation/capabilities/cybersecurity" class="btn btn-sm btn-outline-secondary ms-2">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional section placeholders with minimal content -->
+            <div class="card shadow-sm mb-4" id="integrations">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">4. Managing Integrations</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section explains how to set up and manage integrations between Business Digitization capabilities and your existing systems. It covers integration types, configuration options, and best practices for successful integration.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Detailed content for this section is available in the downloadable PDF version of this guide.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="api-keys">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">5. Working with API Keys</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section provides detailed information on how to create, manage, and secure API keys for accessing Business Digitization capabilities programmatically. It covers authentication methods, rate limiting, and best practices for API usage.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Detailed content for this section is available in the downloadable PDF version of this guide.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="analytics">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">6. Analytics & Reporting</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section explains how to use the analytics and reporting tools to gain insights into platform usage and performance. It covers dashboard customization, report generation, and data visualization techniques.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Detailed content for this section is available in the downloadable PDF version of this guide.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="troubleshooting">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">7. Troubleshooting</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section provides solutions to common issues you might encounter while using the Business Digitization platform. It includes troubleshooting steps, error message explanations, and contact information for support.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Detailed content for this section is available in the downloadable PDF version of this guide.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4" id="faqs">
+                <div class="card-header bg-primary text-white">
+                    <h2 class="h5 mb-0">8. FAQs</h2>
+                </div>
+                <div class="card-body">
+                    <p>This section answers frequently asked questions about the Business Digitization platform. It covers topics such as billing, account management, feature availability, and platform limitations.</p>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i> Detailed content for this section is available in the downloadable PDF version of this guide.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Highlight active section in table of contents
+    const sections = document.querySelectorAll('.card[id]');
+    const navLinks = document.querySelectorAll('#table-of-contents .nav-link');
+    
+    window.addEventListener('scroll', function() {
+        let current = '';
+        
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if(pageYOffset >= (sectionTop - 200)) {
+                current = section.getAttribute('id');
+            }
+        });
+        
+        navLinks.forEach(link => {
+            link.classList.remove('active', 'fw-bold', 'text-primary');
+            if(link.getAttribute('href') === '#' + current) {
+                link.classList.add('active', 'fw-bold', 'text-primary');
+            }
+        });
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 20,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

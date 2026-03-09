@@ -1,0 +1,174 @@
+{% extends "layout.html" %}
+
+{% block title %}Qnnex {{integration_title}} Integration{% endblock %}
+
+{% block content %}
+<div class="container mt-4 mb-5">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <h1>{{integration_title}} Integration</h1>
+            <p class="lead">{{integration_description}}</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="list-group mb-4">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#capabilities" class="list-group-item list-group-item-action">Key Capabilities</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Integration Architecture</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#examples" class="list-group-item list-group-item-action">Examples</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="overview">Overview</h2>
+                    <p>The Qnnex {{integration_title}} integration enables {{integration_overview_description}}.</p>
+                    
+                    <p>The {{integration_title}} integration provides:</p>
+                    <ul>
+                        {% for feature in integration_features %}
+                        <li>{{feature}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="capabilities">Key Capabilities</h2>
+                    
+                    <div class="row">
+                        {% for capability in integration_capabilities %}
+                        <div class="col-md-6">
+                            <div class="card h-100 border-0">
+                                <div class="card-body">
+                                    <h5>{{capability.title}}</h5>
+                                    <ul>
+                                        {% for item in capability.items %}
+                                        <li>{{item}}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="architecture">Integration Architecture</h2>
+                    <p>The {{integration_title}} integration uses a layered architecture:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            {% for layer in integration_architecture %}
+                            <div class="card mb-3 border-0 bg-light">
+                                <div class="card-body">
+                                    <h5>{{layer.title}}</h5>
+                                    <p>{{layer.description}}</p>
+                                    <ul>
+                                        {% for item in layer.items %}
+                                        <li>{{item}}</li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="api-reference">API Reference</h2>
+                    <p>The {{integration_title}} integration provides the following API endpoints:</p>
+                    
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Endpoint</th>
+                                    <th>Method</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for endpoint in integration_endpoints %}
+                                <tr>
+                                    <td><code>{{endpoint.url}}</code></td>
+                                    <td>{{endpoint.method}}</td>
+                                    <td>{{endpoint.description}}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p class="mt-3">For detailed parameter information and response formats, refer to the <a href="/api/docs/{{integration_id}}">API Documentation</a>.</p>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="implementation">Implementation Guide</h2>
+                    <p>Follow these steps to implement the {{integration_title}} integration with your Qnnex deployment:</p>
+                    
+                    <ol>
+                        <li>
+                            <h5>Prerequisites</h5>
+                            <ul>
+                                {% for prereq in integration_prerequisites %}
+                                <li>{{prereq}}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Installation</h5>
+                            <ol>
+                                {% for step in integration_installation %}
+                                <li>{{step}}</li>
+                                {% endfor %}
+                            </ol>
+                        </li>
+                        <li>
+                            <h5>Configuration</h5>
+                            <ul>
+                                {% for config in integration_configuration %}
+                                <li>{{config}}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                        <li>
+                            <h5>Customization</h5>
+                            <ul>
+                                {% for custom in integration_customization %}
+                                <li>{{custom}}</li>
+                                {% endfor %}
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h2 id="examples">Examples</h2>
+                    
+                    {% for example in integration_examples %}
+                    <h5>Example {{loop.index}}: {{example.title}}</h5>
+                    <pre class="bg-light p-3">{{example.code}}</pre>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

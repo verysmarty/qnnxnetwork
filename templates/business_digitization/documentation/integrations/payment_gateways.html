@@ -1,0 +1,1328 @@
+{% extends "layout.html" %}
+
+{% block title %}Payment Gateway Integrations | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/integrations">Integrations</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Payment Gateways</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Payment Gateway Integrations</h1>
+            <p class="lead text-muted">Seamlessly integrate payment processing into your Qnnex e-commerce platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">On This Page</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                            <a href="#supported-gateways" class="list-group-item list-group-item-action">Supported Gateways</a>
+                            <a href="#integration-process" class="list-group-item list-group-item-action">Integration Process</a>
+                            <a href="#stripe" class="list-group-item list-group-item-action">Stripe Integration</a>
+                            <a href="#paypal" class="list-group-item list-group-item-action">PayPal Integration</a>
+                            <a href="#other-gateways" class="list-group-item list-group-item-action">Other Gateways</a>
+                            <a href="#testing" class="list-group-item list-group-item-action">Testing & Validation</a>
+                            <a href="#security" class="list-group-item list-group-item-action">Security Considerations</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Related Resources</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/business-digitization/documentation/guides/ecommerce-solutions" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="file-text" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                E-Commerce Guide
+                            </a>
+                            <a href="/business-digitization/documentation/videos/ecommerce-solutions" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="video" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Video Tutorials
+                            </a>
+                            <a href="/business-digitization/documentation/api/ecommerce" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="code" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                API Documentation
+                            </a>
+                            <a href="/business-digitization/documentation/white-papers/implementation-best-practices" class="list-group-item list-group-item-action d-flex align-items-center">
+                                <i data-feather="check-square" class="me-2 text-primary" style="width: 18px; height: 18px;"></i>
+                                Implementation Best Practices
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4" id="overview">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Overview</h2>
+                    <p>Payment gateway integrations enable your Qnnex e-commerce platform to securely process payments from customers across the network. This document provides comprehensive guidance on integrating various payment gateways with your Qnnex implementation.</p>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">What is a Payment Gateway?</h4>
+                                <p class="mb-0">A payment gateway is a service that authorizes credit card payments for online retailers, brick-and-mortar stores, and marketplaces. It securely transmits transaction data between customers, merchants, and financial institutions.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Key Benefits</h3>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                        <i data-feather="shield" style="width: 20px; height: 20px;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6">Enhanced Security</h4>
+                                    <p class="small text-muted mb-0">PCI-compliant processing and data protection for customer payment information</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                        <i data-feather="globe" style="width: 20px; height: 20px;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6">Global Reach</h4>
+                                    <p class="small text-muted mb-0">Support for multiple currencies and regional payment methods</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                        <i data-feather="zap" style="width: 20px; height: 20px;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6">Faster Checkout</h4>
+                                    <p class="small text-muted mb-0">Streamlined payment processes for improved conversion rates</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center text-white" style="width: 40px; height: 40px;">
+                                        <i data-feather="bar-chart-2" style="width: 20px; height: 20px;"></i>
+                                    </div>
+                                </div>
+                                <div class="flex-grow-1 ms-3">
+                                    <h4 class="h6">Detailed Analytics</h4>
+                                    <p class="small text-muted mb-0">Comprehensive reporting and transaction insights</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="supported-gateways">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Supported Payment Gateways</h2>
+                    <p>The Qnnex platform supports integration with numerous payment gateways to provide flexibility in your payment processing strategy. The following gateways are officially supported:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/stripe-logo.svg') }}" alt="Stripe Logo" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">Stripe</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-success">Recommended</span>
+                                        <span class="badge bg-primary">Easy Setup</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Comprehensive payment platform with extensive features and global reach.</p>
+                                    <a href="#stripe" class="btn btn-sm btn-outline-primary">Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/paypal-logo.svg') }}" alt="PayPal Logo" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">PayPal</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-success">Popular</span>
+                                        <span class="badge bg-primary">Trusted</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Widely recognized payment solution with broad consumer adoption.</p>
+                                    <a href="#paypal" class="btn btn-sm btn-outline-primary">Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/square-logo.svg') }}" alt="Square Logo" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">Square</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-info">Omnichannel</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Integrated payment processing for online and in-person transactions.</p>
+                                    <a href="#other-gateways" class="btn btn-sm btn-outline-primary">Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/braintree-logo.svg') }}" alt="Braintree Logo" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">Braintree</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-info">PayPal Owned</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Feature-rich payment platform with multiple payment method support.</p>
+                                    <a href="#other-gateways" class="btn btn-sm btn-outline-primary">Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/adyen-logo.svg') }}" alt="Adyen Logo" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">Adyen</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-info">Enterprise</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Enterprise-grade payment processing with global payment method support.</p>
+                                    <a href="#other-gateways" class="btn btn-sm btn-outline-primary">Integration Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body text-center p-4">
+                                    <img src="{{ url_for('static', filename='images/payment/other-gateways.svg') }}" alt="Other Gateways" class="img-fluid mb-3" style="height: 40px;">
+                                    <h3 class="h5">Others</h3>
+                                    <div class="my-3">
+                                        <span class="badge bg-secondary">Multiple Options</span>
+                                    </div>
+                                    <p class="small text-muted mb-3">Additional supported gateways including Authorize.net, Worldpay, and more.</p>
+                                    <a href="#other-gateways" class="btn btn-sm btn-outline-primary">View List</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Custom Gateway Integration</h4>
+                                <p class="mb-0">If your preferred payment gateway is not listed, you can implement a custom integration using our Payment Gateway API. Contact our <a href="/business-digitization/contact?dept=payments-integration">Payments Integration Team</a> for assistance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="integration-process">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Integration Process Overview</h2>
+                    <p>Integrating a payment gateway with your Qnnex e-commerce platform involves several key steps. The general process is outlined below, though specific details may vary depending on the gateway you choose.</p>
+                    
+                    <div class="stepper-vertical mb-5">
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">1</div>
+                            <div class="step-content">
+                                <h3 class="h5">Select a Payment Gateway</h3>
+                                <p>Choose a payment gateway that best meets your business requirements, considering factors such as:</p>
+                                <ul>
+                                    <li>Transaction fees and pricing structure</li>
+                                    <li>Supported payment methods</li>
+                                    <li>Geographic availability</li>
+                                    <li>Currency support</li>
+                                    <li>Integration complexity</li>
+                                    <li>Security features and compliance</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">2</div>
+                            <div class="step-content">
+                                <h3 class="h5">Create Gateway Account</h3>
+                                <p>Sign up for an account with your chosen payment gateway:</p>
+                                <ul>
+                                    <li>Complete the registration process</li>
+                                    <li>Provide required business information</li>
+                                    <li>Complete any necessary verification steps</li>
+                                    <li>Set up your account settings and preferences</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">3</div>
+                            <div class="step-content">
+                                <h3 class="h5">Obtain API Credentials</h3>
+                                <p>Generate API keys or credentials from your payment gateway dashboard:</p>
+                                <ul>
+                                    <li>Locate the API or Developer section in your gateway account</li>
+                                    <li>Generate API keys, client IDs, and secrets</li>
+                                    <li>Note whether separate credentials are needed for test and production environments</li>
+                                    <li>Store credentials securely for use in your integration</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">4</div>
+                            <div class="step-content">
+                                <h3 class="h5">Configure Qnnex Payment Settings</h3>
+                                <p>Set up the payment gateway in your Qnnex dashboard:</p>
+                                <ul>
+                                    <li>Navigate to Business Settings > Payment Gateways in your Qnnex dashboard</li>
+                                    <li>Select your gateway from the list of supported providers</li>
+                                    <li>Enter your API credentials and configuration settings</li>
+                                    <li>Configure webhook endpoints for transaction notifications</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">5</div>
+                            <div class="step-content">
+                                <h3 class="h5">Test the Integration</h3>
+                                <p>Thoroughly test the payment process before going live:</p>
+                                <ul>
+                                    <li>Enable test mode in your Qnnex payment settings</li>
+                                    <li>Process test transactions using gateway test cards</li>
+                                    <li>Verify successful payment processing, including captures, refunds, and voids</li>
+                                    <li>Check that order statuses update correctly after payment</li>
+                                    <li>Ensure webhook notifications are properly received and processed</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number bg-primary text-white">6</div>
+                            <div class="step-content">
+                                <h3 class="h5">Go Live</h3>
+                                <p>After successful testing, switch to production mode:</p>
+                                <ul>
+                                    <li>Update your configuration to use production API credentials</li>
+                                    <li>Disable test mode in your Qnnex payment settings</li>
+                                    <li>Process a small real transaction to verify live functionality</li>
+                                    <li>Monitor initial transactions carefully to ensure everything is working as expected</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="stripe">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Stripe Integration</h2>
+                    <p>Stripe is a recommended payment gateway for Qnnex e-commerce implementations due to its robust features, extensive API, and ease of integration.</p>
+                    
+                    <h3 class="h5 mt-4 mb-3">Prerequisites</h3>
+                    <ul>
+                        <li>A Stripe account (create one at <a href="https://stripe.com" target="_blank">stripe.com</a> if you don't have one)</li>
+                        <li>Stripe API keys (available in your Stripe Dashboard)</li>
+                        <li>A Qnnex business account with administrator access</li>
+                    </ul>
+                    
+                    <h3 class="h5 mt-4 mb-3">Integration Steps</h3>
+                    <ol>
+                        <li><strong>Create a Stripe Account:</strong>
+                            <ul>
+                                <li>Sign up at <a href="https://stripe.com" target="_blank">stripe.com</a></li>
+                                <li>Complete your business profile and verification process</li>
+                            </ul>
+                        </li>
+                        <li><strong>Obtain Stripe API Keys:</strong>
+                            <ul>
+                                <li>Log in to your Stripe Dashboard</li>
+                                <li>Go to Developers > API Keys</li>
+                                <li>Note both your Publishable Key and Secret Key</li>
+                            </ul>
+                        </li>
+                        <li><strong>Configure Stripe in Qnnex:</strong>
+                            <ul>
+                                <li>Log in to your Qnnex Business Dashboard</li>
+                                <li>Navigate to Business Settings > Payment Gateways</li>
+                                <li>Select "Stripe" from the available gateways</li>
+                                <li>Enter your Stripe Publishable Key and Secret Key</li>
+                                <li>Configure additional options as needed:
+                                    <ul>
+                                        <li>Payment methods to enable (credit cards, Apple Pay, Google Pay, etc.)</li>
+                                        <li>Automatic capture settings (immediate or delayed)</li>
+                                        <li>Currency settings</li>
+                                        <li>Statement descriptor (what customers will see on their statement)</li>
+                                    </ul>
+                                </li>
+                                <li>Save your configuration</li>
+                            </ul>
+                        </li>
+                        <li><strong>Set Up Webhooks:</strong>
+                            <ul>
+                                <li>In your Stripe Dashboard, go to Developers > Webhooks</li>
+                                <li>Add a new endpoint with the URL: <code>https://your-qnnex-domain.com/api/webhooks/stripe</code></li>
+                                <li>Select the following events to listen for:
+                                    <ul>
+                                        <li><code>payment_intent.succeeded</code></li>
+                                        <li><code>payment_intent.payment_failed</code></li>
+                                        <li><code>charge.refunded</code></li>
+                                        <li><code>charge.dispute.created</code></li>
+                                    </ul>
+                                </li>
+                                <li>Copy the webhook signing secret</li>
+                                <li>In your Qnnex Dashboard, add the webhook signing secret to your Stripe configuration</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <h3 class="h5 mt-4 mb-3">Example Code: Stripe Checkout Integration</h3>
+                    <p>If you're customizing your integration beyond the standard setup, here's an example of implementing Stripe Checkout:</p>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">Server-side Code (Python)</div>
+                        <div class="card-body">
+                            <pre><code>import stripe
+from flask import Flask, redirect, request, jsonify
+
+app = Flask(__name__)
+stripe.api_key = "sk_test_YOUR_SECRET_KEY"
+
+@app.route('/create-checkout-session', methods=['POST'])
+def create_checkout_session():
+    try:
+        checkout_session = stripe.checkout.Session.create(
+            payment_method_types=['card'],
+            line_items=[
+                {
+                    'price_data': {
+                        'currency': 'usd',
+                        'product_data': {
+                            'name': 'Order #12345',
+                        },
+                        'unit_amount': 2000,  # $20.00
+                    },
+                    'quantity': 1,
+                },
+            ],
+            mode='payment',
+            success_url='https://your-qnnex-domain.com/order/success?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url='https://your-qnnex-domain.com/order/cancel',
+        )
+        
+        return jsonify({'id': checkout_session.id})
+    except Exception as e:
+        return jsonify(error=str(e)), 403</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">Client-side Code (JavaScript)</div>
+                        <div class="card-body">
+                            <pre><code>&lt;script src="https://js.stripe.com/v3/"&gt;&lt;/script&gt;
+&lt;script&gt;
+  // Create an instance of the Stripe object with your publishable API key
+  const stripe = Stripe('pk_test_YOUR_PUBLISHABLE_KEY');
+  
+  // Create a checkout session when the button is clicked
+  document.querySelector('#checkout-button').addEventListener('click', async () => {
+    const response = await fetch('/create-checkout-session', {
+      method: 'POST',
+    });
+    
+    const session = await response.json();
+    
+    // Redirect to Stripe Checkout
+    const result = await stripe.redirectToCheckout({
+      sessionId: session.id,
+    });
+    
+    if (result.error) {
+      // Handle any errors that occur during redirect
+      console.error(result.error.message);
+    }
+  });
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Testing Stripe Integration</h3>
+                    <p>Before going live, test your Stripe integration using Stripe's test cards:</p>
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Card Number</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>4242 4242 4242 4242</code></td>
+                                    <td>Successful payment</td>
+                                </tr>
+                                <tr>
+                                    <td><code>4000 0000 0000 0002</code></td>
+                                    <td>Card declined (generic)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>4000 0000 0000 9995</code></td>
+                                    <td>Insufficient funds</td>
+                                </tr>
+                                <tr>
+                                    <td><code>4000 0000 0000 3220</code></td>
+                                    <td>3D Secure authentication required</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>For any test card, use:</p>
+                    <ul>
+                        <li>Any future expiration date</li>
+                        <li>Any 3-digit CVC</li>
+                        <li>Any postal code</li>
+                    </ul>
+                    
+                    <div class="alert alert-success">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="check-circle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Stripe Testing Mode</h4>
+                                <p class="mb-0">Always use Stripe's testing mode (with test API keys) until you're ready to process real payments. Test mode allows you to simulate transactions without charging actual cards.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="paypal">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">PayPal Integration</h2>
+                    <p>PayPal is a widely recognized payment solution that offers a variety of integration options. This guide covers integrating PayPal Checkout with your Qnnex e-commerce platform.</p>
+                    
+                    <h3 class="h5 mt-4 mb-3">Prerequisites</h3>
+                    <ul>
+                        <li>A PayPal Business account (create one at <a href="https://www.paypal.com/business" target="_blank">paypal.com/business</a> if you don't have one)</li>
+                        <li>PayPal API credentials from your PayPal Developer Dashboard</li>
+                        <li>A Qnnex business account with administrator access</li>
+                    </ul>
+                    
+                    <h3 class="h5 mt-4 mb-3">Integration Steps</h3>
+                    <ol>
+                        <li><strong>Create a PayPal Business Account:</strong>
+                            <ul>
+                                <li>Sign up at <a href="https://www.paypal.com/business" target="_blank">paypal.com/business</a></li>
+                                <li>Complete your business profile and verification process</li>
+                            </ul>
+                        </li>
+                        <li><strong>Set Up PayPal Developer Account:</strong>
+                            <ul>
+                                <li>Go to <a href="https://developer.paypal.com" target="_blank">developer.paypal.com</a> and log in with your PayPal Business account</li>
+                                <li>Navigate to My Apps & Credentials</li>
+                                <li>Create a new app in the REST API apps section</li>
+                                <li>Note the Client ID and Secret for both Sandbox (testing) and Live environments</li>
+                            </ul>
+                        </li>
+                        <li><strong>Configure PayPal in Qnnex:</strong>
+                            <ul>
+                                <li>Log in to your Qnnex Business Dashboard</li>
+                                <li>Navigate to Business Settings > Payment Gateways</li>
+                                <li>Select "PayPal" from the available gateways</li>
+                                <li>Enter your PayPal Client ID and Secret</li>
+                                <li>Configure additional options as needed:
+                                    <ul>
+                                        <li>Payment modes to enable (PayPal Checkout, Credit Card, etc.)</li>
+                                        <li>Shipping address collection preferences</li>
+                                        <li>Currency settings</li>
+                                        <li>Logo and branding options</li>
+                                    </ul>
+                                </li>
+                                <li>Save your configuration</li>
+                            </ul>
+                        </li>
+                        <li><strong>Set Up Webhooks:</strong>
+                            <ul>
+                                <li>In your PayPal Developer Dashboard, go to My Apps & Credentials > your app > Webhooks</li>
+                                <li>Add a new webhook with the URL: <code>https://your-qnnex-domain.com/api/webhooks/paypal</code></li>
+                                <li>Select the following events to listen for:
+                                    <ul>
+                                        <li><code>PAYMENT.CAPTURE.COMPLETED</code></li>
+                                        <li><code>PAYMENT.CAPTURE.DENIED</code></li>
+                                        <li><code>PAYMENT.CAPTURE.REFUNDED</code></li>
+                                    </ul>
+                                </li>
+                                <li>In your Qnnex Dashboard, add the webhook ID to your PayPal configuration</li>
+                            </ul>
+                        </li>
+                    </ol>
+                    
+                    <h3 class="h5 mt-4 mb-3">Example Code: PayPal Checkout Integration</h3>
+                    <p>If you're customizing your integration beyond the standard setup, here's an example of implementing PayPal Checkout:</p>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">Server-side Code (Python)</div>
+                        <div class="card-body">
+                            <pre><code>import requests
+import json
+from flask import Flask, redirect, request, jsonify
+
+app = Flask(__name__)
+
+# PayPal API credentials
+CLIENT_ID = "YOUR_CLIENT_ID"
+CLIENT_SECRET = "YOUR_CLIENT_SECRET"
+PAYPAL_API_BASE = "https://api-m.sandbox.paypal.com"  # Use https://api-m.paypal.com for production
+
+def get_access_token():
+    url = f"{PAYPAL_API_BASE}/v1/oauth2/token"
+    headers = {
+        "Accept": "application/json",
+        "Accept-Language": "en_US"
+    }
+    data = "grant_type=client_credentials"
+    
+    response = requests.post(url, auth=(CLIENT_ID, CLIENT_SECRET), headers=headers, data=data)
+    return response.json()["access_token"]
+
+@app.route('/create-paypal-order', methods=['POST'])
+def create_paypal_order():
+    access_token = get_access_token()
+    
+    url = f"{PAYPAL_API_BASE}/v2/checkout/orders"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {access_token}"
+    }
+    
+    payload = {
+        "intent": "CAPTURE",
+        "purchase_units": [
+            {
+                "amount": {
+                    "currency_code": "USD",
+                    "value": "20.00"
+                },
+                "description": "Order #12345"
+            }
+        ],
+        "application_context": {
+            "return_url": "https://your-qnnex-domain.com/order/success",
+            "cancel_url": "https://your-qnnex-domain.com/order/cancel"
+        }
+    }
+    
+    response = requests.post(url, headers=headers, data=json.dumps(payload))
+    return jsonify(response.json())
+
+@app.route('/capture-paypal-order', methods=['POST'])
+def capture_paypal_order():
+    order_id = request.json.get("orderID")
+    access_token = get_access_token()
+    
+    url = f"{PAYPAL_API_BASE}/v2/checkout/orders/{order_id}/capture"
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {access_token}"
+    }
+    
+    response = requests.post(url, headers=headers)
+    return jsonify(response.json())</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="card bg-light mb-4">
+                        <div class="card-header">Client-side Code (JavaScript)</div>
+                        <div class="card-body">
+                            <pre><code>&lt;script src="https://www.paypal.com/sdk/js?client-id=YOUR_CLIENT_ID&currency=USD"&gt;&lt;/script&gt;
+&lt;div id="paypal-button-container"&gt;&lt;/div&gt;
+
+&lt;script&gt;
+  paypal.Buttons({
+    createOrder: function(data, actions) {
+      return fetch('/create-paypal-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      }).then(function(response) {
+        return response.json();
+      }).then(function(orderData) {
+        return orderData.id;
+      });
+    },
+    onApprove: function(data, actions) {
+      return fetch('/capture-paypal-order', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          orderID: data.orderID
+        })
+      }).then(function(response) {
+        return response.json();
+      }).then(function(orderData) {
+        // Handle successful payment
+        console.log('Capture result', orderData);
+        var transaction = orderData.purchase_units[0].payments.captures[0];
+        alert('Transaction ' + transaction.status + ': ' + transaction.id);
+      });
+    }
+  }).render('#paypal-button-container');
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Testing PayPal Integration</h3>
+                    <p>Test your PayPal integration using the PayPal Sandbox environment:</p>
+                    <ol>
+                        <li>Ensure your Qnnex configuration is using the Sandbox API credentials</li>
+                        <li>Access the <a href="https://developer.paypal.com/dashboard/accounts" target="_blank">Sandbox test accounts</a> in your PayPal Developer Dashboard</li>
+                        <li>Use the provided test buyer accounts to complete test transactions</li>
+                        <li>Verify that orders are properly processed in your Qnnex system</li>
+                        <li>Test refunds, cancellations, and other payment scenarios</li>
+                    </ol>
+                    
+                    <div class="alert alert-success">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="check-circle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">PayPal Sandbox Mode</h4>
+                                <p class="mb-0">Always use PayPal's Sandbox environment until you're ready to process real payments. The Sandbox allows you to simulate transactions without using real money.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="other-gateways">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Other Supported Payment Gateways</h2>
+                    <p>In addition to Stripe and PayPal, Qnnex supports integration with many other payment gateways. Here's a list of additional supported gateways along with links to their specific integration guides:</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Gateway</th>
+                                    <th>Features</th>
+                                    <th>Best For</th>
+                                    <th>Documentation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Square</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Online and in-person payments</li>
+                                            <li>Integrated POS system</li>
+                                            <li>Card-present and card-not-present transactions</li>
+                                        </ul>
+                                    </td>
+                                    <td>Businesses with both online and physical stores</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/square">Square Integration</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Braintree</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Multiple payment methods</li>
+                                            <li>Recurring billing</li>
+                                            <li>Advanced fraud protection</li>
+                                        </ul>
+                                    </td>
+                                    <td>Subscription-based businesses</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/braintree">Braintree Integration</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Adyen</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Global payment methods</li>
+                                            <li>Advanced risk management</li>
+                                            <li>Marketplace support</li>
+                                        </ul>
+                                    </td>
+                                    <td>Enterprise businesses with international customers</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/adyen">Adyen Integration</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Authorize.net</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Comprehensive payment management</li>
+                                            <li>Customer information manager</li>
+                                            <li>Robust fraud detection</li>
+                                        </ul>
+                                    </td>
+                                    <td>Established businesses with custom requirements</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/authorize-net">Authorize.net Integration</a></td>
+                                </tr>
+                                <tr>
+                                    <td>Worldpay</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Global payment processing</li>
+                                            <li>Multi-currency support</li>
+                                            <li>Advanced reporting</li>
+                                        </ul>
+                                    </td>
+                                    <td>Large businesses with international presence</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/worldpay">Worldpay Integration</a></td>
+                                </tr>
+                                <tr>
+                                    <td>2Checkout</td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>International payments</li>
+                                            <li>Tax and compliance management</li>
+                                            <li>Subscription billing</li>
+                                        </ul>
+                                    </td>
+                                    <td>Digital product sellers with global customers</td>
+                                    <td><a href="/business-digitization/documentation/integrations/payment-gateways/2checkout">2Checkout Integration</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="info" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Regional Payment Gateways</h4>
+                                <p class="mb-0">For businesses operating in specific regions, Qnnex also supports various regional payment gateways. Contact our <a href="/business-digitization/contact?dept=payments-integration">Payments Integration Team</a> for information about supported regional gateways in your target markets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="testing">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Testing & Validation</h2>
+                    <p>Before launching your payment integration in production, thorough testing is essential to ensure a smooth customer experience and prevent potential issues.</p>
+                    
+                    <h3 class="h5 mt-4 mb-3">Testing Methodology</h3>
+                    <p>Follow this systematic approach to test your payment gateway integration:</p>
+                    
+                    <div class="table-responsive mb-4">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Test Scenario</th>
+                                    <th>Steps</th>
+                                    <th>Expected Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Successful Payment</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Create a test order</li>
+                                            <li>Proceed to checkout</li>
+                                            <li>Complete payment using test card/account</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Payment approved</li>
+                                            <li>Order status changed to "Confirmed"</li>
+                                            <li>Confirmation email sent</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Payment Declined</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Create a test order</li>
+                                            <li>Proceed to checkout</li>
+                                            <li>Use a test card that triggers a decline</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Payment declined</li>
+                                            <li>Clear error message displayed</li>
+                                            <li>Customer prompted to try another payment method</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Full Refund</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Process a successful test payment</li>
+                                            <li>Navigate to order management</li>
+                                            <li>Issue a full refund</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Refund processed successfully</li>
+                                            <li>Order status updated to "Refunded"</li>
+                                            <li>Refund confirmation email sent</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Partial Refund</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Process a successful test payment</li>
+                                            <li>Navigate to order management</li>
+                                            <li>Issue a partial refund</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Partial refund processed successfully</li>
+                                            <li>Order status updated to "Partially Refunded"</li>
+                                            <li>Refund confirmation email sent with correct amount</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Webhook Processing</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Process a test payment</li>
+                                            <li>Check webhook logs in gateway dashboard</li>
+                                            <li>Verify webhook delivery and processing</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Webhooks delivered successfully</li>
+                                            <li>Events processed correctly by your system</li>
+                                            <li>Order status updates reflect webhook events</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Order Cancellation</td>
+                                    <td>
+                                        <ol class="small mb-0">
+                                            <li>Process a successful test payment</li>
+                                            <li>Navigate to order management</li>
+                                            <li>Cancel the order</li>
+                                        </ol>
+                                    </td>
+                                    <td>
+                                        <ul class="small mb-0">
+                                            <li>Order successfully cancelled</li>
+                                            <li>Authorized amount released (not captured)</li>
+                                            <li>Cancellation email sent</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="h5 mt-4 mb-3">Validation Checklist</h3>
+                    <p>Before going live, ensure your integration meets these validation criteria:</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100 bg-light border-0 mb-4">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">Functionality</h4>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check1">
+                                        <label class="form-check-label" for="check1">
+                                            All payment flows work correctly
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check2">
+                                        <label class="form-check-label" for="check2">
+                                            Order statuses update appropriately
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check3">
+                                        <label class="form-check-label" for="check3">
+                                            Refunds process correctly
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check4">
+                                        <label class="form-check-label" for="check4">
+                                            Webhooks are received and processed
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" id="check5">
+                                        <label class="form-check-label" for="check5">
+                                            Transaction records are created correctly
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 bg-light border-0 mb-4">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">User Experience</h4>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check6">
+                                        <label class="form-check-label" for="check6">
+                                            Payment form is user-friendly
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check7">
+                                        <label class="form-check-label" for="check7">
+                                            Error messages are clear and helpful
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check8">
+                                        <label class="form-check-label" for="check8">
+                                            Checkout process is streamlined
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check9">
+                                        <label class="form-check-label" for="check9">
+                                            Customers redirected correctly after payment
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" id="check10">
+                                        <label class="form-check-label" for="check10">
+                                            Mobile payment experience is optimized
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 bg-light border-0 mb-4">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">Security</h4>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check11">
+                                        <label class="form-check-label" for="check11">
+                                            PCI compliance requirements met
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check12">
+                                        <label class="form-check-label" for="check12">
+                                            Sensitive data not stored inappropriately
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check13">
+                                        <label class="form-check-label" for="check13">
+                                            API keys and secrets stored securely
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check14">
+                                        <label class="form-check-label" for="check14">
+                                            HTTPS used for all payment pages
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" id="check15">
+                                        <label class="form-check-label" for="check15">
+                                            Webhook signatures verified
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100 bg-light border-0 mb-4">
+                                <div class="card-body">
+                                    <h4 class="h6 mb-3">Administrative</h4>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check16">
+                                        <label class="form-check-label" for="check16">
+                                            Gateway account fully configured
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check17">
+                                        <label class="form-check-label" for="check17">
+                                            Payment notifications set up
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check18">
+                                        <label class="form-check-label" for="check18">
+                                            Documentation for internal team prepared
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-2">
+                                        <input class="form-check-input" type="checkbox" id="check19">
+                                        <label class="form-check-label" for="check19">
+                                            Staff trained on payment management
+                                        </label>
+                                    </div>
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" id="check20">
+                                        <label class="form-check-label" for="check20">
+                                            Monitoring and alerts configured
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4" id="security">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Security Considerations</h2>
+                    <p>Implementing robust security practices is crucial when integrating payment gateways. Consider these essential security measures for your integration:</p>
+                    
+                    <div class="row row-cols-1 row-cols-md-2 g-4 mb-4">
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="shield" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">PCI Compliance</h3>
+                                    </div>
+                                    <p class="small">Ensure your payment integration meets Payment Card Industry Data Security Standard (PCI DSS) requirements:</p>
+                                    <ul class="small">
+                                        <li>Use a gateway's hosted payment pages or secure payment components</li>
+                                        <li>Never store complete card numbers or CVV codes</li>
+                                        <li>Use tokenization for recurring payments</li>
+                                        <li>Complete the appropriate SAQ (Self-Assessment Questionnaire)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="key" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">API Key Security</h3>
+                                    </div>
+                                    <p class="small">Protect your payment gateway API credentials:</p>
+                                    <ul class="small">
+                                        <li>Store API keys and secrets securely using environment variables or a secure vault</li>
+                                        <li>Never expose API keys in client-side code or repositories</li>
+                                        <li>Use different API keys for test and production environments</li>
+                                        <li>Implement the principle of least privilege for API access</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="lock" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">TLS & Encryption</h3>
+                                    </div>
+                                    <p class="small">Implement strong encryption and secure connections:</p>
+                                    <ul class="small">
+                                        <li>Use TLS 1.2 or higher for all payment-related communications</li>
+                                        <li>Ensure valid SSL/TLS certificates are installed</li>
+                                        <li>Implement HSTS (HTTP Strict Transport Security)</li>
+                                        <li>Use secure cookies with appropriate flags</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="check-square" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Webhook Validation</h3>
+                                    </div>
+                                    <p class="small">Secure webhook endpoints that receive payment notifications:</p>
+                                    <ul class="small">
+                                        <li>Verify webhook signatures using the shared secret</li>
+                                        <li>Validate webhook event types and data integrity</li>
+                                        <li>Implement idempotency to handle duplicate webhook events</li>
+                                        <li>Use HTTPS for all webhook endpoints</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="alert-triangle" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Fraud Prevention</h3>
+                                    </div>
+                                    <p class="small">Implement measures to prevent fraudulent transactions:</p>
+                                    <ul class="small">
+                                        <li>Enable Address Verification Service (AVS) and CVV verification</li>
+                                        <li>Implement 3D Secure (3DS) where appropriate</li>
+                                        <li>Use risk scoring and transaction monitoring</li>
+                                        <li>Set transaction amount limits and velocity checks</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="card h-100 border-0 shadow-sm">
+                                <div class="card-body">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="flex-shrink-0 bg-primary rounded-circle p-2 me-3">
+                                            <i class="text-white" data-feather="activity" style="width: 24px; height: 24px;"></i>
+                                        </div>
+                                        <h3 class="h5 mb-0">Monitoring & Logging</h3>
+                                    </div>
+                                    <p class="small">Maintain visibility into payment processing:</p>
+                                    <ul class="small">
+                                        <li>Implement comprehensive logging for all payment transactions</li>
+                                        <li>Set up alerts for unusual payment patterns or failures</li>
+                                        <li>Regularly review transaction logs for unauthorized activities</li>
+                                        <li>Implement audit trails for administrative actions</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i data-feather="alert-triangle" class="me-3"></i>
+                            </div>
+                            <div>
+                                <h4 class="alert-heading h5">Security Assessment</h4>
+                                <p class="mb-0">Consider conducting a security assessment of your payment integration before going live. For high-volume merchants, a penetration test focused on the payment flow is recommended to identify potential vulnerabilities.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <h2 class="h3 mb-3">Need Additional Assistance?</h2>
+                    <p class="mb-4">Our payments integration team is available to help you implement the ideal payment solution for your business needs.</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <a href="/business-digitization/contact?dept=payments-integration" class="btn btn-primary">Contact Payments Team</a>
+                        <a href="/business-digitization/schedule-consultation?topic=payment-integration" class="btn btn-outline-primary">Schedule Consultation</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+        
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add custom styles for the stepper
+        const style = document.createElement('style');
+        style.textContent = `
+            .stepper-vertical {
+                position: relative;
+            }
+            .step {
+                position: relative;
+                padding-left: 45px;
+                margin-bottom: 35px;
+            }
+            .step:last-child {
+                margin-bottom: 0;
+            }
+            .step-number {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                text-align: center;
+                line-height: 32px;
+                font-weight: bold;
+            }
+            .step-content {
+                position: relative;
+                padding-bottom: 0;
+            }
+            .step::after {
+                content: '';
+                position: absolute;
+                left: 16px;
+                top: 32px;
+                height: calc(100% - 32px);
+                width: 1px;
+                background-color: #dee2e6;
+            }
+            .step:last-child::after {
+                display: none;
+            }
+        `;
+        document.head.appendChild(style);
+    });
+</script>
+{% endblock %}

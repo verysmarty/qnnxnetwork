@@ -1,0 +1,252 @@
+{% extends 'layout.html' %}
+
+{% block title %}Integration Documentation{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Documentation Sidebar -->
+        <div class="col-md-3">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Documentation</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{{ url_for('docs_home') }}" class="list-group-item list-group-item-action">Overview</a>
+                    <a href="{{ url_for('docs_getting_started') }}" class="list-group-item list-group-item-action">Getting Started</a>
+                    <a href="{{ url_for('docs_api_gateway') }}" class="list-group-item list-group-item-action">API Gateway</a>
+                    <a href="{{ url_for('docs_sdk') }}" class="list-group-item list-group-item-action">SDK</a>
+                    <a href="{{ url_for('docs_security') }}" class="list-group-item list-group-item-action">Security</a>
+                    <a href="{{ url_for('docs_integration_index') }}" class="list-group-item list-group-item-action active">Integrations</a>
+                    <a href="{{ url_for('docs_tutorials') }}" class="list-group-item list-group-item-action">Tutorials</a>
+                    <a href="{{ url_for('docs_faq') }}" class="list-group-item list-group-item-action">FAQ</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Documentation Content -->
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="mb-0">Integration Documentation</h2>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Comprehensive documentation for integrating various technologies and services with the Qnnex platform.</p>
+                    
+                    <div class="alert alert-primary">
+                        <i class="bi bi-info-circle me-2"></i> Select an integration category below to view detailed documentation and implementation guides. For domain-specific integrations, refer to the CaaS (Capabilities-as-a-Service) documentation.
+                    </div>
+                    
+                    <!-- Domain-specific Integrations -->
+                    <h3 class="mt-4">Domain-specific Integrations</h3>
+                    <p>Integration guides for specific domain capabilities within the Qnnex ecosystem.</p>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h5 class="card-title">Agriverse</h5>
+                                        <span class="badge bg-success">Stable</span>
+                                    </div>
+                                    <p class="card-text">Integration with agricultural capabilities including crop monitoring, soil analysis, and supply chain tracking.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Crop Monitoring API</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Soil Analysis</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Supply Chain Tracking</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_integration_agriverse') }}" class="btn btn-sm btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h5 class="card-title">Health Tech</h5>
+                                        <span class="badge bg-success">Stable</span>
+                                    </div>
+                                    <p class="card-text">Integration with healthcare capabilities including patient data management, telemedicine, and medical supply chain.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Patient Data API</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Telemedicine Integration</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Medical Supply Chain</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_integration_health_tech') }}" class="btn btn-sm btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h5 class="card-title">Business Digitization</h5>
+                                        <span class="badge bg-success">Stable</span>
+                                    </div>
+                                    <p class="card-text">Integration with business digitization capabilities including digital identity, document management, and process automation.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Digital Identity</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Document Management</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Process Automation</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_integration_business_digitization') }}" class="btn btn-sm btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="d-flex justify-content-between align-items-start mb-3">
+                                        <h5 class="card-title">Urban & Cleantech</h5>
+                                        <span class="badge bg-warning">Beta</span>
+                                    </div>
+                                    <p class="card-text">Integration with urban and cleantech capabilities including smart city infrastructure, energy management, and sustainability tracking.</p>
+                                    <ul class="list-unstyled">
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Smart City Infrastructure</li>
+                                        <li><i class="bi bi-check-circle-fill text-success me-2"></i> Energy Management</li>
+                                        <li><i class="bi bi-hourglass-split text-warning me-2"></i> Sustainability Tracking</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_integration_urban_cleantech') }}" class="btn btn-sm btn-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Technology Integrations -->
+                    <h3 class="mt-5">Technology Integrations</h3>
+                    <p>Integration guides for specific technologies and frameworks with the Qnnex platform.</p>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Blockchain</h5>
+                                    <p class="card-text">Integrate blockchain technologies for secure, immutable record-keeping and smart contracts.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_blockchain_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Machine Learning</h5>
+                                    <p class="card-text">Implement machine learning models and AI capabilities within the Qnnex ecosystem.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_ml_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">NLP</h5>
+                                    <p class="card-text">Leverage natural language processing capabilities for text analysis and language understanding.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_nlp_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Payments</h5>
+                                    <p class="card-text">Integrate payment processing capabilities with various payment providers.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_payments_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Credit</h5>
+                                    <p class="card-text">Implement credit management and loan processing capabilities.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_credit_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Business Intelligence</h5>
+                                    <p class="card-text">Integrate BI tools and analytics frameworks for data visualization and insights.</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="{{ url_for('docs_bi_integration') }}" class="btn btn-sm btn-outline-primary">View Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Integration Tools -->
+                    <div class="card mt-5">
+                        <div class="card-header">
+                            <h4 class="mb-0">Integration Tools</h4>
+                        </div>
+                        <div class="card-body">
+                            <p>The following tools are available to help you integrate with the Qnnex platform:</p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>API Gateway Console</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>SDK Package Manager</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>API Testing Suite</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>Protocol Validator</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>Registry Browser</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            <span>Integration Sandbox</span>
+                                            <a href="#" class="btn btn-sm btn-outline-primary">Access Tool</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

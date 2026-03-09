@@ -1,0 +1,367 @@
+{% extends "layout.html" %}
+
+{% block title %}Business Digitization Gateway | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Business Digitization <span class="text-primary">Gateway</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Gateway Status: Operational</span>
+                            <span class="text-muted">Last Checked: {{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gateway Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Gateway Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="lead">The Business Digitization Gateway allows secure and standardized access to all business-related capabilities and services.</p>
+                            <p>This gateway serves as the central integration point for all applications connecting to our business digitization capabilities. It provides:</p>
+                            <ul>
+                                <li>API request routing and load balancing</li>
+                                <li>Security and authentication</li>
+                                <li>Request validation and rate limiting</li>
+                                <li>Monitoring and analytics</li>
+                                <li>Version management</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/business-digitization/documentation/gateway" class="btn btn-primary">Gateway Documentation</a>
+                                <a href="/business-digitization/api-keys" class="btn btn-outline-secondary ms-2">Manage API Keys</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <div class="card-body">
+                                    <h5 class="card-title">Gateway Endpoint</h5>
+                                    <div class="bg-dark text-light p-3 rounded mb-3">
+                                        <code>https://api.qnnex.io/business-digitization/v1</code>
+                                    </div>
+                                    <h6>Health Status</h6>
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>API Gateway</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Authentication</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Database</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted">Current Latency</span>
+                                        <span class="badge bg-success">42ms</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gateway Services -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Available Gateway Services</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-cubes text-primary me-2"></i>
+                                        Capability Management
+                                    </h5>
+                                    <p class="card-text">Access and manage all business digitization capabilities, including deployment and configuration.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /capabilities</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/capabilities" class="btn btn-sm btn-outline-primary">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-plug text-success me-2"></i>
+                                        Integration Services
+                                    </h5>
+                                    <p class="card-text">Create and manage integrations between applications and business digitization capabilities.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /integrations</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/integrations" class="btn btn-sm btn-outline-success">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-key text-warning me-2"></i>
+                                        Authentication & Authorization
+                                    </h5>
+                                    <p class="card-text">Manage API keys, access tokens, and permission settings for secure access control.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /auth</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/auth" class="btn btn-sm btn-outline-warning">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-bar text-info me-2"></i>
+                                        Analytics & Reporting
+                                    </h5>
+                                    <p class="card-text">Access usage metrics, performance data, and analytics for business digitization services.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /analytics</div>
+                                        <div><strong>Methods:</strong> GET</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/analytics" class="btn btn-sm btn-outline-info">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-cogs text-danger me-2"></i>
+                                        Configuration Services
+                                    </h5>
+                                    <p class="card-text">Manage settings, preferences, and configuration parameters for gateway services.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /config</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/config" class="btn btn-sm btn-outline-danger">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-exclamation-triangle text-dark me-2"></i>
+                                        Monitoring & Alerts
+                                    </h5>
+                                    <p class="card-text">Access system health information and manage notification settings for alerts.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /monitoring</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/business-digitization/documentation/gateway/monitoring" class="btn btn-sm btn-outline-dark">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Usage -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Gateway API Usage</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <canvas id="apiUsageChart" height="300"></canvas>
+                        </div>
+                        <div class="col-lg-4">
+                            <h6 class="mb-3">Top Gateway Endpoints</h6>
+                            <div class="list-group">
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-primary fw-bold">/capabilities</span>
+                                            <div class="small text-muted">GET, POST, PUT</div>
+                                        </div>
+                                        <span class="badge bg-primary">41,235 requests</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-success fw-bold">/integrations</span>
+                                            <div class="small text-muted">GET, POST</div>
+                                        </div>
+                                        <span class="badge bg-success">37,812 requests</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-info fw-bold">/analytics</span>
+                                            <div class="small text-muted">GET</div>
+                                        </div>
+                                        <span class="badge bg-info">25,476 requests</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-warning fw-bold">/auth</span>
+                                            <div class="small text-muted">POST, PUT</div>
+                                        </div>
+                                        <span class="badge bg-warning">18,954 requests</span>
+                                    </div>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <span class="text-danger fw-bold">/config</span>
+                                            <div class="small text-muted">GET, PUT</div>
+                                        </div>
+                                        <span class="badge bg-danger">12,638 requests</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Getting Started -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm bg-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Ready to Start Integration?</h3>
+                            <p class="lead mb-0">Follow our step-by-step guide to integrate your applications with the Business Digitization Gateway.</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            <a href="/business-digitization/documentation/gateway/getting-started" class="btn btn-light">Get Started</a>
+                            <a href="/business-digitization/api-keys" class="btn btn-outline-light ms-2">Generate API Key</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // API Usage Chart
+    const apiUsageCtx = document.getElementById('apiUsageChart').getContext('2d');
+    new Chart(apiUsageCtx, {
+        type: 'line',
+        data: {
+            labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+            datasets: [
+                {
+                    label: 'Requests per Hour',
+                    data: [3250, 2100, 1750, 5600, 8200, 7400, 6300, 4500],
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Average Response Time (ms)',
+                    data: [35, 38, 32, 45, 65, 58, 52, 42],
+                    borderColor: 'rgba(255, 159, 64, 1)',
+                    backgroundColor: 'rgba(255, 159, 64, 0.1)',
+                    tension: 0.4,
+                    fill: true,
+                    yAxisID: 'y1'
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                },
+                title: {
+                    display: true,
+                    text: 'Gateway Traffic (Last 24 Hours)'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Requests'
+                    }
+                },
+                y1: {
+                    position: 'right',
+                    beginAtZero: true,
+                    title: {
+                        display: true,
+                        text: 'Response Time (ms)'
+                    },
+                    grid: {
+                        drawOnChartArea: false
+                    }
+                }
+            }
+        }
+    });
+});
+</script>
+{% endblock %}
+{% endblock %}

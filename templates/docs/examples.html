@@ -1,0 +1,313 @@
+{% extends "layout.html" %}
+
+{% block title %}API Examples | Qnnex Documentation{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Examples</li>
+                </ol>
+            </nav>
+            <h1 class="display-5 mb-3">Qnnex Integration Examples</h1>
+            <p class="lead text-muted">Learn from practical examples of Qnnex implementations across different domains</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-3 mb-4">
+            <div class="sticky-top pt-3" style="top: 2rem;">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Documentation</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="/docs/getting-started" class="list-group-item list-group-item-action">Getting Started</a>
+                            <a href="/docs/api-gateway/authentication" class="list-group-item list-group-item-action">Authentication</a>
+                            <a href="/docs/sdk" class="list-group-item list-group-item-action">SDK</a>
+                            <a href="/docs/examples" class="list-group-item list-group-item-action active">Examples</a>
+                            <a href="/docs/faq" class="list-group-item list-group-item-action">FAQ</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-light">
+                        <h2 class="h5 mb-0">Example Categories</h2>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            <a href="#ecommerce" class="list-group-item list-group-item-action">E-Commerce</a>
+                            <a href="#mobility" class="list-group-item list-group-item-action">Mobility</a>
+                            <a href="#agriculture" class="list-group-item list-group-item-action">Agriculture</a>
+                            <a href="#healthcare" class="list-group-item list-group-item-action">Healthcare</a>
+                            <a href="#urban" class="list-group-item list-group-item-action">Urban & Cleantech</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-9">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Example Applications</h2>
+                    <p>Explore these example applications that demonstrate how to use Qnnex across different domains. Each example includes source code and explanation of the integration patterns used.</p>
+                    
+                    <div id="ecommerce" class="mt-5 pt-2">
+                        <h3 class="h4 mb-3">E-Commerce Examples</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Multi-Seller Marketplace</h4>
+                                        <p class="card-text">A complete e-commerce marketplace connecting buyers with multiple sellers. Features product listings, search, order management, and payment processing.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">JavaScript</span>
+                                            <span class="badge bg-secondary">React</span>
+                                            <span class="badge bg-secondary">Node.js</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/ecommerce/marketplace" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-marketplace" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Inventory Management System</h4>
+                                        <p class="card-text">An inventory tracking system that synchronizes with multiple sales channels. Features stock level monitoring, reorder alerts, and sales analytics.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">Python</span>
+                                            <span class="badge bg-secondary">Django</span>
+                                            <span class="badge bg-secondary">PostgreSQL</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/ecommerce/inventory" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-inventory" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="mobility" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Mobility Examples</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Ride Sharing Application</h4>
+                                        <p class="card-text">A ride sharing service that connects passengers with drivers. Features real-time location tracking, fare calculation, and driver rating.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">Java</span>
+                                            <span class="badge bg-secondary">Spring Boot</span>
+                                            <span class="badge bg-secondary">MongoDB</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/mobility/ride-sharing" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-ride-sharing" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Public Transit Tracker</h4>
+                                        <p class="card-text">A public transit tracking system that provides real-time updates on bus and train locations. Features ETA calculations and route planning.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">PHP</span>
+                                            <span class="badge bg-secondary">Laravel</span>
+                                            <span class="badge bg-secondary">Redis</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/mobility/transit-tracker" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-transit-tracker" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="agriculture" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Agriculture Examples</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Farm Management System</h4>
+                                        <p class="card-text">A comprehensive farm management system for tracking crops, livestock, and resources. Features crop planning, yield forecasting, and expense tracking.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">TypeScript</span>
+                                            <span class="badge bg-secondary">Angular</span>
+                                            <span class="badge bg-secondary">Nest.js</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/agriculture/farm-management" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-farm-management" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Crop Marketplace</h4>
+                                        <p class="card-text">A platform connecting farmers directly with buyers. Features crop listings, quality ratings, and logistics coordination.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">Go</span>
+                                            <span class="badge bg-secondary">Gin</span>
+                                            <span class="badge bg-secondary">PostgreSQL</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/agriculture/crop-marketplace" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-crop-marketplace" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="healthcare" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Healthcare Examples</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Telemedicine Platform</h4>
+                                        <p class="card-text">A telemedicine service connecting patients with healthcare providers. Features appointment scheduling, video consultations, and prescription management.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">JavaScript</span>
+                                            <span class="badge bg-secondary">Vue.js</span>
+                                            <span class="badge bg-secondary">Express</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/healthcare/telemedicine" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-telemedicine" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Medication Delivery Service</h4>
+                                        <p class="card-text">A service for delivering medications to patients. Features prescription verification, delivery tracking, and refill reminders.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">Python</span>
+                                            <span class="badge bg-secondary">Flask</span>
+                                            <span class="badge bg-secondary">SQLite</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/healthcare/medication-delivery" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-medication-delivery" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="urban" class="mt-5 pt-3 border-top">
+                        <h3 class="h4 mb-3">Urban & Cleantech Examples</h3>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Smart Building Management</h4>
+                                        <p class="card-text">A system for monitoring and controlling building systems. Features energy usage tracking, occupancy monitoring, and maintenance scheduling.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">C#</span>
+                                            <span class="badge bg-secondary">.NET Core</span>
+                                            <span class="badge bg-secondary">SQL Server</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/urban/smart-building" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-smart-building" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="row g-0">
+                                    <div class="col-md-8">
+                                        <h4 class="h5 card-title">Waste Management Platform</h4>
+                                        <p class="card-text">A platform for coordinating waste collection and recycling. Features collection scheduling, route optimization, and recycling tracking.</p>
+                                        <div class="d-flex gap-2">
+                                            <span class="badge bg-primary">Ruby</span>
+                                            <span class="badge bg-secondary">Rails</span>
+                                            <span class="badge bg-secondary">PostgreSQL</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                                        <a href="/docs/examples/urban/waste-management" class="btn btn-outline-primary">View Example</a>
+                                        <a href="https://github.com/qnnex/example-waste-management" class="btn btn-outline-secondary">Source Code</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4 p-lg-5">
+                    <h2 class="h3 mb-4">Running the Examples</h2>
+                    <p>Each example includes detailed instructions on how to set up and run the code. Here's the general process:</p>
+                    
+                    <ol class="mb-4">
+                        <li class="mb-2">Clone the repository from GitHub</li>
+                        <li class="mb-2">Install the required dependencies</li>
+                        <li class="mb-2">Configure your Qnnex API keys</li>
+                        <li class="mb-2">Run the application following the example-specific instructions</li>
+                    </ol>
+                    
+                    <div class="alert alert-info">
+                        <h4 class="h5">Need Help?</h4>
+                        <p class="mb-0">If you have any questions or encounter issues with the examples, please open an issue on the GitHub repository or contact our support team at <a href="mailto:support@qnnex.io">support@qnnex.io</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        feather.replace();
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12 mb-4">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/agriverse-caas">Agriverse CaaS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Become a Provider</li>
+                </ol>
+            </nav>
+            <h1>Become an Agriverse CaaS Provider</h1>
+            <p class="lead">Join our ecosystem by offering your agricultural capabilities through the Agriverse platform</p>
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-dark text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-9">
+                            <h2>Partner with Agriverse</h2>
+                            <p>The Agriverse platform is designed to connect agricultural capability providers with a global audience. By becoming a provider, you can offer your specialized services, data, or algorithms to a wide range of customers through our standardized interfaces.</p>
+                        </div>
+                        <div class="col-md-3 text-center">
+                            <i data-feather="users" style="width: 80px; height: 80px; color: #2ecc71;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Benefits Section -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">Benefits of Becoming a Provider</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i data-feather="globe" class="me-2 text-primary"></i>Expanded Reach</h5>
+                            <p class="card-text">Access customers across the globe through the Agriverse platform. Reduce barriers to adoption by making your capabilities available through our standardized interfaces.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i data-feather="tool" class="me-2 text-primary"></i>Technical Support</h5>
+                            <p class="card-text">Our development team will help you integrate your capabilities into the Agriverse platform. We provide comprehensive documentation, SDKs, and direct technical support.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title"><i data-feather="bar-chart-2" class="me-2 text-primary"></i>Usage Analytics</h5>
+                            <p class="card-text">Gain insights into how your capabilities are being used with detailed analytics and reporting. Understand your customers and refine your offerings.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider Process -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <h2 class="mb-4">How to Become a Provider</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-item-content">
+                        <h4>1. Application</h4>
+                        <p>Complete the provider application below. We'll review your capabilities and technical requirements.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-item-content">
+                        <h4>2. Integration</h4>
+                        <p>Our team will work with you to integrate your capabilities into the Agriverse platform.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-item-content">
+                        <h4>3. Testing & Certification</h4>
+                        <p>We'll test your integration and ensure it meets our quality and security standards.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-item-content">
+                        <h4>4. Launch</h4>
+                        <p>Your capabilities will be made available to Agriverse users.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Provider Application Form -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Provider Application</h3>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="companyName" class="form-label">Company Name</label>
+                                <input type="text" class="form-control" id="companyName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="website" class="form-label">Website</label>
+                                <input type="url" class="form-control" id="website" required>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="contactName" class="form-label">Contact Name</label>
+                                <input type="text" class="form-control" id="contactName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="contactEmail" class="form-label">Contact Email</label>
+                                <input type="email" class="form-control" id="contactEmail" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="capabilityType" class="form-label">Capability Type</label>
+                            <select class="form-select" id="capabilityType" required>
+                                <option value="" selected disabled>Select capability type</option>
+                                <option value="satellite_imagery">Satellite Imagery Analysis</option>
+                                <option value="weather_data">Weather Data & Forecasting</option>
+                                <option value="farm_management">Farm Management Tools</option>
+                                <option value="soil_analysis">Soil Analysis</option>
+                                <option value="machine_learning">Agricultural Machine Learning</option>
+                                <option value="other">Other (please specify)</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="capabilityDescription" class="form-label">Capability Description</label>
+                            <textarea class="form-control" id="capabilityDescription" rows="4" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="technicalDetails" class="form-label">Technical Details</label>
+                            <textarea class="form-control" id="technicalDetails" rows="4" placeholder="Describe your API, data formats, processing requirements, etc."></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="existingCustomers" class="form-label">Existing Customers or Use Cases</label>
+                            <textarea class="form-control" id="existingCustomers" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="termsCheck" required>
+                            <label class="form-check-label" for="termsCheck">I agree to the Agriverse Provider Terms and Conditions</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Submit Application</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="row mb-5">
+        <div class="col-md-12">
+            <div class="card bg-light">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h3>Questions About Becoming a Provider?</h3>
+                            <p class="mb-0">Our team is ready to answer any questions you may have about joining the Agriverse platform as a capability provider.</p>
+                        </div>
+                        <div class="col-md-4 text-center text-md-end">
+                            <a href="/agriverse-caas/contact" class="btn btn-outline-primary btn-lg">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+    .timeline {
+        position: relative;
+        padding: 2rem 0;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        height: 100%;
+        width: 2px;
+        background-color: #e0e0e0;
+        left: 32px;
+        top: 0;
+    }
+    
+    .timeline-item {
+        margin-bottom: 2rem;
+        position: relative;
+        padding-left: 70px;
+    }
+    
+    .timeline-item::before {
+        content: '';
+        position: absolute;
+        left: 26px;
+        top: 0;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background-color: #2ecc71;
+        border: 2px solid #fff;
+    }
+    
+    .timeline-item-content {
+        position: relative;
+        padding: 1rem;
+        background-color: #f8f9fa;
+        border-radius: 0.25rem;
+    }
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Form submission handling
+        const form = document.querySelector('form');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // In a real application, we would submit the form data to a server
+            // For now, we'll just show a success message
+            alert('Thank you for your application! Our team will contact you shortly.');
+            form.reset();
+        });
+    });
+</script>
+{% endblock %}

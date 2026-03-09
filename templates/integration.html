@@ -1,0 +1,258 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Integrations</h1>
+                <a href="/" class="btn btn-outline-primary">Back to Home</a>
+            </div>
+            <p class="lead">Explore and manage integrations across domains in the Qnnex Platform.</p>
+            <div class="badge bg-info text-white mb-2">Cross-Domain</div> <span class="text-muted">Connect capabilities across multiple domains</span>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Domain Integrations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-success bg-opacity-25">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0"><i data-feather="sun" class="me-2"></i> Agriverse Integration</h5>
+                                        <span class="badge bg-success">Active</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Integrate agricultural capabilities into your applications with Agriverse CaaS, including satellite imagery analysis, agricultural AI, and weather intelligence.</p>
+                                    <div class="mb-3">
+                                        <strong>Available Capabilities:</strong> 28
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">85%</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mt-3">
+                                        <a href="/agriverse-integration" class="btn btn-outline-success me-2">View Integration</a>
+                                        <a href="/agriverse-caas/documentation" class="btn btn-outline-primary">Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-primary bg-opacity-25">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0"><i data-feather="heart" class="me-2"></i> Health Tech Integration</h5>
+                                        <span class="badge bg-primary">Active</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Integrate healthcare capabilities into your applications with Health Tech CaaS, including telemedicine, medical records management, and health monitoring.</p>
+                                    <div class="mb-3">
+                                        <strong>Available Capabilities:</strong> 23
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 70%;" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">70%</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mt-3">
+                                        <a href="/integration/health-tech" class="btn btn-outline-primary me-2">View Integration</a>
+                                        <a href="/integration/health-tech/documentation" class="btn btn-outline-primary">Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-warning bg-opacity-25">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0"><i data-feather="briefcase" class="me-2"></i> Business Digitization Integration</h5>
+                                        <span class="badge bg-warning">Active</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Integrate business capabilities into your applications with Business Digitization CaaS, including e-commerce, digital payments, and business process automation.</p>
+                                    <div class="mb-3">
+                                        <strong>Available Capabilities:</strong> 35
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mt-3">
+                                        <a href="/integration/business-digitization" class="btn btn-outline-warning me-2">View Integration</a>
+                                        <a href="/integration/business-digitization/documentation" class="btn btn-outline-primary">Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-header bg-info bg-opacity-25">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0"><i data-feather="home" class="me-2"></i> Urban & Cleantech Integration</h5>
+                                        <span class="badge bg-info">Active</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-text">Integrate urban capabilities into your applications with Urban & Cleantech CaaS, including smart city, clean energy, and sustainable infrastructure solutions.</p>
+                                    <div class="mb-3">
+                                        <strong>Available Capabilities:</strong> 19
+                                        <div class="progress mt-1">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">65%</div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex mt-3">
+                                        <a href="/integration/urban-cleantech" class="btn btn-outline-info me-2">View Integration</a>
+                                        <a href="/integration/urban-cleantech/documentation" class="btn btn-outline-primary">Documentation</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Gateway Integrations</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="heart" class="me-2 text-danger"></i> Health Tech Gateway</h5>
+                                    <p class="card-text">A dedicated gateway for integrating with Health Tech CaaS, providing enhanced security, compliance, and specialized routing for healthcare applications.</p>
+                                    <div class="mt-3">
+                                        <a href="/integration/health-tech/gateway" class="btn btn-danger">Access Gateway</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="briefcase" class="me-2 text-warning"></i> Business Digitization Gateway</h5>
+                                    <p class="card-text">A dedicated gateway for integrating with Business Digitization CaaS, providing enhanced security, scalability, and specialized routing for business applications.</p>
+                                    <div class="mt-3">
+                                        <a href="/integration/business-digitization/gateway" class="btn btn-warning">Access Gateway</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="home" class="me-2 text-info"></i> Urban & Cleantech Gateway</h5>
+                                    <p class="card-text">A dedicated gateway for integrating with Urban & Cleantech CaaS, providing enhanced security, real-time data processing, and specialized routing for smart city applications.</p>
+                                    <div class="mt-3">
+                                        <a href="/integration/urban-cleantech/gateway" class="btn btn-info">Access Gateway</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="sun" class="me-2 text-success"></i> Agriverse Gateway</h5>
+                                    <p class="card-text">Coming soon: A dedicated gateway for integrating with Agriverse CaaS, providing enhanced security, analytics, and specialized routing for agricultural applications.</p>
+                                    <div class="mt-3">
+                                        <button class="btn btn-success" disabled>Coming Soon</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Cross-Domain Integration Options</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">REST API Integration</h5>
+                                    <i data-feather="server" class="mb-3 text-primary" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Integrate capabilities across domains through standardized REST APIs. Suitable for most applications and programming languages.</p>
+                                    <a href="/documentation" class="btn btn-primary">View API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">SDK Integration</h5>
+                                    <i data-feather="package" class="mb-3 text-success" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Use our SDKs for seamless integration with cross-domain capabilities. Available for Python, JavaScript, Java, and C#.</p>
+                                    <a href="/download/code" class="btn btn-success">Download SDKs</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Qnnex Protocol Integration</h5>
+                                    <i data-feather="link" class="mb-3 text-warning" style="width: 48px; height: 48px;"></i>
+                                    <p class="card-text">Integrate through the Qnnex Protocol for enhanced discovery, security, and interoperability across all domains.</p>
+                                    <a href="/documentation#qnnex-protocol" class="btn btn-warning">View Protocol Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Integration Tools</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <a href="/domain-management" class="btn btn-outline-primary w-100">
+                                <i data-feather="layers" class="me-2"></i> Domain Management
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/network-topology" class="btn btn-outline-primary w-100">
+                                <i data-feather="activity" class="me-2"></i> Network Topology
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/debug/routes" class="btn btn-outline-primary w-100">
+                                <i data-feather="map" class="me-2"></i> Route Debugger
+                            </a>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <a href="/documentation" class="btn btn-outline-primary w-100">
+                                <i data-feather="file-text" class="me-2"></i> Documentation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

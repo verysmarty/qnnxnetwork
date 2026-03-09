@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+
+{% block title %}Blockchain Tokenization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 mb-4">Blockchain Tokenization</h1>
+            <p class="lead">Create, manage, and trade digital tokens backed by real-world assets.</p>
+            
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle me-2"></i> Tokenization allows you to represent physical or digital assets as tokens on a blockchain, enabling fractional ownership, improved liquidity, and secure transfers.
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Token Management</h5>
+                    <p class="card-text">Create and manage various types of tokens including fungible, non-fungible, and asset-backed tokens.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">View</button>
+                            <button type="button" class="btn btn-sm btn-primary">Create New</button>
+                        </div>
+                        <small class="text-muted">Last updated 3 days ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Token Exchange</h5>
+                    <p class="card-text">Trade tokens securely with other users. View token valuations and market trends.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">View Market</button>
+                            <button type="button" class="btn btn-sm btn-primary">Trade</button>
+                        </div>
+                        <small class="text-muted">Active trading</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Asset Verification</h5>
+                    <p class="card-text">Verify and authenticate the real-world assets that back your tokens.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="btn-group">
+                            <button type="button" class="btn btn-sm btn-outline-primary">Verification Process</button>
+                            <button type="button" class="btn btn-sm btn-primary">Start Verification</button>
+                        </div>
+                        <small class="text-muted">Secure asset backing</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Your Token Portfolio</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Token Name</th>
+                                    <th>Symbol</th>
+                                    <th>Type</th>
+                                    <th>Blockchain</th>
+                                    <th>Total Supply</th>
+                                    <th>Your Balance</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Agricultural Land Token</td>
+                                    <td>ALT</td>
+                                    <td>Asset-Backed</td>
+                                    <td>Ethereum</td>
+                                    <td>1,000,000</td>
+                                    <td>50,000</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Manage</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Solar Energy Credit</td>
+                                    <td>SEC</td>
+                                    <td>Utility</td>
+                                    <td>Polygon</td>
+                                    <td>500,000</td>
+                                    <td>25,000</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Manage</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Organic Certification NFT</td>
+                                    <td>OCNFT</td>
+                                    <td>Non-Fungible</td>
+                                    <td>Binance Smart Chain</td>
+                                    <td>1</td>
+                                    <td>1</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-primary">Manage</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Recent Transactions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Transfer: ALT</h6>
+                                <small>3 days ago</small>
+                            </div>
+                            <p class="mb-1">Transferred 5,000 ALT to address 0x71C...F3E</p>
+                            <small>Status: Confirmed</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Received: SEC</h6>
+                                <small>1 week ago</small>
+                            </div>
+                            <p class="mb-1">Received 10,000 SEC from address 0x9B2...A1D</p>
+                            <small>Status: Confirmed</small>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between">
+                                <h6 class="mb-1">Minted: OCNFT</h6>
+                                <small>2 weeks ago</small>
+                            </div>
+                            <p class="mb-1">Minted Organic Certification NFT #123</p>
+                            <small>Status: Confirmed</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <button class="btn btn-primary"><i class="fas fa-plus-circle me-2"></i> Create New Token</button>
+                        <button class="btn btn-outline-primary"><i class="fas fa-exchange-alt me-2"></i> Transfer Tokens</button>
+                        <button class="btn btn-outline-primary"><i class="fas fa-search me-2"></i> Browse Token Marketplace</button>
+                        <button class="btn btn-outline-primary"><i class="fas fa-chart-line me-2"></i> View Token Analytics</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card bg-light shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Getting Started with Tokenization</h5>
+                    <p class="card-text">New to blockchain tokenization? Learn the basics and get started with our comprehensive guides.</p>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">What is Tokenization?</h6>
+                                    <p class="card-text">Understand the fundamental concepts behind blockchain tokenization and its benefits.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Token Types Explained</h6>
+                                    <p class="card-text">Learn about different token types and which one is right for your use case.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h6 class="card-title">Creating Your First Token</h6>
+                                    <p class="card-text">Step-by-step tutorial for creating and deploying your first token on blockchain.</p>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Read Guide</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

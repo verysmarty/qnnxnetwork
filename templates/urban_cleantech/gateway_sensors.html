@@ -1,0 +1,438 @@
+{% extends "layout.html" %}
+
+{% block title %}Urban & Cleantech Sensors Gateway | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h1 class="mb-0">Urban & Cleantech <span class="text-primary">Sensors Gateway</span></h1>
+                        <div>
+                            <span class="badge bg-success me-2">Gateway Status: Operational</span>
+                            <span class="text-muted">Last Checked: {{ now.strftime('%Y-%m-%d %H:%M:%S UTC') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sensors Gateway Overview -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Sensors Gateway Overview</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p class="lead">The Urban & Cleantech Sensors Gateway provides a unified interface for integrating with IoT sensors and environmental monitoring systems.</p>
+                            <p>This gateway enables you to:</p>
+                            <ul>
+                                <li>Connect to various sensor types and protocols (MQTT, CoAP, HTTP)</li>
+                                <li>Collect real-time environmental and urban infrastructure data</li>
+                                <li>Process and normalize sensor readings</li>
+                                <li>Trigger alerts and notifications based on sensor data</li>
+                                <li>Analyze historical sensor performance</li>
+                            </ul>
+                            <div class="mt-4">
+                                <a href="/urban-cleantech/documentation/gateway/sensors" class="btn btn-primary">Sensors Documentation</a>
+                                <a href="/urban-cleantech/api-keys" class="btn btn-outline-secondary ms-2">Manage API Keys</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-dark bg-opacity-10">
+                                <div class="card-body">
+                                    <h5 class="card-title">Sensors API Endpoint</h5>
+                                    <div class="bg-dark text-light p-3 rounded mb-3">
+                                        <code>https://api.qnnex.io/urban-cleantech/v1/sensors</code>
+                                    </div>
+                                    <h6>Gateway Health Status</h6>
+                                    <div class="row mb-3">
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>API Gateway</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Data Collectors</span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-2">
+                                            <div class="d-flex align-items-center">
+                                                <div class="p-2 me-2 bg-success rounded-circle"></div>
+                                                <span>Storage</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h6>Active Connections</h6>
+                                    <div class="progress mb-2" style="height: 25px;">
+                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%;" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100">
+                                            <span class="fw-bold">12,487 Sensors</span>
+                                        </div>
+                                    </div>
+                                    <div class="small text-muted">65% of capacity (20,000 max)</div>
+                                </div>
+                                <div class="card-footer bg-transparent">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-muted">Data Ingestion Rate</span>
+                                        <span class="badge bg-success">4,356 readings/sec</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supported Sensor Types -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Supported Sensor Types</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-temperature-high text-danger me-2"></i>
+                                        Environmental Sensors
+                                    </h5>
+                                    <p class="card-text">Temperature, humidity, air quality, pollution, UV index, and other environmental metrics.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/environmental</div>
+                                        <div><strong>Active Sensors:</strong> 5,842</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/environmental" class="btn btn-sm btn-outline-danger">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-water text-primary me-2"></i>
+                                        Water Management Sensors
+                                    </h5>
+                                    <p class="card-text">Water quality, flow meters, pressure sensors, level sensors, and smart water management.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/water</div>
+                                        <div><strong>Active Sensors:</strong> 1,976</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/water" class="btn btn-sm btn-outline-primary">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-bolt text-warning me-2"></i>
+                                        Energy Sensors
+                                    </h5>
+                                    <p class="card-text">Power consumption, energy production, smart grid monitoring, and renewable energy metrics.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/energy</div>
+                                        <div><strong>Active Sensors:</strong> 2,204</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/energy" class="btn btn-sm btn-outline-warning">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-road text-dark me-2"></i>
+                                        Urban Infrastructure Sensors
+                                    </h5>
+                                    <p class="card-text">Traffic flow, street lighting, parking occupancy, bridge stress, and structural health monitoring.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/infrastructure</div>
+                                        <div><strong>Active Sensors:</strong> 1,743</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/infrastructure" class="btn btn-sm btn-outline-dark">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-trash-alt text-success me-2"></i>
+                                        Waste Management Sensors
+                                    </h5>
+                                    <p class="card-text">Fill-level sensors, waste classification, container tracking, and collection route optimization.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/waste</div>
+                                        <div><strong>Active Sensors:</strong> 892</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/waste" class="btn btn-sm btn-outline-success">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-wifi text-info me-2"></i>
+                                        Smart City Sensors
+                                    </h5>
+                                    <p class="card-text">Public Wi-Fi usage, emergency alert systems, citizen engagement, and smart city analytics.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/smart-city</div>
+                                        <div><strong>Active Sensors:</strong> 1,830</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/smart-city" class="btn btn-sm btn-outline-info">Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Services -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Sensor Data Services</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-database text-primary me-2"></i>
+                                        Data Collection
+                                    </h5>
+                                    <p class="card-text">Register sensors, collect readings, and manage data ingestion from various sources.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/data</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/data-collection" class="btn btn-sm btn-outline-primary">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-bell text-warning me-2"></i>
+                                        Alerts & Notifications
+                                    </h5>
+                                    <p class="card-text">Configure thresholds, create alert rules, and receive notifications on critical sensor events.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/alerts</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/alerts" class="btn btn-sm btn-outline-warning">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-chart-line text-success me-2"></i>
+                                        Analytics & Reporting
+                                    </h5>
+                                    <p class="card-text">Generate insights, visualize trends, and create reports from historical sensor data.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/analytics</div>
+                                        <div><strong>Methods:</strong> GET</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/analytics" class="btn btn-sm btn-outline-success">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-map-marked-alt text-danger me-2"></i>
+                                        Geospatial Services
+                                    </h5>
+                                    <p class="card-text">Location-based sensor management, mapping, and geospatial data visualization.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/geo</div>
+                                        <div><strong>Methods:</strong> GET</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/geospatial" class="btn btn-sm btn-outline-danger">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-cogs text-info me-2"></i>
+                                        Device Management
+                                    </h5>
+                                    <p class="card-text">Provision, configure, update, and monitor the health of connected sensor devices.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/devices</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT, DELETE</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/device-management" class="btn btn-sm btn-outline-info">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-lock text-dark me-2"></i>
+                                        Security & Compliance
+                                    </h5>
+                                    <p class="card-text">Secure sensor data, manage access controls, and ensure regulatory compliance.</p>
+                                    <div class="small text-muted mb-3">
+                                        <div><strong>Endpoint:</strong> /sensors/security</div>
+                                        <div><strong>Methods:</strong> GET, POST, PUT</div>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-transparent text-end">
+                                    <a href="/urban-cleantech/documentation/sensors/security" class="btn btn-sm btn-outline-dark">API Documentation</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation Guide -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header">
+                    <h5 class="mb-0">Getting Started</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-lg-7">
+                            <h5>Quick Implementation Guide</h5>
+                            <ol>
+                                <li><strong>Create API key</strong> - Generate an API key with sensor gateway permissions</li>
+                                <li><strong>Register your sensors</strong> - Add your sensor devices to the platform</li>
+                                <li><strong>Configure data collection</strong> - Set up data ingestion parameters</li>
+                                <li><strong>Set up alerts</strong> - Define threshold rules for critical notifications</li>
+                                <li><strong>Integrate with your systems</strong> - Connect the sensor data to your applications</li>
+                            </ol>
+                            
+                            <h5 class="mt-4">Implementation Options</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>Method</th>
+                                            <th>Description</th>
+                                            <th>Best For</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Direct API Integration</td>
+                                            <td>Connect directly to the Sensors API</td>
+                                            <td>Custom applications, specific use cases</td>
+                                        </tr>
+                                        <tr>
+                                            <td>SDK Libraries</td>
+                                            <td>Use pre-built libraries for popular platforms</td>
+                                            <td>Faster integration, reduced development time</td>
+                                        </tr>
+                                        <tr>
+                                            <td>IoT Gateway</td>
+                                            <td>Deploy edge gateway for local sensor networks</td>
+                                            <td>Large-scale deployments, remote locations</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Managed Service</td>
+                                            <td>Full-service implementation with our team</td>
+                                            <td>Enterprise solutions, complex requirements</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card bg-light h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Resources & Support</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-book text-primary me-2"></i>
+                                            <a href="/urban-cleantech/documentation/sensors">Complete Documentation</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-code text-primary me-2"></i>
+                                            <a href="/urban-cleantech/documentation/sdk/sensors">SDK Libraries</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-laptop-code text-primary me-2"></i>
+                                            <a href="/urban-cleantech/documentation/sensors/examples">Code Examples</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-plug text-primary me-2"></i>
+                                            <a href="/urban-cleantech/documentation/sensors/protocols">Protocol Adapters</a>
+                                        </li>
+                                        <li class="list-group-item bg-transparent">
+                                            <i class="fas fa-question-circle text-primary me-2"></i>
+                                            <a href="/urban-cleantech/support">Technical Support</a>
+                                        </li>
+                                    </ul>
+                                    
+                                    <h5 class="mt-4">Ready to Get Started?</h5>
+                                    <div class="d-grid gap-2">
+                                        <a href="/urban-cleantech/api-keys" class="btn btn-primary">Create API Key</a>
+                                        <a href="/urban-cleantech/documentation/sensors/quickstart" class="btn btn-outline-secondary">Quickstart Guide</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

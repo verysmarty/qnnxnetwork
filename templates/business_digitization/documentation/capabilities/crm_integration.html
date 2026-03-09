@@ -1,0 +1,925 @@
+{% extends "layout.html" %}
+
+{% block title %}CRM Integration Documentation | Business Digitization | Qnnex Platform{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation/capabilities">Capabilities</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">CRM Integration</li>
+                </ol>
+            </nav>
+            <h1>CRM Integration</h1>
+            <p class="lead">Seamlessly connect your customer relationship management systems with the Qnnex platform</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group sticky-top pt-3">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#features" class="list-group-item list-group-item-action">Key Features</a>
+                <a href="#integration" class="list-group-item list-group-item-action">Integration Options</a>
+                <a href="#architecture" class="list-group-item list-group-item-action">Architecture</a>
+                <a href="#implementation" class="list-group-item list-group-item-action">Implementation Guide</a>
+                <a href="#case-studies" class="list-group-item list-group-item-action">Case Studies</a>
+                <a href="#api-reference" class="list-group-item list-group-item-action">API Reference</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Related Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/user-guide">User Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/guides/developer-guide">Developer Guide</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api-reference">API Reference</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/capabilities/crm-integration">CRM Integration Capability</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Overview</h2>
+                </div>
+                <div class="card-body">
+                    <p>The CRM Integration capability within the Business Digitization domain provides a comprehensive set of tools and services for connecting your customer relationship management systems with the Qnnex platform. This integration enables seamless data flow between your CRM and other business systems, creating a unified view of customer interactions across channels.</p>
+                    
+                    <p>Built on the Qnnex protocol framework, this capability ensures standardized, secure, and reliable data exchange between different CRM platforms and business applications.</p>
+                    
+                    <div class="alert alert-info">
+                        <strong>Key Benefits:</strong>
+                        <ul class="mb-0">
+                            <li>Create a single source of truth for customer data</li>
+                            <li>Automate data synchronization between systems</li>
+                            <li>Enable real-time customer insights across touchpoints</li>
+                            <li>Streamline sales and support processes</li>
+                            <li>Enhance customer experience through personalization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="features">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Key Features</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="users" class="me-2"></i>Contact & Lead Management</h5>
+                                    <ul>
+                                        <li>Unified contact profiles across systems</li>
+                                        <li>Automated lead synchronization</li>
+                                        <li>Contact enrichment and validation</li>
+                                        <li>Advanced segmentation capabilities</li>
+                                        <li>Activity tracking and history</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="trending-up" class="me-2"></i>Sales Pipeline Integration</h5>
+                                    <ul>
+                                        <li>Opportunity tracking and management</li>
+                                        <li>Quote and proposal generation</li>
+                                        <li>Deal stage progression automation</li>
+                                        <li>Revenue forecasting</li>
+                                        <li>Sales performance analytics</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="message-circle" class="me-2"></i>Customer Service Integration</h5>
+                                    <ul>
+                                        <li>Case management synchronization</li>
+                                        <li>Ticket routing and escalation</li>
+                                        <li>Service level agreement tracking</li>
+                                        <li>Knowledge base integration</li>
+                                        <li>Customer satisfaction measurement</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="mail" class="me-2"></i>Marketing Automation</h5>
+                                    <ul>
+                                        <li>Campaign management integration</li>
+                                        <li>Email marketing synchronization</li>
+                                        <li>Event and webinar management</li>
+                                        <li>Marketing attribution</li>
+                                        <li>Lead scoring and nurturing</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="bar-chart-2" class="me-2"></i>Analytics & Reporting</h5>
+                                    <ul>
+                                        <li>Cross-platform reporting dashboards</li>
+                                        <li>Customer lifecycle analytics</li>
+                                        <li>Conversion rate optimization</li>
+                                        <li>Custom report generation</li>
+                                        <li>Predictive customer insights</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i data-feather="settings" class="me-2"></i>System Integration</h5>
+                                    <ul>
+                                        <li>Pre-built connectors for major CRM platforms</li>
+                                        <li>Custom API integration framework</li>
+                                        <li>Data transformation and mapping</li>
+                                        <li>Webhook support for real-time updates</li>
+                                        <li>Error handling and data reconciliation</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="integration">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Integration Options</h2>
+                </div>
+                <div class="card-body">
+                    <p>The CRM Integration capability supports multiple integration approaches to fit your specific business needs:</p>
+                    
+                    <h3 class="fs-5">Pre-built Connectors</h3>
+                    <p>Ready-to-use integrations with popular CRM platforms:</p>
+                    <div class="row mb-4">
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Salesforce</h5>
+                                    <p class="card-text">Enterprise-grade integration with Sales Cloud, Service Cloud, and Marketing Cloud</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/integrations/salesforce" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Microsoft Dynamics</h5>
+                                    <p class="card-text">Comprehensive integration with Dynamics 365 Customer Engagement</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/integrations/microsoft-dynamics" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card text-center h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">HubSpot</h5>
+                                    <p class="card-text">Integration with HubSpot CRM, Marketing Hub, and Service Hub</p>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/integrations/hubspot" class="btn btn-sm btn-outline-primary">Learn More</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5">API-Based Integration</h3>
+                    <p>Connect with any CRM system using our standardized API framework:</p>
+                    <ul>
+                        <li>RESTful API for data exchange</li>
+                        <li>GraphQL support for complex queries</li>
+                        <li>Webhook implementation for event-driven updates</li>
+                        <li>OAuth 2.0 authentication</li>
+                        <li>Rate limiting and throttling controls</li>
+                    </ul>
+                    
+                    <h3 class="fs-5">Data Synchronization Options</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Sync Type</th>
+                                    <th>Description</th>
+                                    <th>Best For</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Real-time</td>
+                                    <td>Immediate synchronization of data changes</td>
+                                    <td>Critical customer interactions, sales opportunities</td>
+                                </tr>
+                                <tr>
+                                    <td>Scheduled</td>
+                                    <td>Periodic synchronization at defined intervals</td>
+                                    <td>Batch updates, reporting data</td>
+                                </tr>
+                                <tr>
+                                    <td>On-demand</td>
+                                    <td>Manual triggering of synchronization</td>
+                                    <td>One-time migrations, data cleansing</td>
+                                </tr>
+                                <tr>
+                                    <td>Bi-directional</td>
+                                    <td>Two-way synchronization between systems</td>
+                                    <td>Systems of equal importance</td>
+                                </tr>
+                                <tr>
+                                    <td>Uni-directional</td>
+                                    <td>One-way synchronization from source to target</td>
+                                    <td>Primary and secondary system setups</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="architecture">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Architecture</h2>
+                </div>
+                <div class="card-body">
+                    <p>The CRM Integration capability follows a microservices architecture aligned with Qnnex platform principles:</p>
+                    
+                    <div class="text-center mb-4">
+                        <img src="{{ url_for('static', filename='images/business_digitization/crm_architecture.svg') }}" alt="CRM Integration Architecture Diagram" class="img-fluid" style="max-width: 800px;">
+                    </div>
+                    
+                    <h3 class="fs-5">Core Architectural Components</h3>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Component</th>
+                                    <th>Description</th>
+                                    <th>Key Functions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>CRM Connectors</td>
+                                    <td>Platform-specific integration modules</td>
+                                    <td>Authentication, data mapping, API communication</td>
+                                </tr>
+                                <tr>
+                                    <td>Data Transformation Service</td>
+                                    <td>Converts data between formats</td>
+                                    <td>Schema mapping, data normalization, validation</td>
+                                </tr>
+                                <tr>
+                                    <td>Synchronization Engine</td>
+                                    <td>Manages data sync processes</td>
+                                    <td>Scheduling, conflict resolution, error handling</td>
+                                </tr>
+                                <tr>
+                                    <td>Event Bus</td>
+                                    <td>Message broker for real-time updates</td>
+                                    <td>Event publishing, subscription management</td>
+                                </tr>
+                                <tr>
+                                    <td>Data Cache</td>
+                                    <td>Temporary storage for frequently accessed data</td>
+                                    <td>Performance optimization, reduced API calls</td>
+                                </tr>
+                                <tr>
+                                    <td>Security Layer</td>
+                                    <td>Enforces access controls and data protection</td>
+                                    <td>Authentication, authorization, encryption</td>
+                                </tr>
+                                <tr>
+                                    <td>Monitoring & Logging</td>
+                                    <td>Tracks system health and activity</td>
+                                    <td>Performance metrics, error tracking, audit logs</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Data Flow</h3>
+                    <p>The CRM Integration follows these data flow patterns:</p>
+                    <ol>
+                        <li>Data is captured in source system (CRM or Qnnex platform)</li>
+                        <li>Change events are detected via API polling or webhooks</li>
+                        <li>Data is transformed to target system format</li>
+                        <li>Business rules and validations are applied</li>
+                        <li>Data is inserted or updated in target system</li>
+                        <li>Confirmation and status are logged</li>
+                        <li>Any errors are handled according to configured policies</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="implementation">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Implementation Guide</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Implementation Process</h3>
+                    
+                    <div class="accordion" id="implementationAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingOne">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                    Phase 1: Discovery and Planning
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Audit existing CRM systems and processes</li>
+                                        <li>Define integration goals and requirements</li>
+                                        <li>Identify data mapping and transformation needs</li>
+                                        <li>Determine synchronization frequency and direction</li>
+                                        <li>Establish success metrics and KPIs</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Integration requirements document and project plan
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                    Phase 2: System Configuration
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Configure CRM connector settings</li>
+                                        <li>Set up authentication and security permissions</li>
+                                        <li>Create data mapping configurations</li>
+                                        <li>Configure synchronization rules and schedules</li>
+                                        <li>Implement error handling policies</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Configured integration environment ready for testing
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                    Phase 3: Testing and Validation
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Perform unit testing of individual data mappings</li>
+                                        <li>Conduct end-to-end integration testing</li>
+                                        <li>Test error handling and recovery procedures</li>
+                                        <li>Validate data integrity and consistency</li>
+                                        <li>Perform load and performance testing</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Test results documentation and validated integration
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFour">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                    Phase 4: Deployment
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Create deployment plan and rollback procedures</li>
+                                        <li>Communicate changes to affected users</li>
+                                        <li>Execute initial data synchronization</li>
+                                        <li>Activate real-time integration processes</li>
+                                        <li>Monitor system during initial operation period</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Production-ready integration with operational documentation
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                    Phase 5: Optimization and Support
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#implementationAccordion">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Analyze integration performance metrics</li>
+                                        <li>Identify and resolve bottlenecks</li>
+                                        <li>Refine data mapping and transformation rules</li>
+                                        <li>Implement additional integration points as needed</li>
+                                        <li>Provide ongoing maintenance and support</li>
+                                    </ol>
+                                    <div class="alert alert-info">
+                                        <strong>Deliverable:</strong> Optimization report and support plan
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 class="fs-5 mt-4">Implementation Timeline</h3>
+                    <p>Typical implementation timeframes vary based on complexity:</p>
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Integration Type</th>
+                                    <th>Estimated Timeline</th>
+                                    <th>Key Considerations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Basic CRM Integration</td>
+                                    <td>2-4 weeks</td>
+                                    <td>Single CRM system with standard data models</td>
+                                </tr>
+                                <tr>
+                                    <td>Standard Integration</td>
+                                    <td>4-8 weeks</td>
+                                    <td>Multiple data entities with custom fields</td>
+                                </tr>
+                                <tr>
+                                    <td>Complex Enterprise Integration</td>
+                                    <td>8-16 weeks</td>
+                                    <td>Multiple CRM systems with complex business rules</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="case-studies">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Case Studies</h2>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Global Financial Services</h5>
+                                    <p class="card-text">A multinational financial institution integrated their Salesforce CRM with the Qnnex platform to unify customer data across regions.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Siloed customer data across 12 regional instances</li>
+                                        <li>Inconsistent sales processes and reporting</li>
+                                        <li>Limited visibility into cross-selling opportunities</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>CRM Integration with global data governance</li>
+                                        <li>Real-time synchronization of customer profiles</li>
+                                        <li>Standardized opportunity management workflow</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>37% increase in cross-regional sales</li>
+                                        <li>98% reduction in duplicate customer records</li>
+                                        <li>52% improvement in lead conversion time</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/financial-services" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">Tech Manufacturing Company</h5>
+                                    <p class="card-text">A technology manufacturer integrated Microsoft Dynamics with their supply chain and e-commerce systems via Qnnex.</p>
+                                    <h6>Challenges:</h6>
+                                    <ul>
+                                        <li>Disconnected customer service and order systems</li>
+                                        <li>Manual order status updates creating delays</li>
+                                        <li>Limited visibility into customer purchase history</li>
+                                    </ul>
+                                    <h6>Solution:</h6>
+                                    <ul>
+                                        <li>Bi-directional CRM-ERP integration</li>
+                                        <li>Automated order status synchronization</li>
+                                        <li>Customer portal with unified data access</li>
+                                    </ul>
+                                    <h6>Results:</h6>
+                                    <ul>
+                                        <li>68% reduction in order processing time</li>
+                                        <li>43% decrease in support calls about order status</li>
+                                        <li>29% increase in repeat purchase rate</li>
+                                    </ul>
+                                </div>
+                                <div class="card-footer">
+                                    <a href="/business-digitization/documentation/case-studies/tech-manufacturing" class="btn btn-sm btn-outline-primary">Read Full Case Study</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <a href="/business-digitization/documentation/case-studies?capability=crm-integration" class="btn btn-primary">View All CRM Integration Case Studies</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="api-reference">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">API Reference</h2>
+                </div>
+                <div class="card-body">
+                    <p>The CRM Integration capability exposes the following API endpoints:</p>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Contact APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/crm/v1/contacts</code></td>
+                                        <td>GET</td>
+                                        <td>List contacts with filtering options</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/contacts/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed contact information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/contacts</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new contact</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/contacts/{id}</code></td>
+                                        <td>PUT</td>
+                                        <td>Update an existing contact</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/contacts/search</code></td>
+                                        <td>POST</td>
+                                        <td>Search contacts with advanced criteria</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Opportunity APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/crm/v1/opportunities</code></td>
+                                        <td>GET</td>
+                                        <td>List opportunities with filtering</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/opportunities/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed opportunity information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/opportunities</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new opportunity</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/opportunities/{id}/stage</code></td>
+                                        <td>PUT</td>
+                                        <td>Update opportunity stage</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h3 class="fs-5">Service Case APIs</h3>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Endpoint</th>
+                                        <th>Method</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>/crm/v1/cases</code></td>
+                                        <td>GET</td>
+                                        <td>List service cases</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/cases/{id}</code></td>
+                                        <td>GET</td>
+                                        <td>Get detailed case information</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/cases</code></td>
+                                        <td>POST</td>
+                                        <td>Create a new service case</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>/crm/v1/cases/{id}/status</code></td>
+                                        <td>PUT</td>
+                                        <td>Update case status</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <p><strong>Full API Documentation:</strong> For complete API details including request/response schemas, authentication, and additional endpoints, visit the <a href="/business-digitization/documentation/api-reference#crm">CRM Integration API Reference</a>.</p>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h3 class="fs-5">API Implementation Example</h3>
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="python-tab" data-bs-toggle="tab" data-bs-target="#python" type="button" role="tab" aria-controls="python" aria-selected="true">Python</button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="javascript-tab" data-bs-toggle="tab" data-bs-target="#javascript" type="button" role="tab" aria-controls="javascript" aria-selected="false">JavaScript</button>
+                            </li>
+                        </ul>
+                        <div class="tab-content p-3 border border-top-0 rounded-bottom" id="myTabContent">
+                            <div class="tab-pane fade show active" id="python" role="tabpanel" aria-labelledby="python-tab">
+                                <pre><code>import requests
+
+# Configuration
+base_url = "https://api.qnnex.io/business-digitization/crm"
+api_key = "YOUR_API_KEY"
+
+headers = {
+    "Content-Type": "application/json",
+    "Authorization": f"Bearer {api_key}"
+}
+
+# Example: Get contacts
+def get_contacts(limit=20, offset=0, email=None):
+    params = {
+        "limit": limit,
+        "offset": offset
+    }
+    
+    if email:
+        params["email"] = email
+        
+    response = requests.get(
+        f"{base_url}/v1/contacts",
+        headers=headers,
+        params=params
+    )
+    
+    if response.status_code == 200:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example: Create a contact
+def create_contact(contact_data):
+    response = requests.post(
+        f"{base_url}/v1/contacts",
+        headers=headers,
+        json=contact_data
+    )
+    
+    if response.status_code == 201:
+        return response.json()
+    else:
+        print(f"Error: {response.status_code}")
+        print(response.text)
+        return None
+
+# Example usage
+contacts = get_contacts(email="example@domain.com")
+
+new_contact = {
+    "first_name": "John",
+    "last_name": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+923001234567",
+    "company": "ACME Corp",
+    "title": "CEO",
+    "lead_source": "Website",
+    "custom_fields": {
+        "industry": "Technology",
+        "potential_value": 10000
+    }
+}
+
+created_contact = create_contact(new_contact)</code></pre>
+                            </div>
+                            <div class="tab-pane fade" id="javascript" role="tabpanel" aria-labelledby="javascript-tab">
+                                <pre><code>// Configuration
+const baseUrl = 'https://api.qnnex.io/business-digitization/crm';
+const apiKey = 'YOUR_API_KEY';
+
+const headers = {
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${apiKey}`
+};
+
+// Example: Get contacts
+async function getContacts(limit = 20, offset = 0, email = null) {
+  const params = new URLSearchParams({
+    limit: limit.toString(),
+    offset: offset.toString()
+  });
+  
+  if (email) {
+    params.append('email', email);
+  }
+  
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/contacts?${params.toString()}`,
+      { headers }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example: Create a contact
+async function createContact(contactData) {
+  try {
+    const response = await fetch(
+      `${baseUrl}/v1/contacts`,
+      {
+        method: 'POST',
+        headers,
+        body: JSON.stringify(contactData)
+      }
+    );
+    
+    if (response.ok) {
+      return await response.json();
+    } else {
+      console.error(`Error: ${response.status}`);
+      console.error(await response.text());
+      return null;
+    }
+  } catch (error) {
+    console.error('Request failed:', error);
+    return null;
+  }
+}
+
+// Example usage
+getContacts(20, 0, 'example@domain.com').then(contacts => {
+  console.log('Contacts:', contacts);
+});
+
+const newContact = {
+  first_name: 'John',
+  last_name: 'Doe',
+  email: 'john.doe@example.com',
+  phone: '+923001234567',
+  company: 'ACME Corp',
+  title: 'CEO',
+  lead_source: 'Website',
+  custom_fields: {
+    industry: 'Technology',
+    potential_value: 10000
+  }
+};
+
+createContact(newContact).then(createdContact => {
+  console.log('Created contact:', createdContact);
+});</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add smooth scrolling for anchor links
+        document.querySelectorAll('.list-group-item').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+                
+                // Update active state
+                document.querySelectorAll('.list-group-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Add active class to current section based on scroll position
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.card');
+            let currentSection = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.list-group-item').forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

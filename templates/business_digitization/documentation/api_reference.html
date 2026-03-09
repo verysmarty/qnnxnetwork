@@ -1,0 +1,377 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/dashboard">Business Digitization</a></li>
+                    <li class="breadcrumb-item"><a href="/business-digitization/documentation">Documentation</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">API Reference</li>
+                </ol>
+            </nav>
+            <h1>Business Digitization API Reference</h1>
+            <p class="lead">Complete reference documentation for the Business Digitization CaaS APIs</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group">
+                <a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+                <a href="#authentication" class="list-group-item list-group-item-action">Authentication</a>
+                <a href="#rate-limits" class="list-group-item list-group-item-action">Rate Limits</a>
+                <a href="#endpoints" class="list-group-item list-group-item-action">Endpoints</a>
+                <a href="#errors" class="list-group-item list-group-item-action">Error Handling</a>
+                <a href="#versioning" class="list-group-item list-group-item-action">Versioning</a>
+                <a href="#webhooks" class="list-group-item list-group-item-action">Webhooks</a>
+            </div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5 class="mb-0">Resources</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api">API Overview</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/sdk">SDKs</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api/webhooks">Webhooks</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api/graphql">GraphQL API</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ps-0" href="/business-digitization/documentation/api/rest">REST API</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4" id="overview">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Overview</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization API provides programmatic access to the Qnnex CaaS platform, allowing you to integrate business capabilities into your applications and workflows.</p>
+                    <p>All API access is over HTTPS, and all data is sent and received as JSON. All timestamps are returned in ISO 8601 format: <code>YYYY-MM-DDTHH:MM:SSZ</code>.</p>
+                    <div class="alert alert-info">
+                        <strong>Base URL:</strong> <code>https://api.qnnex.io/business-digitization/v1</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="authentication">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Authentication</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization API uses API keys to authenticate requests. You can view and manage your API keys in the <a href="/business-digitization/api-keys">API Keys</a> section.</p>
+                    <p>Your API keys carry many privileges, so be sure to keep them secure. Do not share your API keys in publicly accessible areas such as GitHub, client-side code, or blog posts.</p>
+                    <p>All API requests must include your API key in the Authorization header:</p>
+                    <pre class="bg-light p-3 rounded"><code>Authorization: Bearer YOUR_API_KEY</code></pre>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>Security Note:</strong> Authentication requests from the client-side are not secure. You should only make API requests from your server.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="rate-limits">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Rate Limits</h2>
+                </div>
+                <div class="card-body">
+                    <p>Rate limits vary based on your subscription plan:</p>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Plan</th>
+                                <th>Rate Limit</th>
+                                <th>Burst Limit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Developer</td>
+                                <td>100 requests/min</td>
+                                <td>120 requests/min</td>
+                            </tr>
+                            <tr>
+                                <td>Business</td>
+                                <td>500 requests/min</td>
+                                <td>600 requests/min</td>
+                            </tr>
+                            <tr>
+                                <td>Enterprise</td>
+                                <td>2,000 requests/min</td>
+                                <td>2,400 requests/min</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>Rate limit headers are included in all API responses:</p>
+                    <ul>
+                        <li><code>X-RateLimit-Limit</code>: The maximum number of requests that the consumer is permitted to make per minute.</li>
+                        <li><code>X-RateLimit-Remaining</code>: The number of requests remaining in the current rate limit window.</li>
+                        <li><code>X-RateLimit-Reset</code>: The time at which the current rate limit window resets in UTC epoch seconds.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="endpoints">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Endpoints</h2>
+                </div>
+                <div class="card-body">
+                    <h3 class="fs-5">Business Capabilities</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/capabilities</code></td>
+                                <td>GET</td>
+                                <td>List all available business capabilities</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities/{id}</code></td>
+                                <td>GET</td>
+                                <td>Get details of a specific capability</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities</code></td>
+                                <td>POST</td>
+                                <td>Create a new business capability</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities/{id}</code></td>
+                                <td>PATCH</td>
+                                <td>Update an existing capability</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities/{id}</code></td>
+                                <td>DELETE</td>
+                                <td>Delete a capability</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities/{id}/activate</code></td>
+                                <td>POST</td>
+                                <td>Activate a capability</td>
+                            </tr>
+                            <tr>
+                                <td><code>/capabilities/{id}/deactivate</code></td>
+                                <td>POST</td>
+                                <td>Deactivate a capability</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="fs-5 mt-4">Integrations</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/integrations</code></td>
+                                <td>GET</td>
+                                <td>List all integrations</td>
+                            </tr>
+                            <tr>
+                                <td><code>/integrations/{id}</code></td>
+                                <td>GET</td>
+                                <td>Get details of a specific integration</td>
+                            </tr>
+                            <tr>
+                                <td><code>/integrations</code></td>
+                                <td>POST</td>
+                                <td>Create a new integration</td>
+                            </tr>
+                            <tr>
+                                <td><code>/integrations/{id}</code></td>
+                                <td>PATCH</td>
+                                <td>Update an existing integration</td>
+                            </tr>
+                            <tr>
+                                <td><code>/integrations/{id}</code></td>
+                                <td>DELETE</td>
+                                <td>Delete an integration</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="fs-5 mt-4">Analytics</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Endpoint</th>
+                                <th>Method</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>/analytics/usage</code></td>
+                                <td>GET</td>
+                                <td>Get usage statistics</td>
+                            </tr>
+                            <tr>
+                                <td><code>/analytics/performance</code></td>
+                                <td>GET</td>
+                                <td>Get performance metrics</td>
+                            </tr>
+                            <tr>
+                                <td><code>/analytics/errors</code></td>
+                                <td>GET</td>
+                                <td>Get error statistics</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="errors">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Error Handling</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization API uses conventional HTTP response codes to indicate the success or failure of an API request. In general, codes in the 2xx range indicate success, codes in the 4xx range indicate an error that failed given the information provided, and codes in the 5xx range indicate an error with the Qnnex servers.</p>
+                    
+                    <h3 class="fs-5">HTTP Status Codes</h3>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Code</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>200</td>
+                                <td>OK - The request was successful</td>
+                            </tr>
+                            <tr>
+                                <td>201</td>
+                                <td>Created - The resource was successfully created</td>
+                            </tr>
+                            <tr>
+                                <td>204</td>
+                                <td>No Content - The request was successful but returned no content</td>
+                            </tr>
+                            <tr>
+                                <td>400</td>
+                                <td>Bad Request - The request was unacceptable, often due to missing a required parameter</td>
+                            </tr>
+                            <tr>
+                                <td>401</td>
+                                <td>Unauthorized - No valid API key provided</td>
+                            </tr>
+                            <tr>
+                                <td>403</td>
+                                <td>Forbidden - The API key doesn't have permissions</td>
+                            </tr>
+                            <tr>
+                                <td>404</td>
+                                <td>Not Found - The requested resource doesn't exist</td>
+                            </tr>
+                            <tr>
+                                <td>429</td>
+                                <td>Too Many Requests - Rate limit exceeded</td>
+                            </tr>
+                            <tr>
+                                <td>500</td>
+                                <td>Server Errors - Something went wrong on our end</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="fs-5 mt-4">Error Response Format</h3>
+                    <p>Error responses include a JSON object with the following properties:</p>
+                    <pre class="bg-light p-3 rounded"><code>{
+  "error": {
+    "code": "error_code",
+    "message": "A human-readable message providing more details about the error.",
+    "status": 400,
+    "details": { // Optional additional information
+      "field": "The specific field that caused the error"
+    }
+  }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="versioning">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Versioning</h2>
+                </div>
+                <div class="card-body">
+                    <p>The Business Digitization API is versioned using URL path versioning. The current version is <code>v1</code>.</p>
+                    <p>When we make backward-incompatible changes to the API, we release a new version. We recommend specifying a version when making API requests:</p>
+                    <pre class="bg-light p-3 rounded"><code>https://api.qnnex.io/business-digitization/v1/capabilities</code></pre>
+                    
+                    <div class="alert alert-info mt-3">
+                        <strong>Note:</strong> We maintain backwards compatibility for at least 12 months after a new version is released.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4" id="webhooks">
+                <div class="card-header">
+                    <h2 class="fs-4 mb-0">Webhooks</h2>
+                </div>
+                <div class="card-body">
+                    <p>Webhooks allow you to receive real-time notifications when specific events occur in the Business Digitization platform. To use webhooks, you need to:</p>
+                    <ol>
+                        <li>Register a webhook URL in your account settings</li>
+                        <li>Subscribe to specific events</li>
+                        <li>Implement an endpoint to receive webhook events</li>
+                    </ol>
+                    
+                    <h3 class="fs-5">Webhook Payload</h3>
+                    <p>Webhook payloads are sent as JSON and include the following properties:</p>
+                    <pre class="bg-light p-3 rounded"><code>{
+  "id": "evt_123456789",
+  "created": "2025-05-05T12:00:00Z",
+  "type": "capability.created",
+  "data": {
+    // Event-specific data
+  }
+}</code></pre>
+
+                    <h3 class="fs-5 mt-4">Webhook Signature</h3>
+                    <p>To verify that webhook events are sent by Qnnex, we include a signature in the <code>X-Qnnex-Signature</code> header of each webhook request. This signature is a HMAC with SHA-256, using your webhook secret as the key.</p>
+                    
+                    <div class="alert alert-warning mt-3">
+                        <strong>Security Best Practices:</strong>
+                        <ul class="mb-0">
+                            <li>Always validate webhook signatures</li>
+                            <li>Implement idempotency to handle duplicate webhook events</li>
+                            <li>Respond to webhook requests with a 2xx status code to acknowledge receipt</li>
+                        </ul>
+                    </div>
+                    
+                    <p class="mt-3">For more detailed information about webhooks, see our <a href="/business-digitization/documentation/api/webhooks">Webhooks Guide</a>.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'layout.html' %}
+
+{% block title %}Payment Methods - Qnnex{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Payment Methods</h1>
+    <p class="lead">Integrate Qnnex with various payment providers to enable seamless transactions across your digital commerce networks.</p>
+
+    <div class="row mt-4">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://cdn.jsdelivr.net/gh/stripe/stripe-assets@12eb851a4d6cf50b715d5c0ab5eba0d53631ae1a/assets/img/stripe-dark-bg.svg" class="card-img-top p-4 bg-dark" alt="Stripe">
+                <div class="card-body">
+                    <h5 class="card-title">Stripe</h5>
+                    <p class="card-text">Process payments with Stripe's secure payment infrastructure. Accept credit cards, bank transfers, and more with ease.</p>
+                    <a href="/integration/payments/stripe-checkout?product_name=Qnnex%20Service&amount=100.00&currency=USD" class="btn btn-primary">Integrate with Stripe</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available in 40+ countries</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_111x69.jpg" class="card-img-top p-4" alt="PayPal">
+                <div class="card-body">
+                    <h5 class="card-title">PayPal</h5>
+                    <p class="card-text">Integrate with PayPal to offer a familiar checkout experience. Enable global payments with minimal setup.</p>
+                    <a href="#" class="btn btn-primary">Integrate with PayPal</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available in 200+ countries</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://1000logos.net/wp-content/uploads/2023/05/RAAST-logo.png" class="card-img-top p-4" alt="Raast">
+                <div class="card-body">
+                    <h5 class="card-title">Raast</h5>
+                    <p class="card-text">Connect with Pakistan's instant payment system for secure and real-time domestic transactions.</p>
+                    <a href="#" class="btn btn-primary">Integrate with Raast</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available in Pakistan</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mt-2">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/65/Square_Logo.svg" class="card-img-top p-4" alt="Square">
+                <div class="card-body">
+                    <h5 class="card-title">Square</h5>
+                    <p class="card-text">Accept payments online or in-person with Square's comprehensive payment platform.</p>
+                    <a href="#" class="btn btn-primary">Integrate with Square</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available in 8 countries</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://logowik.com/content/uploads/images/adyen2886.jpg" class="card-img-top p-4" alt="Adyen">
+                <div class="card-body">
+                    <h5 class="card-title">Adyen</h5>
+                    <p class="card-text">Process payments globally with Adyen's enterprise-grade payment processing platform.</p>
+                    <a href="#" class="btn btn-primary">Integrate with Adyen</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available globally</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="https://1000logos.net/wp-content/uploads/2021/11/logo-Klarna.png" class="card-img-top p-4" alt="Klarna">
+                <div class="card-body">
+                    <h5 class="card-title">Klarna</h5>
+                    <p class="card-text">Offer buy-now-pay-later options to your customers with Klarna's flexible payment solutions.</p>
+                    <a href="#" class="btn btn-primary">Integrate with Klarna</a>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">Available in 17 countries</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4 mb-5">
+        <div class="card-body">
+            <h2 class="h4">Custom Payment Integration</h2>
+            <p>Need to integrate with a specific payment provider not listed here? Our flexible payment infrastructure allows for custom integrations with any payment processor.</p>
+            <a href="/integration/payments/payment_integration.html" class="btn btn-outline-primary">Learn More</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

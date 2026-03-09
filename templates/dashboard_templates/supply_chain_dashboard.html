@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Supply Chain{% endblock %}
+{% block dashboard_header %}Supply Chain Management Dashboard{% endblock %}
+{% block dashboard_description %}End-to-end supply chain visibility and management for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#tracking" class="list-group-item list-group-item-action">Shipment Tracking</a>
+<a href="#inventory" class="list-group-item list-group-item-action">Inventory Management</a>
+<a href="#suppliers" class="list-group-item list-group-item-action">Supplier Network</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-warning btn-sm">Track Shipment</button>
+  <button class="btn btn-outline-success btn-sm">Update Inventory</button>
+  <button class="btn btn-outline-info btn-sm">Supplier Portal</button>
+</div>
+{% endblock %}

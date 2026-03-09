@@ -1,0 +1,179 @@
+{% extends 'layout.html' %}
+
+{% block title %}Payment Integration - Qnnex{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Custom Payment Integration</h1>
+    <p class="lead">Integrate your preferred payment processor with Qnnex to enable seamless transactions across your digital commerce network.</p>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Overview</h2>
+        </div>
+        <div class="card-body">
+            <p>The Qnnex platform supports integration with virtually any payment processor through our flexible payment gateway system. This allows you to use your existing payment infrastructure while leveraging Qnnex's powerful commerce network capabilities.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h3 class="h6">Supported Integration Methods</h3>
+                    <ul>
+                        <li>Direct API integration</li>
+                        <li>Payment gateway plugins</li>
+                        <li>Webhook-based integration</li>
+                        <li>Pre-built adapters for major payment providers</li>
+                        <li>Custom payment flow implementation</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h3 class="h6">Key Features</h3>
+                    <ul>
+                        <li>End-to-end payment encryption</li>
+                        <li>Multi-currency support</li>
+                        <li>Automatic currency conversion</li>
+                        <li>Fraud detection and prevention</li>
+                        <li>Comprehensive transaction reporting</li>
+                        <li>Payment splitting for marketplace models</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Integration Process</h2>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="display-1 mb-3">1</div>
+                            <h5 class="card-title">Configure Payment Provider</h5>
+                            <p class="card-text">Set up your payment processor account and obtain API credentials</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="display-1 mb-3">2</div>
+                            <h5 class="card-title">Install Integration</h5>
+                            <p class="card-text">Add the payment integration module to your Qnnex instance</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="display-1 mb-3">3</div>
+                            <h5 class="card-title">Configure Settings</h5>
+                            <p class="card-text">Enter your API credentials and configure payment flow settings</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <div class="display-1 mb-3">4</div>
+                            <h5 class="card-title">Test & Deploy</h5>
+                            <p class="card-text">Verify integration functionality and deploy to production</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Sample Integration</h2>
+        </div>
+        <div class="card-body">
+            <h3 class="h6 mb-3">Stripe Integration Example</h3>
+            <pre class="bg-dark text-white p-3 rounded"><code>// 1. Initialize payment provider with your API credentials
+const stripe = new Stripe('YOUR_STRIPE_SECRET_KEY');
+
+// 2. Create a payment object in Qnnex
+const payment = await qnnex.payments.create({
+  amount: 100.00,
+  currency: 'USD',
+  description: 'Sample Payment',
+  provider: 'stripe'
+});
+
+// 3. Process payment through your provider
+const paymentIntent = await stripe.paymentIntents.create({
+  amount: payment.amount_cents,
+  currency: payment.currency,
+  description: payment.description,
+  metadata: {
+    qnnex_payment_id: payment.id
+  }
+});
+
+// 4. Update Qnnex payment status
+await qnnex.payments.update(payment.id, {
+  status: 'processing',
+  provider_payment_id: paymentIntent.id
+});
+
+// 5. Set up webhook handler for payment completion
+app.post('/webhook/stripe', async (req, res) => {
+  const event = stripe.webhooks.constructEvent(
+    req.body,
+    req.headers['stripe-signature'],
+    'YOUR_WEBHOOK_SECRET'
+  );
+
+  if (event.type === 'payment_intent.succeeded') {
+    const paymentIntent = event.data.object;
+    const qnnexPaymentId = paymentIntent.metadata.qnnex_payment_id;
+    
+    await qnnex.payments.update(qnnexPaymentId, {
+      status: 'completed',
+      transaction_id: paymentIntent.id
+    });
+  }
+
+  res.sendStatus(200);
+});</code></pre>
+
+            <div class="mt-4">
+                <p>Try our Stripe checkout integration example:</p>
+                <a href="/integration/payments/stripe-checkout?product_name=Qnnex%20Service&amount=100.00&currency=USD" class="btn btn-primary">View Stripe Checkout Demo</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h2 class="h5 mb-0">Getting Started</h2>
+        </div>
+        <div class="card-body">
+            <p>Ready to integrate your payment processor with Qnnex? Our team is here to help you every step of the way.</p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Technical Documentation</h5>
+                            <p class="card-text">Access comprehensive developer guides and API references for payment integration.</p>
+                            <a href="#" class="btn btn-outline-primary">View Documentation</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">Integration Support</h5>
+                            <p class="card-text">Get personalized assistance from our payment integration specialists.</p>
+                            <a href="#" class="btn btn-outline-primary">Contact Support</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

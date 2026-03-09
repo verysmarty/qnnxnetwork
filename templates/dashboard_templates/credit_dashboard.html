@@ -1,0 +1,21 @@
+{% extends 'dashboard_templates/dashboard_base.html' %}
+
+{% block dashboard_title %}Credit Scoring{% endblock %}
+{% block dashboard_header %}AI-Based Credit Scoring Dashboard{% endblock %}
+{% block dashboard_description %}Advanced credit scoring and risk assessment for Qnnex Platform{% endblock %}
+
+{% block dashboard_menu %}
+<a href="#overview" class="list-group-item list-group-item-action">Overview</a>
+<a href="#scores" class="list-group-item list-group-item-action">Credit Scores</a>
+<a href="#assessments" class="list-group-item list-group-item-action">Risk Assessments</a>
+<a href="#models" class="list-group-item list-group-item-action">Scoring Models</a>
+<a href="#settings" class="list-group-item list-group-item-action">Settings</a>
+{% endblock %}
+
+{% block quick_actions %}
+<div class="d-grid gap-2">
+  <button class="btn btn-outline-primary btn-sm">Run Assessment</button>
+  <button class="btn btn-outline-success btn-sm">Generate Report</button>
+  <button class="btn btn-outline-info btn-sm">View Score History</button>
+</div>
+{% endblock %}
